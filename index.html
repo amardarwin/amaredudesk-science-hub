@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AmaЯEduDesk Science — PSEB &amp; NCERT Class 6 to 10 Bilingual (Punjabi + English) Science Hub: Chapter Solutions, Revision Notes, NCERT Activities, Diagrams, Formulas, Flashcards &amp; 1,244 Interactive MCQs." />
+  <meta name="keywords" content="AmaREduDesk, PSEB Science, Class 6 7 8 9 10 Science Punjabi Medium, NCERT Science Solutions, PSEB Science MCQ Quiz, Punjab School Education Board" />
+  <meta property="og:title" content="AmaЯEduDesk Science — PSEB Class 6–10 Bilingual Science Hub" />
+  <meta property="og:description" content="Free PSEB Class 6–10 Science Notes, Solutions, Activities, Formulas, Flashcards &amp; 1,244 Interactive Bilingual MCQs." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f3d5e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AmaЯEduDesk" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>AmaЯEduDesk Science — PSEB Class 6–10 Bilingual Science Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f0f7ff 0%, #f8fafc 55%, #fefce8 100%);
+      min-height: 100vh;
+    }
+    .brand-r {
+      display: inline-block;
+      border: 2px solid #d97706;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 0 5px;
+      border-radius: 5px;
+      margin: 0 1px;
+      line-height: 1.05;
+    }
+    .flashcard { perspective: 1000px; cursor: pointer; }
+    .flashcard-inner { transition: transform 0.45s; transform-style: preserve-3d; position: relative; min-height: 165px; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .flashcard-face { backface-visibility: hidden; position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    .flashcard-back { transform: rotateY(180deg); }
+
+    /* Dark Mode */
+    body.dark-mode { background: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #111827 100%); color: #e2e8f0; }
+    body.dark-mode header, body.dark-mode .bg-white, body.dark-mode .bg-white\/95 { background-color: #1e293b !important; }
+    body.dark-mode .bg-\[\#eaf4fc\] { background-color: #0f2942 !important; border-color: #1e3a5f !important; }
+    body.dark-mode .bg-slate-50, body.dark-mode .bg-slate-100 { background-color: #0f172a !important; }
+    body.dark-mode .bg-sky-50, body.dark-mode .bg-emerald-50, body.dark-mode .bg-amber-50 { background-color: #172554 !important; border-color: #334155 !important; }
+    body.dark-mode .border-slate-200, body.dark-mode .border-slate-300, body.dark-mode .border-sky-200 { border-color: #334155 !important; }
+    body.dark-mode .text-\[\#0f3d5e\] { color: #7dd3fc !important; }
+    body.dark-mode .text-slate-900, body.dark-mode .text-slate-800 { color: #f1f5f9 !important; }
+    body.dark-mode .text-slate-700, body.dark-mode .text-slate-600 { color: #cbd5e1 !important; }
+    body.dark-mode .text-slate-500 { color: #94a3b8 !important; }
+    body.dark-mode input, body.dark-mode select { background-color: #0f172a !important; color: #f1f5f9 !important; border-color: #475569 !important; }
+    body.dark-mode .brand-r { background: #451a03; color: #fbbf24; border-color: #f59e0b; }
+
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- STUDENT-ONLY CLEAN HEADER (ZERO ADMIN TABS) -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-2 text-left">
+        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f3d5e]">
+          Ama<span class="brand-r">Я</span>EduDesk
+        </span>
+        <span class="hidden sm:inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+          Science Hub
+        </span>
+      </button>
+
+      <!-- Global Student Navigation -->
+      <nav class="flex flex-wrap items-center gap-1" aria-label="Student navigation">
+        <button type="button" data-gview="chapters" class="gnav-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 bg-[#0f3d5e] text-white">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span data-i18n="navChapters">ਅਧਿਆਇ</span>
+        </button>
+        <button type="button" data-gview="formulas" class="gnav-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="sigma" class="w-4 h-4"></i>
+          <span data-i18n="navFormulas">ਸੂਤਰ</span>
+        </button>
+        <button type="button" data-gview="diagrams" class="gnav-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="image" class="w-4 h-4"></i>
+          <span data-i18n="navDiagrams">ਚਿੱਤਰ</span>
+        </button>
+        <button type="button" data-gview="papers" class="gnav-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span data-i18n="navPapers">ਪੇਪਰ</span>
+        </button>
+        <button type="button" data-gview="bookmarks" class="gnav-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 text-slate-600 hover:bg-slate-100">
+          <i data-lucide="star" class="w-4 h-4"></i>
+          <span id="bmCountBadge" class="text-[11px] bg-amber-100 text-amber-800 px-1.5 rounded-full">0</span>
+        </button>
+        <a id="headerQuizLink" href="quiz.html" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs">
+          <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+          <span data-i18n="navQuiz">ਕੁਇਜ਼ (1,244)</span>
+        </a>
+      </nav>
+
+      <!-- Language & Dark Mode Controls -->
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="langToggleBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-sky-300 bg-sky-50 text-[#0f3d5e] hover:bg-sky-100">
+          English
+        </button>
+        <button type="button" id="themeToggleBtn" title="Toggle Dark Mode" class="p-1.5 rounded-lg border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 flex items-center gap-1 text-xs font-bold">
+          <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-5 space-y-5">
+
+    <!-- HERO + CLASS SELECTOR + GLOBAL SEARCH + PROGRESS -->
+    <section id="hubHero" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden no-print">
+      <div class="bg-[#eaf4fc] border-b border-sky-200 px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 mb-1" data-i18n="heroPill">
+            PSEB + NCERT • ਜਮਾਤ 6ਵੀਂ ਤੋਂ 10ਵੀਂ • ਪੰਜਾਬੀ + English
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[#0f3d5e]" data-i18n="heroTitle">
+            AmaЯEduDesk ਵਿਗਿਆਨ ਹੱਬ (Science Hub)
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="heroSub">
+            ਸਲਿਊਸ਼ਨ, ਰਿਵੀਜ਼ਨ ਨੋਟਸ, ਕਿਰਿਆਵਾਂ, ਵੀਡੀਓ, ਫਲੈਸ਼-ਕਾਰਡ ਅਤੇ 1,244 ਬਾਈਲਿੰਗੁਅਲ MCQ ਕੁਇਜ਼ — ਸਭ ਇੱਕੋ ਥਾਂ!
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="bg-white px-3 py-2 rounded-xl border border-sky-200 text-center">
+            <div class="text-base font-extrabold text-[#0f3d5e]" id="statDoneCh">0/62</div>
+            <div class="text-[10px] font-bold text-slate-500" data-i18n="statDone">ਪੂਰੇ ਅਧਿਆਇ</div>
+          </div>
+          <div class="bg-white px-3 py-2 rounded-xl border border-emerald-200 text-center">
+            <div class="text-base font-extrabold text-emerald-700">1,244</div>
+            <div class="text-[10px] font-bold text-slate-500" data-i18n="statMcqs">ਪ੍ਰੀ-ਲੋਡ MCQs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <!-- Class 6–10 Pill Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5" id="classTabs">
+          <button type="button" data-cls="6" class="cls-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-slate-300 bg-white text-slate-700">6ਵੀਂ</button>
+          <button type="button" data-cls="7" class="cls-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-slate-300 bg-white text-slate-700">7ਵੀਂ</button>
+          <button type="button" data-cls="8" class="cls-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-slate-300 bg-white text-slate-700">8ਵੀਂ</button>
+          <button type="button" data-cls="9" class="cls-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-slate-300 bg-white text-slate-700">9ਵੀਂ</button>
+          <button type="button" data-cls="10" class="cls-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0f3d5e] text-white border border-[#0f3d5e]">10ਵੀਂ</button>
+        </div>
+
+        <!-- Term Filter + Global Search -->
+        <div class="flex flex-1 sm:max-w-md items-center gap-2">
+          <select id="termFilter" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            <option value="ALL">ਸਾਰੇ ਮਹੀਨੇ (All)</option>
+            <option value="Apr–May">Apr–May</option>
+            <option value="Jul–Aug">Jul–Aug</option>
+            <option value="Oct–Nov">Oct–Nov</option>
+            <option value="Dec–Jan">Dec–Jan</option>
+          </select>
+          <div class="relative flex-1">
+            <input type="search" id="globalSearch" placeholder="ਅਧਿਆਇ, ਪ੍ਰਸ਼ਨ ਜਾਂ ਸੂਤਰ ਖੋਜੋ..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white" />
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: CHAPTERS GRID -->
+    <section id="view-chapters" class="gview-section">
+      <div id="chaptersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- VIEW 2: CHAPTER DETAIL (ALL 11 MODULES) -->
+    <section id="view-chapter-detail" class="gview-section hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button type="button" id="backToChaptersBtn" class="no-print px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-extrabold flex items-center gap-1">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span data-i18n="backBtn">ਵਾਪਸ</span>
+          </button>
+          <div>
+            <div class="text-xs font-bold text-amber-700" id="chDetailMeta"></div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#0f3d5e]" id="chDetailTitle"></h2>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button" id="markChDoneBtn" class="px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-extrabold flex items-center gap-1">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span id="markChDoneLbl">ਪੂਰਾ ਕੀਤਾ</span>
+          </button>
+          <button type="button" id="printChBtn" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-extrabold flex items-center gap-1">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 11-MODULE TAB STRIP (Grouped: Learn / Watch / Practice) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 no-print space-y-2">
+        <div class="flex flex-wrap gap-1.5" id="moduleTabsBar"></div>
+      </div>
+
+      <!-- MODULE CONTENT CONTAINER -->
+      <div id="moduleContentBox" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 min-h-[280px]"></div>
+    </section>
+
+    <!-- VIEW 3: FORMULAS & CHEMICAL EQUATIONS BANK -->
+    <section id="view-formulas" class="gview-section hidden space-y-3">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <h2 class="text-lg font-extrabold text-[#0f3d5e] mb-3" data-i18n="formulasTitle">ਸੂਤਰ, ਇਕਾਈਆਂ ਅਤੇ ਰਸਾਇਣਕ ਸਮੀਕਰਨਾਂ (Formulas Bank)</h2>
+        <div id="formulasList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: DIAGRAM BANK -->
+    <section id="view-diagrams" class="gview-section hidden space-y-3">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <h2 class="text-lg font-extrabold text-[#0f3d5e] mb-3" data-i18n="diagramsTitle">ਲੇਬਲਡ ਡਾਇਗ੍ਰਾਮ ਬੈਂਕ (Complete Diagram Bank)</h2>
+        <div id="diagramsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: QUESTION PAPERS -->
+    <section id="view-papers" class="gview-section hidden space-y-3">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <h2 class="text-lg font-extrabold text-[#0f3d5e] mb-3" data-i18n="papersTitle">PSEB ਬੋਰਡ ਪੇਪਰ ਅਤੇ ਮਾਡਲ ਟੈਸਟ ਪੇਪਰ (Question Papers)</h2>
+        <div id="papersList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: BOOKMARKS -->
+    <section id="view-bookmarks" class="gview-section hidden space-y-3">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <h2 class="text-lg font-extrabold text-[#0f3d5e] mb-3" data-i18n="bmTitle">★ ਸੇਵ ਕੀਤੇ ਮਹੱਤਵਪੂਰਨ ਪ੍ਰਸ਼ਨ (Bookmarks)</h2>
+        <div id="bookmarksList" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ZOOM LIGHTBOX MODAL FOR DIAGRAMS -->
+  <div id="zoomModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <span id="zoomTitle" class="font-extrabold text-sm text-[#0f3d5e]"></span>
+        <button type="button" id="zoomCloseBtn" class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold">✕ ਬੰਦ ਕਰੋ</button>
+      </div>
+      <img id="zoomImg" src="" alt="Diagram" class="w-full max-h-[75vh] object-contain rounded-xl border border-slate-200" />
+    </div>
+  </div>
+
+  <footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs text-slate-500 no-print">
+    <strong>AmaЯEduDesk Science</strong> • PSEB + NCERT Class 6–10 Bilingual Learning Portal (Punjabi &amp; English)
+  </footer>
+
+  <script>
+    // ==================== CONFIG & PRE-LOADED 62 CHAPTERS ====================
+    // Paste your deployed Google Apps Script Web App URL here (or set once in admin.html)
+    const CMS_API_URL = localStorage.getItem('amaredu_cms_url_v1') || 'https://script.google.com/macros/s/AKfycbz8RgOeC5zoyAm4poSx2O4PFUmj7mX9G4bKPEH0KTuzkPGs5ZdvNxMhmdFEk0U0FkGCzQ/exec';
+    const CHAPTERS = [{"id":"c6_ch1","cls":"6","num":1,"pa":"ਅਧਿਆਇ 1: ਭੋਜਨ ਦੇ ਤੱਤ","en":"Chapter 1: Components of Food","term":"Apr–May","mcqCount":20},{"id":"c6_ch2","cls":"6","num":2,"pa":"ਅਧਿਆਇ 2: ਵਸਤੂਆਂ ਦੇ ਸਮੂਹ ਬਣਾਉਣਾ","en":"Chapter 2: Sorting Materials into Groups","term":"Apr–May","mcqCount":20},{"id":"c6_ch3","cls":"6","num":3,"pa":"ਅਧਿਆਇ 3: ਪਦਾਰਥਾਂ ਦਾ ਨਿਖੇੜਨ","en":"Chapter 3: Separation of Substances","term":"Apr–May","mcqCount":20},{"id":"c6_ch4","cls":"6","num":4,"pa":"ਅਧਿਆਇ 4: ਪੌਦਿਆਂ ਨੂੰ ਜਾਣੋ","en":"Chapter 4: Getting to Know Plants","term":"Jul–Aug","mcqCount":20},{"id":"c6_ch5","cls":"6","num":5,"pa":"ਅਧਿਆਇ 5: ਸਰੀਰ ਵਿੱਚ ਗਤੀ","en":"Chapter 5: Body Movements","term":"Jul–Aug","mcqCount":20},{"id":"c6_ch6","cls":"6","num":6,"pa":"ਅਧਿਆਇ 6: ਸਜੀਵ ਅਤੇ ਉਨ੍ਹਾਂ ਦਾ ਚੌਗਿਰਦਾ","en":"Chapter 6: The Living Organisms & Habitats","term":"Jul–Aug","mcqCount":20},{"id":"c6_ch7","cls":"6","num":7,"pa":"ਅਧਿਆਇ 7: ਗਤੀ ਅਤੇ ਦੂਰੀਆਂ ਦਾ ਮਾਪਣ","en":"Chapter 7: Motion and Measurement of Distances","term":"Oct–Nov","mcqCount":20},{"id":"c6_ch8","cls":"6","num":8,"pa":"ਅਧਿਆਇ 8: ਪ੍ਰਕਾਸ਼, ਪਰਛਾਵਾਂ ਅਤੇ ਪਰਿਵਰਤਨ","en":"Chapter 8: Light, Shadows and Reflections","term":"Oct–Nov","mcqCount":20},{"id":"c6_ch9","cls":"6","num":9,"pa":"ਅਧਿਆਇ 9: ਬਿਜਲੀ ਅਤੇ ਸਰਕਟ","en":"Chapter 9: Electricity and Circuits","term":"Oct–Nov","mcqCount":20},{"id":"c6_ch10","cls":"6","num":10,"pa":"ਅਧਿਆਇ 10: ਚੁੰਬਕਾਂ ਰਾਹੀਂ ਮਨੋਰੰਜਨ","en":"Chapter 10: Fun with Magnets","term":"Dec–Jan","mcqCount":20},{"id":"c6_ch11","cls":"6","num":11,"pa":"ਅਧਿਆਇ 11: ਸਾਡੇ ਚਾਰੇ ਪਾਸੇ ਹਵਾ","en":"Chapter 11: Air Around Us","term":"Dec–Jan","mcqCount":20},{"id":"c7_ch1","cls":"7","num":1,"pa":"ਅਧਿਆਇ 1: ਪੌਦਿਆਂ ਵਿੱਚ ਪੋਸ਼ਣ","en":"Chapter 1: Nutrition in Plants","term":"Apr–May","mcqCount":20},{"id":"c7_ch2","cls":"7","num":2,"pa":"ਅਧਿਆਇ 2: ਜੰਤੂਆਂ ਵਿੱਚ ਪੋਸ਼ਣ","en":"Chapter 2: Nutrition in Animals","term":"Apr–May","mcqCount":20},{"id":"c7_ch3","cls":"7","num":3,"pa":"ਅਧਿਆਇ 3: ਤਾਪ","en":"Chapter 3: Heat","term":"Apr–May","mcqCount":20},{"id":"c7_ch4","cls":"7","num":4,"pa":"ਅਧਿਆਇ 4: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ","en":"Chapter 4: Acids, Bases and Salts","term":"Apr–May","mcqCount":20},{"id":"c7_ch5","cls":"7","num":5,"pa":"ਅਧਿਆਇ 5: ਭੌਤਿਕ ਅਤੇ ਰਸਾਇਣਕ ਪਰਿਵਰਤਨ","en":"Chapter 5: Physical and Chemical Changes","term":"Jul–Aug","mcqCount":20},{"id":"c7_ch6","cls":"7","num":6,"pa":"ਅਧਿਆਇ 6: ਜੀਵਾਂ ਵਿੱਚ ਸਾਹ ਕਿਰਿਆ","en":"Chapter 6: Respiration in Organisms","term":"Jul–Aug","mcqCount":20},{"id":"c7_ch7","cls":"7","num":7,"pa":"ਅਧਿਆਇ 7: ਜੰਤੂਆਂ ਅਤੇ ਪੌਦਿਆਂ ਵਿੱਚ ਪਰਿਵਹਨ","en":"Chapter 7: Transportation in Animals and Plants","term":"Jul–Aug","mcqCount":20},{"id":"c7_ch8","cls":"7","num":8,"pa":"ਅਧਿਆਇ 8: ਪੌਦਿਆਂ ਵਿੱਚ ਪ੍ਰਜਣਨ","en":"Chapter 8: Reproduction in Plants","term":"Oct–Nov","mcqCount":20},{"id":"c7_ch9","cls":"7","num":9,"pa":"ਅਧਿਆਇ 9: ਗਤੀ ਅਤੇ ਸਮਾਂ","en":"Chapter 9: Motion and Time","term":"Oct–Nov","mcqCount":20},{"id":"c7_ch10","cls":"7","num":10,"pa":"ਅਧਿਆਇ 10: ਬਿਜਲੀ ਧਾਰਾ ਅਤੇ ਇਸ ਦੇ ਪ੍ਰਭਾਵ","en":"Chapter 10: Electric Current and Its Effects","term":"Oct–Nov","mcqCount":20},{"id":"c7_ch11","cls":"7","num":11,"pa":"ਅਧਿਆਇ 11: ਪ੍ਰਕਾਸ਼","en":"Chapter 11: Light","term":"Dec–Jan","mcqCount":20},{"id":"c7_ch12","cls":"7","num":12,"pa":"ਅਧਿਆਇ 12: ਜੰਗਲ: ਸਾਡੀ ਜੀਵਨ ਰੇਖਾ","en":"Chapter 12: Forests: Our Lifeline","term":"Dec–Jan","mcqCount":20},{"id":"c7_ch13","cls":"7","num":13,"pa":"ਅਧਿਆਇ 13: ਵਿਅਰਥ ਪਾਣੀ ਦੀ ਕਹਾਣੀ","en":"Chapter 13: Wastewater Story","term":"Dec–Jan","mcqCount":20},{"id":"c8_ch1","cls":"8","num":1,"pa":"ਅਧਿਆਇ 1: ਫ਼ਸਲ ਉਤਪਾਦਨ ਅਤੇ ਪ੍ਰਬੰਧਨ (Crop Production and Management)","en":"Ch 1: Crop Production and Management","term":"Apr–May","mcqCount":23},{"id":"c8_ch2","cls":"8","num":2,"pa":"ਅਧਿਆਇ 2: ਸੂਖਮਜੀਵ: ਮਿੱਤਰ ਅਤੇ ਦੁਸ਼ਮਣ (Microorganisms: Friend and Foe)","en":"Ch 2: Microorganisms: Friend and Foe","term":"Apr–May","mcqCount":22},{"id":"c8_ch3","cls":"8","num":3,"pa":"ਅਧਿਆਇ 3: ਕੋਲਾ ਅਤੇ ਪੈਟਰੋਲੀਅਮ (Coal and Petroleum)","en":"Ch 3: Coal and Petroleum","term":"Apr–May","mcqCount":21},{"id":"c8_ch4","cls":"8","num":4,"pa":"ਅਧਿਆਇ 4: ਜਲਣ ਅਤੇ ਲਾਟ (Combustion and Flame)","en":"Ch 4: Combustion and Flame","term":"Apr–May","mcqCount":21},{"id":"c8_ch5","cls":"8","num":5,"pa":"ਅਧਿਆਇ 5: ਪੌਦਿਆਂ ਅਤੇ ਜੰਤੂਆਂ ਦਾ ਸੁਰੱਖਿਅਣ (Conservation of Plants and Animals)","en":"Ch 5: Conservation of Plants and Animals","term":"Jul–Aug","mcqCount":21},{"id":"c8_ch6","cls":"8","num":6,"pa":"ਅਧਿਆਇ 6: ਜੰਤੂਆਂ ਵਿੱਚ ਪ੍ਰਜਣਨ (Reproduction in Animals)","en":"Ch 6: Reproduction in Animals","term":"Jul–Aug","mcqCount":22},{"id":"c8_ch7","cls":"8","num":7,"pa":"ਅਧਿਆਇ 7: ਕਿਸ਼ੋਰ ਅਵਸਥਾ ਵੱਲ (Reaching the Age of Adolescence)","en":"Ch 7: Reaching the Age of Adolescence","term":"Jul–Aug","mcqCount":22},{"id":"c8_ch8","cls":"8","num":8,"pa":"ਅਧਿਆਇ 8: ਬਲ ਅਤੇ ਦਬਾਅ (Force and Pressure)","en":"Ch 8: Force and Pressure","term":"Oct–Nov","mcqCount":21},{"id":"c8_ch9","cls":"8","num":9,"pa":"ਅਧਿਆਇ 9: ਰਗੜ (Friction)","en":"Ch 9: Friction","term":"Oct–Nov","mcqCount":21},{"id":"c8_ch10","cls":"8","num":10,"pa":"ਅਧਿਆਇ 10: ਧੁਨੀ (Sound)","en":"Ch 10: Sound","term":"Oct–Nov","mcqCount":22},{"id":"c8_ch11","cls":"8","num":11,"pa":"ਅਧਿਆਇ 11: ਬਿਜਲਈ ਧਾਰਾ ਦੇ ਰਸਾਇਣਿਕ ਪ੍ਰਭਾਵ (Chemical Effects of Electric Current)","en":"Ch 11: Chemical Effects of Electric Current","term":"Dec–Jan","mcqCount":21},{"id":"c8_ch12","cls":"8","num":12,"pa":"ਅਧਿਆਇ 12: ਕੁਝ ਕੁਦਰਤੀ ਘਟਨਾਵਾਂ (Some Natural Phenomena)","en":"Ch 12: Some Natural Phenomena","term":"Dec–Jan","mcqCount":21},{"id":"c8_ch13","cls":"8","num":13,"pa":"ਅਧਿਆਇ 13: ਪ੍ਰਕਾਸ਼ (Light)","en":"Ch 13: Light","term":"Dec–Jan","mcqCount":22},{"id":"c9_ch1","cls":"9","num":1,"pa":"ਅਧਿਆਇ 1: ਸਾਡੇ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਪਦਾਰਥ","en":"Chapter 1: Matter in Our Surroundings","term":"Apr–May","mcqCount":20},{"id":"c9_ch2","cls":"9","num":2,"pa":"ਅਧਿਆਇ 2: ਕੀ ਸਾਡੇ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਪਦਾਰਥ ਸ਼ੁੱਧ ਹਨ?","en":"Chapter 2: Is Matter Around Us Pure?","term":"Apr–May","mcqCount":20},{"id":"c9_ch3","cls":"9","num":3,"pa":"ਅਧਿਆਇ 3: ਪਰਮਾਣੂ ਅਤੇ ਅਣੂ","en":"Chapter 3: Atoms and Molecules","term":"Apr–May","mcqCount":20},{"id":"c9_ch4","cls":"9","num":4,"pa":"ਅਧਿਆਇ 4: ਪਰਮਾਣੂ ਦੀ ਬਣਤਰ","en":"Chapter 4: Structure of the Atom","term":"Jul–Aug","mcqCount":20},{"id":"c9_ch5","cls":"9","num":5,"pa":"ਅਧਿਆਇ 5: ਜੀਵਨ ਦੀ ਮੁੱਢਲੀ ਇਕਾਈ","en":"Chapter 5: The Fundamental Unit of Life","term":"Jul–Aug","mcqCount":20},{"id":"c9_ch6","cls":"9","num":6,"pa":"ਅਧਿਆਇ 6: ਟਿਸ਼ੂ","en":"Chapter 6: Tissues","term":"Jul–Aug","mcqCount":20},{"id":"c9_ch7","cls":"9","num":7,"pa":"ਅਧਿਆਇ 7: ਗਤੀ","en":"Chapter 7: Motion","term":"Oct–Nov","mcqCount":20},{"id":"c9_ch8","cls":"9","num":8,"pa":"ਅਧਿਆਇ 8: ਬਲ ਅਤੇ ਗਤੀ ਦੇ ਨਿਯਮ","en":"Chapter 8: Force and Laws of Motion","term":"Oct–Nov","mcqCount":20},{"id":"c9_ch9","cls":"9","num":9,"pa":"ਅਧਿਆਇ 9: ਗੁਰੂਤਾ ਆਕਰਸ਼ਣ","en":"Chapter 9: Gravitation","term":"Oct–Nov","mcqCount":20},{"id":"c9_ch10","cls":"9","num":10,"pa":"ਅਧਿਆਇ 10: ਕਾਰਜ ਅਤੇ ਊਰਜਾ","en":"Chapter 10: Work and Energy","term":"Dec–Jan","mcqCount":20},{"id":"c9_ch11","cls":"9","num":11,"pa":"ਅਧਿਆਇ 11: ਧੁਨੀ","en":"Chapter 11: Sound","term":"Dec–Jan","mcqCount":20},{"id":"c9_ch12","cls":"9","num":12,"pa":"ਅਧਿਆਇ 12: ਖਾਧ ਪਦਾਰਥਾਂ ਦੇ ਸੰਸਾਧਨਾਂ ਵਿੱਚ ਸੁਧਾਰ","en":"Chapter 12: Improvement in Food Resources","term":"Dec–Jan","mcqCount":20},{"id":"c10_ch1","cls":"10","num":1,"pa":"ਅਧਿਆਇ 1: ਰਸਾਇਣਿਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ (Chemical Reactions and Equations)","en":"Ch 1: Chemical Reactions and Equations","term":"Apr–May","mcqCount":20},{"id":"c10_ch2","cls":"10","num":2,"pa":"ਅਧਿਆਇ 2: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ (Acids, Bases and Salts)","en":"Ch 2: Acids, Bases and Salts","term":"Apr–May","mcqCount":20},{"id":"c10_ch3","cls":"10","num":3,"pa":"ਅਧਿਆਇ 3: ਧਾਤਾਂ ਅਤੇ ਅਧਾਤਾਂ (Metals and Non-metals)","en":"Ch 3: Metals and Non-metals","term":"Apr–May","mcqCount":20},{"id":"c10_ch4","cls":"10","num":4,"pa":"ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸ ਦੇ ਯੋਗਿਕ (Carbon and Its Compounds)","en":"Ch 4: Carbon and Its Compounds","term":"Apr–May","mcqCount":20},{"id":"c10_ch5","cls":"10","num":5,"pa":"ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ (Life Processes)","en":"Ch 5: Life Processes","term":"Jul–Aug","mcqCount":20},{"id":"c10_ch6","cls":"10","num":6,"pa":"ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ (Control and Coordination)","en":"Ch 6: Control and Coordination","term":"Jul–Aug","mcqCount":18},{"id":"c10_ch7","cls":"10","num":7,"pa":"ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਣਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? (How do Organisms Reproduce?)","en":"Ch 7: How do Organisms Reproduce?","term":"Jul–Aug","mcqCount":18},{"id":"c10_ch8","cls":"10","num":8,"pa":"ਅਧਿਆਇ 8: ਅਨੁਵੰਸ਼ਿਕਤਾ (Heredity)","en":"Ch 8: Heredity","term":"Oct–Nov","mcqCount":16},{"id":"c10_ch9","cls":"10","num":9,"pa":"ਅਧਿਆਇ 9: ਪ੍ਰਕਾਸ਼ — ਪਰਾਵਰਤਨ ਅਤੇ ਅਪਵਰਤਨ (Light — Reflection and Refraction)","en":"Ch 9: Light — Reflection and Refraction","term":"Oct–Nov","mcqCount":20},{"id":"c10_ch10","cls":"10","num":10,"pa":"ਅਧਿਆਇ 10: ਮਨੁੱਖੀ ਅੱਖ ਅਤੇ ਰੰਗ-ਬਰੰਗਾ ਸੰਸਾਰ (The Human Eye and the Colourful World)","en":"Ch 10: The Human Eye and the Colourful World","term":"Oct–Nov","mcqCount":18},{"id":"c10_ch11","cls":"10","num":11,"pa":"ਅਧਿਆਇ 11: ਬਿਜਲੀ (Electricity)","en":"Ch 11: Electricity","term":"Dec–Jan","mcqCount":20},{"id":"c10_ch12","cls":"10","num":12,"pa":"ਅਧਿਆਇ 12: ਬਿਜਲਈ ਧਾਰਾ ਦੇ ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ (Magnetic Effects of Electric Current)","en":"Ch 12: Magnetic Effects of Electric Current","term":"Dec–Jan","mcqCount":18},{"id":"c10_ch13","cls":"10","num":13,"pa":"ਅਧਿਆਇ 13: ਸਾਡਾ ਵਾਤਾਵਰਨ (Our Environment)","en":"Ch 13: Our Environment","term":"Dec–Jan","mcqCount":16}];
+    const SAMPLE_CMS = {"solutions":[{"cls":"10","ch":"c10_ch1","type":"Exercise","marks":"2M","year":"PSEB 2025","q_pa":"ਹਵਾ ਵਿੱਚ ਜਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਮੈਗਨੀਸ਼ੀਅਮ ਰਿਬਨ ਨੂੰ ਸਾਫ਼ ਕਿਉਂ ਕੀਤਾ ਜਾਂਦਾ ਹੈ?","a_pa":"ਮੈਗਨੀਸ਼ੀਅਮ ਰਿਬਨ ਦੀ ਸਤ੍ਹਾ ਉੱਤੇ ਮੈਗਨੀਸ਼ੀਅਮ ਆਕਸਾਈਡ (MgO) ਦੀ ਸੁਰੱਖਿਆ ਪਰਤ ਜੰਮੀ ਹੁੰਦੀ ਹੈ, ਜੋ ਇਸ ਨੂੰ ਜਲਣ ਤੋਂ ਰੋਕਦੀ ਹੈ। ਇਸ ਪਰਤ ਨੂੰ ਹਟਾਉਣ ਲਈ ਰੇਗਮਾਰ ਨਾਲ ਸਾਫ਼ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।","q_en":"Why should a magnesium ribbon be cleaned before burning in air?","a_en":"Magnesium ribbon develops a protective layer of magnesium oxide (MgO) on its surface which prevents burning. Rubbing with sandpaper removes this layer so it burns easily."},{"cls":"10","ch":"c10_ch1","type":"BlueBox","marks":"3M","year":"PSEB 2024","q_pa":"ਸੰਤੁਲਿਤ ਰਸਾਇਣਕ ਸਮੀਕਰਨ ਕੀ ਹੈ? ਰਸਾਇਣਕ ਸਮੀਕਰਨ ਨੂੰ ਸੰਤੁਲਿਤ ਕਰਨਾ ਕਿਉਂ ਜ਼ਰੂਰੀ ਹੈ?","a_pa":"ਜਿਸ ਸਮੀਕਰਨ ਵਿੱਚ ਅਭਿਕਾਰਕਾਂ ਅਤੇ ਉਤਪਾਦਾਂ ਦੋਵਾਂ ਪਾਸੇ ਹਰੇਕ ਤੱਤ ਦੇ ਪਰਮਾਣੂਆਂ ਦੀ ਗਿਣਤੀ ਬਰਾਬਰ ਹੋਵੇ, ਉਸ ਨੂੰ ਸੰਤੁਲਿਤ ਸਮੀਕਰਨ ਕਹਿੰਦੇ ਹਨ। ਪੁੰਜ ਦੇ ਸੁਰੱਖਿਅਣ ਦੇ ਨਿਯਮ ਦੀ ਪਾਲਣਾ ਕਰਨ ਲਈ ਸਮੀਕਰਨ ਨੂੰ ਸੰਤੁਲਿਤ ਕਰਨਾ ਜ਼ਰੂਰੀ ਹੈ।","q_en":"What is a balanced chemical equation? Why should chemical equations be balanced?","a_en":"An equation having an equal number of atoms of each element on both reactant and product sides is a balanced chemical equation. It is balanced to satisfy the Law of Conservation of Mass."},{"cls":"10","ch":"c10_ch1","type":"Extra","marks":"CBQ / 1M","year":"Model 2026","q_pa":"ਜਦੋਂ ਲੋਹੇ ਦੀ ਕਿੱਲ ਨੂੰ ਕਾਪਰ ਸਲਫੇਟ (CuSO₄) ਦੇ ਨੀਲੇ ਘੋਲ ਵਿੱਚ ਡੁਬੋਇਆ ਜਾਂਦਾ ਹੈ ਤਾਂ ਘੋਲ ਦਾ ਰੰਗ ਹਰਾ ਕਿਉਂ ਹੋ ਜਾਂਦਾ ਹੈ?","a_pa":"ਕਿਉਂਕਿ ਲੋਹਾ (Fe) ਤਾਂਬੇ (Cu) ਨਾਲੋਂ ਵੱਧ ਕਿਰਿਆਸ਼ੀਲ ਹੈ, ਇਹ ਕਾਪਰ ਸਲਫੇਟ ਵਿੱਚੋਂ ਤਾਂਬੇ ਨੂੰ ਵਿਸਥਾਪਿਤ ਕਰਕੇ ਹਰੇ ਰੰਗ ਦਾ ਫੈਰਸ ਸਲਫੇਟ (FeSO₄) ਬਣਾਉਂਦਾ ਹੈ।","q_en":"Why does the blue colour of copper sulphate (CuSO₄) solution turn green when an iron nail is dipped in it?","a_en":"Iron (Fe) is more reactive than copper (Cu), so it displaces copper from CuSO₄ to form green ferrous sulphate (FeSO₄) solution."},{"cls":"8","ch":"c8_ch1","type":"Exercise","marks":"2M","year":"PSEB 2025","q_pa":"ਖਰੀਫ਼ ਫ਼ਸਲਾਂ ਅਤੇ ਰਬੀ ਫ਼ਸਲਾਂ ਦੀਆਂ ਦੋ-ਦੋ ਉਦਾਹਰਨਾਂ ਦਿਓ।","a_pa":"ਖਰੀਫ਼ ਫ਼ਸਲਾਂ (ਬਰਸਾਤੀ): ਝੋਨਾ, ਮੱਕੀ, ਕਪਾਹ। ਰਬੀ ਫ਼ਸਲਾਂ (ਸਰਦੀਆਂ): ਕਣਕ, ਛੋਲੇ, ਸਰ੍ਹੋਂ।","q_en":"Give two examples each of Kharif crops and Rabi crops.","a_en":"Kharif crops (rainy season): Paddy, Maize, Cotton. Rabi crops (winter season): Wheat, Gram, Mustard."},{"cls":"6","ch":"c6_ch1","type":"Exercise","marks":"2M","year":"PSEB 2025","q_pa":"ਸਾਡੇ ਭੋਜਨ ਦੇ ਮੁੱਖ ਪੋਸ਼ਕ ਤੱਤਾਂ ਦੇ ਨਾਮ ਲਿਖੋ।","a_pa":"ਕਾਰਬੋਹਾਈਡ੍ਰੇਟ, ਪ੍ਰੋਟੀਨ, ਚਰਬੀ (ਵਸਾ), ਵਿਟਾਮਿਨ ਅਤੇ ਖਣਿਜ ਪਦਾਰਥ। ਇਸ ਤੋਂ ਇਲਾਵਾ ਰੁੱਖਾਂਸ਼ (ਆਹਾਰੀ ਰੇਸ਼ੇ) ਅਤੇ ਪਾਣੀ ਵੀ ਜ਼ਰੂਰੀ ਹਨ।","q_en":"Name the major nutrients in our food.","a_en":"Carbohydrates, proteins, fats, vitamins, and minerals. In addition, dietary fibres (roughage) and water are also essential."}],"revision":[{"cls":"10","ch":"c10_ch1","points_pa":"ਸੰਯੋਜਨ ਕਿਰਿਆ: A + B → AB | ਅਪਘਟਨ ਕਿਰਿਆ: AB → A + B | ਆਕਸੀਕਰਨ: O₂ ਦਾ ਜੁੜਨਾ ਜਾਂ H₂ ਦਾ ਨਿਕਲਣਾ | ਲਘੂਕਰਨ: H₂ ਦਾ ਜੁੜਨਾ ਜਾਂ O₂ ਦਾ ਨਿਕਲਣਾ | ਚਿਪਸ ਦੇ ਪੈਕਟਾਂ ਵਿੱਚ N₂ ਗੈਸ ਭਰੀ ਜਾਂਦੀ ਹੈ।","points_en":"Combination: A + B → AB | Decomposition: AB → A + B | Oxidation: Gain of O₂ / loss of H₂ | Reduction: Gain of H₂ / loss of O₂ | Chips bags are flushed with N₂ gas to prevent rancidity.","diff_title_pa":"ਤਾਪ-ਨਿਕਾਸੀ vs ਤਾਪ-ਸੋਖੀ ਕਿਰਿਆ","diff_title_en":"Exothermic vs Endothermic Reaction","diff_rows":[["ਤਾਪ-ਨਿਕਾਸੀ: ਤਾਪ ਊਰਜਾ ਬਾਹਰ ਨਿਕਲਦੀ ਹੈ (ਜਿਵੇਂ ਸਾਹ ਕਿਰਿਆ)","ਤਾਪ-ਸੋਖੀ: ਤਾਪ ਊਰਜਾ ਸੋਖੀ ਜਾਂਦੀ ਹੈ (ਜਿਵੇਂ ਪ੍ਰਕਾਸ਼-ਸੰਸ਼ਲੇਸ਼ਣ)"],["Exothermic: Heat energy is released (e.g., Respiration)","Endothermic: Heat energy is absorbed (e.g., Photosynthesis)"]]},{"cls":"8","ch":"c8_ch1","points_pa":"ਖੇਤੀਬਾੜੀ ਦੇ 7 ਪੜਾਅ: ਮਿੱਟੀ ਤਿਆਰ ਕਰਨਾ → ਬਿਜਾਈ → ਖਾਦ ਪਾਉਣਾ → ਸਿੰਚਾਈ → ਨਦੀਨਾਂ ਤੋਂ ਸੁਰੱਖਿਆ → ਵਾਢੀ → ਭੰਡਾਰਨ। ਤੁਪਕਾ ਪ੍ਰਣਾਲੀ ਪਾਣੀ ਦੀ ਬੱਚਤ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਹੈ।","points_en":"7 Agricultural Practices: Soil preparation → Sowing → Adding manure/fertilisers → Irrigation → Weeding → Harvesting → Storage. Drip irrigation saves maximum water.","diff_title_pa":"ਰੂੜੀ ਖਾਦ vs ਰਸਾਇਣਕ ਖਾਦ","diff_title_en":"Manure vs Fertiliser","diff_rows":[["ਰੂੜੀ ਖਾਦ: ਕੁਦਰਤੀ ਜੈਵਿਕ ਪਦਾਰਥ, ਮਿੱਟੀ ਨੂੰ ਹਿਊਮਸ ਦਿੰਦੀ ਹੈ","ਰਸਾਇਣਕ ਖਾਦ: ਫੈਕਟਰੀ ਵਿੱਚ ਬਣੀ ਅਜੈਵਿਕ ਲੂਣ (NPK), ਹਿਊਮਸ ਨਹੀਂ ਦਿੰਦੀ"],["Manure: Natural organic substance, adds humus to soil","Fertiliser: Man-made inorganic salt (NPK), provides no humus"]]}],"activities":[{"cls":"10","ch":"c10_ch1","name_pa":"ਕਿਰਿਆ 1.1: ਮੈਗਨੀਸ਼ੀਅਮ ਰਿਬਨ ਦਾ ਹਵਾ ਵਿੱਚ ਜਲਣਾ","name_en":"Activity 1.1: Burning of Magnesium Ribbon in Air","apparatus_pa":"ਮੈਗਨੀਸ਼ੀਅਮ ਰਿਬਨ (3–4 cm), ਚਿਮਟਾ, ਸਪਿਰਿਟ ਲੈਂਪ/ਬਰਨਰ, ਵਾਚ ਗਲਾਸ, ਰੇਗਮਾਰ","apparatus_en":"Magnesium ribbon (3–4 cm), pair of tongs, burner, watch-glass, sandpaper","procedure_pa":"ਰਿਬਨ ਨੂੰ ਰੇਗਮਾਰ ਨਾਲ ਸਾਫ਼ ਕਰਕੇ ਚਿਮਟੇ ਨਾਲ ਫੜੋ ਅਤੇ ਬਰਨਰ ਦੀ ਲਾਟ ਵਿੱਚ ਜਲਾ ਕੇ ਰਾਖ ਨੂੰ ਵਾਚ ਗਲਾਸ ਵਿੱਚ ਇਕੱਠਾ ਕਰੋ।","procedure_en":"Clean the ribbon with sandpaper, hold with tongs, burn over a flame, and collect the white ash in a watch-glass.","observation_pa":"ਰਿਬਨ ਚਮਕਦਾਰ ਸਫ਼ੇਦ ਲਾਟ ਨਾਲ ਜਲਦਾ ਹੈ ਅਤੇ ਸਫ਼ੇਦ ਪਾਊਡਰ (MgO) ਬਣਦਾ ਹੈ।","observation_en":"The ribbon burns with a dazzling white flame and forms a white powder (MgO).","result_pa":"2Mg + O₂ → 2MgO (ਇਹ ਇੱਕ ਸੰਯੋਜਨ ਅਤੇ ਰਸਾਇਣਕ ਕਿਰਿਆ ਹੈ)।","result_en":"2Mg + O₂ → 2MgO (This is a combination chemical reaction).","precautions_pa":"ਚਮਕਦਾਰ ਲਾਟ ਨੂੰ ਸਿੱਧਾ ਅੱਖਾਂ ਨਾਲ ਨਾ ਦੇਖੋ; ਸੁਰੱਖਿਆ ਐਨਕ ਵਰਤੋ।","precautions_en":"Do not stare directly at the dazzling flame; wear safety glasses."}],"media":[{"cls":"10","ch":"c10_ch1","type":"Video","title_pa":"ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਨਾਂ — ਪੂਰਾ ਚੈਪਟਰ (AmaЯEduDesk)","title_en":"Chemical Reactions & Equations — Full Chapter Lecture","url":"https://www.youtube.com/results?search_query=PSEB+Class+10+Science+Chapter+1+Punjabi"}],"diagrams":[{"cls":"10","ch":"c10_ch5","title_pa":"ਮਨੁੱਖੀ ਪਾਚਨ ਪ੍ਰਣਾਲੀ (Human Digestive System)","title_en":"Human Digestive System (Labelled)","caption_pa":"ਮੂੰਹ, ਭੋਜਨ ਨਲੀ, ਮਿਹਦਾ, ਜਿਗਰ, ਛੋਟੀ ਆਂਦਰ ਅਤੇ ਵੱਡੀ ਆਂਦਰ","caption_en":"Mouth, Oesophagus, Stomach, Liver, Small & Large Intestine","url":""}],"papers":[{"cls":"10","year":"2026","title_pa":"PSEB ਜਮਾਤ 10ਵੀਂ ਸਾਇੰਸ — ਮਾਡਲ ਟੈਸਟ ਪੇਪਰ 2026 (ਪੰਜਾਬੀ)","title_en":"PSEB Class 10 Science — Model Test Paper 2026","url":""},{"cls":"8","year":"2026","title_pa":"PSEB ਜਮਾਤ 8ਵੀਂ ਸਾਇੰਸ — ਮਾਡਲ ਟੈਸਟ ਪੇਪਰ 2026 (ਪੰਜਾਬੀ)","title_en":"PSEB Class 8 Science — Model Test Paper 2026","url":""}],"formulas":[{"cls":"10","ch":"c10_ch11","formula":"V = I × R","pa":"ਓਹਮ ਦਾ ਨਿਯਮ (Ohm's Law) — V: ਵੋਲਟ (V), I: ਐਂਪੀਅਰ (A), R: ਓਹਮ (Ω)","en":"Ohm's Law — V: Potential difference (V), I: Current (A), R: Resistance (Ω)"},{"cls":"10","ch":"c10_ch9","formula":"1/f = 1/v + 1/u","pa":"ਦਰਪਣ ਸੂਤਰ (Mirror Formula) — f: ਫੋਕਸ ਦੂਰੀ, v: ਪ੍ਰਤੀਬਿੰਬ ਦੂਰੀ, u: ਵਸਤੂ ਦੂਰੀ","en":"Mirror Formula — f: Focal length, v: Image distance, u: Object distance"},{"cls":"10","ch":"c10_ch1","formula":"2Mg + O₂ → 2MgO","pa":"ਮੈਗਨੀਸ਼ੀਅਮ ਦਾ ਜਲਣਾ (ਸੰਯੋਜਨ ਕਿਰਿਆ)","en":"Burning of Magnesium (Combination Reaction)"},{"cls":"9","ch":"c9_ch8","formula":"F = m × a","pa":"ਨਿਊਟਨ ਦਾ ਗਤੀ ਦਾ ਦੂਜਾ ਨਿਯਮ — SI ਇਕਾਈ: ਨਿਊਟਨ (N)","en":"Newton's Second Law of Motion — SI Unit: Newton (N)"},{"cls":"9","ch":"c9_ch10","formula":"KE = ½mv² | PE = mgh","pa":"ਗਤਿਜ ਊਰਜਾ ਅਤੇ ਸਥਿਤਿਜ ਊਰਜਾ — SI ਇਕਾਈ: ਜੂਲ (J)","en":"Kinetic Energy & Potential Energy — SI Unit: Joule (J)"},{"cls":"8","ch":"c8_ch8","formula":"P = F / A","pa":"ਦਾਬ (Pressure) = ਬਲ / ਖੇਤਰਫਲ — SI ਇਕਾਈ: ਪਾਸਕਲ (Pa)","en":"Pressure = Force / Area — SI Unit: Pascal (Pa)"},{"cls":"7","ch":"c7_ch9","formula":"Speed = Distance / Time","pa":"ਚਾਲ = ਦੂਰੀ / ਸਮਾਂ — ਮੁੱਢਲੀ ਇਕਾਈ: m/s","en":"Speed = Distance / Time — Basic Unit: m/s"}],"flashcards":[{"cls":"10","ch":"c10_ch1","f_pa":"ਚਿਪਸ ਦੇ ਪੈਕਟਾਂ ਵਿੱਚ ਕਿਹੜੀ ਗੈਸ ਭਰੀ ਜਾਂਦੀ ਹੈ?","b_pa":"ਨਾਈਟ੍ਰੋਜਨ ਗੈਸ (N₂) — ਵਿਕ੍ਰਿਤਗੰਧਤਾ (Rancidity) ਰੋਕਣ ਲਈ।","f_en":"Which gas is flushed into potato chips bags?","b_en":"Nitrogen gas (N₂) — to prevent oxidation/rancidity."},{"cls":"10","ch":"c10_ch1","f_pa":"ਸਾਹ ਕਿਰਿਆ ਕਿਸ ਕਿਸਮ ਦੀ ਰਸਾਇਣਕ ਕਿਰਿਆ ਹੈ?","b_pa":"ਤਾਪ-ਨਿਕਾਸੀ (Exothermic) ਕਿਰਿਆ — ਕਿਉਂਕਿ ਊਰਜਾ ਨਿਕਲਦੀ ਹੈ।","f_en":"What type of reaction is respiration?","b_en":"Exothermic reaction — because heat/energy is released."},{"cls":"9","ch":"c9_ch5","f_pa":"ਸੈੱਲ ਦਾ 'ਪਾਵਰ ਹਾਊਸ' ਕਿਸ ਨੂੰ ਕਿਹਾ ਜਾਂਦਾ ਹੈ?","b_pa":"ਮਾਈਟੋਕਾਂਡਰੀਆ (Mitochondria) — ATP ਦੇ ਰੂਪ ਵਿੱਚ ਊਰਜਾ ਬਣਾਉਂਦਾ ਹੈ।","f_en":"Which organelle is called the Powerhouse of the Cell?","b_en":"Mitochondria — generates energy in the form of ATP."},{"cls":"8","ch":"c8_ch1","f_pa":"ਰਾਈਜ਼ੋਬੀਅਮ ਬੈਕਟੀਰੀਆ ਕਿੱਥੇ ਪਾਇਆ ਜਾਂਦਾ ਹੈ?","b_pa":"ਫਲੀਦਾਰ ਪੌਦਿਆਂ ਦੀਆਂ ਜੜ੍ਹਾਂ ਦੀਆਂ ਗੰਢਾਂ ਵਿੱਚ (ਨਾਈਟ੍ਰੋਜਨ ਸਥਿਰੀਕਰਨ ਲਈ)।","f_en":"Where is Rhizobium bacteria found?","b_en":"In root nodules of leguminous plants (fixes atmospheric nitrogen)."},{"cls":"7","ch":"c7_ch4","f_pa":"ਲਿਟਮਸ ਪੇਪਰ ਕਿਸ ਤੋਂ ਪ੍ਰਾਪਤ ਹੁੰਦਾ ਹੈ?","b_pa":"ਲਾਈਕਨ (Lichens) ਤੋਂ। ਤੇਜ਼ਾਬ ਨੀਲੇ ਲਿਟਮਸ ਨੂੰ ਲਾਲ ਕਰਦੇ ਹਨ।","f_en":"From where is litmus indicator extracted?","b_en":"From lichens. Acids turn blue litmus red."},{"cls":"6","ch":"c6_ch1","f_pa":"ਵਿਟਾਮਿਨ D ਦੀ ਘਾਟ ਨਾਲ ਕਿਹੜਾ ਰੋਗ ਹੁੰਦਾ ਹੈ?","b_pa":"ਰਿਕਟਸ (Rickets) — ਹੱਡੀਆਂ ਨਰਮ ਅਤੇ ਮੁੜੀਆਂ ਹੋਈਆਂ ਹੋ ਜਾਂਦੀਆਂ ਹਨ।","f_en":"Which disease is caused by Vitamin D deficiency?","b_en":"Rickets — bones become soft and bent."}]};
+
+    let lang = localStorage.getItem('amaredu_lang_v1') || 'pa';
+    let darkMode = JSON.parse(localStorage.getItem('amaredu_theme_v1') || 'false');
+    let selectedClass = localStorage.getItem('amaredu_hub_cls_v1') || '10';
+    let activeChapter = null;
+    let activeModule = 'solutions';
+    let cmsData = loadCachedCms();
+    let doneChapters = new Set(JSON.parse(localStorage.getItem('amaredu_done_ch_v1') || '[]'));
+    let bookmarks = JSON.parse(localStorage.getItem('amaredu_bookmarks_v1') || '[]');
+
+    const MODULES = [
+      { id: 'solutions', group: 'Learn', pa: '1. ਸਲਿਊਸ਼ਨ', en: '1. Solutions', icon: 'book-open-check' },
+      { id: 'extra', group: 'Learn', pa: '2. ਵਾਧੂ ਪ੍ਰਸ਼ਨ', en: '2. Extra Qs', icon: 'sparkles' },
+      { id: 'revision', group: 'Learn', pa: '3. ਰਿਵੀਜ਼ਨ ਨੋਟਸ', en: '3. Revision', icon: 'list-checks' },
+      { id: 'activities', group: 'Learn', pa: '4. ਕਿਰਿਆਵਾਂ', en: '4. Activities', icon: 'flask-conical' },
+      { id: 'mindmap', group: 'Learn', pa: '5. ਮਾਈਂਡ ਮੈਪ', en: '5. Mind Map', icon: 'git-branch' },
+      { id: 'video', group: 'Watch', pa: '6. ਵੀਡੀਓ', en: '6. Videos', icon: 'play-circle' },
+      { id: 'audio', group: 'Watch', pa: '7. ਆਡੀਓ', en: '7. Audio', icon: 'headphones' },
+      { id: 'ppt', group: 'Watch', pa: '8. PPT', en: '8. PPTs', icon: 'presentation' },
+      { id: 'diagrams', group: 'Watch', pa: '9. ਡਾਇਗ੍ਰਾਮ', en: '9. Diagrams', icon: 'image' },
+      { id: 'flashcards', group: 'Practice', pa: '10. ਫਲੈਸ਼-ਕਾਰਡ', en: '10. Flashcards', icon: 'layers' },
+      { id: 'quiz', group: 'Practice', pa: '11. MCQ ਕੁਇਜ਼', en: '11. Quiz (Live)', icon: 'gamepad-2' }
+    ];
+
+    const I18N = {
+      pa: {
+        navChapters: 'ਅਧਿਆਇ', navFormulas: 'ਸੂਤਰ', navDiagrams: 'ਚਿੱਤਰ', navPapers: 'ਪੇਪਰ', navQuiz: 'ਕੁਇਜ਼ (1,244)',
+        heroPill: 'PSEB + NCERT • ਜਮਾਤ 6ਵੀਂ ਤੋਂ 10ਵੀਂ • ਪੰਜਾਬੀ + English',
+        heroTitle: 'AmaЯEduDesk ਵਿਗਿਆਨ ਹੱਬ (Science Hub)',
+        heroSub: 'ਸਲਿਊਸ਼ਨ, ਰਿਵੀਜ਼ਨ ਨੋਟਸ, ਕਿਰਿਆਵਾਂ, ਵੀਡੀਓ, ਫਲੈਸ਼-ਕਾਰਡ ਅਤੇ 1,244 ਬਾਈਲਿੰਗੁਅਲ MCQ ਕੁਇਜ਼ — ਸਭ ਇੱਕੋ ਥਾਂ!',
+        statDone: 'ਪੂਰੇ ਅਧਿਆਇ', statMcqs: 'ਪ੍ਰੀ-ਲੋਡ MCQs', backBtn: 'ਵਾਪਸ',
+        formulasTitle: 'ਸੂਤਰ, ਇਕਾਈਆਂ ਅਤੇ ਰਸਾਇਣਕ ਸਮੀਕਰਨਾਂ (Formulas Bank)',
+        diagramsTitle: 'ਲੇਬਲਡ ਡਾਇਗ੍ਰਾਮ ਬੈਂਕ (Complete Diagram Bank)',
+        papersTitle: 'PSEB ਬੋਰਡ ਪੇਪਰ ਅਤੇ ਮਾਡਲ ਟੈਸਟ ਪੇਪਰ (Question Papers)',
+        bmTitle: '★ ਸੇਵ ਕੀਤੇ ਮਹੱਤਵਪੂਰਨ ਪ੍ਰਸ਼ਨ (Bookmarks)'
+      },
+      en: {
+        navChapters: 'Chapters', navFormulas: 'Formulas', navDiagrams: 'Diagrams', navPapers: 'Papers', navQuiz: 'Quiz (1,244)',
+        heroPill: 'PSEB + NCERT • Class 6 to 10 • Punjabi + English',
+        heroTitle: 'AmaЯEduDesk Science Hub',
+        heroSub: 'Solutions, Revision Notes, NCERT Activities, Videos, Flashcards & 1,244 Bilingual MCQs — all in one place!',
+        statDone: 'Completed', statMcqs: 'Pre-Loaded MCQs', backBtn: 'Back',
+        formulasTitle: 'Formulas, Units & Chemical Equations Bank',
+        diagramsTitle: 'Complete Labelled Diagram Bank',
+        papersTitle: 'PSEB Board & Model Question Papers',
+        bmTitle: '★ Saved Bookmarks'
+      }
+    };
+
+    // ==================== GOOGLE DRIVE AUTO-CONVERTER ====================
+    function extractDriveId(url) {
+      if (!url) return '';
+      const m = url.match(/\/d\/([a-zA-Z0-9_-]{15,})/) || url.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+      return m ? m[1] : '';
+    }
+    function toDriveImageUrl(url) {
+      const id = extractDriveId(url);
+      return id ? `https://lh3.googleusercontent.com/d/${id}` : url;
+    }
+    function toDrivePreviewUrl(url) {
+      const id = extractDriveId(url);
+      return id ? `https://drive.google.com/file/d/${id}/preview` : url;
+    }
+
+    // ==================== STALE-WHILE-REVALIDATE CMS CACHE ====================
+    
+    function toDriveDownloadUrl(url) {
+      if (!url) return '';
+      url = url.replace(/#viewonly$/i, '');
+      const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m ? `https://drive.google.com/uc?export=download&id=${m[1]}` : url;
+    }
+
+    function normalizeCmsData(raw) {
+      if (!raw) return loadCachedCms();
+      const base = JSON.parse(JSON.stringify(SAMPLE_CMS));
+      const mapRow = (arr, fn) => Array.isArray(arr) ? arr.filter(r => r && (r.f1 || r.q_pa || r.formula || r.title_pa)).map(fn) : [];
+
+      const rawLiveSolutions = mapRow(raw.solutions, r => {
+        if (r.q_pa) return r;
+        const f3 = String(r.f3 || '').trim();
+        const f4 = String(r.f4 || '').trim();
+        const isUrl3 = /^https?:\/\//i.test(f3);
+        const isUrl4 = /^https?:\/\//i.test(f4);
+        const isPdf = isUrl3 || isUrl4;
+        let type = isPdf ? 'PDF' : 'Exercise';
+        if (!isPdf && /extra/i.test(f4)) type = 'Extra';
+        else if (!isPdf && /in-?text/i.test(f4)) type = 'In-Text';
+        return {
+          cls: String(r.cls || '10'),
+          ch: String(r.ch || ''),
+          type,
+          marks: isPdf ? 'PDF' : '',
+          year: (isPdf && !isUrl4) ? f4 : '',
+          q_pa: String(r.f1 || ''),
+          q_en: String(r.f2 || r.f1 || ''),
+          a_pa: isPdf ? '' : f3,
+          a_en: isPdf ? '' : (f4 || f3),
+          pdf_url: isUrl3 ? f3 : (isUrl4 ? f4 : ''),
+          pdf_pa: isUrl3 ? f3 : '',
+          pdf_en: isUrl4 ? f4 : ''
+        };
+      });
+      // Deduplicate live rows cleanly (prevents accidental duplicate publishes)
+      const liveSolutions = [];
+      const seenLive = new Set();
+      for (const s of rawLiveSolutions) {
+        const k = `${s.ch}|${s.q_pa}|${s.pdf_pa || ''}|${s.pdf_en || ''}`;
+        if (!seenLive.has(k)) { seenLive.add(k); liveSolutions.push(s); }
+      }
+      if (liveSolutions.length) {
+        const seen = new Set(liveSolutions.map(s => `${s.ch}|${s.q_pa}`));
+        base.solutions = [...liveSolutions, ...(base.solutions || []).filter(s => !seen.has(`${s.ch}|${s.q_pa}`))];
+      }
+
+      const liveFormulas = mapRow(raw.formulas, r => r.formula ? r : ({
+        cls: String(r.cls || '10'),
+        ch: String(r.ch || ''),
+        formula: String(r.f1 || ''),
+        pa: [r.f2, r.f3].filter(Boolean).join(' — '),
+        en: [r.f2, r.f4 || r.f3].filter(Boolean).join(' — ')
+      }));
+      if (liveFormulas.length) {
+        const seen = new Set(liveFormulas.map(x => `${x.cls}|${x.formula}`));
+        base.formulas = [...liveFormulas, ...(base.formulas || []).filter(x => !seen.has(`${x.cls}|${x.formula}`))];
+      }
+
+      const liveFlashcards = mapRow(raw.flashcards, r => r.front_pa ? r : ({
+        cls: String(r.cls || '10'),
+        ch: String(r.ch || ''),
+        front_pa: String(r.f1 || ''),
+        front_en: String(r.f2 || r.f1 || ''),
+        back_pa: String(r.f3 || ''),
+        back_en: String(r.f4 || r.f3 || '')
+      }));
+      if (liveFlashcards.length) {
+        const seen = new Set(liveFlashcards.map(x => `${x.ch}|${x.front_pa}`));
+        base.flashcards = [...liveFlashcards, ...(base.flashcards || []).filter(x => !seen.has(`${x.ch}|${x.front_pa}`))];
+      }
+
+      const liveMedia = mapRow(raw.media, r => r.url ? r : ({
+        cls: String(r.cls || '10'),
+        ch: String(r.ch || ''),
+        title_pa: String(r.f1 || ''),
+        title_en: String(r.f2 || r.f1 || ''),
+        url: String(r.f3 || ''),
+        type: String(r.f4 || 'Video')
+      }));
+      if (liveMedia.length) base.media = [...liveMedia, ...(base.media || [])];
+
+      const liveDiagrams = mapRow(raw.diagrams, r => r.url ? r : ({
+        cls: String(r.cls || '10'),
+        ch: String(r.ch || ''),
+        title_pa: String(r.f1 || ''),
+        title_en: String(r.f2 || r.f1 || ''),
+        url: String(r.f3 || ''),
+        type: String(r.f4 || 'Diagram')
+      }));
+      if (liveDiagrams.length) base.diagrams = [...liveDiagrams, ...(base.diagrams || [])];
+
+      const livePapers = mapRow(raw.papers, r => r.url ? r : ({
+        cls: String(r.cls || '10'),
+        ch: String(r.ch || ''),
+        title_pa: String(r.f1 || ''),
+        title_en: String(r.f2 || r.f1 || ''),
+        url: String(r.f3 || ''),
+        year: String(r.f4 || 'PSEB')
+      }));
+      if (livePapers.length) base.papers = [...livePapers, ...(base.papers || [])];
+
+      return base;
+    }
+
+function loadCachedCms() {
+      try {
+        const cached = JSON.parse(localStorage.getItem('amaredu_cms_cache_v1') || 'null');
+        if (cached && cached.solutions) return cached;
+      } catch (e) {}
+      return SAMPLE_CMS;
+    }
+    async function refreshCmsInBackground() {
+      if (!CMS_API_URL || !CMS_API_URL.startsWith('https://script.google.com/')) return;
+      try {
+        const u = new URL(CMS_API_URL);
+        u.searchParams.set('action', 'get_hub');
+        const res = await fetch(u.toString());
+        const data = await res.json();
+        if (data && data.status === 'ok' && data.cms) {
+          cmsData = normalizeCmsData(data.cms);
+          localStorage.setItem('amaredu_cms_cache_v1', JSON.stringify(cmsData));
+          renderCurrentView();
+        }
+      } catch (e) {}
+    }
+
+    // ==================== THEME & LANGUAGE ====================
+    function applyTheme(isDark) {
+      darkMode = Boolean(isDark);
+      document.body.classList.toggle('dark-mode', darkMode);
+      localStorage.setItem('amaredu_theme_v1', JSON.stringify(darkMode));
+      const ic = document.getElementById('themeIcon');
+      if (ic) { ic.setAttribute('data-lucide', darkMode ? 'sun' : 'moon'); if (window.lucide) window.lucide.createIcons(); }
+    }
+    function applyLanguage() {
+      localStorage.setItem('amaredu_lang_v1', lang);
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.getElementById('langToggleBtn').textContent = lang === 'pa' ? 'English' : 'ਪੰਜਾਬੀ';
+      document.getElementById('headerQuizLink').href = `quiz.html?lang=${lang}&from=hub`;
+      renderCurrentView();
+    }
+
+    // ==================== VIEW ROUTING ====================
+    let currentGlobalView = 'chapters';
+    function switchGlobalView(v) {
+      currentGlobalView = v;
+      document.querySelectorAll('.gview-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('view-' + v).classList.remove('hidden');
+      document.querySelectorAll('.gnav-btn').forEach(b => {
+        const active = b.getAttribute('data-gview') === v;
+        b.className = active
+          ? 'gnav-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 bg-[#0f3d5e] text-white'
+          : 'gnav-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 text-slate-600 hover:bg-slate-100';
+      });
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      document.getElementById('statDoneCh').textContent = `${doneChapters.size}/${CHAPTERS.length}`;
+      document.getElementById('bmCountBadge').textContent = String(bookmarks.length);
+      if (currentGlobalView === 'chapters') renderChaptersGrid();
+      else if (currentGlobalView === 'chapter-detail' && activeChapter) renderChapterDetail();
+      else if (currentGlobalView === 'formulas') renderFormulasBank();
+      else if (currentGlobalView === 'diagrams') renderDiagramsBank();
+      else if (currentGlobalView === 'papers') renderPapersBank();
+      else if (currentGlobalView === 'bookmarks') renderBookmarks();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // ==================== CHAPTERS GRID ====================
+    function renderChaptersGrid() {
+      const grid = document.getElementById('chaptersGrid');
+      const term = document.getElementById('termFilter').value;
+      const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+
+      const filtered = CHAPTERS.filter(ch => {
+        if (!q && ch.cls !== selectedClass) return false;
+        if (term !== 'ALL' && ch.term !== term) return false;
+        if (q) {
+          const hay = `${ch.pa} ${ch.en} class ${ch.cls}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      grid.innerHTML = '';
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500">${lang === 'pa' ? 'ਕੋਈ ਅਧਿਆਇ ਨਹੀਂ ਮਿਲਿਆ।' : 'No matching chapters found.'}</div>`;
+        return;
+      }
+
+      filtered.forEach(ch => {
+        const isDone = doneChapters.has(ch.id);
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 hover:border-sky-400 shadow-xs hover:shadow-md transition p-4 flex flex-col justify-between gap-3';
+        const title = lang === 'pa' ? ch.pa : ch.en;
+        const sub = lang === 'pa' ? ch.en : ch.pa;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sky-50 text-[#0f3d5e] border border-sky-200">Class ${ch.cls} • ${ch.term}</span>
+              ${isDone ? '<span class="text-[11px] font-extrabold text-emerald-700">✔ Done</span>' : `<span class="text-[11px] font-bold text-amber-700">${ch.mcqCount} MCQs</span>`}
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-[#0f3d5e] leading-snug">${title}</h3>
+            <p class="text-xs text-slate-500 mt-1">${sub}</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+            <button type="button" data-open-ch="${ch.id}" class="flex-1 px-3 py-2 rounded-xl bg-[#0f3d5e] hover:bg-[#164e78] text-white text-xs font-extrabold">
+              ${lang === 'pa' ? '11 ਮੋਡਿਊਲ ਖੋਲ੍ਹੋ' : 'Open 11 Modules'}
+            </button>
+            <a href="quiz.html?c=${ch.cls}&ch=${ch.id}&n=10&p=1&m=practice&lang=${lang}&from=hub" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+              ${lang === 'pa' ? 'ਕੁਇਜ਼ ▶' : 'Quiz ▶'}
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-open-ch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeChapter = CHAPTERS.find(c => c.id === btn.getAttribute('data-open-ch'));
+          activeModule = 'solutions';
+          switchGlobalView('chapter-detail');
+        });
+      });
+    }
+
+    // ==================== CHAPTER DETAIL (11 MODULES) ====================
+    function renderChapterDetail() {
+      const ch = activeChapter;
+      document.getElementById('chDetailMeta').textContent = `Class ${ch.cls} • ${ch.term} • ${ch.mcqCount} Pre-Loaded MCQs`;
+      document.getElementById('chDetailTitle').textContent = lang === 'pa' ? ch.pa : ch.en;
+      const isDone = doneChapters.has(ch.id);
+      document.getElementById('markChDoneLbl').textContent = isDone
+        ? (lang === 'pa' ? '✔ ਪੂਰਾ ਹੋਇਆ' : '✔ Completed')
+        : (lang === 'pa' ? 'ਪੂਰਾ ਕੀਤਾ ਮਾਰਕ ਕਰੋ' : 'Mark Complete');
+
+      const bar = document.getElementById('moduleTabsBar');
+      bar.innerHTML = '';
+      MODULES.forEach(m => {
+        const active = m.id === activeModule;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = active
+          ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#0f3d5e] text-white flex items-center gap-1'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center gap-1';
+        b.innerHTML = `<i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i><span>${lang === 'pa' ? m.pa : m.en}</span>`;
+        b.addEventListener('click', () => { activeModule = m.id; renderChapterDetail(); });
+        bar.appendChild(b);
+      });
+
+      renderActiveModuleBody(ch);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleBookmark(item) {
+      const key = `${item.ch}_${item.q_en || item.formula}`;
+      const idx = bookmarks.findIndex(b => b._key === key);
+      if (idx >= 0) bookmarks.splice(idx, 1);
+      else bookmarks.unshift({ ...item, _key: key });
+      localStorage.setItem('amaredu_bookmarks_v1', JSON.stringify(bookmarks));
+      renderCurrentView();
+    }
+
+    function renderActiveModuleBody(ch) {
+      const box = document.getElementById('moduleContentBox');
+      const m = activeModule;
+
+      if (m === 'quiz') {
+        const base = `quiz.html?c=${ch.cls}&ch=${ch.id}&lang=${lang}&from=hub`;
+        box.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <h3 class="text-base font-extrabold text-emerald-900">${lang === 'pa' ? '🎯 ਇਸ ਅਧਿਆਇ ਦੇ ' + ch.mcqCount + ' ਬਾਈਲਿੰਗੁਅਲ MCQs ਲਾਈਵ ਹਨ!' : '🎯 ' + ch.mcqCount + ' Bilingual MCQs Ready for this Chapter!'}</h3>
+              <p class="text-xs text-emerald-800 mt-1">${lang === 'pa' ? 'ਹੇਠਾਂ ਕੋਈ ਵੀ ਭਾਗ ਚੁਣੋ — ਕੁਇਜ਼ ਸਿੱਧਾ ਤੁਹਾਡੀ ਚੁਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਖੁੱਲ੍ਹੇਗਾ।' : 'Choose any part below to launch the interactive quiz directly in your selected language.'}</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <a href="${base}&n=10&p=1&m=practice" class="p-4 rounded-xl border-2 border-sky-200 bg-sky-50 hover:bg-sky-100 text-center font-extrabold text-[#0f3d5e] text-sm">Part 1 (10 MCQs)<div class="text-xs font-semibold text-slate-500 mt-1">Practice Mode</div></a>
+              <a href="${base}&n=10&p=2&m=practice" class="p-4 rounded-xl border-2 border-sky-200 bg-sky-50 hover:bg-sky-100 text-center font-extrabold text-[#0f3d5e] text-sm">Part 2 (10 MCQs)<div class="text-xs font-semibold text-slate-500 mt-1">Practice Mode</div></a>
+              <a href="${base}&n=ALL&p=1&m=practice" class="p-4 rounded-xl border-2 border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-center font-extrabold text-emerald-900 text-sm">Full Chapter (${ch.mcqCount})<div class="text-xs font-semibold text-emerald-700 mt-1">All Questions</div></a>
+              <a href="${base}&n=10&p=rand&m=timed" class="p-4 rounded-xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 text-center font-extrabold text-amber-900 text-sm">⏱ Timed Challenge<div class="text-xs font-semibold text-amber-700 mt-1">10 Random • 25s/Q</div></a>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (m === 'solutions' || m === 'extra') {
+        const items = (cmsData.solutions || []).filter(s => s.ch === ch.id && (m === 'solutions' ? s.type !== 'Extra' : s.type === 'Extra'));
+        if (!items.length) {
+          box.innerHTML = emptyStateHtml(lang === 'pa' ? 'ਇਸ ਅਧਿਆਇ ਦੇ ਪ੍ਰਸ਼ਨ-ਉੱਤਰ ਜਲਦੀ ਹੀ Google Sheet CMS ਰਾਹੀਂ ਅੱਪਡੇਟ ਕੀਤੇ ਜਾਣਗੇ।' : 'Solutions for this chapter will appear here automatically once added in your Google Sheet.');
+          return;
+        }
+        const pdfItems = items.filter(s => s.pdf_url || s.pdf_pa || s.pdf_en);
+        const qaItems = items.filter(s => !(s.pdf_url || s.pdf_pa || s.pdf_en));
+        // Build clean bilingual PDF cards (1 Punjabi + 1 English when both links exist)
+        const pdfCards = [];
+        for (const p of pdfItems) {
+          if (p.pdf_pa && p.pdf_en) {
+            pdfCards.push({ badge: '📄 ਪੰਜਾਬੀ ਮਾਧਿਅਮ PDF', badgeCls: 'bg-sky-700 text-white', title: p.q_pa || p.q_en, url: p.pdf_pa, tag: 'Punjabi Medium' });
+            pdfCards.push({ badge: '📄 English Medium PDF', badgeCls: 'bg-emerald-600 text-white', title: p.q_en || p.q_pa, url: p.pdf_en, tag: 'English Medium' });
+          } else {
+            const u = p.pdf_pa || p.pdf_en || p.pdf_url;
+            const isEnOnly = !p.pdf_pa && Boolean(p.pdf_en);
+            pdfCards.push({
+              badge: isEnOnly ? '📄 English Medium PDF' : '📄 PDF Solutions',
+              badgeCls: isEnOnly ? 'bg-emerald-600 text-white' : 'bg-sky-700 text-white',
+              title: lang === 'pa' ? (p.q_pa || p.q_en) : (p.q_en || p.q_pa),
+              url: u,
+              tag: p.year || ''
+            });
+          }
+        }
+        const pdfHtml = pdfCards.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 no-print">${pdfCards.map(c => `
+          <div class="p-4 rounded-xl border-2 border-emerald-200 bg-emerald-50/70 flex flex-col justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded ${c.badgeCls}">${c.badge}</span>
+                ${c.tag ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">${c.tag}</span>` : ''}
+              </div>
+              <div class="text-sm font-extrabold text-[#0f3d5e]">${c.title}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="${toDrivePreviewUrl(c.url)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-[#0f3d5e] hover:bg-sky-900 text-white text-xs font-extrabold">👁 ${lang === 'pa' ? 'PDF ਦੇਖੋ' : 'View PDF'}</a>
+              ${/#viewonly/i.test(c.url)
+                ? `<span class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-200/80 text-slate-600">🔒 ${lang === 'pa' ? 'ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ (View Only)' : 'View Only'}</span>`
+                : `<a href="${toDriveDownloadUrl(c.url)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⬇️ ${lang === 'pa' ? 'ਡਾਊਨਲੋਡ' : 'Download'}</a>`}
+            </div>
+          </div>`).join('')}</div>` : '';
+
+        box.innerHTML = pdfHtml + `<div class="space-y-3">${qaItems.map((s, i) => {
+          const origIdx = items.indexOf(s);
+          const isBm = bookmarks.some(b => b._key === `${s.ch}_${s.q_en}`);
+          return `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-sky-100 text-[#0f3d5e]">${s.type}</span>
+                ${s.marks ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">${s.marks}</span>` : ''}
+                ${s.year ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">${s.year}</span>` : ''}
+              </div>
+              <button type="button" data-bm-idx="${origIdx}" class="no-print text-xs font-extrabold px-2 py-0.5 rounded border ${isBm ? 'bg-amber-100 border-amber-400 text-amber-800' : 'bg-white border-slate-200 text-slate-500'}">${isBm ? '★ Saved' : '☆ Save'}</button>
+            </div>
+            <div class="text-sm font-extrabold text-slate-900">Q${i + 1}. ${lang === 'pa' ? s.q_pa : (s.q_en || s.q_pa)}</div>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">${lang === 'pa' ? s.a_pa : (s.a_en || s.a_pa)}</div>
+          </div>`;
+        }).join('')}</div>`;
+        box.querySelectorAll('[data-bm-idx]').forEach(btn => {
+          btn.addEventListener('click', () => toggleBookmark(items[Number(btn.getAttribute('data-bm-idx'))]));
+        });
+        return;
+      }
+
+      if (m === 'revision') {
+        const items = (cmsData.revision || []).filter(r => r.ch === ch.id);
+        if (!items.length) { box.innerHTML = emptyStateHtml(lang === 'pa' ? 'ਇਸ ਅਧਿਆਇ ਦੇ ਰਿਵੀਜ਼ਨ ਨੋਟਸ Google Sheet ਤੋਂ ਆਟੋ-ਲੋਡ ਹੋਣਗੇ।' : 'Revision notes will auto-load once added in Google Sheet.'); return; }
+        box.innerHTML = items.map(r => {
+          const pts = (lang === 'pa' ? r.points_pa : (r.points_en || r.points_pa)).split('|').map(x => x.trim()).filter(Boolean);
+          return `<div class="space-y-4">
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800">${pts.map(p => `<li>${p}</li>`).join('')}</ul>
+            ${r.diff_rows && r.diff_rows.length ? `<div class="border border-slate-200 rounded-xl overflow-hidden">
+              <div class="bg-[#eaf4fc] px-4 py-2 text-xs font-extrabold text-[#0f3d5e]">${lang === 'pa' ? r.diff_title_pa : (r.diff_title_en || r.diff_title_pa)}</div>
+              <table class="w-full text-xs sm:text-sm"><tbody>${r.diff_rows.map(row => `<tr class="border-t border-slate-200"><td class="p-3 w-1/2 border-r border-slate-200">${row[0]}</td><td class="p-3 w-1/2">${row[1]}</td></tr>`).join('')}</tbody></table>
+            </div>` : ''}
+          </div>`;
+        }).join('');
+        return;
+      }
+
+      if (m === 'activities') {
+        const items = (cmsData.activities || []).filter(a => a.ch === ch.id);
+        if (!items.length) { box.innerHTML = emptyStateHtml(lang === 'pa' ? 'NCERT ਕਿਰਿਆਵਾਂ Google Sheet ਵਿੱਚ ਜੋੜਨ ’ਤੇ ਇੱਥੇ ਦਿਖਣਗੀਆਂ।' : 'NCERT activities will appear here once added in Google Sheet.'); return; }
+        box.innerHTML = items.map(a => `
+          <div class="p-4 rounded-xl border border-sky-200 bg-sky-50/40 space-y-2 text-xs sm:text-sm">
+            <h3 class="font-extrabold text-[#0f3d5e] text-base">${lang === 'pa' ? a.name_pa : (a.name_en || a.name_pa)}</h3>
+            <p><strong>${lang === 'pa' ? 'ਲੋੜੀਂਦਾ ਸਮਾਨ' : 'Apparatus'}:</strong> ${lang === 'pa' ? a.apparatus_pa : a.apparatus_en}</p>
+            <p><strong>${lang === 'pa' ? 'ਵਿਧੀ' : 'Procedure'}:</strong> ${lang === 'pa' ? a.procedure_pa : a.procedure_en}</p>
+            <p><strong>${lang === 'pa' ? 'ਨਿਰੀਖਣ' : 'Observation'}:</strong> ${lang === 'pa' ? a.observation_pa : a.observation_en}</p>
+            <p><strong>${lang === 'pa' ? 'ਸਿੱਟਾ' : 'Result'}:</strong> ${lang === 'pa' ? a.result_pa : a.result_en}</p>
+            <p class="text-rose-700"><strong>${lang === 'pa' ? 'ਸਾਵਧਾਨੀਆਂ' : 'Precautions'}:</strong> ${lang === 'pa' ? a.precautions_pa : a.precautions_en}</p>
+          </div>`).join('');
+        return;
+      }
+
+      if (m === 'flashcards') {
+        const items = (cmsData.flashcards || []).filter(f => f.ch === ch.id);
+        if (!items.length) { box.innerHTML = emptyStateHtml(lang === 'pa' ? 'ਇਸ ਅਧਿਆਇ ਦੇ ਫਲੈਸ਼-ਕਾਰਡ Google Sheet ਤੋਂ ਆਟੋ-ਲੋਡ ਹੋਣਗੇ।' : 'Flashcards for this chapter will appear once added.'); return; }
+        box.innerHTML = `<p class="text-xs text-slate-500 mb-3">${lang === 'pa' ? 'ਕਾਰਡ ’ਤੇ ਕਲਿੱਕ ਕਰੋ — ਉੱਤਰ ਦੇਖਣ ਲਈ ਫਲਿੱਪ ਹੋ ਜਾਵੇਗਾ!' : 'Tap any card to flip and reveal the answer!'}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${items.map(f => `
+          <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+              <div class="flashcard-face p-5 rounded-2xl bg-[#eaf4fc] border-2 border-sky-300 text-center">
+                <span class="text-[10px] font-extrabold text-amber-700 uppercase mb-1">Question</span>
+                <div class="text-sm font-extrabold text-[#0f3d5e]">${lang === 'pa' ? f.f_pa : (f.f_en || f.f_pa)}</div>
+              </div>
+              <div class="flashcard-face flashcard-back p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-center">
+                <span class="text-[10px] font-extrabold text-emerald-700 uppercase mb-1">Answer</span>
+                <div class="text-sm font-bold text-emerald-900">${lang === 'pa' ? f.b_pa : (f.b_en || f.b_pa)}</div>
+              </div>
+            </div>
+          </div>`).join('')}</div>`;
+        return;
+      }
+
+      if (m === 'video' || m === 'audio' || m === 'ppt') {
+        const typeMap = { video: 'Video', audio: 'Audio', ppt: 'PPT' };
+        const items = (cmsData.media || []).filter(x => x.ch === ch.id && x.type === typeMap[m]);
+        if (!items.length) { box.innerHTML = emptyStateHtml(lang === 'pa' ? `ਇਸ ਅਧਿਆਇ ਦੇ ${typeMap[m]} ਲਿੰਕ Google Sheet ਵਿੱਚ ਜੋੜਨ ’ਤੇ ਇੱਥੇ ਦਿਖਣਗੇ।` : `${typeMap[m]} links will appear here once added in Google Sheet.`); return; }
+        box.innerHTML = `<div class="space-y-3">${items.map(x => `
+          <a href="${m === 'ppt' ? toDrivePreviewUrl(x.url) : x.url}" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50 transition">
+            <span class="font-extrabold text-sm text-[#0f3d5e]">${lang === 'pa' ? x.title_pa : (x.title_en || x.title_pa)}</span>
+            <span class="px-3 py-1 rounded-lg bg-[#0f3d5e] text-white text-xs font-bold">Open ↗</span>
+          </a>`).join('')}</div>`;
+        return;
+      }
+
+      // Diagrams or Mind Map
+      const dItems = (cmsData.diagrams || []).filter(d => d.ch === ch.id);
+      if (!dItems.length) { box.innerHTML = emptyStateHtml(lang === 'pa' ? 'ਇਸ ਅਧਿਆਇ ਦੇ ਚਿੱਤਰ / ਮਾਈਂਡ ਮੈਪ Google Drive ਲਿੰਕ ਜੋੜਨ ’ਤੇ ਇੱਥੇ ਦਿਖਣਗੇ।' : 'Diagrams / Mind Maps will appear here once Drive links are added.'); return; }
+      box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${dItems.map(d => renderDiagramCardHtml(d)).join('')}</div>`;
+    }
+
+    function emptyStateHtml(msg) {
+      return `<div class="text-center py-12 space-y-2">
+        <div class="text-sm font-bold text-slate-600">${msg}</div>
+        <div class="text-xs text-slate-400">AmaЯEduDesk Science Hub • Google Sheets Live CMS Ready</div>
+      </div>`;
+    }
+
+    function renderDiagramCardHtml(d) {
+      const imgUrl = d.url ? toDriveImageUrl(d.url) : '';
+      const t = lang === 'pa' ? d.title_pa : (d.title_en || d.title_pa);
+      const c = lang === 'pa' ? d.caption_pa : (d.caption_en || d.caption_pa);
+      return `<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+        ${imgUrl ? `<img src="${imgUrl}" alt="${t}" class="w-full h-44 object-contain bg-white rounded-lg border cursor-zoom-in" onclick="openZoom('${imgUrl}','${t.replace(/'/g, '')}')" />` : `<div class="h-32 rounded-lg bg-[#eaf4fc] flex items-center justify-center text-xs font-bold text-[#0f3d5e]">Google Drive Image Slot Ready</div>`}
+        <div class="font-extrabold text-sm text-[#0f3d5e]">${t}</div>
+        <div class="text-xs text-slate-500">${c || ''}</div>
+      </div>`;
+    }
+    window.openZoom = function(src, title) {
+      document.getElementById('zoomImg').src = src;
+      document.getElementById('zoomTitle').textContent = title;
+      document.getElementById('zoomModal').classList.remove('hidden');
+    };
+
+    // ==================== GLOBAL BANKS ====================
+    function renderFormulasBank() {
+      const items = (cmsData.formulas || []).filter(f => f.cls === selectedClass || !selectedClass);
+      const el = document.getElementById('formulasList');
+      el.innerHTML = items.length ? items.map(f => `
+        <div class="p-4 rounded-xl border border-sky-200 bg-sky-50/50 space-y-1">
+          <div class="text-base font-extrabold font-mono text-[#0f3d5e]">${f.formula}</div>
+          <div class="text-xs text-slate-700">${lang === 'pa' ? f.pa : (f.en || f.pa)}</div>
+        </div>`).join('') : emptyStateHtml('No formulas for this class yet.');
+    }
+    function renderDiagramsBank() {
+      const items = (cmsData.diagrams || []).filter(d => d.cls === selectedClass);
+      document.getElementById('diagramsList').innerHTML = items.length ? items.map(renderDiagramCardHtml).join('') : emptyStateHtml('Diagrams for Class ' + selectedClass + ' will appear here.');
+    }
+    function renderPapersBank() {
+      const items = (cmsData.papers || []).filter(p => p.cls === selectedClass);
+      document.getElementById('papersList').innerHTML = items.length ? items.map(p => `
+        <div class="flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50">
+          <div>
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-800 mr-2">${p.year}</span>
+            <span class="font-extrabold text-sm text-[#0f3d5e]">${lang === 'pa' ? p.title_pa : (p.title_en || p.title_pa)}</span>
+          </div>
+          ${p.url ? `<a href="${toDrivePreviewUrl(p.url)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-[#0f3d5e] text-white text-xs font-bold">PDF ↗</a>` : `<span class="text-xs text-slate-400 font-bold">Drive Link Slot</span>`}
+        </div>`).join('') : emptyStateHtml('Question papers for Class ' + selectedClass + ' will appear here.');
+    }
+    function renderBookmarks() {
+      const el = document.getElementById('bookmarksList');
+      el.innerHTML = bookmarks.length ? bookmarks.map(b => `
+        <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/40 space-y-1">
+          <div class="text-sm font-extrabold text-[#0f3d5e]">${lang === 'pa' ? b.q_pa : (b.q_en || b.q_pa)}</div>
+          <div class="text-xs text-slate-700">${lang === 'pa' ? b.a_pa : (b.a_en || b.a_pa)}</div>
+        </div>`).join('') : emptyStateHtml(lang === 'pa' ? 'ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਪ੍ਰਸ਼ਨ ★ ਸੇਵ ਨਹੀਂ ਕੀਤਾ।' : 'No saved bookmarks yet.');
+    }
+
+    // ==================== WIRING ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(darkMode);
+      applyLanguage();
+      refreshCmsInBackground();
+
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchGlobalView('chapters'));
+      document.getElementById('langToggleBtn').addEventListener('click', () => { lang = lang === 'pa' ? 'en' : 'pa'; applyLanguage(); });
+      document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(!darkMode));
+      document.querySelectorAll('.gnav-btn').forEach(b => b.addEventListener('click', () => switchGlobalView(b.getAttribute('data-gview'))));
+
+      document.querySelectorAll('.cls-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedClass = btn.getAttribute('data-cls');
+          localStorage.setItem('amaredu_hub_cls_v1', selectedClass);
+          document.querySelectorAll('.cls-pill').forEach(x => {
+            const on = x.getAttribute('data-cls') === selectedClass;
+            x.className = on
+              ? 'cls-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0f3d5e] text-white border border-[#0f3d5e]'
+              : 'cls-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-slate-300 bg-white text-slate-700';
+          });
+          if (currentGlobalView === 'chapter-detail') switchGlobalView('chapters');
+          else renderCurrentView();
+        });
+      });
+
+      // Highlight saved class pill
+      const savedPill = document.querySelector(`.cls-pill[data-cls="${selectedClass}"]`);
+      if (savedPill) savedPill.click();
+
+      document.getElementById('termFilter').addEventListener('change', renderChaptersGrid);
+      document.getElementById('globalSearch').addEventListener('input', () => {
+        if (currentGlobalView !== 'chapters') switchGlobalView('chapters');
+        else renderChaptersGrid();
+      });
+      document.getElementById('backToChaptersBtn').addEventListener('click', () => switchGlobalView('chapters'));
+      document.getElementById('markChDoneBtn').addEventListener('click', () => {
+        if (!activeChapter) return;
+        if (doneChapters.has(activeChapter.id)) doneChapters.delete(activeChapter.id);
+        else doneChapters.add(activeChapter.id);
+        localStorage.setItem('amaredu_done_ch_v1', JSON.stringify([...doneChapters]));
+        renderChapterDetail();
+        document.getElementById('statDoneCh').textContent = `${doneChapters.size}/${CHAPTERS.length}`;
+      });
+      document.getElementById('printChBtn').addEventListener('click', () => window.print());
+      document.getElementById('zoomCloseBtn').addEventListener('click', () => document.getElementById('zoomModal').classList.add('hidden'));
+
+      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>

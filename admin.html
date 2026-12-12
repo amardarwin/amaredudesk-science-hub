@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AmaЯEduDesk Science — Teacher Admin CMS Panel</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, sans-serif; background: #f1f5f9; }
+    .brand-r { display:inline-block; border:2px solid #d97706; background:#fef3c7; color:#b45309; padding:0 5px; border-radius:5px; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen">
+  <header class="bg-[#0f3d5e] text-white px-4 py-3 shadow">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="text-lg sm:text-xl font-extrabold">
+        Ama<span class="brand-r">Я</span>EduDesk <span class="text-amber-300 text-xs sm:text-sm font-bold ml-1">Teacher Admin CMS</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">👁 Student Hub</a>
+        <a href="quiz.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold">🎮 Quiz Admin (1,244 MCQs)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-4 space-y-5">
+    <!-- Connection & Server-Side PIN Card -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+      <h1 class="text-lg font-extrabold text-[#0f3d5e]">🔐 Google Sheet CMS ਕਨੈਕਸ਼ਨ (Server-Side PIN ਸੁਰੱਖਿਆ)</h1>
+      <p class="text-xs text-slate-600">ਇਹ ਪੇਜ ਸਿਰਫ਼ ਅਧਿਆਪਕ ਲਈ ਹੈ (`noindex` — Google Search ਵਿੱਚ ਨਹੀਂ ਆਵੇਗਾ)। ਪਾਸਵਰਡ/PIN ਤੁਹਾਡੀ Google Apps Script ਵਿੱਚ ਚੈੱਕ ਹੁੰਦਾ ਹੈ।</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <input type="url" id="cmsUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="md:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <input type="password" id="adminPinInput" placeholder="Admin PIN (ਜਿਵੇਂ 2026)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="saveCmsConfigBtn" class="px-4 py-2 rounded-xl bg-[#0f3d5e] text-white text-xs font-extrabold">ਕਨੈਕਸ਼ਨ ਸੇਵ ਕਰੋ</button>
+        <span id="cmsStatusLbl" class="text-xs font-bold text-emerald-700 self-center"></span>
+      </div>
+    </section>
+
+    <!-- Publish Content Form -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+      <h2 class="text-base font-extrabold text-[#0f3d5e]">➕ Google Sheet ਵਿੱਚ ਨਵਾਂ ਕੰਟੈਂਟ ਜੋੜੋ (Solutions / Media / Formulas / Flashcards)</h2>
+      <form id="cmsPublishForm" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <select id="pubTab" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+            <option value="Solutions">Solutions / Extra Qs / Chapter PDF Link</option>
+            <option value="Media">Video / Audio / PPT Link</option>
+            <option value="Formulas">Formula / Equation</option>
+            <option value="Flashcards">Flashcard (Flip Card)</option>
+            <option value="Diagrams">Diagram / Mind Map (Drive URL)</option>
+            <option value="Papers">Board / Model Paper (PDF URL)</option>
+          </select>
+          <select id="pubClass" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+            <option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10" selected>Class 10</option>
+          </select>
+          <select id="pubChapter" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <textarea id="pubField1" rows="2" required placeholder="ਪੰਜਾਬੀ ਸਵਾਲ / ਟਾਈਟਲ / ਫਾਰਮੂਲਾ *" class="px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          <textarea id="pubField2" rows="2" placeholder="English Question / Title / Explanation" class="px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <textarea id="pubField3" rows="2" placeholder="ਪੰਜਾਬੀ ਉੱਤਰ ਜਾਂ ਪੰਜਾਬੀ PDF ਦਾ Google Drive ਲਿੰਕ" class="px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          <textarea id="pubField4" rows="2" placeholder="English Answer ਜਾਂ English PDF ਦਾ Google Drive ਲਿੰਕ" class="px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl">
+            <input type="checkbox" id="allowPdfDownloadChk" checked class="w-4 h-4 accent-[#0f3d5e]" />
+            <span>⬇️ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ PDF ਡਾਊਨਲੋਡ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ (ਅਨ-ਚੈੱਕ = ਸਿਰਫ਼ View-Only)</span>
+          </label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="autoTranslateBtn" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-[#0f3d5e] text-xs sm:text-sm font-extrabold">🌐 ਪੰਜਾਬੀ → English Auto-Translate</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold">🚀 Google Sheet ਵਿੱਚ ਪਬਲਿਸ਼ ਕਰੋ</button>
+          </div>
+        </div>
+      </form>
+      <div id="pubMsg" class="text-xs font-bold"></div>
+    </section>
+
+    <!-- Complete Google Apps Script CMS Code -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-[#0f3d5e]">📜 Google Apps Script CMS ਕੋਡ (Google Sheet → Extensions → Apps Script)</h2>
+        <button type="button" id="copyCmsCodeBtn" class="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-300 text-[#0f3d5e] text-xs font-extrabold">ਕੋਡ ਕਾਪੀ ਕਰੋ</button>
+      </div>
+      <pre id="cmsScriptPre" class="bg-slate-900 text-emerald-300 text-xs p-4 rounded-xl overflow-x-auto leading-relaxed">const ADMIN_PIN = "2026"; // &lt;-- ਆਪਣਾ ਗੁਪਤ PIN ਇੱਥੇ ਬਦਲੋ
+
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) || "";
+  if (action === "get_hub") {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "ok",
+      cms: {
+        solutions: readRows(ss, "Solutions"),
+        media: readRows(ss, "Media"),
+        formulas: readRows(ss, "Formulas"),
+        flashcards: readRows(ss, "Flashcards"),
+        diagrams: readRows(ss, "Diagrams"),
+        papers: readRows(ss, "Papers")
+      }
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+  return ContentService.createTextOutput(JSON.stringify({status: "ready"})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var d = JSON.parse(e.postData.contents);
+  if (d.action === "cms_add") {
+    if (String(d.pin) !== String(ADMIN_PIN)) {
+      return ContentService.createTextOutput(JSON.stringify({status: "error", msg: "Invalid PIN"})).setMimeType(ContentService.MimeType.JSON);
+    }
+    var sh = ss.getSheetByName(d.tab) || ss.insertSheet(d.tab);
+    if (sh.getLastRow() === 0) sh.appendRow(["cls", "ch", "f1", "f2", "f3", "f4", "createdAt"]);
+    sh.appendRow([d.cls, d.ch, d.f1, d.f2, d.f3, d.f4, new Date()]);
+    return ContentService.createTextOutput(JSON.stringify({status: "ok"})).setMimeType(ContentService.MimeType.JSON);
+  }
+  if (d.action === "translate") {
+    var tr = LanguageApp.translate(d.text || "", d.from || "pa", d.to || "en");
+    return ContentService.createTextOutput(JSON.stringify({status: "ok", translated: tr})).setMimeType(ContentService.MimeType.JSON);
+  }
+  return ContentService.createTextOutput(JSON.stringify({status: "ok"})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function readRows(ss, name) {
+  var sh = ss.getSheetByName(name);
+  if (!sh || sh.getLastRow() &lt; 2) return [];
+  var vals = sh.getDataRange().getValues();
+  var hdr = vals[0];
+  return vals.slice(1).map(function(r) {
+    var o = {};
+    hdr.forEach(function(k, i) { o[k] = r[i]; });
+    return o;
+  });
+}</pre>
+    </section>
+  </main>
+
+  <script>
+    const CHAPTERS = [{"id":"c6_ch1","cls":"6","num":1,"pa":"ਅਧਿਆਇ 1: ਭੋਜਨ ਦੇ ਤੱਤ","en":"Chapter 1: Components of Food","term":"Apr–May","mcqCount":20},{"id":"c6_ch2","cls":"6","num":2,"pa":"ਅਧਿਆਇ 2: ਵਸਤੂਆਂ ਦੇ ਸਮੂਹ ਬਣਾਉਣਾ","en":"Chapter 2: Sorting Materials into Groups","term":"Apr–May","mcqCount":20},{"id":"c6_ch3","cls":"6","num":3,"pa":"ਅਧਿਆਇ 3: ਪਦਾਰਥਾਂ ਦਾ ਨਿਖੇੜਨ","en":"Chapter 3: Separation of Substances","term":"Apr–May","mcqCount":20},{"id":"c6_ch4","cls":"6","num":4,"pa":"ਅਧਿਆਇ 4: ਪੌਦਿਆਂ ਨੂੰ ਜਾਣੋ","en":"Chapter 4: Getting to Know Plants","term":"Jul–Aug","mcqCount":20},{"id":"c6_ch5","cls":"6","num":5,"pa":"ਅਧਿਆਇ 5: ਸਰੀਰ ਵਿੱਚ ਗਤੀ","en":"Chapter 5: Body Movements","term":"Jul–Aug","mcqCount":20},{"id":"c6_ch6","cls":"6","num":6,"pa":"ਅਧਿਆਇ 6: ਸਜੀਵ ਅਤੇ ਉਨ੍ਹਾਂ ਦਾ ਚੌਗਿਰਦਾ","en":"Chapter 6: The Living Organisms & Habitats","term":"Jul–Aug","mcqCount":20},{"id":"c6_ch7","cls":"6","num":7,"pa":"ਅਧਿਆਇ 7: ਗਤੀ ਅਤੇ ਦੂਰੀਆਂ ਦਾ ਮਾਪਣ","en":"Chapter 7: Motion and Measurement of Distances","term":"Oct–Nov","mcqCount":20},{"id":"c6_ch8","cls":"6","num":8,"pa":"ਅਧਿਆਇ 8: ਪ੍ਰਕਾਸ਼, ਪਰਛਾਵਾਂ ਅਤੇ ਪਰਿਵਰਤਨ","en":"Chapter 8: Light, Shadows and Reflections","term":"Oct–Nov","mcqCount":20},{"id":"c6_ch9","cls":"6","num":9,"pa":"ਅਧਿਆਇ 9: ਬਿਜਲੀ ਅਤੇ ਸਰਕਟ","en":"Chapter 9: Electricity and Circuits","term":"Oct–Nov","mcqCount":20},{"id":"c6_ch10","cls":"6","num":10,"pa":"ਅਧਿਆਇ 10: ਚੁੰਬਕਾਂ ਰਾਹੀਂ ਮਨੋਰੰਜਨ","en":"Chapter 10: Fun with Magnets","term":"Dec–Jan","mcqCount":20},{"id":"c6_ch11","cls":"6","num":11,"pa":"ਅਧਿਆਇ 11: ਸਾਡੇ ਚਾਰੇ ਪਾਸੇ ਹਵਾ","en":"Chapter 11: Air Around Us","term":"Dec–Jan","mcqCount":20},{"id":"c7_ch1","cls":"7","num":1,"pa":"ਅਧਿਆਇ 1: ਪੌਦਿਆਂ ਵਿੱਚ ਪੋਸ਼ਣ","en":"Chapter 1: Nutrition in Plants","term":"Apr–May","mcqCount":20},{"id":"c7_ch2","cls":"7","num":2,"pa":"ਅਧਿਆਇ 2: ਜੰਤੂਆਂ ਵਿੱਚ ਪੋਸ਼ਣ","en":"Chapter 2: Nutrition in Animals","term":"Apr–May","mcqCount":20},{"id":"c7_ch3","cls":"7","num":3,"pa":"ਅਧਿਆਇ 3: ਤਾਪ","en":"Chapter 3: Heat","term":"Apr–May","mcqCount":20},{"id":"c7_ch4","cls":"7","num":4,"pa":"ਅਧਿਆਇ 4: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ","en":"Chapter 4: Acids, Bases and Salts","term":"Apr–May","mcqCount":20},{"id":"c7_ch5","cls":"7","num":5,"pa":"ਅਧਿਆਇ 5: ਭੌਤਿਕ ਅਤੇ ਰਸਾਇਣਕ ਪਰਿਵਰਤਨ","en":"Chapter 5: Physical and Chemical Changes","term":"Jul–Aug","mcqCount":20},{"id":"c7_ch6","cls":"7","num":6,"pa":"ਅਧਿਆਇ 6: ਜੀਵਾਂ ਵਿੱਚ ਸਾਹ ਕਿਰਿਆ","en":"Chapter 6: Respiration in Organisms","term":"Jul–Aug","mcqCount":20},{"id":"c7_ch7","cls":"7","num":7,"pa":"ਅਧਿਆਇ 7: ਜੰਤੂਆਂ ਅਤੇ ਪੌਦਿਆਂ ਵਿੱਚ ਪਰਿਵਹਨ","en":"Chapter 7: Transportation in Animals and Plants","term":"Jul–Aug","mcqCount":20},{"id":"c7_ch8","cls":"7","num":8,"pa":"ਅਧਿਆਇ 8: ਪੌਦਿਆਂ ਵਿੱਚ ਪ੍ਰਜਣਨ","en":"Chapter 8: Reproduction in Plants","term":"Oct–Nov","mcqCount":20},{"id":"c7_ch9","cls":"7","num":9,"pa":"ਅਧਿਆਇ 9: ਗਤੀ ਅਤੇ ਸਮਾਂ","en":"Chapter 9: Motion and Time","term":"Oct–Nov","mcqCount":20},{"id":"c7_ch10","cls":"7","num":10,"pa":"ਅਧਿਆਇ 10: ਬਿਜਲੀ ਧਾਰਾ ਅਤੇ ਇਸ ਦੇ ਪ੍ਰਭਾਵ","en":"Chapter 10: Electric Current and Its Effects","term":"Oct–Nov","mcqCount":20},{"id":"c7_ch11","cls":"7","num":11,"pa":"ਅਧਿਆਇ 11: ਪ੍ਰਕਾਸ਼","en":"Chapter 11: Light","term":"Dec–Jan","mcqCount":20},{"id":"c7_ch12","cls":"7","num":12,"pa":"ਅਧਿਆਇ 12: ਜੰਗਲ: ਸਾਡੀ ਜੀਵਨ ਰੇਖਾ","en":"Chapter 12: Forests: Our Lifeline","term":"Dec–Jan","mcqCount":20},{"id":"c7_ch13","cls":"7","num":13,"pa":"ਅਧਿਆਇ 13: ਵਿਅਰਥ ਪਾਣੀ ਦੀ ਕਹਾਣੀ","en":"Chapter 13: Wastewater Story","term":"Dec–Jan","mcqCount":20},{"id":"c8_ch1","cls":"8","num":1,"pa":"ਅਧਿਆਇ 1: ਫ਼ਸਲ ਉਤਪਾਦਨ ਅਤੇ ਪ੍ਰਬੰਧਨ (Crop Production and Management)","en":"Ch 1: Crop Production and Management","term":"Apr–May","mcqCount":23},{"id":"c8_ch2","cls":"8","num":2,"pa":"ਅਧਿਆਇ 2: ਸੂਖਮਜੀਵ: ਮਿੱਤਰ ਅਤੇ ਦੁਸ਼ਮਣ (Microorganisms: Friend and Foe)","en":"Ch 2: Microorganisms: Friend and Foe","term":"Apr–May","mcqCount":22},{"id":"c8_ch3","cls":"8","num":3,"pa":"ਅਧਿਆਇ 3: ਕੋਲਾ ਅਤੇ ਪੈਟਰੋਲੀਅਮ (Coal and Petroleum)","en":"Ch 3: Coal and Petroleum","term":"Apr–May","mcqCount":21},{"id":"c8_ch4","cls":"8","num":4,"pa":"ਅਧਿਆਇ 4: ਜਲਣ ਅਤੇ ਲਾਟ (Combustion and Flame)","en":"Ch 4: Combustion and Flame","term":"Apr–May","mcqCount":21},{"id":"c8_ch5","cls":"8","num":5,"pa":"ਅਧਿਆਇ 5: ਪੌਦਿਆਂ ਅਤੇ ਜੰਤੂਆਂ ਦਾ ਸੁਰੱਖਿਅਣ (Conservation of Plants and Animals)","en":"Ch 5: Conservation of Plants and Animals","term":"Jul–Aug","mcqCount":21},{"id":"c8_ch6","cls":"8","num":6,"pa":"ਅਧਿਆਇ 6: ਜੰਤੂਆਂ ਵਿੱਚ ਪ੍ਰਜਣਨ (Reproduction in Animals)","en":"Ch 6: Reproduction in Animals","term":"Jul–Aug","mcqCount":22},{"id":"c8_ch7","cls":"8","num":7,"pa":"ਅਧਿਆਇ 7: ਕਿਸ਼ੋਰ ਅਵਸਥਾ ਵੱਲ (Reaching the Age of Adolescence)","en":"Ch 7: Reaching the Age of Adolescence","term":"Jul–Aug","mcqCount":22},{"id":"c8_ch8","cls":"8","num":8,"pa":"ਅਧਿਆਇ 8: ਬਲ ਅਤੇ ਦਬਾਅ (Force and Pressure)","en":"Ch 8: Force and Pressure","term":"Oct–Nov","mcqCount":21},{"id":"c8_ch9","cls":"8","num":9,"pa":"ਅਧਿਆਇ 9: ਰਗੜ (Friction)","en":"Ch 9: Friction","term":"Oct–Nov","mcqCount":21},{"id":"c8_ch10","cls":"8","num":10,"pa":"ਅਧਿਆਇ 10: ਧੁਨੀ (Sound)","en":"Ch 10: Sound","term":"Oct–Nov","mcqCount":22},{"id":"c8_ch11","cls":"8","num":11,"pa":"ਅਧਿਆਇ 11: ਬਿਜਲਈ ਧਾਰਾ ਦੇ ਰਸਾਇਣਿਕ ਪ੍ਰਭਾਵ (Chemical Effects of Electric Current)","en":"Ch 11: Chemical Effects of Electric Current","term":"Dec–Jan","mcqCount":21},{"id":"c8_ch12","cls":"8","num":12,"pa":"ਅਧਿਆਇ 12: ਕੁਝ ਕੁਦਰਤੀ ਘਟਨਾਵਾਂ (Some Natural Phenomena)","en":"Ch 12: Some Natural Phenomena","term":"Dec–Jan","mcqCount":21},{"id":"c8_ch13","cls":"8","num":13,"pa":"ਅਧਿਆਇ 13: ਪ੍ਰਕਾਸ਼ (Light)","en":"Ch 13: Light","term":"Dec–Jan","mcqCount":22},{"id":"c9_ch1","cls":"9","num":1,"pa":"ਅਧਿਆਇ 1: ਸਾਡੇ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਪਦਾਰਥ","en":"Chapter 1: Matter in Our Surroundings","term":"Apr–May","mcqCount":20},{"id":"c9_ch2","cls":"9","num":2,"pa":"ਅਧਿਆਇ 2: ਕੀ ਸਾਡੇ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਪਦਾਰਥ ਸ਼ੁੱਧ ਹਨ?","en":"Chapter 2: Is Matter Around Us Pure?","term":"Apr–May","mcqCount":20},{"id":"c9_ch3","cls":"9","num":3,"pa":"ਅਧਿਆਇ 3: ਪਰਮਾਣੂ ਅਤੇ ਅਣੂ","en":"Chapter 3: Atoms and Molecules","term":"Apr–May","mcqCount":20},{"id":"c9_ch4","cls":"9","num":4,"pa":"ਅਧਿਆਇ 4: ਪਰਮਾਣੂ ਦੀ ਬਣਤਰ","en":"Chapter 4: Structure of the Atom","term":"Jul–Aug","mcqCount":20},{"id":"c9_ch5","cls":"9","num":5,"pa":"ਅਧਿਆਇ 5: ਜੀਵਨ ਦੀ ਮੁੱਢਲੀ ਇਕਾਈ","en":"Chapter 5: The Fundamental Unit of Life","term":"Jul–Aug","mcqCount":20},{"id":"c9_ch6","cls":"9","num":6,"pa":"ਅਧਿਆਇ 6: ਟਿਸ਼ੂ","en":"Chapter 6: Tissues","term":"Jul–Aug","mcqCount":20},{"id":"c9_ch7","cls":"9","num":7,"pa":"ਅਧਿਆਇ 7: ਗਤੀ","en":"Chapter 7: Motion","term":"Oct–Nov","mcqCount":20},{"id":"c9_ch8","cls":"9","num":8,"pa":"ਅਧਿਆਇ 8: ਬਲ ਅਤੇ ਗਤੀ ਦੇ ਨਿਯਮ","en":"Chapter 8: Force and Laws of Motion","term":"Oct–Nov","mcqCount":20},{"id":"c9_ch9","cls":"9","num":9,"pa":"ਅਧਿਆਇ 9: ਗੁਰੂਤਾ ਆਕਰਸ਼ਣ","en":"Chapter 9: Gravitation","term":"Oct–Nov","mcqCount":20},{"id":"c9_ch10","cls":"9","num":10,"pa":"ਅਧਿਆਇ 10: ਕਾਰਜ ਅਤੇ ਊਰਜਾ","en":"Chapter 10: Work and Energy","term":"Dec–Jan","mcqCount":20},{"id":"c9_ch11","cls":"9","num":11,"pa":"ਅਧਿਆਇ 11: ਧੁਨੀ","en":"Chapter 11: Sound","term":"Dec–Jan","mcqCount":20},{"id":"c9_ch12","cls":"9","num":12,"pa":"ਅਧਿਆਇ 12: ਖਾਧ ਪਦਾਰਥਾਂ ਦੇ ਸੰਸਾਧਨਾਂ ਵਿੱਚ ਸੁਧਾਰ","en":"Chapter 12: Improvement in Food Resources","term":"Dec–Jan","mcqCount":20},{"id":"c10_ch1","cls":"10","num":1,"pa":"ਅਧਿਆਇ 1: ਰਸਾਇਣਿਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ (Chemical Reactions and Equations)","en":"Ch 1: Chemical Reactions and Equations","term":"Apr–May","mcqCount":20},{"id":"c10_ch2","cls":"10","num":2,"pa":"ਅਧਿਆਇ 2: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ (Acids, Bases and Salts)","en":"Ch 2: Acids, Bases and Salts","term":"Apr–May","mcqCount":20},{"id":"c10_ch3","cls":"10","num":3,"pa":"ਅਧਿਆਇ 3: ਧਾਤਾਂ ਅਤੇ ਅਧਾਤਾਂ (Metals and Non-metals)","en":"Ch 3: Metals and Non-metals","term":"Apr–May","mcqCount":20},{"id":"c10_ch4","cls":"10","num":4,"pa":"ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸ ਦੇ ਯੋਗਿਕ (Carbon and Its Compounds)","en":"Ch 4: Carbon and Its Compounds","term":"Apr–May","mcqCount":20},{"id":"c10_ch5","cls":"10","num":5,"pa":"ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ (Life Processes)","en":"Ch 5: Life Processes","term":"Jul–Aug","mcqCount":20},{"id":"c10_ch6","cls":"10","num":6,"pa":"ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ (Control and Coordination)","en":"Ch 6: Control and Coordination","term":"Jul–Aug","mcqCount":18},{"id":"c10_ch7","cls":"10","num":7,"pa":"ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਣਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? (How do Organisms Reproduce?)","en":"Ch 7: How do Organisms Reproduce?","term":"Jul–Aug","mcqCount":18},{"id":"c10_ch8","cls":"10","num":8,"pa":"ਅਧਿਆਇ 8: ਅਨੁਵੰਸ਼ਿਕਤਾ (Heredity)","en":"Ch 8: Heredity","term":"Oct–Nov","mcqCount":16},{"id":"c10_ch9","cls":"10","num":9,"pa":"ਅਧਿਆਇ 9: ਪ੍ਰਕਾਸ਼ — ਪਰਾਵਰਤਨ ਅਤੇ ਅਪਵਰਤਨ (Light — Reflection and Refraction)","en":"Ch 9: Light — Reflection and Refraction","term":"Oct–Nov","mcqCount":20},{"id":"c10_ch10","cls":"10","num":10,"pa":"ਅਧਿਆਇ 10: ਮਨੁੱਖੀ ਅੱਖ ਅਤੇ ਰੰਗ-ਬਰੰਗਾ ਸੰਸਾਰ (The Human Eye and the Colourful World)","en":"Ch 10: The Human Eye and the Colourful World","term":"Oct–Nov","mcqCount":18},{"id":"c10_ch11","cls":"10","num":11,"pa":"ਅਧਿਆਇ 11: ਬਿਜਲੀ (Electricity)","en":"Ch 11: Electricity","term":"Dec–Jan","mcqCount":20},{"id":"c10_ch12","cls":"10","num":12,"pa":"ਅਧਿਆਇ 12: ਬਿਜਲਈ ਧਾਰਾ ਦੇ ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ (Magnetic Effects of Electric Current)","en":"Ch 12: Magnetic Effects of Electric Current","term":"Dec–Jan","mcqCount":18},{"id":"c10_ch13","cls":"10","num":13,"pa":"ਅਧਿਆਇ 13: ਸਾਡਾ ਵਾਤਾਵਰਨ (Our Environment)","en":"Ch 13: Our Environment","term":"Dec–Jan","mcqCount":16}];
+    function fillChapters() {
+      const cls = document.getElementById('pubClass').value;
+      const sel = document.getElementById('pubChapter');
+      sel.innerHTML = CHAPTERS.filter(c => c.cls === cls).map(c => `<option value="${c.id}">${c.pa}</option>`).join('');
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('cmsUrlInput').value = localStorage.getItem('amaredu_cms_url_v1') || 'https://script.google.com/macros/s/AKfycbz8RgOeC5zoyAm4poSx2O4PFUmj7mX9G4bKPEH0KTuzkPGs5ZdvNxMhmdFEk0U0FkGCzQ/exec';
+      fillChapters();
+      document.getElementById('pubClass').addEventListener('change', fillChapters);
+      document.getElementById('saveCmsConfigBtn').addEventListener('click', () => {
+        localStorage.setItem('amaredu_cms_url_v1', document.getElementById('cmsUrlInput').value.trim());
+        document.getElementById('cmsStatusLbl').textContent = '✅ CMS URL ਸੇਵ ਹੋ ਗਿਆ!';
+      });
+      document.getElementById('cmsPublishForm').addEventListener('submit', async (e) => {
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        if (submitBtn && submitBtn.disabled) return;
+        e.preventDefault();
+        const url = document.getElementById('cmsUrlInput').value.trim();
+        const pin = document.getElementById('adminPinInput').value.trim();
+        const msg = document.getElementById('pubMsg');
+        if (!url.startsWith('https://script.google.com/')) { msg.textContent = '⚠️ ਪਹਿਲਾਂ Google Apps Script URL ਭਰੋ।'; return; }
+        try {
+          await fetch(url, {
+            method: 'POST', mode: 'no-cors',
+            body: JSON.stringify({
+              action: 'cms_add', pin,
+              tab: document.getElementById('pubTab').value,
+              cls: document.getElementById('pubClass').value,
+              ch: document.getElementById('pubChapter').value,
+              f1: document.getElementById('pubField1').value.trim(),
+              f2: document.getElementById('pubField2').value.trim(),
+              f3: ((v, dl) => (!dl && /^https?:\/\//i.test(v) && !/#viewonly/i.test(v)) ? (v + '#viewonly') : v)(document.getElementById('pubField3').value.trim(), document.getElementById('allowPdfDownloadChk').checked),
+              f4: ((v, dl) => (!dl && /^https?:\/\//i.test(v) && !/#viewonly/i.test(v)) ? (v + '#viewonly') : v)(document.getElementById('pubField4').value.trim(), document.getElementById('allowPdfDownloadChk').checked)
+            })
+          });
+          msg.textContent = '✅ ਡਾਟਾ Google Sheet ਵਿੱਚ ਭੇਜ ਦਿੱਤਾ ਗਿਆ ਹੈ!';
+          e.target.reset(); if (submitBtn) submitBtn.disabled = false; fillChapters();
+        } catch (err) { if (submitBtn) submitBtn.disabled = false; msg.textContent = '⚠️ ਕਨੈਕਸ਼ਨ ਵਿੱਚ ਗੜਬੜ ਆਈ।'; }
+      });
+      document.getElementById('copyCmsCodeBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(document.getElementById('cmsScriptPre').textContent);
+        document.getElementById('copyCmsCodeBtn').textContent = '✅ ਕਾਪੀ ਹੋ ਗਿਆ!';
+      });
+
+      // 1-Click Punjabi -> English Auto-Translate via deployed Google Apps Script
+      document.getElementById('autoTranslateBtn').addEventListener('click', async () => {
+        const url = document.getElementById('cmsUrlInput').value.trim();
+        const msg = document.getElementById('pubMsg');
+        const btn = document.getElementById('autoTranslateBtn');
+        const f1 = document.getElementById('pubField1').value.trim();
+        const f3 = document.getElementById('pubField3').value.trim();
+        if (!url) { msg.textContent = '⚠️ ਪਹਿਲਾਂ ਉੱਪਰ CMS Web App URL ਭਰੋ।'; msg.className = 'text-xs font-bold text-rose-600'; return; }
+        if (!f1 && !f3) { msg.textContent = '⚠️ ਪਹਿਲਾਂ ਖੱਬੇ ਬਾਕਸਾਂ ਵਿੱਚ ਪੰਜਾਬੀ ਟੈਕਸਟ ਲਿਖੋ।'; msg.className = 'text-xs font-bold text-amber-700'; return; }
+        btn.disabled = true;
+        msg.textContent = '🌐 ਪੰਜਾਬੀ ਤੋਂ English ਅਨੁਵਾਦ ਹੋ ਰਿਹਾ ਹੈ...';
+        msg.className = 'text-xs font-bold text-sky-700';
+        try {
+          async function trText(txt) {
+            if (!txt || /^https?:\/\//i.test(txt)) return '';
+            const r = await fetch(url, { method: 'POST', body: JSON.stringify({ action: 'translate', text: txt, from: 'pa', to: 'en' }) });
+            const d = await r.json();
+            return (d && d.status === 'ok') ? (d.translated || '') : '';
+          }
+          if (f1 && !document.getElementById('pubField2').value.trim()) {
+            const t1 = await trText(f1);
+            if (t1) document.getElementById('pubField2').value = t1;
+          }
+          if (f3 && !/^https?:\/\//i.test(f3) && !document.getElementById('pubField4').value.trim()) {
+            const t3 = await trText(f3);
+            if (t3) document.getElementById('pubField4').value = t3;
+          }
+          msg.textContent = '✅ English ਅਨੁਵਾਦ ਭਰ ਗਿਆ ਹੈ! ਕਿਰਪਾ ਕਰਕੇ ਵਿਗਿਆਨਕ ਸ਼ਬਦ ਚੈੱਕ ਕਰਕੇ ਪਬਲਿਸ਼ ਕਰੋ।';
+          msg.className = 'text-xs font-bold text-emerald-700';
+        } catch (err) {
+          msg.textContent = '❌ ਅਨੁਵਾਦ ਵਿੱਚ ਸਮੱਸਿਆ ਆਈ: ' + err.message;
+          msg.className = 'text-xs font-bold text-rose-600';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

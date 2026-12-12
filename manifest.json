@@ -1,0 +1,29 @@
+{
+  "name": "AmaЯEduDesk Science — PSEB Class 6–10 Hub",
+  "short_name": "AmaЯEduDesk",
+  "description": "PSEB & NCERT Class 6–10 Bilingual Science Hub & 1,244 MCQ Quiz System.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0f7ff",
+  "theme_color": "#0f3d5e",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
