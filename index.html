@@ -274,33 +274,51 @@
 
   <main class="max-w-6xl mx-auto px-3 sm:px-5 py-5 space-y-5">
 
-    <!-- HERO + CLASS SELECTOR + GLOBAL SEARCH + PROGRESS -->
+    <!-- COMPACT HERO + 4 UNIFORM STAT CARDS + CLASS SELECTOR + SMART SEARCH -->
     <section id="hubHero" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden no-print">
-      <div class="bg-[#eaf4fc] border-b border-sky-200 px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="bg-[#eaf4fc] border-b border-sky-200 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 mb-1" data-i18n="heroPill">
-            PSEB + NCERT • ਜਮਾਤ 6ਵੀਂ ਤੋਂ 10ਵੀਂ • ਪੰਜਾਬੀ + English
-          </span>
-          <h1 class="text-xl sm:text-2xl font-extrabold text-[#0f3d5e]" data-i18n="heroTitle">
-            AmaЯEduDesk Science Hub
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="heroSub">
-            ਹੱਲ, ਰਿਵੀਜ਼ਨ ਨੋਟਸ, ਕਿਰਿਆਵਾਂ, ਵੀਡੀਓ, ਫਲੈਸ਼-ਕਾਰਡ ਅਤੇ 1,244 ਦੋ ਭਾਸ਼ੀ MCQ ਕੁਇਜ਼ — ਸਭ ਇੱਕੋ ਥਾਂ!
-          </p>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="bg-white px-3 py-2 rounded-xl border border-sky-200 text-center">
-            <div class="text-base font-extrabold text-[#0f3d5e]" id="statDoneCh">0/62</div>
-            <div class="text-[10px] font-bold text-slate-500" data-i18n="statDone">ਪੂਰੇ ਅਧਿਆਇ</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold text-[#0f3d5e]" data-i18n="heroTitle">AmaЯEduDesk Science Hub</h1>
+            <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300" data-i18n="heroPill">PSEB + NCERT • ਜਮਾਤ 6–10</span>
           </div>
-          <div class="bg-white px-3 py-2 rounded-xl border border-emerald-200 text-center">
-            <div class="text-base font-extrabold text-emerald-700">1,244</div>
-            <div class="text-[10px] font-bold text-slate-500" data-i18n="statMcqs">ਪ੍ਰੀ-ਲੋਡ MCQs</div>
+          <p class="text-xs text-slate-600 mt-0.5" data-i18n="heroSub">ਹੱਲ, ਫ਼ਾਰਮੂਲੇ, ਰਿਵੀਜ਼ਨ ਨੋਟਸ, ਫਲੈਸ਼-ਕਾਰਡ ਅਤੇ 1,244 ਦੋ ਭਾਸ਼ੀ MCQs — ਸਭ ਇੱਕੋ ਥਾਂ!</p>
+        </div>
+      </div>
+
+      <!-- 4 Uniform Statistics Cards -->
+      <div class="px-4 pt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-sky-50/50 border border-sky-200 rounded-xl px-3 py-2 flex items-center gap-2.5">
+          <i data-lucide="book-open" class="w-4 h-4 text-[#0f3d5e] shrink-0"></i>
+          <div>
+            <div class="text-base font-extrabold text-[#0f3d5e] leading-tight">62</div>
+            <div class="text-[11px] font-bold text-slate-600" id="statTotalChLbl">ਕੁੱਲ ਅਧਿਆਇ</div>
+          </div>
+        </div>
+        <div class="bg-emerald-50/50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+          <div>
+            <div class="text-base font-extrabold text-emerald-700 leading-tight" id="statDoneCh">0/62</div>
+            <div class="text-[11px] font-bold text-slate-600" data-i18n="statDone">ਪੂਰੇ ਅਧਿਆਇ</div>
+          </div>
+        </div>
+        <div class="bg-amber-50/50 border border-amber-200 rounded-xl px-3 py-2 flex items-center gap-2.5">
+          <i data-lucide="gamepad-2" class="w-4 h-4 text-amber-700 shrink-0"></i>
+          <div>
+            <div class="text-base font-extrabold text-amber-700 leading-tight">1,244</div>
+            <div class="text-[11px] font-bold text-slate-600" data-i18n="statMcqs">ਪ੍ਰੀ-ਲੋਡ MCQs</div>
+          </div>
+        </div>
+        <div class="bg-purple-50/50 border border-purple-200 rounded-xl px-3 py-2 flex items-center gap-2.5">
+          <i data-lucide="bookmark" class="w-4 h-4 text-purple-700 shrink-0"></i>
+          <div>
+            <div class="text-base font-extrabold text-purple-700 leading-tight" id="statSavedBm">0</div>
+            <div class="text-[11px] font-bold text-slate-600" id="statSavedLbl">ਸੇਵ ਕੀਤੇ</div>
           </div>
         </div>
       </div>
 
-      <div class="p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="px-4 py-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
         <!-- Class 6–10 Pill Buttons -->
         <div class="flex flex-wrap items-center gap-1.5" id="classTabs">
           <button type="button" data-cls="6" class="cls-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-slate-300 bg-white text-slate-700">6ਵੀਂ</button>
@@ -310,7 +328,7 @@
           <button type="button" data-cls="10" class="cls-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0f3d5e] text-white border border-[#0f3d5e]">10ਵੀਂ</button>
         </div>
 
-        <!-- Term Filter + Global Search -->
+        <!-- Term Filter + Smart Search -->
         <div class="flex flex-1 sm:max-w-md items-center gap-2">
           <select id="termFilter" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
             <option value="ALL">ਸਾਰੇ ਮਹੀਨੇ (All)</option>
@@ -361,6 +379,34 @@
           <div id="qotdQuestion" class="text-xs sm:text-sm font-extrabold text-slate-800 leading-snug"></div>
           <div id="qotdOptions" class="grid grid-cols-2 gap-1.5"></div>
           <div id="qotdFeedback" class="hidden text-xs font-semibold rounded-xl px-3 py-2"></div>
+        </div>
+      </div>
+
+
+      <!-- Quick Learning Access Grid (5 Clean Shortcuts) -->
+      <div id="quickAccessSection" class="bg-white rounded-2xl border border-slate-200 p-3.5 no-print">
+        <div class="text-xs font-extrabold text-slate-500 mb-2.5" id="qaHeading">⚡ ਤੁਰੰਤ ਪਹੁੰਚ (Quick Learning)</div>
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+          <button type="button" data-qa-view="formulas" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-sky-200 bg-sky-50/50 hover:border-sky-400 transition">
+            <i data-lucide="sigma" class="w-5 h-5 text-[#0f3d5e]"></i>
+            <span class="text-xs font-extrabold text-[#0f3d5e]" id="qaFormulasLbl">ਸੂਤਰ (52)</span>
+          </button>
+          <a href="quiz.html" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:border-emerald-400 transition">
+            <i data-lucide="gamepad-2" class="w-5 h-5 text-emerald-700"></i>
+            <span class="text-xs font-extrabold text-emerald-700" id="qaQuizLbl">ਕੁਇਜ਼ (1,244)</span>
+          </a>
+          <button type="button" data-qa-view="diagrams" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-amber-200 bg-amber-50/50 hover:border-amber-400 transition">
+            <i data-lucide="image" class="w-5 h-5 text-amber-700"></i>
+            <span class="text-xs font-extrabold text-amber-800" id="qaDiagramsLbl">ਚਿੱਤਰ</span>
+          </button>
+          <button type="button" data-qa-view="papers" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-slate-400 transition">
+            <i data-lucide="file-text" class="w-5 h-5 text-[#0f3d5e]"></i>
+            <span class="text-xs font-extrabold text-[#0f3d5e]" id="qaPapersLbl">ਪੇਪਰ</span>
+          </button>
+          <button type="button" data-qa-view="bookmarks" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-purple-200 bg-purple-50/50 hover:border-purple-400 transition">
+            <i data-lucide="star" class="w-5 h-5 text-purple-700"></i>
+            <span class="text-xs font-extrabold text-purple-800" id="qaSavedLbl">ਸੇਵ ਕੀਤੇ</span>
+          </button>
         </div>
       </div>
 
@@ -787,6 +833,7 @@ function loadCachedCms() {
     function renderChapterDetail() {
       const ch = activeChapter;
       if (ch) localStorage.setItem('amaredu_last_ch_v1', ch.id);
+      if (activeModule) localStorage.setItem('amaredu_last_mod_v1', activeModule);
       document.getElementById('chDetailMeta').textContent = `Class ${ch.cls} • ${ch.term} • ${ch.mcqCount} Pre-Loaded MCQs`;
       document.getElementById('chDetailTitle').textContent = lang === 'pa' ? ch.pa : ch.en;
       const isDone = doneChapters.has(ch.id);
@@ -1045,18 +1092,40 @@ function loadCachedCms() {
 
     // ==================== RESUME LEARNING + QOTD + SMART SEARCH ====================
     const QOTD_BANK = [
+      // CLASS 6 (5 questions)
+      { cls:'6', ch:'c6_ch1', q_pa:'ਵਿਟਾਮਿਨ C ਦੀ ਕਮੀ ਨਾਲ ਕਿਹੜਾ ਰੋਗ ਹੁੰਦਾ ਹੈ?', q_en:'Which disease is caused by deficiency of Vitamin C?', opts_pa:['ਬੇਰੀ-ਬੇਰੀ','ਸਕਰਵੀ','ਰਿਕੇਟਸ','ਅੰਧਰਾਤਾ'], opts_en:['Beri-beri','Scurvy','Rickets','Night blindness'], ans:1, exp_pa:'ਵਿਟਾਮਿਨ C ਦੀ ਕਮੀ ਨਾਲ ਸਕਰਵੀ (ਮਸੂੜਿਆਂ ਵਿੱਚੋਂ ਖ਼ੂਨ ਆਉਣਾ) ਹੁੰਦਾ ਹੈ।', exp_en:'Deficiency of Vitamin C causes Scurvy (bleeding gums).' },
+      { cls:'6', ch:'c6_ch4', q_pa:'ਪੌਦੇ ਦਾ ਕਿਹੜਾ ਭਾਗ ਪ੍ਰਕਾਸ਼-ਸੰਸ਼ਲੇਸ਼ਣ ਰਾਹੀਂ ਭੋਜਨ ਬਣਾਉਂਦਾ ਹੈ?', q_en:'Which part of a plant prepares food by photosynthesis?', opts_pa:['ਜੜ੍ਹ','ਤਣਾ','ਪੱਤਾ','ਫੁੱਲ'], opts_en:['Root','Stem','Leaf','Flower'], ans:2, exp_pa:'ਹਰੇ ਪੱਤਿਆਂ ਵਿੱਚ ਕਲੋਰੋਫ਼ਿਲ ਹੁੰਦਾ ਹੈ ਜੋ ਸੂਰਜ ਦੀ ਰੋਸ਼ਨੀ ਵਿੱਚ ਭੋਜਨ ਬਣਾਉਂਦਾ ਹੈ।', exp_en:'Green leaves contain chlorophyll and prepare food using sunlight.' },
+      { cls:'6', ch:'c6_ch7', q_pa:'ਲੰਬਾਈ (Length) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of length?', opts_pa:['ਸੈਂਟੀਮੀਟਰ','ਮੀਟਰ (m)','ਕਿਲੋਮੀਟਰ','ਮਿਲੀਮੀਟਰ'], opts_en:['Centimetre','Metre (m)','Kilometre','Millimetre'], ans:1, exp_pa:'ਲੰਬਾਈ ਦੀ ਮਿਆਰੀ SI ਇਕਾਈ ਮੀਟਰ (m) ਹੈ।', exp_en:'The standard SI unit of length is metre (m).' },
+      { cls:'6', ch:'c6_ch10', q_pa:'ਚੁੰਬਕ ਦੇ ਕਿੰਨੇ ਧਰੁਵ (Poles) ਹੁੰਦੇ ਹਨ?', q_en:'How many poles does a magnet have?', opts_pa:['1','2','3','4'], opts_en:['1','2','3','4'], ans:1, exp_pa:'ਹਰ ਚੁੰਬਕ ਦੇ 2 ਧਰੁਵ ਹੁੰਦੇ ਹਨ — ਉੱਤਰੀ (N) ਅਤੇ ਦੱਖਣੀ (S)।', exp_en:'Every magnet has 2 poles — North (N) and South (S).' },
+      { cls:'6', ch:'c6_ch11', q_pa:'ਹਵਾ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਮਾਤਰਾ ਕਿਸ ਗੈਸ ਦੀ ਹੁੰਦੀ ਹੈ?', q_en:'Which gas makes up the largest part of air?', opts_pa:['ਆਕਸੀਜਨ','ਨਾਈਟ੍ਰੋਜਨ','ਕਾਰਬਨ ਡਾਈਆਕਸਾਈਡ','ਆਰਗਨ'], opts_en:['Oxygen','Nitrogen','Carbon dioxide','Argon'], ans:1, exp_pa:'ਵਾਯੂਮੰਡਲ ਵਿੱਚ ਲਗਭਗ 78% ਨਾਈਟ੍ਰੋਜਨ ਅਤੇ 21% ਆਕਸੀਜਨ ਹੁੰਦੀ ਹੈ।', exp_en:'Air contains about 78% nitrogen and 21% oxygen.' },
+
+      // CLASS 7 (5 questions)
+      { cls:'7', ch:'c7_ch1', q_pa:'ਪੱਤਿਆਂ ਵਿੱਚ ਗੈਸਾਂ ਦੇ ਆਦਾਨ-ਪ੍ਰਦਾਨ ਲਈ ਛੋਟੇ ਛੇਕਾਂ ਨੂੰ ਕੀ ਕਹਿੰਦੇ ਹਨ?', q_en:'What are the tiny pores on leaves for gas exchange called?', opts_pa:['ਕਲੋਰੋਫ਼ਿਲ','ਸਟੋਮੈਟਾ','ਜ਼ਾਈਲਮ','ਰਸਧਾਨੀ'], opts_en:['Chlorophyll','Stomata','Xylem','Vacuole'], ans:1, exp_pa:'ਪੱਤਿਆਂ ਦੀ ਸਤ੍ਹਾ ਤੇ ਮੌਜੂਦ ਛੋਟੇ ਛੇਕਾਂ ਨੂੰ ਸਟੋਮੈਟਾ (Stomata) ਕਹਿੰਦੇ ਹਨ।', exp_en:'Tiny pores on the surface of leaves are called stomata.' },
+      { cls:'7', ch:'c7_ch3', q_pa:'ਮਨੁੱਖੀ ਸਰੀਰ ਦਾ ਸਧਾਰਨ ਤਾਪਮਾਨ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', q_en:'What is the normal temperature of the human body?', opts_pa:['35°C','37°C','40°C','98.6°C'], opts_en:['35°C','37°C','40°C','98.6°C'], ans:1, exp_pa:'ਤੰਦਰੁਸਤ ਮਨੁੱਖੀ ਸਰੀਰ ਦਾ ਤਾਪਮਾਨ 37°C (98.6°F) ਹੁੰਦਾ ਹੈ।', exp_en:'Normal human body temperature is 37°C (98.6°F).' },
+      { cls:'7', ch:'c7_ch4', q_pa:'ਤੇਜ਼ਾਬ (Acid) ਨੀਲੇ ਲਿਟਮਸ ਪੇਪਰ ਨੂੰ ਕਿਸ ਰੰਗ ਵਿੱਚ ਬਦਲ ਦਿੰਦਾ ਹੈ?', q_en:'Acids turn blue litmus paper into which colour?', opts_pa:['ਹਰਾ','ਲਾਲ','ਪੀਲਾ','ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ'], opts_en:['Green','Red','Yellow','No change'], ans:1, exp_pa:'ਤੇਜ਼ਾਬ ਨੀਲੇ ਲਿਟਮਸ ਨੂੰ ਲਾਲ ਅਤੇ ਖਾਰ ਲਾਲ ਲਿਟਮਸ ਨੂੰ ਨੀਲਾ ਕਰਦੇ ਹਨ।', exp_en:'Acids turn blue litmus red, while bases turn red litmus blue.' },
+      { cls:'7', ch:'c7_ch7', q_pa:'ਖ਼ੂਨ ਦਾ ਲਾਲ ਰੰਗ ਕਿਸ ਪਿਗਮੈਂਟ ਕਾਰਨ ਹੁੰਦਾ ਹੈ?', q_en:'Which pigment gives red colour to blood?', opts_pa:['ਕਲੋਰੋਫ਼ਿਲ','ਹੀਮੋਗਲੋਬਿਨ','ਇੰਸੁਲਿਨ','ਪਲਾਜ਼ਮਾ'], opts_en:['Chlorophyll','Haemoglobin','Insulin','Plasma'], ans:1, exp_pa:'ਲਾਲ ਰਕਤਾਣੂਆਂ ਵਿੱਚ ਮੌਜੂਦ ਹੀਮੋਗਲੋਬਿਨ ਆਕਸੀਜਨ ਪਹੁੰਚਾਉਂਦਾ ਹੈ ਅਤੇ ਖ਼ੂਨ ਨੂੰ ਲਾਲ ਰੰਗ ਦਿੰਦਾ ਹੈ।', exp_en:'Haemoglobin in RBCs carries oxygen and gives blood its red colour.' },
+      { cls:'7', ch:'c7_ch9', q_pa:'ਚਾਲ (Speed) ਦਾ ਸਹੀ ਸੂਤਰ ਕਿਹੜਾ ਹੈ?', q_en:'What is the correct formula for Speed?', opts_pa:['ਦੂਰੀ × ਸਮਾਂ','ਦੂਰੀ / ਸਮਾਂ','ਸਮਾਂ / ਦੂਰੀ','ਦੂਰੀ + ਸਮਾਂ'], opts_en:['Distance × Time','Distance / Time','Time / Distance','Distance + Time'], ans:1, exp_pa:'ਚਾਲ = ਤੈਅ ਕੀਤੀ ਦੂਰੀ / ਲੱਗਿਆ ਸਮਾਂ (SI ਇਕਾਈ: m/s)।', exp_en:'Speed = Distance travelled / Time taken (SI unit: m/s).' },
+
+      // CLASS 8 (5 questions)
+      { cls:'8', ch:'c8_ch2', q_pa:'ਦੁੱਧ ਤੋਂ ਦਹੀਂ ਬਣਾਉਣ ਵਿੱਚ ਕਿਹੜਾ ਬੈਕਟੀਰੀਆ ਮਦਦ ਕਰਦਾ ਹੈ?', q_en:'Which bacterium helps convert milk into curd?', opts_pa:['ਰਾਈਜ਼ੋਬੀਅਮ','ਲੈਕਟੋਬੈਸੀਲਸ','ਯੀਸਟ','ਅਮੀਬਾ'], opts_en:['Rhizobium','Lactobacillus','Yeast','Amoeba'], ans:1, exp_pa:'ਲੈਕਟੋਬੈਸੀਲਸ (Lactobacillus) ਬੈਕਟੀਰੀਆ ਦੁੱਧ ਨੂੰ ਦਹੀਂ ਵਿੱਚ ਬਦਲਦਾ ਹੈ।', exp_en:'Lactobacillus multiplies in milk and converts it into curd.' },
+      { cls:'8', ch:'c8_ch8', q_pa:'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of Force?', opts_pa:['ਪਾਸਕਲ','ਨਿਊਟਨ (N)','ਜੂਲ','ਵਾਟ'], opts_en:['Pascal','Newton (N)','Joule','Watt'], ans:1, exp_pa:'ਬਲ ਦੀ SI ਇਕਾਈ ਨਿਊਟਨ (N) ਹੈ ਅਤੇ ਦਬਾਅ ਦੀ ਪਾਸਕਲ (Pa) ਹੈ।', exp_en:'The SI unit of force is Newton (N), and pressure is Pascal (Pa).' },
+      { cls:'8', ch:'c8_ch10', q_pa:'ਧੁਨੀ (Sound) ਕਿਸ ਵਿੱਚੋਂ ਨਹੀਂ ਲੰਘ ਸਕਦੀ?', q_en:'Through which medium can sound NOT travel?', opts_pa:['ਠੋਸ','ਤਰਲ','ਗੈਸ','ਖਲਾਅ (Vacuum)'], opts_en:['Solid','Liquid','Gas','Vacuum'], ans:3, exp_pa:'ਧੁਨੀ ਨੂੰ ਚੱਲਣ ਲਈ ਮਾਧਿਅਮ ਚਾਹੀਦਾ ਹੈ, ਇਸ ਲਈ ਇਹ ਖਲਾਅ (Vacuum) ਵਿੱਚੋਂ ਨਹੀਂ ਲੰਘ ਸਕਦੀ।', exp_en:'Sound needs a material medium to travel, so it cannot pass through a vacuum.' },
+      { cls:'8', ch:'c8_ch4', q_pa:'ਬਲਣ (Combustion) ਲਈ ਕਿਹੜੀ ਗੈਸ ਲਾਜ਼ਮੀ ਹੈ?', q_en:'Which gas is essential for combustion?', opts_pa:['ਨਾਈਟ੍ਰੋਜਨ','ਆਕਸੀਜਨ','ਕਾਰਬਨ ਡਾਈਆਕਸਾਈਡ','ਹਾਈਡ੍ਰੋਜਨ'], opts_en:['Nitrogen','Oxygen','Carbon dioxide','Hydrogen'], ans:1, exp_pa:'ਆਕਸੀਜਨ ਬਲਣ ਵਿੱਚ ਸਹਾਇਕ ਹੈ; CO₂ ਅੱਗ ਬੁਝਾਉਣ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।', exp_en:'Oxygen supports combustion, whereas CO₂ is used to extinguish fire.' },
+      { cls:'8', ch:'c8_ch13', q_pa:'ਪਰਾਵਰਤਨ ਦੇ ਨਿਯਮ ਅਨੁਸਾਰ ਆਪਤਨ ਕੋਣ (∠i) ਕਿਸਦੇ ਬਰਾਬਰ ਹੁੰਦਾ ਹੈ?', q_en:'By the law of reflection, angle of incidence (∠i) equals:', opts_pa:['90°','ਪਰਾਵਰਤਨ ਕੋਣ (∠r)','45°','180°'], opts_en:['90°','Angle of reflection (∠r)','45°','180°'], ans:1, exp_pa:'ਪਰਾਵਰਤਨ ਦੇ ਨਿਯਮ ਅਨੁਸਾਰ ਆਪਤਨ ਕੋਣ ਹਮੇਸ਼ਾ ਪਰਾਵਰਤਨ ਕੋਣ ਦੇ ਬਰਾਬਰ (∠i = ∠r) ਹੁੰਦਾ ਹੈ।', exp_en:'Angle of incidence is always equal to angle of reflection (∠i = ∠r).' },
+
+      // CLASS 9 (5 questions)
+      { cls:'9', ch:'c9_ch5', q_pa:'ਸੈੱਲ ਦਾ ਪਾਵਰਹਾਊਸ (Powerhouse of Cell) ਕਿਸਨੂੰ ਕਹਿੰਦੇ ਹਨ?', q_en:'Which organelle is called the powerhouse of the cell?', opts_pa:['ਰਾਈਬੋਸੋਮ','ਮਾਈਟੋਕਾਂਡਰੀਆ','ਲਾਇਸੋਸੋਮ','ਕੇਂਦਰਕ'], opts_en:['Ribosome','Mitochondria','Lysosome','Nucleus'], ans:1, exp_pa:'ਮਾਈਟੋਕਾਂਡਰੀਆ ATP ਦੇ ਰੂਪ ਵਿੱਚ ਊਰਜਾ ਪੈਦਾ ਕਰਦਾ ਹੈ।', exp_en:'Mitochondria generates cellular energy in the form of ATP.' },
+      { cls:'9', ch:'c9_ch8', q_pa:'ਨਿਊਟਨ ਦੇ ਦੂਜੇ ਨਿਯਮ ਅਨੁਸਾਰ ਬਲ (F) ਦਾ ਸੂਤਰ ਕੀ ਹੈ?', q_en:'According to Newton’s second law, force F equals:', opts_pa:['F = m / a','F = m × a','F = m × v','F = v / t'], opts_en:['F = m / a','F = m × a','F = m × v','F = v / t'], ans:1, exp_pa:'ਬਲ = ਪੁੰਜ × ਪ੍ਰਵੇਗ (F = m × a)।', exp_en:'Force equals mass times acceleration (F = m × a).' },
+      { cls:'9', ch:'c9_ch9', q_pa:'ਧਰਤੀ ਦੀ ਸਤ੍ਹਾ ਤੇ ਗੁਰੂਤਾ ਪ੍ਰਵੇਗ (g) ਦਾ ਮੁੱਲ ਲਗਭਗ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', q_en:'What is the approximate value of g on Earth’s surface?', opts_pa:['6.67 m/s²','9.8 m/s²','1.6 m/s²','3 × 10⁸ m/s²'], opts_en:['6.67 m/s²','9.8 m/s²','1.6 m/s²','3 × 10⁸ m/s²'], ans:1, exp_pa:'ਧਰਤੀ ਤੇ ਗੁਰੂਤਾ ਪ੍ਰਵੇਗ g = 9.8 m/s² ਹੁੰਦਾ ਹੈ।', exp_en:'Acceleration due to gravity on Earth is approximately 9.8 m/s².' },
+      { cls:'9', ch:'c9_ch10', q_pa:'ਕਾਰਜ (Work) ਅਤੇ ਊਰਜਾ (Energy) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of Work and Energy?', opts_pa:['ਵਾਟ (W)','ਜੂਲ (J)','ਨਿਊਟਨ (N)','ਪਾਸਕਲ (Pa)'], opts_en:['Watt (W)','Joule (J)','Newton (N)','Pascal (Pa)'], ans:1, exp_pa:'ਕਾਰਜ ਅਤੇ ਊਰਜਾ ਦੋਵਾਂ ਦੀ SI ਇਕਾਈ ਜੂਲ (Joule, J) ਹੈ।', exp_en:'The SI unit of both work and energy is Joule (J).' },
+      { cls:'9', ch:'c9_ch3', q_pa:'ਐਵੋਗੈਡਰੋ ਸੰਖਿਆ (Avogadro Number) ਦਾ ਮੁੱਲ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', q_en:'What is the value of Avogadro’s number?', opts_pa:['6.022 × 10²³','3 × 10⁸','9.8 × 10²','1.6 × 10⁻¹⁹'], opts_en:['6.022 × 10²³','3 × 10⁸','9.8 × 10²','1.6 × 10⁻¹⁹'], ans:0, exp_pa:'1 ਮੋਲ ਵਿੱਚ ਹਮੇਸ਼ਾ 6.022 × 10²³ ਕਣ ਹੁੰਦੇ ਹਨ।', exp_en:'1 mole of any substance contains 6.022 × 10²³ particles.' },
+
+      // CLASS 10 (5 questions)
       { cls:'10', ch:'c10_ch2', q_pa:'ਸ਼ੁੱਧ ਪਾਣੀ ਦਾ pH ਮੁੱਲ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', q_en:'What is the pH value of pure water?', opts_pa:['5','7','9','14'], opts_en:['5','7','9','14'], ans:1, exp_pa:'ਸ਼ੁੱਧ ਪਾਣੀ ਉਦਾਸੀਨ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਇਸਦਾ pH = 7 ਹੁੰਦਾ ਹੈ।', exp_en:'Pure water is neutral, so its pH is 7.' },
       { cls:'10', ch:'c10_ch11', q_pa:'ਬਿਜਲੀ ਧਾਰਾ (Electric Current) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of electric current?', opts_pa:['ਵੋਲਟ (V)','ਐਂਪੀਅਰ (A)','ਓਹਮ (Ω)','ਵਾਟ (W)'], opts_en:['Volt (V)','Ampere (A)','Ohm (Ω)','Watt (W)'], ans:1, exp_pa:'ਬਿਜਲੀ ਧਾਰਾ ਦੀ SI ਇਕਾਈ ਐਂਪੀਅਰ (Ampere, A) ਹੈ।', exp_en:'The SI unit of electric current is Ampere (A).' },
       { cls:'10', ch:'c10_ch13', q_pa:'ਓਜ਼ੋਨ (O₃) ਪਰਤ ਸਾਨੂੰ ਕਿਹੜੀਆਂ ਕਿਰਨਾਂ ਤੋਂ ਬਚਾਉਂਦੀ ਹੈ?', q_en:'Which rays does the ozone layer shield us from?', opts_pa:['ਇਨਫਰਾਰੈੱਡ','ਪਰਾਬੈਂਗਣੀ (UV)','ਐਕਸ-ਕਿਰਨਾਂ','ਰੇਡੀਓ ਤਰੰਗਾਂ'], opts_en:['Infrared','Ultraviolet (UV)','X-rays','Radio waves'], ans:1, exp_pa:'ਓਜ਼ੋਨ ਪਰਤ ਸੂਰਜ ਦੀਆਂ ਖ਼ਤਰਨਾਕ ਪਰਾਬੈਂਗਣੀ (UV) ਕਿਰਨਾਂ ਨੂੰ ਰੋਕਦੀ ਹੈ।', exp_en:'The ozone layer blocks harmful ultraviolet (UV) radiation.' },
-      { cls:'10', ch:'c10_ch10', q_pa:'ਮਨੁੱਖੀ ਅੱਖ ਵਿੱਚ ਪ੍ਰਤੀਬਿੰਬ ਕਿੱਥੇ ਬਣਦਾ ਹੈ?', q_en:'Where is the image formed in the human eye?', opts_pa:['ਕੌਰਨੀਆ','ਆਇਰਿਸ','ਰੈਟੀਨਾ','ਪੁਤਲੀ'], opts_en:['Cornea','Iris','Retina','Pupil'], ans:2, exp_pa:'ਮਨੁੱਖੀ ਅੱਖ ਵਿੱਚ ਪ੍ਰਤੀਬਿੰਬ ਰੈਟੀਨਾ (Retina) ਉੱਤੇ ਬਣਦਾ ਹੈ।', exp_en:'The human eye forms the image on the retina.' },
-      { cls:'10', ch:'c10_ch3', q_pa:'ਕਿਹੜੀ ਧਾਤ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ਤੇ ਤਰਲ ਅਵਸਥਾ ਵਿੱਚ ਹੁੰਦੀ ਹੈ?', q_en:'Which metal is liquid at room temperature?', opts_pa:['ਸੋਡੀਅਮ','ਪਾਰਾ (Mercury)','ਲੋਹਾ','ਤਾਂਬਾ'], opts_en:['Sodium','Mercury','Iron','Copper'], ans:1, exp_pa:'ਪਾਰਾ (Hg) ਇੱਕੋ-ਇੱਕ ਧਾਤ ਹੈ ਜੋ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ਤੇ ਤਰਲ ਹੁੰਦੀ ਹੈ।', exp_en:'Mercury (Hg) is the only metal that is liquid at room temperature.' },
       { cls:'10', ch:'c10_ch9', q_pa:'ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ (Power of Lens) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of power of a lens?', opts_pa:['ਮੀਟਰ','ਡਾਇਓਪਟਰ (D)','ਹਰਟਜ਼','ਨਿਊਟਨ'], opts_en:['Metre','Dioptre (D)','Hertz','Newton'], ans:1, exp_pa:'ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ ਦੀ SI ਇਕਾਈ ਡਾਇਓਪਟਰ (D) ਹੈ (P = 1/f)।', exp_en:'The SI unit of power of a lens is Dioptre (D), where P = 1/f.' },
-      { cls:'10', ch:'c10_ch5', q_pa:'ਪੌਦਿਆਂ ਵਿੱਚ ਪਾਣੀ ਦੀ ਪਹੁੰਚ ਕੌਣ ਕਰਦਾ ਹੈ?', q_en:'Which tissue transports water in plants?', opts_pa:['ਫ਼ਲੋਇਮ','ਜ਼ਾਈਲਮ','ਸਟੋਮੈਟਾ','ਐਪੀਡਰਮਿਸ'], opts_en:['Phloem','Xylem','Stomata','Epidermis'], ans:1, exp_pa:'ਜ਼ਾਈਲਮ (Xylem) ਜੜ੍ਹਾਂ ਤੋਂ ਪੱਤਿਆਂ ਤੱਕ ਪਾਣੀ ਤੇ ਖਣਿਜ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।', exp_en:'Xylem transports water and minerals from roots to leaves.' },
-      { cls:'10', ch:'c10_ch13', q_pa:'10% ਊਰਜਾ ਨਿਯਮ ਅਨੁਸਾਰ ਅਗਲੇ ਪੋਸ਼ਣ ਪੱਧਰ ਤੱਕ ਕਿੰਨੀ ਊਰਜਾ ਜਾਂਦੀ ਹੈ?', q_en:'According to the 10% law, how much energy passes to the next trophic level?', opts_pa:['1%','10%','50%','90%'], opts_en:['1%','10%','50%','90%'], ans:1, exp_pa:'ਹਰ ਪੋਸ਼ਣ ਪੱਧਰ ਤੇ ਸਿਰਫ਼ 10% ਊਰਜਾ ਹੀ ਅਗਲੇ ਪੱਧਰ ਤੱਕ ਜਾਂਦੀ ਹੈ।', exp_en:'Only 10% of energy is transferred to the next trophic level.' },
-      { cls:'9', ch:'c9_ch5', q_pa:'ਸੈੱਲ ਦਾ ਪਾਵਰਹਾਊਸ (Powerhouse of Cell) ਕਿਸਨੂੰ ਕਹਿੰਦੇ ਹਨ?', q_en:'Which organelle is called the powerhouse of the cell?', opts_pa:['ਰਾਈਬੋਸੋਮ','ਮਾਈਟੋਕਾਂਡਰੀਆ','ਲਾਇਸੋਸੋਮ','ਕੇਂਦਰਕ'], opts_en:['Ribosome','Mitochondria','Lysosome','Nucleus'], ans:1, exp_pa:'ਮਾਈਟੋਕਾਂਡਰੀਆ ATP ਦੇ ਰੂਪ ਵਿੱਚ ਊਰਜਾ ਪੈਦਾ ਕਰਦਾ ਹੈ।', exp_en:'Mitochondria generates energy in the form of ATP.' },
-      { cls:'8', ch:'c8_ch8', q_pa:'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of Force?', opts_pa:['ਪਾਸਕਲ','ਨਿਊਟਨ (N)','ਜੂਲ','ਵਾਟ'], opts_en:['Pascal','Newton (N)','Joule','Watt'], ans:1, exp_pa:'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਨਿਊਟਨ (N) ਹੈ।', exp_en:'The SI unit of force is Newton (N).' },
-      { cls:'10', ch:'c10_ch2', q_pa:'ਬੇਕਿੰਗ ਸੋਡਾ ਦਾ ਰਸਾਇਣਿਕ ਸੂਤਰ ਕੀ ਹੈ?', q_en:'What is the chemical formula of baking soda?', opts_pa:['Na₂CO₃','NaHCO₃','NaOH','CaOCl₂'], opts_en:['Na₂CO₃','NaHCO₃','NaOH','CaOCl₂'], ans:1, exp_pa:'ਬੇਕਿੰਗ ਸੋਡਾ (ਸੋਡੀਅਮ ਹਾਈਡ੍ਰੋਜਨ ਕਾਰਬੋਨੇਟ) ਦਾ ਸੂਤਰ NaHCO₃ ਹੈ।', exp_en:'Baking soda is sodium hydrogencarbonate (NaHCO₃).' },
-      { cls:'10', ch:'c10_ch6', q_pa:'ਨਿਊਰਾਨ ਵਿੱਚ ਸੰਦੇਸ਼ ਕਿਸ ਰਾਹੀਂ ਅੱਗੇ ਜਾਂਦਾ ਹੈ?', q_en:'Which part carries nerve impulses away from the cell body?', opts_pa:['ਡੈਂਡਰਾਈਟ','ਐਗਜ਼ਾਨ (Axon)','ਕੇਂਦਰਕ','ਸੈੱਲ ਝਿੱਲੀ'], opts_en:['Dendrite','Axon','Nucleus','Cell membrane'], ans:1, exp_pa:'ਐਗਜ਼ਾਨ (Axon) ਬਿਜਲਈ ਆਵੇਗ ਨੂੰ ਸੈੱਲ ਬਾਡੀ ਤੋਂ ਅੱਗੇ ਲੈ ਕੇ ਜਾਂਦਾ ਹੈ।', exp_en:'The axon conducts electrical impulses away from the cell body.' }
+      { cls:'10', ch:'c10_ch3', q_pa:'ਕਿਹੜੀ ਧਾਤ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ਤੇ ਤਰਲ ਅਵਸਥਾ ਵਿੱਚ ਹੁੰਦੀ ਹੈ?', q_en:'Which metal is liquid at room temperature?', opts_pa:['ਸੋਡੀਅਮ','ਪਾਰਾ (Mercury)','ਲੋਹਾ','ਤਾਂਬਾ'], opts_en:['Sodium','Mercury','Iron','Copper'], ans:1, exp_pa:'ਪਾਰਾ (Hg) ਇੱਕੋ-ਇੱਕ ਧਾਤ ਹੈ ਜੋ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ਤੇ ਤਰਲ ਹੁੰਦੀ ਹੈ।', exp_en:'Mercury (Hg) is the only metal that is liquid at room temperature.' }
     ];
     let qotdIdx = Math.floor(Date.now() / 86400000) % QOTD_BANK.length;
 
@@ -1072,14 +1141,28 @@ function loadCachedCms() {
           ? (lang === 'pa' ? '▶️ ਪੜ੍ਹਾਈ ਜਾਰੀ ਰੱਖੋ (Resume)' : '▶️ Continue Learning')
           : (lang === 'pa' ? '🚀 ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ (Start Here)' : '🚀 Start Learning');
         title.textContent = lang === 'pa' ? resumeCh.pa : resumeCh.en;
-        sub.textContent = `Class ${resumeCh.cls} • ${resumeCh.term} • ${resumeCh.mcqCount} MCQs`;
-        btn.textContent = lang === 'pa' ? 'ਖੋਲ੍ਹੋ →' : 'Open →';
+        const lastModId = localStorage.getItem('amaredu_last_mod_v1') || 'solutions';
+        const modObj = MODULES.find(m => m.id === lastModId);
+        const modTxt = modObj ? (lang === 'pa' ? modObj.pa : modObj.en) : '';
+        sub.textContent = `Class ${resumeCh.cls} • ${modTxt || resumeCh.term} • ${resumeCh.mcqCount} MCQs`;
+        btn.textContent = lang === 'pa' ? 'ਜਾਰੀ ਰੱਖੋ →' : 'Resume →';
         btn.onclick = () => {
           activeChapter = resumeCh;
-          activeModule = 'solutions';
+          activeModule = lastModId;
           switchGlobalView('chapter-detail');
         };
       }
+      const bmStat = document.getElementById('statSavedBm');
+      if (bmStat) bmStat.textContent = String(bookmarks.length);
+      const setT = (id, pa, en) => { const el = document.getElementById(id); if (el) el.textContent = lang === 'pa' ? pa : en; };
+      setT('statTotalChLbl', 'ਕੁੱਲ ਅਧਿਆਇ', 'Total Chapters');
+      setT('statSavedLbl', 'ਸੇਵ ਕੀਤੇ', 'Saved');
+      setT('qaHeading', '⚡ ਤੁਰੰਤ ਪਹੁੰਚ (Quick Learning)', '⚡ Quick Learning Access');
+      setT('qaFormulasLbl', 'ਸੂਤਰ', 'Formulas');
+      setT('qaQuizLbl', 'ਕੁਇਜ਼ (1,244)', 'Quiz (1,244)');
+      setT('qaDiagramsLbl', 'ਚਿੱਤਰ', 'Diagrams');
+      setT('qaPapersLbl', 'ਪੇਪਰ', 'Papers');
+      setT('qaSavedLbl', 'ਸੇਵ ਕੀਤੇ', 'Saved');
       const pct = CHAPTERS.length ? Math.round((doneChapters.size / CHAPTERS.length) * 100) : 0;
       const lbl = document.getElementById('dashProgLbl');
       const pctEl = document.getElementById('dashProgPct');
@@ -1090,7 +1173,9 @@ function loadCachedCms() {
     }
 
     function renderQotd() {
-      const item = QOTD_BANK[qotdIdx % QOTD_BANK.length];
+      const pool = QOTD_BANK.filter(x => x.cls === selectedClass);
+      const activePool = pool.length ? pool : QOTD_BANK;
+      const item = activePool[qotdIdx % activePool.length];
       const badge = document.getElementById('qotdBadge');
       const nextBtn = document.getElementById('qotdNextBtn');
       const qEl = document.getElementById('qotdQuestion');
@@ -1214,6 +1299,7 @@ function loadCachedCms() {
       document.getElementById('langToggleBtn').addEventListener('click', () => { lang = lang === 'pa' ? 'en' : 'pa'; applyLanguage(); });
       document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(!darkMode));
       document.querySelectorAll('.gnav-btn').forEach(b => b.addEventListener('click', () => switchGlobalView(b.getAttribute('data-gview'))));
+      document.querySelectorAll('[data-qa-view]').forEach(b => b.addEventListener('click', () => switchGlobalView(b.getAttribute('data-qa-view'))));
 
       document.querySelectorAll('.cls-pill').forEach(btn => {
         btn.addEventListener('click', () => {
