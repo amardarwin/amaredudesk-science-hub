@@ -169,7 +169,51 @@
     </section>
 
     <!-- VIEW 1: CHAPTERS GRID -->
-    <section id="view-chapters" class="gview-section">
+    <section id="view-chapters" class="gview-section space-y-4">
+      <!-- Personal Learning Dashboard: Resume Learning + Question of the Day -->
+      <div id="studentDashRow" class="grid grid-cols-1 lg:grid-cols-2 gap-4 no-print">
+        <!-- Resume Learning & Progress Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sky-50 text-[#0f3d5e] border border-sky-200 mb-1" id="resumePill">▶️ ਪੜ੍ਹਾਈ ਜਾਰੀ ਰੱਖੋ</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-[#0f3d5e] leading-snug" id="resumeTitle">—</h3>
+              <p class="text-xs text-slate-500 mt-0.5" id="resumeSub">—</p>
+            </div>
+            <button type="button" id="resumeGoBtn" class="shrink-0 px-3.5 py-2 rounded-xl bg-[#0f3d5e] hover:bg-[#164e78] text-white text-xs font-extrabold">ਖੋਲ੍ਹੋ →</button>
+          </div>
+          <div class="space-y-1.5 pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+              <span id="dashProgLbl">ਮੇਰੀ ਪ੍ਰਗਤੀ (My Progress)</span>
+              <span id="dashProgPct" class="text-[#0f3d5e] font-extrabold">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div id="dashProgBar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question of the Day Card -->
+        <div class="bg-white rounded-2xl border border-amber-200 shadow-xs p-4 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300" id="qotdBadge">💡 ਅੱਜ ਦਾ ਸਵਾਲ (Question of the Day)</span>
+            <button type="button" id="qotdNextBtn" class="text-[11px] font-extrabold text-[#0f3d5e] hover:underline">ਅਗਲਾ ਸਵਾਲ ↻</button>
+          </div>
+          <div id="qotdQuestion" class="text-xs sm:text-sm font-extrabold text-slate-800 leading-snug"></div>
+          <div id="qotdOptions" class="grid grid-cols-2 gap-1.5"></div>
+          <div id="qotdFeedback" class="hidden text-xs font-semibold rounded-xl px-3 py-2"></div>
+        </div>
+      </div>
+
+      <!-- Smart Search Extra Results (Formulas, Solutions & Flashcards) -->
+      <div id="smartSearchPanel" class="hidden bg-white rounded-2xl border border-sky-200 p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 id="smartSearchTitle" class="text-xs sm:text-sm font-extrabold text-[#0f3d5e]">🔍 ਫ਼ਾਰਮੂਲੇ, ਸਵਾਲ-ਜਵਾਬ ਅਤੇ ਫ਼ਲੈਸ਼-ਕਾਰਡ</h3>
+          <span id="smartSearchCount" class="text-[11px] font-bold text-slate-500"></span>
+        </div>
+        <div id="smartSearchList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
       <div id="chaptersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
@@ -522,6 +566,9 @@ function loadCachedCms() {
       const grid = document.getElementById('chaptersGrid');
       const term = document.getElementById('termFilter').value;
       const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+      renderStudentDashboard();
+      renderQotd();
+      renderSmartSearch(q);
 
       const filtered = CHAPTERS.filter(ch => {
         if (!q && ch.cls !== selectedClass) return false;
@@ -578,6 +625,7 @@ function loadCachedCms() {
     // ==================== CHAPTER DETAIL (11 MODULES) ====================
     function renderChapterDetail() {
       const ch = activeChapter;
+      if (ch) localStorage.setItem('amaredu_last_ch_v1', ch.id);
       document.getElementById('chDetailMeta').textContent = `Class ${ch.cls} • ${ch.term} • ${ch.mcqCount} Pre-Loaded MCQs`;
       document.getElementById('chDetailTitle').textContent = lang === 'pa' ? ch.pa : ch.en;
       const isDone = doneChapters.has(ch.id);
@@ -825,6 +873,140 @@ function loadCachedCms() {
         </div>`).join('') : emptyStateHtml(lang === 'pa' ? 'ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਪ੍ਰਸ਼ਨ ★ ਸੇਵ ਨਹੀਂ ਕੀਤਾ।' : 'No saved bookmarks yet.');
     }
 
+
+    // ==================== RESUME LEARNING + QOTD + SMART SEARCH ====================
+    const QOTD_BANK = [
+      { cls:'10', q_pa:'ਸ਼ੁੱਧ ਪਾਣੀ ਦਾ pH ਮੁੱਲ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', q_en:'What is the pH value of pure water?', opts_pa:['5','7','9','14'], opts_en:['5','7','9','14'], ans:1, exp_pa:'ਸ਼ੁੱਧ ਪਾਣੀ ਉਦਾਸੀਨ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਇਸਦਾ pH = 7 ਹੁੰਦਾ ਹੈ।', exp_en:'Pure water is neutral, so its pH is 7.' },
+      { cls:'10', q_pa:'ਬਿਜਲੀ ਧਾਰਾ (Electric Current) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of electric current?', opts_pa:['ਵੋਲਟ (V)','ਐਂਪੀਅਰ (A)','ਓਹਮ (Ω)','ਵਾਟ (W)'], opts_en:['Volt (V)','Ampere (A)','Ohm (Ω)','Watt (W)'], ans:1, exp_pa:'ਬਿਜਲੀ ਧਾਰਾ ਦੀ SI ਇਕਾਈ ਐਂਪੀਅਰ (Ampere, A) ਹੈ।', exp_en:'The SI unit of electric current is Ampere (A).' },
+      { cls:'10', q_pa:'ਓਜ਼ੋਨ (O₃) ਪਰਤ ਸਾਨੂੰ ਕਿਹੜੀਆਂ ਕਿਰਨਾਂ ਤੋਂ ਬਚਾਉਂਦੀ ਹੈ?', q_en:'Which rays does the ozone layer shield us from?', opts_pa:['ਇਨਫਰਾਰੈੱਡ','ਪਰਾਬੈਂਗਣੀ (UV)','ਐਕਸ-ਕਿਰਨਾਂ','ਰੇਡੀਓ ਤਰੰਗਾਂ'], opts_en:['Infrared','Ultraviolet (UV)','X-rays','Radio waves'], ans:1, exp_pa:'ਓਜ਼ੋਨ ਪਰਤ ਸੂਰਜ ਦੀਆਂ ਖ਼ਤਰਨਾਕ ਪਰਾਬੈਂਗਣੀ (UV) ਕਿਰਨਾਂ ਨੂੰ ਰੋਕਦੀ ਹੈ।', exp_en:'The ozone layer blocks harmful ultraviolet (UV) radiation.' },
+      { cls:'10', q_pa:'ਮਨੁੱਖੀ ਅੱਖ ਵਿੱਚ ਪ੍ਰਤੀਬਿੰਬ ਕਿੱਥੇ ਬਣਦਾ ਹੈ?', q_en:'Where is the image formed in the human eye?', opts_pa:['ਕੌਰਨੀਆ','ਆਇਰਿਸ','ਰੈਟੀਨਾ','ਪੁਤਲੀ'], opts_en:['Cornea','Iris','Retina','Pupil'], ans:2, exp_pa:'ਮਨੁੱਖੀ ਅੱਖ ਵਿੱਚ ਪ੍ਰਤੀਬਿੰਬ ਰੈਟੀਨਾ (Retina) ਉੱਤੇ ਬਣਦਾ ਹੈ।', exp_en:'The human eye forms the image on the retina.' },
+      { cls:'10', q_pa:'ਕਿਹੜੀ ਧਾਤ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ਤੇ ਤਰਲ ਅਵਸਥਾ ਵਿੱਚ ਹੁੰਦੀ ਹੈ?', q_en:'Which metal is liquid at room temperature?', opts_pa:['ਸੋਡੀਅਮ','ਪਾਰਾ (Mercury)','ਲੋਹਾ','ਤਾਂਬਾ'], opts_en:['Sodium','Mercury','Iron','Copper'], ans:1, exp_pa:'ਪਾਰਾ (Hg) ਇੱਕੋ-ਇੱਕ ਧਾਤ ਹੈ ਜੋ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ਤੇ ਤਰਲ ਹੁੰਦੀ ਹੈ।', exp_en:'Mercury (Hg) is the only metal that is liquid at room temperature.' },
+      { cls:'10', q_pa:'ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ (Power of Lens) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of power of a lens?', opts_pa:['ਮੀਟਰ','ਡਾਇਓਪਟਰ (D)','ਹਰਟਜ਼','ਨਿਊਟਨ'], opts_en:['Metre','Dioptre (D)','Hertz','Newton'], ans:1, exp_pa:'ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ ਦੀ SI ਇਕਾਈ ਡਾਇਓਪਟਰ (D) ਹੈ (P = 1/f)।', exp_en:'The SI unit of power of a lens is Dioptre (D), where P = 1/f.' },
+      { cls:'10', q_pa:'ਪੌਦਿਆਂ ਵਿੱਚ ਪਾਣੀ ਦੀ ਢੋਆ-ਢੁਆਈ ਕੌਣ ਕਰਦਾ ਹੈ?', q_en:'Which tissue transports water in plants?', opts_pa:['ਫ਼ਲੋਇਮ','ਜ਼ਾਈਲਮ','ਸਟੋਮੈਟਾ','ਐਪੀਡਰਮਿਸ'], opts_en:['Phloem','Xylem','Stomata','Epidermis'], ans:1, exp_pa:'ਜ਼ਾਈਲਮ (Xylem) ਜੜ੍ਹਾਂ ਤੋਂ ਪੱਤਿਆਂ ਤੱਕ ਪਾਣੀ ਤੇ ਖਣਿਜ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।', exp_en:'Xylem transports water and minerals from roots to leaves.' },
+      { cls:'10', q_pa:'10% ਊਰਜਾ ਨਿਯਮ ਅਨੁਸਾਰ ਅਗਲੇ ਪੋਸ਼ਣ ਪੱਧਰ ਤੱਕ ਕਿੰਨੀ ਊਰਜਾ ਜਾਂਦੀ ਹੈ?', q_en:'According to the 10% law, how much energy passes to the next trophic level?', opts_pa:['1%','10%','50%','90%'], opts_en:['1%','10%','50%','90%'], ans:1, exp_pa:'ਹਰ ਪੋਸ਼ਣ ਪੱਧਰ ਤੇ ਸਿਰਫ਼ 10% ਊਰਜਾ ਹੀ ਅਗਲੇ ਪੱਧਰ ਤੱਕ ਜਾਂਦੀ ਹੈ।', exp_en:'Only 10% of energy is transferred to the next trophic level.' },
+      { cls:'9', q_pa:'ਸੈੱਲ ਦਾ ਪਾਵਰਹਾਊਸ (Powerhouse of Cell) ਕਿਸਨੂੰ ਕਹਿੰਦੇ ਹਨ?', q_en:'Which organelle is called the powerhouse of the cell?', opts_pa:['ਰਾਈਬੋਸੋਮ','ਮਾਈਟੋਕਾਂਡਰੀਆ','ਲਾਇਸੋਸੋਮ','ਕੇਂਦਰਕ'], opts_en:['Ribosome','Mitochondria','Lysosome','Nucleus'], ans:1, exp_pa:'ਮਾਈਟੋਕਾਂਡਰੀਆ ATP ਦੇ ਰੂਪ ਵਿੱਚ ਊਰਜਾ ਪੈਦਾ ਕਰਦਾ ਹੈ।', exp_en:'Mitochondria generates energy in the form of ATP.' },
+      { cls:'8', q_pa:'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of Force?', opts_pa:['ਪਾਸਕਲ','ਨਿਊਟਨ (N)','ਜੂਲ','ਵਾਟ'], opts_en:['Pascal','Newton (N)','Joule','Watt'], ans:1, exp_pa:'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਨਿਊਟਨ (N) ਹੈ।', exp_en:'The SI unit of force is Newton (N).' },
+      { cls:'10', q_pa:'ਬੇਕਿੰਗ ਸੋਡਾ ਦਾ ਰਸਾਇਣਿਕ ਸੂਤਰ ਕੀ ਹੈ?', q_en:'What is the chemical formula of baking soda?', opts_pa:['Na₂CO₃','NaHCO₃','NaOH','CaOCl₂'], opts_en:['Na₂CO₃','NaHCO₃','NaOH','CaOCl₂'], ans:1, exp_pa:'ਬੇਕਿੰਗ ਸੋਡਾ (ਸੋਡੀਅਮ ਹਾਈਡ੍ਰੋਜਨ ਕਾਰਬੋਨੇਟ) ਦਾ ਸੂਤਰ NaHCO₃ ਹੈ।', exp_en:'Baking soda is sodium hydrogencarbonate (NaHCO₃).' },
+      { cls:'10', q_pa:'ਨਿਊਰਾਨ ਵਿੱਚ ਸੰਦੇਸ਼ ਕਿਸ ਰਾਹੀਂ ਅੱਗੇ ਜਾਂਦਾ ਹੈ?', q_en:'Which part carries nerve impulses away from the cell body?', opts_pa:['ਡੈਂਡਰਾਈਟ','ਐਗਜ਼ਾਨ (Axon)','ਕੇਂਦਰਕ','ਸੈੱਲ ਝਿੱਲੀ'], opts_en:['Dendrite','Axon','Nucleus','Cell membrane'], ans:1, exp_pa:'ਐਗਜ਼ਾਨ (Axon) ਬਿਜਲਈ ਆਵੇਗ ਨੂੰ ਸੈੱਲ ਬਾਡੀ ਤੋਂ ਅੱਗੇ ਲੈ ਕੇ ਜਾਂਦਾ ਹੈ।', exp_en:'The axon conducts electrical impulses away from the cell body.' }
+    ];
+    let qotdIdx = Math.floor(Date.now() / 86400000) % QOTD_BANK.length;
+
+    function renderStudentDashboard() {
+      const lastId = localStorage.getItem('amaredu_last_ch_v1');
+      const resumeCh = CHAPTERS.find(c => c.id === lastId) || CHAPTERS.find(c => c.cls === selectedClass) || CHAPTERS[0];
+      const pill = document.getElementById('resumePill');
+      const title = document.getElementById('resumeTitle');
+      const sub = document.getElementById('resumeSub');
+      const btn = document.getElementById('resumeGoBtn');
+      if (pill && resumeCh) {
+        pill.textContent = lastId
+          ? (lang === 'pa' ? '▶️ ਪੜ੍ਹਾਈ ਜਾਰੀ ਰੱਖੋ (Resume)' : '▶️ Continue Learning')
+          : (lang === 'pa' ? '🚀 ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ (Start Here)' : '🚀 Start Learning');
+        title.textContent = lang === 'pa' ? resumeCh.pa : resumeCh.en;
+        sub.textContent = `Class ${resumeCh.cls} • ${resumeCh.term} • ${resumeCh.mcqCount} MCQs`;
+        btn.textContent = lang === 'pa' ? 'ਖੋਲ੍ਹੋ →' : 'Open →';
+        btn.onclick = () => {
+          activeChapter = resumeCh;
+          activeModule = 'solutions';
+          switchGlobalView('chapter-detail');
+        };
+      }
+      const pct = CHAPTERS.length ? Math.round((doneChapters.size / CHAPTERS.length) * 100) : 0;
+      const lbl = document.getElementById('dashProgLbl');
+      const pctEl = document.getElementById('dashProgPct');
+      const barEl = document.getElementById('dashProgBar');
+      if (lbl) lbl.textContent = lang === 'pa' ? `ਮੇਰੀ ਪ੍ਰਗਤੀ (${doneChapters.size}/${CHAPTERS.length} ਅਧਿਆਇ)` : `My Progress (${doneChapters.size}/${CHAPTERS.length} chapters)`;
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (barEl) barEl.style.width = pct + '%';
+    }
+
+    function renderQotd() {
+      const item = QOTD_BANK[qotdIdx % QOTD_BANK.length];
+      const badge = document.getElementById('qotdBadge');
+      const nextBtn = document.getElementById('qotdNextBtn');
+      const qEl = document.getElementById('qotdQuestion');
+      const optsWrap = document.getElementById('qotdOptions');
+      const fb = document.getElementById('qotdFeedback');
+      if (!qEl || !optsWrap) return;
+      badge.textContent = lang === 'pa' ? `💡 ਅੱਜ ਦਾ ਸਵਾਲ (Class ${item.cls})` : `💡 Question of the Day (Class ${item.cls})`;
+      nextBtn.textContent = lang === 'pa' ? 'ਅਗਲਾ ਸਵਾਲ ↻' : 'Next ↻';
+      qEl.textContent = lang === 'pa' ? item.q_pa : item.q_en;
+      fb.classList.add('hidden');
+      fb.textContent = '';
+      const opts = lang === 'pa' ? item.opts_pa : item.opts_en;
+      optsWrap.innerHTML = opts.map((op, i) => `
+        <button type="button" data-qotd-opt="${i}" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 text-left text-xs font-bold text-slate-700 transition">
+          ${String.fromCharCode(65 + i)}. ${op}
+        </button>`).join('');
+      optsWrap.querySelectorAll('[data-qotd-opt]').forEach(b => {
+        b.addEventListener('click', () => {
+          const picked = Number(b.getAttribute('data-qotd-opt'));
+          const ok = picked === item.ans;
+          optsWrap.querySelectorAll('[data-qotd-opt]').forEach((x, idx) => {
+            x.disabled = true;
+            if (idx === item.ans) x.className = 'px-2.5 py-1.5 rounded-xl border border-emerald-400 bg-emerald-50 text-left text-xs font-extrabold text-emerald-800';
+            else if (idx === picked && !ok) x.className = 'px-2.5 py-1.5 rounded-xl border border-rose-400 bg-rose-50 text-left text-xs font-extrabold text-rose-800';
+          });
+          fb.className = ok
+            ? 'text-xs font-semibold rounded-xl px-3 py-2 bg-emerald-50 text-emerald-800 border border-emerald-200'
+            : 'text-xs font-semibold rounded-xl px-3 py-2 bg-amber-50 text-amber-900 border border-amber-200';
+          fb.textContent = (ok ? (lang === 'pa' ? '✅ ਸਹੀ! ' : '✅ Correct! ') : (lang === 'pa' ? '💡 ਸਹੀ ਉੱਤਰ: ' + opts[item.ans] + ' — ' : '💡 Correct: ' + opts[item.ans] + ' — ')) + (lang === 'pa' ? item.exp_pa : item.exp_en);
+          fb.classList.remove('hidden');
+        });
+      });
+    }
+
+    function renderSmartSearch(q) {
+      const panel = document.getElementById('smartSearchPanel');
+      const list = document.getElementById('smartSearchList');
+      const cnt = document.getElementById('smartSearchCount');
+      const titleEl = document.getElementById('smartSearchTitle');
+      if (!panel || !list) return;
+      if (!q || q.length < 2) {
+        panel.classList.add('hidden');
+        return;
+      }
+      const hits = [];
+      const addHits = (arr, kindPa, kindEn, modId) => {
+        (arr || []).forEach(r => {
+          const hay = `${r.f1 || ''} ${r.f2 || ''} ${r.f3 || ''} ${r.f4 || ''}`.toLowerCase();
+          if (hay.includes(q)) {
+            hits.push({ chId: r.ch, cls: r.cls, kind: lang === 'pa' ? kindPa : kindEn, modId, head: lang === 'pa' ? (r.f1 || r.f2) : (r.f2 || r.f1), body: lang === 'pa' ? (r.f3 || r.f4) : (r.f4 || r.f3) });
+          }
+        });
+      };
+      addHits(cmsData && cmsData.formulas, 'ਫ਼ਾਰਮੂਲਾ', 'Formula', 'formulas');
+      addHits(cmsData && cmsData.solutions, 'ਸਵਾਲ-ਜਵਾਬ', 'Solution', 'solutions');
+      addHits(cmsData && cmsData.flashcards, 'ਫ਼ਲੈਸ਼-ਕਾਰਡ', 'Flashcard', 'flashcards');
+      if (!hits.length) {
+        panel.classList.add('hidden');
+        return;
+      }
+      titleEl.textContent = lang === 'pa' ? '🔍 ਫ਼ਾਰਮੂਲੇ, ਸਵਾਲ-ਜਵਾਬ ਅਤੇ ਫ਼ਲੈਸ਼-ਕਾਰਡ' : '🔍 Matching Formulas, Solutions & Flashcards';
+      cnt.textContent = `${hits.length} ${lang === 'pa' ? 'ਨਤੀਜੇ' : 'matches'}`;
+      list.innerHTML = hits.slice(0, 8).map((h, i) => `
+        <button type="button" data-smart-hit="${i}" class="text-left p-3 rounded-xl border border-slate-200 hover:border-sky-400 bg-slate-50/70 hover:bg-sky-50/60 transition">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${h.kind} • Class ${h.cls || ''}</span>
+            <span class="text-[10px] font-bold text-[#0f3d5e]">${lang === 'pa' ? 'ਖੋਲ੍ਹੋ →' : 'Open →'}</span>
+          </div>
+          <div class="text-xs font-extrabold text-[#0f3d5e] line-clamp-1">${String(h.head || '')}</div>
+          <div class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">${String(h.body || '')}</div>
+        </button>`).join('');
+      list.querySelectorAll('[data-smart-hit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const h = hits[Number(btn.getAttribute('data-smart-hit'))];
+          const ch = CHAPTERS.find(c => c.id === h.chId);
+          if (ch) {
+            activeChapter = ch;
+            activeModule = h.modId;
+            switchGlobalView('chapter-detail');
+          }
+        });
+      });
+      panel.classList.remove('hidden');
+    }
+
     // ==================== WIRING ====================
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme(darkMode);
@@ -870,6 +1052,7 @@ function loadCachedCms() {
         document.getElementById('statDoneCh').textContent = `${doneChapters.size}/${CHAPTERS.length}`;
       });
       document.getElementById('printChBtn').addEventListener('click', () => window.print());
+      document.getElementById('qotdNextBtn').addEventListener('click', () => { qotdIdx = (qotdIdx + 1) % QOTD_BANK.length; renderQotd(); });
       document.getElementById('zoomCloseBtn').addEventListener('click', () => document.getElementById('zoomModal').classList.add('hidden'));
 
       if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
