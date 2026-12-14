@@ -1045,18 +1045,18 @@ function loadCachedCms() {
 
     // ==================== RESUME LEARNING + QOTD + SMART SEARCH ====================
     const QOTD_BANK = [
-      { cls:'10', q_pa:'ਸ਼ੁੱਧ ਪਾਣੀ ਦਾ pH ਮੁੱਲ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', q_en:'What is the pH value of pure water?', opts_pa:['5','7','9','14'], opts_en:['5','7','9','14'], ans:1, exp_pa:'ਸ਼ੁੱਧ ਪਾਣੀ ਉਦਾਸੀਨ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਇਸਦਾ pH = 7 ਹੁੰਦਾ ਹੈ।', exp_en:'Pure water is neutral, so its pH is 7.' },
-      { cls:'10', q_pa:'ਬਿਜਲੀ ਧਾਰਾ (Electric Current) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of electric current?', opts_pa:['ਵੋਲਟ (V)','ਐਂਪੀਅਰ (A)','ਓਹਮ (Ω)','ਵਾਟ (W)'], opts_en:['Volt (V)','Ampere (A)','Ohm (Ω)','Watt (W)'], ans:1, exp_pa:'ਬਿਜਲੀ ਧਾਰਾ ਦੀ SI ਇਕਾਈ ਐਂਪੀਅਰ (Ampere, A) ਹੈ।', exp_en:'The SI unit of electric current is Ampere (A).' },
-      { cls:'10', q_pa:'ਓਜ਼ੋਨ (O₃) ਪਰਤ ਸਾਨੂੰ ਕਿਹੜੀਆਂ ਕਿਰਨਾਂ ਤੋਂ ਬਚਾਉਂਦੀ ਹੈ?', q_en:'Which rays does the ozone layer shield us from?', opts_pa:['ਇਨਫਰਾਰੈੱਡ','ਪਰਾਬੈਂਗਣੀ (UV)','ਐਕਸ-ਕਿਰਨਾਂ','ਰੇਡੀਓ ਤਰੰਗਾਂ'], opts_en:['Infrared','Ultraviolet (UV)','X-rays','Radio waves'], ans:1, exp_pa:'ਓਜ਼ੋਨ ਪਰਤ ਸੂਰਜ ਦੀਆਂ ਖ਼ਤਰਨਾਕ ਪਰਾਬੈਂਗਣੀ (UV) ਕਿਰਨਾਂ ਨੂੰ ਰੋਕਦੀ ਹੈ।', exp_en:'The ozone layer blocks harmful ultraviolet (UV) radiation.' },
-      { cls:'10', q_pa:'ਮਨੁੱਖੀ ਅੱਖ ਵਿੱਚ ਪ੍ਰਤੀਬਿੰਬ ਕਿੱਥੇ ਬਣਦਾ ਹੈ?', q_en:'Where is the image formed in the human eye?', opts_pa:['ਕੌਰਨੀਆ','ਆਇਰਿਸ','ਰੈਟੀਨਾ','ਪੁਤਲੀ'], opts_en:['Cornea','Iris','Retina','Pupil'], ans:2, exp_pa:'ਮਨੁੱਖੀ ਅੱਖ ਵਿੱਚ ਪ੍ਰਤੀਬਿੰਬ ਰੈਟੀਨਾ (Retina) ਉੱਤੇ ਬਣਦਾ ਹੈ।', exp_en:'The human eye forms the image on the retina.' },
-      { cls:'10', q_pa:'ਕਿਹੜੀ ਧਾਤ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ਤੇ ਤਰਲ ਅਵਸਥਾ ਵਿੱਚ ਹੁੰਦੀ ਹੈ?', q_en:'Which metal is liquid at room temperature?', opts_pa:['ਸੋਡੀਅਮ','ਪਾਰਾ (Mercury)','ਲੋਹਾ','ਤਾਂਬਾ'], opts_en:['Sodium','Mercury','Iron','Copper'], ans:1, exp_pa:'ਪਾਰਾ (Hg) ਇੱਕੋ-ਇੱਕ ਧਾਤ ਹੈ ਜੋ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ਤੇ ਤਰਲ ਹੁੰਦੀ ਹੈ।', exp_en:'Mercury (Hg) is the only metal that is liquid at room temperature.' },
-      { cls:'10', q_pa:'ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ (Power of Lens) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of power of a lens?', opts_pa:['ਮੀਟਰ','ਡਾਇਓਪਟਰ (D)','ਹਰਟਜ਼','ਨਿਊਟਨ'], opts_en:['Metre','Dioptre (D)','Hertz','Newton'], ans:1, exp_pa:'ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ ਦੀ SI ਇਕਾਈ ਡਾਇਓਪਟਰ (D) ਹੈ (P = 1/f)।', exp_en:'The SI unit of power of a lens is Dioptre (D), where P = 1/f.' },
-      { cls:'10', q_pa:'ਪੌਦਿਆਂ ਵਿੱਚ ਪਾਣੀ ਦੀ ਢੋਆ-ਢੁਆਈ ਕੌਣ ਕਰਦਾ ਹੈ?', q_en:'Which tissue transports water in plants?', opts_pa:['ਫ਼ਲੋਇਮ','ਜ਼ਾਈਲਮ','ਸਟੋਮੈਟਾ','ਐਪੀਡਰਮਿਸ'], opts_en:['Phloem','Xylem','Stomata','Epidermis'], ans:1, exp_pa:'ਜ਼ਾਈਲਮ (Xylem) ਜੜ੍ਹਾਂ ਤੋਂ ਪੱਤਿਆਂ ਤੱਕ ਪਾਣੀ ਤੇ ਖਣਿਜ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।', exp_en:'Xylem transports water and minerals from roots to leaves.' },
-      { cls:'10', q_pa:'10% ਊਰਜਾ ਨਿਯਮ ਅਨੁਸਾਰ ਅਗਲੇ ਪੋਸ਼ਣ ਪੱਧਰ ਤੱਕ ਕਿੰਨੀ ਊਰਜਾ ਜਾਂਦੀ ਹੈ?', q_en:'According to the 10% law, how much energy passes to the next trophic level?', opts_pa:['1%','10%','50%','90%'], opts_en:['1%','10%','50%','90%'], ans:1, exp_pa:'ਹਰ ਪੋਸ਼ਣ ਪੱਧਰ ਤੇ ਸਿਰਫ਼ 10% ਊਰਜਾ ਹੀ ਅਗਲੇ ਪੱਧਰ ਤੱਕ ਜਾਂਦੀ ਹੈ।', exp_en:'Only 10% of energy is transferred to the next trophic level.' },
-      { cls:'9', q_pa:'ਸੈੱਲ ਦਾ ਪਾਵਰਹਾਊਸ (Powerhouse of Cell) ਕਿਸਨੂੰ ਕਹਿੰਦੇ ਹਨ?', q_en:'Which organelle is called the powerhouse of the cell?', opts_pa:['ਰਾਈਬੋਸੋਮ','ਮਾਈਟੋਕਾਂਡਰੀਆ','ਲਾਇਸੋਸੋਮ','ਕੇਂਦਰਕ'], opts_en:['Ribosome','Mitochondria','Lysosome','Nucleus'], ans:1, exp_pa:'ਮਾਈਟੋਕਾਂਡਰੀਆ ATP ਦੇ ਰੂਪ ਵਿੱਚ ਊਰਜਾ ਪੈਦਾ ਕਰਦਾ ਹੈ।', exp_en:'Mitochondria generates energy in the form of ATP.' },
-      { cls:'8', q_pa:'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of Force?', opts_pa:['ਪਾਸਕਲ','ਨਿਊਟਨ (N)','ਜੂਲ','ਵਾਟ'], opts_en:['Pascal','Newton (N)','Joule','Watt'], ans:1, exp_pa:'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਨਿਊਟਨ (N) ਹੈ।', exp_en:'The SI unit of force is Newton (N).' },
-      { cls:'10', q_pa:'ਬੇਕਿੰਗ ਸੋਡਾ ਦਾ ਰਸਾਇਣਿਕ ਸੂਤਰ ਕੀ ਹੈ?', q_en:'What is the chemical formula of baking soda?', opts_pa:['Na₂CO₃','NaHCO₃','NaOH','CaOCl₂'], opts_en:['Na₂CO₃','NaHCO₃','NaOH','CaOCl₂'], ans:1, exp_pa:'ਬੇਕਿੰਗ ਸੋਡਾ (ਸੋਡੀਅਮ ਹਾਈਡ੍ਰੋਜਨ ਕਾਰਬੋਨੇਟ) ਦਾ ਸੂਤਰ NaHCO₃ ਹੈ।', exp_en:'Baking soda is sodium hydrogencarbonate (NaHCO₃).' },
-      { cls:'10', q_pa:'ਨਿਊਰਾਨ ਵਿੱਚ ਸੰਦੇਸ਼ ਕਿਸ ਰਾਹੀਂ ਅੱਗੇ ਜਾਂਦਾ ਹੈ?', q_en:'Which part carries nerve impulses away from the cell body?', opts_pa:['ਡੈਂਡਰਾਈਟ','ਐਗਜ਼ਾਨ (Axon)','ਕੇਂਦਰਕ','ਸੈੱਲ ਝਿੱਲੀ'], opts_en:['Dendrite','Axon','Nucleus','Cell membrane'], ans:1, exp_pa:'ਐਗਜ਼ਾਨ (Axon) ਬਿਜਲਈ ਆਵੇਗ ਨੂੰ ਸੈੱਲ ਬਾਡੀ ਤੋਂ ਅੱਗੇ ਲੈ ਕੇ ਜਾਂਦਾ ਹੈ।', exp_en:'The axon conducts electrical impulses away from the cell body.' }
+      { cls:'10', ch:'c10_ch2', q_pa:'ਸ਼ੁੱਧ ਪਾਣੀ ਦਾ pH ਮੁੱਲ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', q_en:'What is the pH value of pure water?', opts_pa:['5','7','9','14'], opts_en:['5','7','9','14'], ans:1, exp_pa:'ਸ਼ੁੱਧ ਪਾਣੀ ਉਦਾਸੀਨ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਇਸਦਾ pH = 7 ਹੁੰਦਾ ਹੈ।', exp_en:'Pure water is neutral, so its pH is 7.' },
+      { cls:'10', ch:'c10_ch11', q_pa:'ਬਿਜਲੀ ਧਾਰਾ (Electric Current) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of electric current?', opts_pa:['ਵੋਲਟ (V)','ਐਂਪੀਅਰ (A)','ਓਹਮ (Ω)','ਵਾਟ (W)'], opts_en:['Volt (V)','Ampere (A)','Ohm (Ω)','Watt (W)'], ans:1, exp_pa:'ਬਿਜਲੀ ਧਾਰਾ ਦੀ SI ਇਕਾਈ ਐਂਪੀਅਰ (Ampere, A) ਹੈ।', exp_en:'The SI unit of electric current is Ampere (A).' },
+      { cls:'10', ch:'c10_ch13', q_pa:'ਓਜ਼ੋਨ (O₃) ਪਰਤ ਸਾਨੂੰ ਕਿਹੜੀਆਂ ਕਿਰਨਾਂ ਤੋਂ ਬਚਾਉਂਦੀ ਹੈ?', q_en:'Which rays does the ozone layer shield us from?', opts_pa:['ਇਨਫਰਾਰੈੱਡ','ਪਰਾਬੈਂਗਣੀ (UV)','ਐਕਸ-ਕਿਰਨਾਂ','ਰੇਡੀਓ ਤਰੰਗਾਂ'], opts_en:['Infrared','Ultraviolet (UV)','X-rays','Radio waves'], ans:1, exp_pa:'ਓਜ਼ੋਨ ਪਰਤ ਸੂਰਜ ਦੀਆਂ ਖ਼ਤਰਨਾਕ ਪਰਾਬੈਂਗਣੀ (UV) ਕਿਰਨਾਂ ਨੂੰ ਰੋਕਦੀ ਹੈ।', exp_en:'The ozone layer blocks harmful ultraviolet (UV) radiation.' },
+      { cls:'10', ch:'c10_ch10', q_pa:'ਮਨੁੱਖੀ ਅੱਖ ਵਿੱਚ ਪ੍ਰਤੀਬਿੰਬ ਕਿੱਥੇ ਬਣਦਾ ਹੈ?', q_en:'Where is the image formed in the human eye?', opts_pa:['ਕੌਰਨੀਆ','ਆਇਰਿਸ','ਰੈਟੀਨਾ','ਪੁਤਲੀ'], opts_en:['Cornea','Iris','Retina','Pupil'], ans:2, exp_pa:'ਮਨੁੱਖੀ ਅੱਖ ਵਿੱਚ ਪ੍ਰਤੀਬਿੰਬ ਰੈਟੀਨਾ (Retina) ਉੱਤੇ ਬਣਦਾ ਹੈ।', exp_en:'The human eye forms the image on the retina.' },
+      { cls:'10', ch:'c10_ch3', q_pa:'ਕਿਹੜੀ ਧਾਤ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ਤੇ ਤਰਲ ਅਵਸਥਾ ਵਿੱਚ ਹੁੰਦੀ ਹੈ?', q_en:'Which metal is liquid at room temperature?', opts_pa:['ਸੋਡੀਅਮ','ਪਾਰਾ (Mercury)','ਲੋਹਾ','ਤਾਂਬਾ'], opts_en:['Sodium','Mercury','Iron','Copper'], ans:1, exp_pa:'ਪਾਰਾ (Hg) ਇੱਕੋ-ਇੱਕ ਧਾਤ ਹੈ ਜੋ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ਤੇ ਤਰਲ ਹੁੰਦੀ ਹੈ।', exp_en:'Mercury (Hg) is the only metal that is liquid at room temperature.' },
+      { cls:'10', ch:'c10_ch9', q_pa:'ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ (Power of Lens) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of power of a lens?', opts_pa:['ਮੀਟਰ','ਡਾਇਓਪਟਰ (D)','ਹਰਟਜ਼','ਨਿਊਟਨ'], opts_en:['Metre','Dioptre (D)','Hertz','Newton'], ans:1, exp_pa:'ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ ਦੀ SI ਇਕਾਈ ਡਾਇਓਪਟਰ (D) ਹੈ (P = 1/f)।', exp_en:'The SI unit of power of a lens is Dioptre (D), where P = 1/f.' },
+      { cls:'10', ch:'c10_ch5', q_pa:'ਪੌਦਿਆਂ ਵਿੱਚ ਪਾਣੀ ਦੀ ਪਹੁੰਚ ਕੌਣ ਕਰਦਾ ਹੈ?', q_en:'Which tissue transports water in plants?', opts_pa:['ਫ਼ਲੋਇਮ','ਜ਼ਾਈਲਮ','ਸਟੋਮੈਟਾ','ਐਪੀਡਰਮਿਸ'], opts_en:['Phloem','Xylem','Stomata','Epidermis'], ans:1, exp_pa:'ਜ਼ਾਈਲਮ (Xylem) ਜੜ੍ਹਾਂ ਤੋਂ ਪੱਤਿਆਂ ਤੱਕ ਪਾਣੀ ਤੇ ਖਣਿਜ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।', exp_en:'Xylem transports water and minerals from roots to leaves.' },
+      { cls:'10', ch:'c10_ch13', q_pa:'10% ਊਰਜਾ ਨਿਯਮ ਅਨੁਸਾਰ ਅਗਲੇ ਪੋਸ਼ਣ ਪੱਧਰ ਤੱਕ ਕਿੰਨੀ ਊਰਜਾ ਜਾਂਦੀ ਹੈ?', q_en:'According to the 10% law, how much energy passes to the next trophic level?', opts_pa:['1%','10%','50%','90%'], opts_en:['1%','10%','50%','90%'], ans:1, exp_pa:'ਹਰ ਪੋਸ਼ਣ ਪੱਧਰ ਤੇ ਸਿਰਫ਼ 10% ਊਰਜਾ ਹੀ ਅਗਲੇ ਪੱਧਰ ਤੱਕ ਜਾਂਦੀ ਹੈ।', exp_en:'Only 10% of energy is transferred to the next trophic level.' },
+      { cls:'9', ch:'c9_ch5', q_pa:'ਸੈੱਲ ਦਾ ਪਾਵਰਹਾਊਸ (Powerhouse of Cell) ਕਿਸਨੂੰ ਕਹਿੰਦੇ ਹਨ?', q_en:'Which organelle is called the powerhouse of the cell?', opts_pa:['ਰਾਈਬੋਸੋਮ','ਮਾਈਟੋਕਾਂਡਰੀਆ','ਲਾਇਸੋਸੋਮ','ਕੇਂਦਰਕ'], opts_en:['Ribosome','Mitochondria','Lysosome','Nucleus'], ans:1, exp_pa:'ਮਾਈਟੋਕਾਂਡਰੀਆ ATP ਦੇ ਰੂਪ ਵਿੱਚ ਊਰਜਾ ਪੈਦਾ ਕਰਦਾ ਹੈ।', exp_en:'Mitochondria generates energy in the form of ATP.' },
+      { cls:'8', ch:'c8_ch8', q_pa:'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', q_en:'What is the SI unit of Force?', opts_pa:['ਪਾਸਕਲ','ਨਿਊਟਨ (N)','ਜੂਲ','ਵਾਟ'], opts_en:['Pascal','Newton (N)','Joule','Watt'], ans:1, exp_pa:'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਨਿਊਟਨ (N) ਹੈ।', exp_en:'The SI unit of force is Newton (N).' },
+      { cls:'10', ch:'c10_ch2', q_pa:'ਬੇਕਿੰਗ ਸੋਡਾ ਦਾ ਰਸਾਇਣਿਕ ਸੂਤਰ ਕੀ ਹੈ?', q_en:'What is the chemical formula of baking soda?', opts_pa:['Na₂CO₃','NaHCO₃','NaOH','CaOCl₂'], opts_en:['Na₂CO₃','NaHCO₃','NaOH','CaOCl₂'], ans:1, exp_pa:'ਬੇਕਿੰਗ ਸੋਡਾ (ਸੋਡੀਅਮ ਹਾਈਡ੍ਰੋਜਨ ਕਾਰਬੋਨੇਟ) ਦਾ ਸੂਤਰ NaHCO₃ ਹੈ।', exp_en:'Baking soda is sodium hydrogencarbonate (NaHCO₃).' },
+      { cls:'10', ch:'c10_ch6', q_pa:'ਨਿਊਰਾਨ ਵਿੱਚ ਸੰਦੇਸ਼ ਕਿਸ ਰਾਹੀਂ ਅੱਗੇ ਜਾਂਦਾ ਹੈ?', q_en:'Which part carries nerve impulses away from the cell body?', opts_pa:['ਡੈਂਡਰਾਈਟ','ਐਗਜ਼ਾਨ (Axon)','ਕੇਂਦਰਕ','ਸੈੱਲ ਝਿੱਲੀ'], opts_en:['Dendrite','Axon','Nucleus','Cell membrane'], ans:1, exp_pa:'ਐਗਜ਼ਾਨ (Axon) ਬਿਜਲਈ ਆਵੇਗ ਨੂੰ ਸੈੱਲ ਬਾਡੀ ਤੋਂ ਅੱਗੇ ਲੈ ਕੇ ਜਾਂਦਾ ਹੈ।', exp_en:'The axon conducts electrical impulses away from the cell body.' }
     ];
     let qotdIdx = Math.floor(Date.now() / 86400000) % QOTD_BANK.length;
 
@@ -1117,10 +1117,38 @@ function loadCachedCms() {
             else if (idx === picked && !ok) x.className = 'px-2.5 py-1.5 rounded-xl border border-rose-400 bg-rose-50 text-left text-xs font-extrabold text-rose-800';
           });
           fb.className = ok
-            ? 'text-xs font-semibold rounded-xl px-3 py-2 bg-emerald-50 text-emerald-800 border border-emerald-200'
-            : 'text-xs font-semibold rounded-xl px-3 py-2 bg-amber-50 text-amber-900 border border-amber-200';
-          fb.textContent = (ok ? (lang === 'pa' ? '✅ ਸਹੀ! ' : '✅ Correct! ') : (lang === 'pa' ? '💡 ਸਹੀ ਉੱਤਰ: ' + opts[item.ans] + ' — ' : '💡 Correct: ' + opts[item.ans] + ' — ')) + (lang === 'pa' ? item.exp_pa : item.exp_en);
+            ? 'text-xs font-semibold rounded-xl px-3 py-2.5 bg-emerald-50 text-emerald-800 border border-emerald-200 space-y-2'
+            : 'text-xs font-semibold rounded-xl px-3 py-2.5 bg-rose-50 text-rose-800 border border-rose-200 space-y-2';
+          const chObj = CHAPTERS.find(c => c.id === item.ch);
+          const chLabel = chObj ? (lang === 'pa' ? `📖 ਅਧਿਆਇ ${chObj.num} ਪੜ੍ਹੋ` : `📖 Open Chapter ${chObj.num}`) : '';
+          const statusLine = ok
+            ? (lang === 'pa' ? '✅ ਸ਼ਾਬਾਸ਼! ਸਹੀ ਜਵਾਬ।' : '✅ Correct Answer!')
+            : (lang === 'pa' ? `❌ ਗ਼ਲਤ — ਸਹੀ ਉੱਤਰ: ${opts[item.ans]}` : `❌ Incorrect — Correct: ${opts[item.ans]}`);
+          const expLine = lang === 'pa' ? item.exp_pa : item.exp_en;
+          fb.innerHTML = `
+            <div class="font-extrabold">${statusLine}</div>
+            <div>${expLine}</div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              ${chObj ? `<button type="button" id="qotdOpenChBtn" class="px-2.5 py-1 rounded-lg bg-[#0f3d5e] text-white text-[11px] font-extrabold">${chLabel} →</button>` : ''}
+              <button type="button" id="qotdNextInlineBtn" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-extrabold">${lang === 'pa' ? 'ਅਗਲਾ ਸਵਾਲ ➡️' : 'Next Question ➡️'}</button>
+            </div>`;
           fb.classList.remove('hidden');
+          const openBtn = document.getElementById('qotdOpenChBtn');
+          if (openBtn && chObj) {
+            openBtn.addEventListener('click', () => {
+              selectedClass = chObj.cls;
+              activeChapter = chObj;
+              activeModule = 'solutions';
+              switchGlobalView('chapter-detail');
+            });
+          }
+          const nextInline = document.getElementById('qotdNextInlineBtn');
+          if (nextInline) {
+            nextInline.addEventListener('click', () => {
+              qotdIdx = (qotdIdx + 1) % QOTD_BANK.length;
+              renderQotd();
+            });
+          }
         });
       });
     }
