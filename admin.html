@@ -108,7 +108,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
           <label id="pdfDownloadWrap" class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl">
             <input type="checkbox" id="allowPdfDownloadChk" checked class="w-4 h-4 accent-[#0f3d5e]" />
-            <span>⬇️ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ PDF ਡਾਊਨਲੋਡ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ (ਅਨ-ਚੈੱਕ = ਸਿਰਫ਼ View-Only)</span>
+            <span>⬇️ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਡਾਊਨਲੋਡ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ — PDF / Audio / Video / PPT (ਅਨ-ਚੈੱਕ = ਸਿਰਫ਼ View / Play Only)</span>
           </label>
           <div class="flex flex-wrap gap-2 ml-auto">
             <button type="button" id="autoTranslateBtn" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-[#0f3d5e] text-xs sm:text-sm font-extrabold">🌐 ਪੰਜਾਬੀ → English Auto-Translate</button>
@@ -447,7 +447,7 @@ function jsonOut(str) {
         mediaLangRow.classList.remove('hidden');
         wrapF4.classList.add('hidden');
         wrapF3.classList.add('sm:col-span-2');
-        pdfWrap.classList.toggle('hidden', val !== 'Media_PPT');
+        pdfWrap.classList.remove('hidden');
         l1.textContent = `ਪੰਜਾਬੀ ਟਾਈਟਲ (${kind}) *`;
         f1.placeholder = val === 'Media_Audio' ? 'ਜਿਵੇਂ: ਪਾਠ 1: ਆਡੀਓ ਲੈਕਚਰ (ਪੰਜਾਬੀ)' : val === 'Media_PPT' ? 'ਜਿਵੇਂ: ਪਾਠ 1: PPT ਸਲਾਈਡਾਂ' : 'ਜਿਵੇਂ: ਪਾਠ 1: ਪੂਰਾ ਵੀਡੀਓ ਲੈਕਚਰ';
         l2.textContent = `English Title (ਖ਼ਾਲੀ ਛੱਡ ਸਕਦੇ ਹੋ ਜੇ ਸਿਰਫ਼ ਪੰਜਾਬੀ ਹੈ)`;
@@ -553,7 +553,11 @@ function jsonOut(str) {
         const isEdit = Boolean(document.getElementById('editRowNum').value);
         const sheetTab = isEdit ? document.getElementById('editSheetTab').value : (isMediaSelection(pubSel) ? 'Media' : pubSel);
         const dlAllowed = document.getElementById('allowPdfDownloadChk').checked;
-        const applyViewOnly = (v) => (!dlAllowed && /^https?:\/\//i.test(v) && !/#viewonly/i.test(v)) ? (v + '#viewonly') : v;
+        const applyViewOnly = (v) => {
+          const clean = String(v || '').replace(/#viewonly/ig, '').trim();
+          if (!/^https?:\/\//i.test(clean)) return clean;
+          return dlAllowed ? clean : (clean + '#viewonly');
+        };
 
         let f1 = document.getElementById('pubField1').value.trim();
         let f2 = document.getElementById('pubField2').value.trim();
@@ -564,7 +568,7 @@ function jsonOut(str) {
           const mType = pubSel === 'Media_Audio' ? 'Audio' : pubSel === 'Media_PPT' ? 'PPT' : 'Video';
           const mLang = document.getElementById('pubMediaLang').value;
           f4 = `${mType}|${mLang}`;
-          if (pubSel === 'Media_PPT') f3 = applyViewOnly(f3);
+          f3 = applyViewOnly(f3);
         } else {
           f3 = applyViewOnly(f3);
           f4 = applyViewOnly(f4);
@@ -725,10 +729,12 @@ function jsonOut(str) {
             document.getElementById('pubChapter').value = String(row.ch || '');
             updateFormUIForTab();
 
+            const hasVO = /#viewonly/i.test(String(row.f3 || '')) || /#viewonly/i.test(String(row.f4 || ''));
+            document.getElementById('allowPdfDownloadChk').checked = !hasVO;
             document.getElementById('pubField1').value = String(row.f1 || '');
             document.getElementById('pubField2').value = String(row.f2 || '');
-            document.getElementById('pubField3').value = String(row.f3 || '');
-            document.getElementById('pubField4').value = String(row.f4 || '');
+            document.getElementById('pubField3').value = String(row.f3 || '').replace(/#viewonly/ig, '');
+            document.getElementById('pubField4').value = String(row.f4 || '').replace(/#viewonly/ig, '');
 
             document.getElementById('editBanner').textContent = `✏️ Edit Mode: ਤੁਸੀਂ ${tab} ਟੈਬ ਦੀ Row #${rNum} ਐਡਿਟ ਕਰ ਰਹੇ ਹੋ। ਬਦਲਾਅ ਕਰਕੇ ਹੇਠਾਂ "ਬਦਲਾਅ ਸੇਵ ਕਰੋ" ਦਬਾਓ।`;
             document.getElementById('editBanner').classList.remove('hidden');

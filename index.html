@@ -978,7 +978,9 @@ function loadCachedCms() {
               <div class="text-sm font-extrabold text-[#0f3d5e]">${c.title}</div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <a href="${toDrivePreviewUrl(c.url)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-[#0f3d5e] hover:bg-sky-900 text-white text-xs font-extrabold">👁 ${lang === 'pa' ? 'PDF ਦੇਖੋ' : 'View PDF'}</a>
+              ${/#viewonly/i.test(c.url)
+                ? `<button type="button" onclick="openSecureViewer('${String(c.url).replace(/'/g, "\\'")}','${String(c.title).replace(/'/g, "\\'")}',true)" class="px-3.5 py-2 rounded-lg bg-[#0f3d5e] hover:bg-sky-900 text-white text-xs font-extrabold">👁 ${lang === 'pa' ? 'PDF ਦੇਖੋ' : 'View PDF'}</button>`
+                : `<a href="${toDrivePreviewUrl(c.url)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-[#0f3d5e] hover:bg-sky-900 text-white text-xs font-extrabold">👁 ${lang === 'pa' ? 'PDF ਦੇਖੋ' : 'View PDF'}</a>`}
               ${/#viewonly/i.test(c.url)
                 ? `<span class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-200/80 text-slate-600">🔒 ${lang === 'pa' ? 'ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ (View Only)' : 'View Only'}</span>`
                 : `<a href="${toDriveDownloadUrl(c.url)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⬇️ ${lang === 'pa' ? 'ਡਾਊਨਲੋਡ' : 'Download'}</a>`}
@@ -1031,7 +1033,9 @@ function loadCachedCms() {
               <div class="text-sm font-extrabold text-[#0f3d5e]">${c.title}</div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <a href="${toDrivePreviewUrl(c.url)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-[#0f3d5e] hover:bg-sky-900 text-white text-xs font-extrabold">👁 ${lang === 'pa' ? 'PDF ਦੇਖੋ' : 'View PDF'}</a>
+              ${/#viewonly/i.test(c.url)
+                ? `<button type="button" onclick="openSecureViewer('${String(c.url).replace(/'/g, "\\'")}','${String(c.title).replace(/'/g, "\\'")}',true)" class="px-3.5 py-2 rounded-lg bg-[#0f3d5e] hover:bg-sky-900 text-white text-xs font-extrabold">👁 ${lang === 'pa' ? 'PDF ਦੇਖੋ' : 'View PDF'}</button>`
+                : `<a href="${toDrivePreviewUrl(c.url)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-[#0f3d5e] hover:bg-sky-900 text-white text-xs font-extrabold">👁 ${lang === 'pa' ? 'PDF ਦੇਖੋ' : 'View PDF'}</a>`}
               ${/#viewonly/i.test(c.url)
                 ? `<span class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-200/80 text-slate-600">🔒 ${lang === 'pa' ? 'ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ (View Only)' : 'View Only'}</span>`
                 : `<a href="${toDriveDownloadUrl(c.url)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⬇️ ${lang === 'pa' ? 'ਡਾਊਨਲੋਡ' : 'Download'}</a>`}
@@ -1145,11 +1149,28 @@ function loadCachedCms() {
           return sameCh && sameType && sameLang;
         });
         if (!items.length) { box.innerHTML = emptyStateHtml(lang === 'pa' ? `ਇਸ ਅਧਿਆਇ ਦੇ ${labelPa[m]} ਲਿੰਕ ਐਡਮਿਨ ਪੋਰਟਲ ਤੋਂ ਜੋੜਨ ’ਤੇ ਇੱਥੇ ਦਿਖਣਗੇ।` : `${typeMap[m]} links for ${lang === 'en' ? 'English Medium' : 'Punjabi Medium'} will appear here once added in Admin Portal.`); return; }
-        box.innerHTML = `<div class="space-y-3">${items.map(x => `
-          <a href="${m === 'ppt' ? toDrivePreviewUrl(x.url) : x.url}" target="_blank" rel="noopener" class="flex items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50 transition">
-            <span class="font-extrabold text-sm text-[#0f3d5e]">${iconMap[m]} ${lang === 'pa' ? x.title_pa : (x.title_en || x.title_pa)}</span>
-            <span class="px-3 py-1.5 rounded-lg bg-[#0f3d5e] text-white text-xs font-bold whitespace-nowrap">${btnTxt[m]}</span>
-          </a>`).join('')}</div>`;
+        box.innerHTML = `<div class="space-y-3">${items.map(x => {
+          const t = lang === 'pa' ? x.title_pa : (x.title_en || x.title_pa);
+          const isVO = /#viewonly/i.test(x.url);
+          const cleanU = String(x.url || '').replace(/#viewonly/ig, '').trim();
+          const isDrive = /drive\.google\.com/i.test(cleanU);
+          const safeTitle = String(t || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+          const safeUrl = String(x.url || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+          return `<div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50/70 transition">
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="font-extrabold text-sm text-[#0f3d5e]">${iconMap[m]} ${t}</div>
+              ${isVO ? `<span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200/80 text-slate-600">🔒 ${lang === 'pa' ? 'ਸਿਰਫ਼ ਪਲੇਅ / ਦੇਖਣ ਲਈ (View Only)' : 'View / Play Only'}</span>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              ${(isDrive || isVO)
+                ? `<button type="button" onclick="openSecureViewer('${safeUrl}','${safeTitle}',${isVO})" class="px-3.5 py-2 rounded-lg bg-[#0f3d5e] hover:bg-sky-900 text-white text-xs font-extrabold whitespace-nowrap">${btnTxt[m]}</button>`
+                : `<a href="${cleanU}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-[#0f3d5e] hover:bg-sky-900 text-white text-xs font-extrabold whitespace-nowrap">${btnTxt[m]}</a>`}
+              ${(!isVO && isDrive)
+                ? `<a href="${toDriveDownloadUrl(cleanU)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold whitespace-nowrap">⬇️ ${lang === 'pa' ? 'ਡਾਊਨਲੋਡ' : 'Download'}</a>`
+                : ''}
+            </div>
+          </div>`;
+        }).join('')}</div>`;
         return;
       }
 
@@ -1176,6 +1197,41 @@ function loadCachedCms() {
         <div class="text-xs text-slate-500">${c || ''}</div>
       </div>`;
     }
+    window.openSecureViewer = function(rawUrl, title, isViewOnly) {
+      const cleanUrl = String(rawUrl || '').replace(/#viewonly/ig, '').trim();
+      const isDrive = /drive\.google\.com/i.test(cleanUrl);
+      const isYT = /(youtube\.com|youtu\.be)/i.test(cleanUrl);
+      let embedUrl = cleanUrl;
+      if (isDrive) {
+        embedUrl = toDrivePreviewUrl(cleanUrl);
+      } else if (isYT) {
+        const m = cleanUrl.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+        if (m) embedUrl = `https://www.youtube.com/embed/${m[1]}`;
+      }
+      document.getElementById('svTitle').textContent = title || 'AmaЯEduDesk Viewer';
+      document.getElementById('svBadge').textContent = isViewOnly
+        ? (lang === 'pa' ? '🔒 ਸਿਰਫ਼ ਦੇਖਣ / ਸੁਣਨ ਲਈ (View Only — Download ਬੰਦ)' : '🔒 View / Play Only (Download Disabled by Admin)')
+        : (lang === 'pa' ? '✅ AmaЯEduDesk Viewer' : '✅ AmaЯEduDesk Viewer');
+      const dlBtn = document.getElementById('svDlBtn');
+      const shield = document.getElementById('svPopoutShield');
+      if (isViewOnly) {
+        dlBtn.classList.add('hidden');
+        shield.classList.remove('hidden');
+      } else if (isDrive) {
+        dlBtn.href = toDriveDownloadUrl(cleanUrl);
+        dlBtn.classList.remove('hidden');
+        shield.classList.add('hidden');
+      } else {
+        dlBtn.classList.add('hidden');
+        shield.classList.add('hidden');
+      }
+      document.getElementById('svFrame').src = embedUrl;
+      document.getElementById('secureViewerModal').classList.remove('hidden');
+    };
+    window.closeSecureViewer = function() {
+      document.getElementById('svFrame').src = 'about:blank';
+      document.getElementById('secureViewerModal').classList.add('hidden');
+    };
     window.openZoom = function(src, title) {
       document.getElementById('zoomImg').src = src;
       document.getElementById('zoomTitle').textContent = title;
@@ -1478,5 +1534,26 @@ function loadCachedCms() {
       }
     });
   </script>
+
+  <!-- Secure In-App Viewer Modal (Blocks Google Drive Pop-out/Download for View-Only items) -->
+  <div id="secureViewerModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="bg-[#0f3d5e] text-white px-4 py-3 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div id="svTitle" class="font-extrabold text-sm sm:text-base truncate">AmaЯEduDesk Viewer</div>
+          <div id="svBadge" class="text-[11px] text-amber-300 font-bold">🔒 View / Play Only • AmaЯEduDesk</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="svDlBtn" href="#" target="_blank" rel="noopener" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⬇️ Download</a>
+          <button type="button" onclick="closeSecureViewer()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold">✕ ਬੰਦ ਕਰੋ</button>
+        </div>
+      </div>
+      <div class="relative w-full bg-slate-950" style="height: 75vh;">
+        <iframe id="svFrame" src="about:blank" class="w-full h-full border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <!-- Shield over Drive's top-right pop-out button when View-Only is active -->
+        <div id="svPopoutShield" class="hidden absolute top-0 right-0 w-16 h-16 z-20" style="background: transparent;" title="View Only"></div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
