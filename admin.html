@@ -40,6 +40,121 @@
       </div>
     </section>
 
+    <!-- Publish / Edit Content Form -->
+    <section id="publishSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="formHeading" class="text-base font-extrabold text-[#0f3d5e]">➕ Google Sheet ਵਿੱਚ ਨਵਾਂ ਕੰਟੈਂਟ ਜੋੜੋ (Solutions / Video / Audio / PPT / Formulas)</h2>
+        <button type="button" id="cancelEditBtn" class="hidden px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold">❌ ਐਡਿਟ ਰੱਦ ਕਰੋ</button>
+      </div>
+      <div id="editBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-xl px-3.5 py-2 text-xs font-bold"></div>
+
+      <form id="cmsPublishForm" class="space-y-3">
+        <input type="hidden" id="editRowNum" value="" />
+        <input type="hidden" id="editSheetTab" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <select id="pubTab" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+            <option value="Solutions">1. 📄 ਸਲਿਊਸ਼ਨ (Solutions — PDF / Manual Q&amp;A)</option>
+            <option value="ExtraQs">2. ✨ ਵਾਧੂ ਪ੍ਰਸ਼ਨ (Extra Qs — PDF / Manual Q&amp;A)</option>
+            <option value="Revision">3. 📋 ਰਿਵੀਜ਼ਨ ਨੋਟਸ (Revision Notes — PDF / Manual)</option>
+            <option value="Activities">4. 🧪 ਕਿਰਿਆਵਾਂ (Activities — PDF / Manual)</option>
+            <option value="MindMaps">5. 🧠 ਮਾਈਂਡ ਮੈਪ (Mind Map — PDF / Image Link)</option>
+            <option value="Media_Video">6. 🎬 ਵੀਡੀਓ (Video Link)</option>
+            <option value="Media_Audio">7. 🎧 ਆਡੀਓ (Audio Link)</option>
+            <option value="Media_PPT">8. 📊 PPT / Slides Link</option>
+            <option value="Diagrams">9. 🖼️ ਡਾਇਗ੍ਰਾਮ (Diagram — Image / PDF Link)</option>
+            <option value="Flashcards">10. 🃏 ਫਲੈਸ਼-ਕਾਰਡ (Flashcard — Manual / PDF)</option>
+            <option value="Formulas">🧪 ਸੂਤਰ / ਸਮੀਕਰਣ (Formulas)</option>
+            <option value="Papers">📝 ਬੋਰਡ / ਮਾਡਲ ਪੇਪਰ (Papers — PDF Link)</option>
+          </select>
+          <select id="pubClass" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+            <option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10" selected>Class 10</option>
+          </select>
+          <select id="pubChapter" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white"></select>
+        </div>
+
+        <!-- Media Medium Selector (Only shown for Video / Audio / PPT) -->
+        <div id="mediaLangRow" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-[#0f3d5e]">🌐 ਇਹ ਲਿੰਕ ਕਿਹੜੇ ਮਾਧਿਅਮ (Student View) ਵਿੱਚ ਦਿਖਾਉਣਾ ਹੈ?</span>
+          <select id="pubMediaLang" class="px-3 py-1.5 rounded-lg border border-sky-300 text-xs sm:text-sm font-bold bg-white text-[#0f3d5e]">
+            <option value="pa" selected>ਪੰਜਾਬੀ ਮਾਧਿਅਮ (ਸਿਰਫ਼ Punjabi View)</option>
+            <option value="en">English Medium (Only English View)</option>
+            <option value="both">ਦੋਵੇਂ ਮਾਧਿਅਮ (Both Punjabi &amp; English)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="lblField1" for="pubField1" class="block text-xs font-bold text-slate-600 mb-1">ਪੰਜਾਬੀ ਸਵਾਲ / ਟਾਈਟਲ *</label>
+            <textarea id="pubField1" rows="2" required placeholder="ਪੰਜਾਬੀ ਸਵਾਲ / ਟਾਈਟਲ / ਫਾਰਮੂਲਾ *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label id="lblField2" for="pubField2" class="block text-xs font-bold text-slate-600 mb-1">English Question / Title</label>
+            <textarea id="pubField2" rows="2" placeholder="English Question / Title / Explanation" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div id="wrapField3">
+            <label id="lblField3" for="pubField3" class="block text-xs font-bold text-slate-600 mb-1">ਪੰਜਾਬੀ ਉੱਤਰ / Google Drive ਲਿੰਕ</label>
+            <textarea id="pubField3" rows="2" placeholder="ਪੰਜਾਬੀ ਉੱਤਰ ਜਾਂ ਪੰਜਾਬੀ PDF ਦਾ Google Drive ਲਿੰਕ" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <div id="wrapField4">
+            <label id="lblField4" for="pubField4" class="block text-xs font-bold text-slate-600 mb-1">English Answer / English PDF ਲਿੰਕ</label>
+            <textarea id="pubField4" rows="2" placeholder="English Answer ਜਾਂ English PDF ਦਾ Google Drive ਲਿੰਕ" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <label id="pdfDownloadWrap" class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl">
+            <input type="checkbox" id="allowPdfDownloadChk" checked class="w-4 h-4 accent-[#0f3d5e]" />
+            <span>⬇️ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ PDF ਡਾਊਨਲੋਡ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ (ਅਨ-ਚੈੱਕ = ਸਿਰਫ਼ View-Only)</span>
+          </label>
+          <div class="flex flex-wrap gap-2 ml-auto">
+            <button type="button" id="autoTranslateBtn" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-[#0f3d5e] text-xs sm:text-sm font-extrabold">🌐 ਪੰਜਾਬੀ → English Auto-Translate</button>
+            <button type="submit" id="submitCmsBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold">🚀 Google Sheet ਵਿੱਚ ਪਬਲਿਸ਼ ਕਰੋ</button>
+          </div>
+        </div>
+      </form>
+      <div id="pubMsg" class="text-xs font-bold"></div>
+    </section>
+
+    <!-- Live Content Manager (Edit & Delete directly in Google Sheet) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold text-[#0f3d5e]">📂 ਮੌਜੂਦਾ ਕੰਟੈਂਟ ਮੈਨੇਜਰ (Edit / Delete — ਸਿੱਧਾ Google Sheet ਨਾਲ ਜੁੜਿਆ)</h2>
+          <p class="text-xs text-slate-500">ਇੱਥੋਂ ਕੋਈ ਵੀ Video, Audio, PPT, Solution, Formula ਜਾਂ Paper ਐਡਿਟ ਜਾਂ ਡਿਲੀਟ ਕਰੋ — Google Sheet ਵਿੱਚ ਆਪਣੇ-ਆਪ ਅਪਡੇਟ ਹੋ ਜਾਵੇਗਾ।</p>
+        </div>
+        <button type="button" id="loadContentBtn" class="px-4 py-2 rounded-xl bg-[#0f3d5e] hover:bg-[#164e78] text-white text-xs font-extrabold">🔄 ਕੰਟੈਂਟ ਲੋਡ ਕਰੋ</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+        <select id="mgrTab" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white">
+          <option value="Solutions">1. 📄 Solutions</option>
+          <option value="ExtraQs">2. ✨ Extra Qs</option>
+          <option value="Revision">3. 📋 Revision Notes</option>
+          <option value="Activities">4. 🧪 Activities</option>
+          <option value="MindMaps">5. 🧠 Mind Maps</option>
+          <option value="Media" selected>6-8. 🎬🎧📊 Media (Video / Audio / PPT)</option>
+          <option value="Diagrams">9. 🖼️ Diagrams</option>
+          <option value="Flashcards">10. 🃏 Flashcards</option>
+          <option value="Formulas">🧪 Formulas</option>
+          <option value="Papers">📝 Papers</option>
+        </select>
+        <select id="mgrClass" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white">
+          <option value="">ਸਾਰੀਆਂ ਜਮਾਤਾਂ (All Classes)</option>
+          <option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10" selected>Class 10</option>
+        </select>
+        <select id="mgrChapter" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white">
+          <option value="">ਸਾਰੇ ਅਧਿਆਇ (All Chapters)</option>
+        </select>
+        <input type="text" id="mgrSearch" placeholder="🔍 ਟਾਈਟਲ ਜਾਂ ਲਿੰਕ ਖੋਜੋ..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+      </div>
+
+      <div id="mgrStatus" class="text-xs font-bold text-slate-500"></div>
+      <div id="mgrList" class="space-y-2.5 max-h-[460px] overflow-y-auto"></div>
+    </section>
 
     <!-- Live Student Quiz Results Dashboard (PIN Protected) -->
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
@@ -105,54 +220,15 @@
       </div>
     </section>
 
-    <!-- Publish Content Form -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
-      <h2 class="text-base font-extrabold text-[#0f3d5e]">➕ Google Sheet ਵਿੱਚ ਨਵਾਂ ਕੰਟੈਂਟ ਜੋੜੋ (Solutions / Media / Formulas / Flashcards)</h2>
-      <form id="cmsPublishForm" class="space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <select id="pubTab" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white">
-            <option value="Solutions">Solutions / Extra Qs / Chapter PDF Link</option>
-            <option value="Media">Video / Audio / PPT Link</option>
-            <option value="Formulas">Formula / Equation</option>
-            <option value="Flashcards">Flashcard (Flip Card)</option>
-            <option value="Diagrams">Diagram / Mind Map (Drive URL)</option>
-            <option value="Papers">Board / Model Paper (PDF URL)</option>
-          </select>
-          <select id="pubClass" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white">
-            <option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10" selected>Class 10</option>
-          </select>
-          <select id="pubChapter" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white"></select>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <textarea id="pubField1" rows="2" required placeholder="ਪੰਜਾਬੀ ਸਵਾਲ / ਟਾਈਟਲ / ਫਾਰਮੂਲਾ *" class="px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-          <textarea id="pubField2" rows="2" placeholder="English Question / Title / Explanation" class="px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <textarea id="pubField3" rows="2" placeholder="ਪੰਜਾਬੀ ਉੱਤਰ ਜਾਂ ਪੰਜਾਬੀ PDF ਦਾ Google Drive ਲਿੰਕ" class="px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-          <textarea id="pubField4" rows="2" placeholder="English Answer ਜਾਂ English PDF ਦਾ Google Drive ਲਿੰਕ" class="px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl">
-            <input type="checkbox" id="allowPdfDownloadChk" checked class="w-4 h-4 accent-[#0f3d5e]" />
-            <span>⬇️ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ PDF ਡਾਊਨਲੋਡ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ (ਅਨ-ਚੈੱਕ = ਸਿਰਫ਼ View-Only)</span>
-          </label>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" id="autoTranslateBtn" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-[#0f3d5e] text-xs sm:text-sm font-extrabold">🌐 ਪੰਜਾਬੀ → English Auto-Translate</button>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold">🚀 Google Sheet ਵਿੱਚ ਪਬਲਿਸ਼ ਕਰੋ</button>
-          </div>
-        </div>
-      </form>
-      <div id="pubMsg" class="text-xs font-bold"></div>
-    </section>
-
     <!-- Complete Google Apps Script CMS Code -->
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2">
-      <div class="flex items-center justify-between">
-        <h2 class="text-base font-extrabold text-[#0f3d5e]">📜 Google Apps Script CMS ਕੋਡ (Google Sheet → Extensions → Apps Script)</h2>
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <h2 class="text-base font-extrabold text-[#0f3d5e]">📜 ਅਪਡੇਟ ਕੀਤਾ Google Apps Script CMS ਕੋਡ (Edit + Delete ਸਮੇਤ)</h2>
         <button type="button" id="copyCmsCodeBtn" class="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-300 text-[#0f3d5e] text-xs font-extrabold">ਕੋਡ ਕਾਪੀ ਕਰੋ</button>
       </div>
+      <p class="text-xs text-slate-600">Google Sheet → Extensions → Apps Script ਵਿੱਚ ਇਹ ਨਵਾਂ ਕੋਡ ਪੇਸਟ ਕਰਕੇ <strong>Deploy → Manage Deployments → Edit → New Version → Deploy</strong> ਕਰੋ ਤਾਂ ਜੋ Edit/Delete ਤੁਰੰਤ ਕੰਮ ਕਰਨ।</p>
       <pre id="cmsScriptPre" class="bg-slate-900 text-emerald-300 text-xs p-4 rounded-xl overflow-x-auto leading-relaxed">const ADMIN_PIN = &quot;2026&quot;; // &lt;-- ਆਪਣਾ ਗੁਪਤ PIN ਇੱਥੇ ਬਦਲੋ
-const HUB_CACHE_KEY = &quot;amaredudesk_hub_cms_v1&quot;;
+const HUB_CACHE_KEY = &quot;amaredudesk_hub_cms_v3&quot;;
 const CACHE_TTL_SEC = 300; // 5 ਮਿੰਟ ਕੈਸ਼
 
 function doGet(e) {
@@ -160,7 +236,7 @@ function doGet(e) {
   var action = params.action || &quot;&quot;;
   var cache = CacheService.getScriptCache();
 
-  // 1) Science Hub CMS ਡਾਟਾ (CacheService ਨਾਲ ਤੇਜ਼)
+  // 1) Science Hub CMS ਡਾਟਾ (Student View — ਸਾਰੇ 10 ਮੋਡਿਊਲ + Formulas + Papers)
   if (action === &quot;get_hub&quot;) {
     var cachedHub = cache.get(HUB_CACHE_KEY);
     if (cachedHub) return jsonOut(cachedHub);
@@ -169,10 +245,14 @@ function doGet(e) {
       status: &quot;ok&quot;,
       cms: {
         solutions: readRows(ss, &quot;Solutions&quot;),
+        extra: readRows(ss, &quot;ExtraQs&quot;),
+        revision: readRows(ss, &quot;Revision&quot;),
+        activities: readRows(ss, &quot;Activities&quot;),
+        mindmap: readRows(ss, &quot;MindMaps&quot;),
         media: readRows(ss, &quot;Media&quot;),
-        formulas: readRows(ss, &quot;Formulas&quot;),
-        flashcards: readRows(ss, &quot;Flashcards&quot;),
         diagrams: readRows(ss, &quot;Diagrams&quot;),
+        flashcards: readRows(ss, &quot;Flashcards&quot;),
+        formulas: readRows(ss, &quot;Formulas&quot;),
         papers: readRows(ss, &quot;Papers&quot;)
       }
     });
@@ -180,7 +260,18 @@ function doGet(e) {
     return jsonOut(payload);
   }
 
-  // 2) Admin Results Dashboard (PIN ਸੁਰੱਖਿਅਤ)
+  // 2) Admin Live Content Manager (PIN ਸੁਰੱਖਿਅਤ, ਬਿਨਾਂ ਕੈਸ਼ ਤਾਜ਼ਾ ਡਾਟਾ)
+  if (action === &quot;cms_get_admin&quot;) {
+    if (String(params.pin || &quot;&quot;) !== String(ADMIN_PIN)) {
+      return jsonOut(JSON.stringify({ status: &quot;error&quot;, msg: &quot;Invalid PIN&quot; }));
+    }
+    var ssA = SpreadsheetApp.getActiveSpreadsheet();
+    var tabName = String(params.tab || &quot;Media&quot;);
+    var rows = readRows(ssA, tabName);
+    return jsonOut(JSON.stringify({ status: &quot;ok&quot;, tab: tabName, rows: rows }));
+  }
+
+  // 3) Admin Results Dashboard (PIN ਸੁਰੱਖਿਅਤ)
   if (action === &quot;get_results&quot;) {
     if (String(params.pin || &quot;&quot;) !== String(ADMIN_PIN)) {
       return jsonOut(JSON.stringify({ status: &quot;error&quot;, msg: &quot;Invalid PIN&quot; }));
@@ -190,17 +281,17 @@ function doGet(e) {
     return jsonOut(JSON.stringify({ status: &quot;ok&quot;, results: resRows }));
   }
 
-  // 3) ਸ਼ੇਅਰ ਕੀਤਾ ਕਸਟਮ ਕੁਇੱਜ਼ (?quiz=...)
+  // 4) ਸ਼ੇਅਰ ਕੀਤਾ ਕਸਟਮ ਕੁਇੱਜ਼ (?quiz=...)
   if (params.quiz) {
     var qKey = &quot;quiz_&quot; + String(params.quiz);
     var cachedQuiz = cache.get(qKey);
     if (cachedQuiz) return jsonOut(cachedQuiz);
     var qSheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(&quot;Quizzes&quot;);
     if (!qSheet) return jsonOut(JSON.stringify({ error: &quot;Not found&quot; }));
-    var rows = qSheet.getDataRange().getValues();
-    for (var i = rows.length - 1; i &gt;= 1; i--) {
-      if (String(rows[i][0]) === String(params.quiz)) {
-        var qJson = String(rows[i][3]);
+    var rowsQ = qSheet.getDataRange().getValues();
+    for (var i = rowsQ.length - 1; i &gt;= 1; i--) {
+      if (String(rowsQ[i][0]) === String(params.quiz)) {
+        var qJson = String(rowsQ[i][3]);
         try { cache.put(qKey, qJson, CACHE_TTL_SEC); } catch (err) {}
         return jsonOut(qJson);
       }
@@ -222,6 +313,8 @@ function doPost(e) {
     lock.waitLock(10000);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var cache = CacheService.getScriptCache();
+
+    // A) ਨਵਾਂ ਕੰਟੈਂਟ ਜੋੜੋ (Add — ਨਵੀਂ ਸ਼ੀਟ ਟੈਬ ਆਪਣੇ-ਆਪ ਬਣ ਜਾਂਦੀ ਹੈ)
     if (d.action === &quot;cms_add&quot;) {
       if (String(d.pin) !== String(ADMIN_PIN)) {
         return jsonOut(JSON.stringify({ status: &quot;error&quot;, msg: &quot;Invalid PIN&quot; }));
@@ -230,14 +323,48 @@ function doPost(e) {
       if (sh.getLastRow() === 0) sh.appendRow([&quot;cls&quot;, &quot;ch&quot;, &quot;f1&quot;, &quot;f2&quot;, &quot;f3&quot;, &quot;f4&quot;, &quot;createdAt&quot;]);
       sh.appendRow([d.cls, d.ch, d.f1, d.f2, d.f3, d.f4, new Date()]);
       cache.remove(HUB_CACHE_KEY);
+      return jsonOut(JSON.stringify({ status: &quot;ok&quot;, row: sh.getLastRow() }));
+    }
+
+    // B) ਮੌਜੂਦਾ ਕੰਟੈਂਟ ਐਡਿਟ ਕਰੋ (Update exact row)
+    if (d.action === &quot;cms_update&quot;) {
+      if (String(d.pin) !== String(ADMIN_PIN)) {
+        return jsonOut(JSON.stringify({ status: &quot;error&quot;, msg: &quot;Invalid PIN&quot; }));
+      }
+      var shU = ss.getSheetByName(d.tab);
+      var rNum = parseInt(d.rowNum, 10);
+      if (!shU || isNaN(rNum) || rNum &lt; 2 || rNum &gt; shU.getLastRow()) {
+        return jsonOut(JSON.stringify({ status: &quot;error&quot;, msg: &quot;Row not found&quot; }));
+      }
+      shU.getRange(rNum, 1, 1, 6).setValues([[d.cls, d.ch, d.f1, d.f2, d.f3, d.f4]]);
+      cache.remove(HUB_CACHE_KEY);
       return jsonOut(JSON.stringify({ status: &quot;ok&quot; }));
     }
+
+    // C) ਮੌਜੂਦਾ ਕੰਟੈਂਟ ਡਿਲੀਟ ਕਰੋ (Delete exact row)
+    if (d.action === &quot;cms_delete&quot;) {
+      if (String(d.pin) !== String(ADMIN_PIN)) {
+        return jsonOut(JSON.stringify({ status: &quot;error&quot;, msg: &quot;Invalid PIN&quot; }));
+      }
+      var shD = ss.getSheetByName(d.tab);
+      var delRow = parseInt(d.rowNum, 10);
+      if (!shD || isNaN(delRow) || delRow &lt; 2 || delRow &gt; shD.getLastRow()) {
+        return jsonOut(JSON.stringify({ status: &quot;error&quot;, msg: &quot;Row not found&quot; }));
+      }
+      shD.deleteRow(delRow);
+      cache.remove(HUB_CACHE_KEY);
+      return jsonOut(JSON.stringify({ status: &quot;ok&quot; }));
+    }
+
+    // D) ਕਸਟਮ ਕੁਇੱਜ਼ ਸੇਵ
     if (d.action === &quot;save_quiz&quot;) {
       var qSheet = ss.getSheetByName(&quot;Quizzes&quot;) || ss.insertSheet(&quot;Quizzes&quot;);
       if (qSheet.getLastRow() === 0) qSheet.appendRow([&quot;QuizId&quot;, &quot;Title&quot;, &quot;CreatedAt&quot;, &quot;QuizJSON&quot;]);
       qSheet.appendRow([d.quizId, d.title, new Date(), JSON.stringify(d.payload)]);
       return jsonOut(JSON.stringify({ status: &quot;ok&quot;, quizId: d.quizId }));
     }
+
+    // E) ਵਿਦਿਆਰਥੀ ਕੁਇੱਜ਼ ਰਿਜ਼ਲਟ ਸੇਵ
     var rSheet = ss.getSheetByName(&quot;Results&quot;) || ss.insertSheet(&quot;Results&quot;);
     if (rSheet.getLastRow() === 0) {
       rSheet.appendRow([&quot;Date&quot;, &quot;Name&quot;, &quot;Class&quot;, &quot;District&quot;, &quot;Chapter&quot;, &quot;Score&quot;, &quot;Total&quot;, &quot;Percent&quot;, &quot;TimeSec&quot;]);
@@ -254,60 +381,408 @@ function readRows(ss, name) {
   if (!sh || sh.getLastRow() &lt; 2) return [];
   var vals = sh.getDataRange().getValues();
   var hdr = vals[0];
-  return vals.slice(1).map(function(r) {
-    var o = {};
-    hdr.forEach(function(k, i) { o[k] = r[i]; });
-    return o;
-  });
+  var out = [];
+  for (var i = 1; i &lt; vals.length; i++) {
+    var r = vals[i];
+    var hasData = r.some(function(cell) { return String(cell || &quot;&quot;).trim() !== &quot;&quot;; });
+    if (!hasData) continue;
+    var o = { _row: i + 1 };
+    hdr.forEach(function(k, idx) { o[k] = r[idx]; });
+    out.push(o);
+  }
+  return out;
 }
 
 function jsonOut(str) {
   return ContentService.createTextOutput(str).setMimeType(ContentService.MimeType.JSON);
-}</pre>
+}
+</pre>
     </section>
   </main>
 
   <script>
     const CHAPTERS = [{"id":"c6_ch1","cls":"6","num":1,"pa":"ਅਧਿਆਇ 1: ਭੋਜਨ ਦੇ ਤੱਤ","en":"Chapter 1: Components of Food","term":"Apr–May","mcqCount":20},{"id":"c6_ch2","cls":"6","num":2,"pa":"ਅਧਿਆਇ 2: ਵਸਤੂਆਂ ਦੇ ਸਮੂਹ ਬਣਾਉਣਾ","en":"Chapter 2: Sorting Materials into Groups","term":"Apr–May","mcqCount":20},{"id":"c6_ch3","cls":"6","num":3,"pa":"ਅਧਿਆਇ 3: ਪਦਾਰਥਾਂ ਦਾ ਨਿਖੇੜਨ","en":"Chapter 3: Separation of Substances","term":"Apr–May","mcqCount":20},{"id":"c6_ch4","cls":"6","num":4,"pa":"ਅਧਿਆਇ 4: ਪੌਦਿਆਂ ਨੂੰ ਜਾਣੋ","en":"Chapter 4: Getting to Know Plants","term":"Jul–Aug","mcqCount":20},{"id":"c6_ch5","cls":"6","num":5,"pa":"ਅਧਿਆਇ 5: ਸਰੀਰ ਵਿੱਚ ਗਤੀ","en":"Chapter 5: Body Movements","term":"Jul–Aug","mcqCount":20},{"id":"c6_ch6","cls":"6","num":6,"pa":"ਅਧਿਆਇ 6: ਸਜੀਵ ਅਤੇ ਉਨ੍ਹਾਂ ਦਾ ਚੌਗਿਰਦਾ","en":"Chapter 6: The Living Organisms & Habitats","term":"Jul–Aug","mcqCount":20},{"id":"c6_ch7","cls":"6","num":7,"pa":"ਅਧਿਆਇ 7: ਗਤੀ ਅਤੇ ਦੂਰੀਆਂ ਦਾ ਮਾਪਣ","en":"Chapter 7: Motion and Measurement of Distances","term":"Oct–Nov","mcqCount":20},{"id":"c6_ch8","cls":"6","num":8,"pa":"ਅਧਿਆਇ 8: ਪ੍ਰਕਾਸ਼, ਪਰਛਾਵਾਂ ਅਤੇ ਪਰਿਵਰਤਨ","en":"Chapter 8: Light, Shadows and Reflections","term":"Oct–Nov","mcqCount":20},{"id":"c6_ch9","cls":"6","num":9,"pa":"ਅਧਿਆਇ 9: ਬਿਜਲੀ ਅਤੇ ਸਰਕਟ","en":"Chapter 9: Electricity and Circuits","term":"Oct–Nov","mcqCount":20},{"id":"c6_ch10","cls":"6","num":10,"pa":"ਅਧਿਆਇ 10: ਚੁੰਬਕਾਂ ਰਾਹੀਂ ਮਨੋਰੰਜਨ","en":"Chapter 10: Fun with Magnets","term":"Dec–Jan","mcqCount":20},{"id":"c6_ch11","cls":"6","num":11,"pa":"ਅਧਿਆਇ 11: ਸਾਡੇ ਚਾਰੇ ਪਾਸੇ ਹਵਾ","en":"Chapter 11: Air Around Us","term":"Dec–Jan","mcqCount":20},{"id":"c7_ch1","cls":"7","num":1,"pa":"ਅਧਿਆਇ 1: ਪੌਦਿਆਂ ਵਿੱਚ ਪੋਸ਼ਣ","en":"Chapter 1: Nutrition in Plants","term":"Apr–May","mcqCount":20},{"id":"c7_ch2","cls":"7","num":2,"pa":"ਅਧਿਆਇ 2: ਜੰਤੂਆਂ ਵਿੱਚ ਪੋਸ਼ਣ","en":"Chapter 2: Nutrition in Animals","term":"Apr–May","mcqCount":20},{"id":"c7_ch3","cls":"7","num":3,"pa":"ਅਧਿਆਇ 3: ਤਾਪ","en":"Chapter 3: Heat","term":"Apr–May","mcqCount":20},{"id":"c7_ch4","cls":"7","num":4,"pa":"ਅਧਿਆਇ 4: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ","en":"Chapter 4: Acids, Bases and Salts","term":"Apr–May","mcqCount":20},{"id":"c7_ch5","cls":"7","num":5,"pa":"ਅਧਿਆਇ 5: ਭੌਤਿਕ ਅਤੇ ਰਸਾਇਣਕ ਪਰਿਵਰਤਨ","en":"Chapter 5: Physical and Chemical Changes","term":"Jul–Aug","mcqCount":20},{"id":"c7_ch6","cls":"7","num":6,"pa":"ਅਧਿਆਇ 6: ਜੀਵਾਂ ਵਿੱਚ ਸਾਹ ਕਿਰਿਆ","en":"Chapter 6: Respiration in Organisms","term":"Jul–Aug","mcqCount":20},{"id":"c7_ch7","cls":"7","num":7,"pa":"ਅਧਿਆਇ 7: ਜੰਤੂਆਂ ਅਤੇ ਪੌਦਿਆਂ ਵਿੱਚ ਪਰਿਵਹਨ","en":"Chapter 7: Transportation in Animals and Plants","term":"Jul–Aug","mcqCount":20},{"id":"c7_ch8","cls":"7","num":8,"pa":"ਅਧਿਆਇ 8: ਪੌਦਿਆਂ ਵਿੱਚ ਪ੍ਰਜਣਨ","en":"Chapter 8: Reproduction in Plants","term":"Oct–Nov","mcqCount":20},{"id":"c7_ch9","cls":"7","num":9,"pa":"ਅਧਿਆਇ 9: ਗਤੀ ਅਤੇ ਸਮਾਂ","en":"Chapter 9: Motion and Time","term":"Oct–Nov","mcqCount":20},{"id":"c7_ch10","cls":"7","num":10,"pa":"ਅਧਿਆਇ 10: ਬਿਜਲੀ ਧਾਰਾ ਅਤੇ ਇਸ ਦੇ ਪ੍ਰਭਾਵ","en":"Chapter 10: Electric Current and Its Effects","term":"Oct–Nov","mcqCount":20},{"id":"c7_ch11","cls":"7","num":11,"pa":"ਅਧਿਆਇ 11: ਪ੍ਰਕਾਸ਼","en":"Chapter 11: Light","term":"Dec–Jan","mcqCount":20},{"id":"c7_ch12","cls":"7","num":12,"pa":"ਅਧਿਆਇ 12: ਜੰਗਲ: ਸਾਡੀ ਜੀਵਨ ਰੇਖਾ","en":"Chapter 12: Forests: Our Lifeline","term":"Dec–Jan","mcqCount":20},{"id":"c7_ch13","cls":"7","num":13,"pa":"ਅਧਿਆਇ 13: ਵਿਅਰਥ ਪਾਣੀ ਦੀ ਕਹਾਣੀ","en":"Chapter 13: Wastewater Story","term":"Dec–Jan","mcqCount":20},{"id":"c8_ch1","cls":"8","num":1,"pa":"ਅਧਿਆਇ 1: ਫ਼ਸਲ ਉਤਪਾਦਨ ਅਤੇ ਪ੍ਰਬੰਧਨ (Crop Production and Management)","en":"Ch 1: Crop Production and Management","term":"Apr–May","mcqCount":23},{"id":"c8_ch2","cls":"8","num":2,"pa":"ਅਧਿਆਇ 2: ਸੂਖਮਜੀਵ: ਮਿੱਤਰ ਅਤੇ ਦੁਸ਼ਮਣ (Microorganisms: Friend and Foe)","en":"Ch 2: Microorganisms: Friend and Foe","term":"Apr–May","mcqCount":22},{"id":"c8_ch3","cls":"8","num":3,"pa":"ਅਧਿਆਇ 3: ਕੋਲਾ ਅਤੇ ਪੈਟਰੋਲੀਅਮ (Coal and Petroleum)","en":"Ch 3: Coal and Petroleum","term":"Apr–May","mcqCount":21},{"id":"c8_ch4","cls":"8","num":4,"pa":"ਅਧਿਆਇ 4: ਜਲਣ ਅਤੇ ਲਾਟ (Combustion and Flame)","en":"Ch 4: Combustion and Flame","term":"Apr–May","mcqCount":21},{"id":"c8_ch5","cls":"8","num":5,"pa":"ਅਧਿਆਇ 5: ਪੌਦਿਆਂ ਅਤੇ ਜੰਤੂਆਂ ਦਾ ਸੁਰੱਖਿਅਣ (Conservation of Plants and Animals)","en":"Ch 5: Conservation of Plants and Animals","term":"Jul–Aug","mcqCount":21},{"id":"c8_ch6","cls":"8","num":6,"pa":"ਅਧਿਆਇ 6: ਜੰਤੂਆਂ ਵਿੱਚ ਪ੍ਰਜਣਨ (Reproduction in Animals)","en":"Ch 6: Reproduction in Animals","term":"Jul–Aug","mcqCount":22},{"id":"c8_ch7","cls":"8","num":7,"pa":"ਅਧਿਆਇ 7: ਕਿਸ਼ੋਰ ਅਵਸਥਾ ਵੱਲ (Reaching the Age of Adolescence)","en":"Ch 7: Reaching the Age of Adolescence","term":"Jul–Aug","mcqCount":22},{"id":"c8_ch8","cls":"8","num":8,"pa":"ਅਧਿਆਇ 8: ਬਲ ਅਤੇ ਦਬਾਅ (Force and Pressure)","en":"Ch 8: Force and Pressure","term":"Oct–Nov","mcqCount":21},{"id":"c8_ch9","cls":"8","num":9,"pa":"ਅਧਿਆਇ 9: ਰਗੜ (Friction)","en":"Ch 9: Friction","term":"Oct–Nov","mcqCount":21},{"id":"c8_ch10","cls":"8","num":10,"pa":"ਅਧਿਆਇ 10: ਧੁਨੀ (Sound)","en":"Ch 10: Sound","term":"Oct–Nov","mcqCount":22},{"id":"c8_ch11","cls":"8","num":11,"pa":"ਅਧਿਆਇ 11: ਬਿਜਲਈ ਧਾਰਾ ਦੇ ਰਸਾਇਣਿਕ ਪ੍ਰਭਾਵ (Chemical Effects of Electric Current)","en":"Ch 11: Chemical Effects of Electric Current","term":"Dec–Jan","mcqCount":21},{"id":"c8_ch12","cls":"8","num":12,"pa":"ਅਧਿਆਇ 12: ਕੁਝ ਕੁਦਰਤੀ ਘਟਨਾਵਾਂ (Some Natural Phenomena)","en":"Ch 12: Some Natural Phenomena","term":"Dec–Jan","mcqCount":21},{"id":"c8_ch13","cls":"8","num":13,"pa":"ਅਧਿਆਇ 13: ਪ੍ਰਕਾਸ਼ (Light)","en":"Ch 13: Light","term":"Dec–Jan","mcqCount":22},{"id":"c9_ch1","cls":"9","num":1,"pa":"ਅਧਿਆਇ 1: ਸਾਡੇ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਪਦਾਰਥ","en":"Chapter 1: Matter in Our Surroundings","term":"Apr–May","mcqCount":20},{"id":"c9_ch2","cls":"9","num":2,"pa":"ਅਧਿਆਇ 2: ਕੀ ਸਾਡੇ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਪਦਾਰਥ ਸ਼ੁੱਧ ਹਨ?","en":"Chapter 2: Is Matter Around Us Pure?","term":"Apr–May","mcqCount":20},{"id":"c9_ch3","cls":"9","num":3,"pa":"ਅਧਿਆਇ 3: ਪਰਮਾਣੂ ਅਤੇ ਅਣੂ","en":"Chapter 3: Atoms and Molecules","term":"Apr–May","mcqCount":20},{"id":"c9_ch4","cls":"9","num":4,"pa":"ਅਧਿਆਇ 4: ਪਰਮਾਣੂ ਦੀ ਬਣਤਰ","en":"Chapter 4: Structure of the Atom","term":"Jul–Aug","mcqCount":20},{"id":"c9_ch5","cls":"9","num":5,"pa":"ਅਧਿਆਇ 5: ਜੀਵਨ ਦੀ ਮੁੱਢਲੀ ਇਕਾਈ","en":"Chapter 5: The Fundamental Unit of Life","term":"Jul–Aug","mcqCount":20},{"id":"c9_ch6","cls":"9","num":6,"pa":"ਅਧਿਆਇ 6: ਟਿਸ਼ੂ","en":"Chapter 6: Tissues","term":"Jul–Aug","mcqCount":20},{"id":"c9_ch7","cls":"9","num":7,"pa":"ਅਧਿਆਇ 7: ਗਤੀ","en":"Chapter 7: Motion","term":"Oct–Nov","mcqCount":20},{"id":"c9_ch8","cls":"9","num":8,"pa":"ਅਧਿਆਇ 8: ਬਲ ਅਤੇ ਗਤੀ ਦੇ ਨਿਯਮ","en":"Chapter 8: Force and Laws of Motion","term":"Oct–Nov","mcqCount":20},{"id":"c9_ch9","cls":"9","num":9,"pa":"ਅਧਿਆਇ 9: ਗੁਰੂਤਾ ਆਕਰਸ਼ਣ","en":"Chapter 9: Gravitation","term":"Oct–Nov","mcqCount":20},{"id":"c9_ch10","cls":"9","num":10,"pa":"ਅਧਿਆਇ 10: ਕਾਰਜ ਅਤੇ ਊਰਜਾ","en":"Chapter 10: Work and Energy","term":"Dec–Jan","mcqCount":20},{"id":"c9_ch11","cls":"9","num":11,"pa":"ਅਧਿਆਇ 11: ਧੁਨੀ","en":"Chapter 11: Sound","term":"Dec–Jan","mcqCount":20},{"id":"c9_ch12","cls":"9","num":12,"pa":"ਅਧਿਆਇ 12: ਖਾਧ ਪਦਾਰਥਾਂ ਦੇ ਸੰਸਾਧਨਾਂ ਵਿੱਚ ਸੁਧਾਰ","en":"Chapter 12: Improvement in Food Resources","term":"Dec–Jan","mcqCount":20},{"id":"c10_ch1","cls":"10","num":1,"pa":"ਅਧਿਆਇ 1: ਰਸਾਇਣਿਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ (Chemical Reactions and Equations)","en":"Ch 1: Chemical Reactions and Equations","term":"Apr–May","mcqCount":20},{"id":"c10_ch2","cls":"10","num":2,"pa":"ਅਧਿਆਇ 2: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ (Acids, Bases and Salts)","en":"Ch 2: Acids, Bases and Salts","term":"Apr–May","mcqCount":20},{"id":"c10_ch3","cls":"10","num":3,"pa":"ਅਧਿਆਇ 3: ਧਾਤਾਂ ਅਤੇ ਅਧਾਤਾਂ (Metals and Non-metals)","en":"Ch 3: Metals and Non-metals","term":"Apr–May","mcqCount":20},{"id":"c10_ch4","cls":"10","num":4,"pa":"ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸ ਦੇ ਯੋਗਿਕ (Carbon and Its Compounds)","en":"Ch 4: Carbon and Its Compounds","term":"Apr–May","mcqCount":20},{"id":"c10_ch5","cls":"10","num":5,"pa":"ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ (Life Processes)","en":"Ch 5: Life Processes","term":"Jul–Aug","mcqCount":20},{"id":"c10_ch6","cls":"10","num":6,"pa":"ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ (Control and Coordination)","en":"Ch 6: Control and Coordination","term":"Jul–Aug","mcqCount":18},{"id":"c10_ch7","cls":"10","num":7,"pa":"ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਣਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? (How do Organisms Reproduce?)","en":"Ch 7: How do Organisms Reproduce?","term":"Jul–Aug","mcqCount":18},{"id":"c10_ch8","cls":"10","num":8,"pa":"ਅਧਿਆਇ 8: ਅਨੁਵੰਸ਼ਿਕਤਾ (Heredity)","en":"Ch 8: Heredity","term":"Oct–Nov","mcqCount":16},{"id":"c10_ch9","cls":"10","num":9,"pa":"ਅਧਿਆਇ 9: ਪ੍ਰਕਾਸ਼ — ਪਰਾਵਰਤਨ ਅਤੇ ਅਪਵਰਤਨ (Light — Reflection and Refraction)","en":"Ch 9: Light — Reflection and Refraction","term":"Oct–Nov","mcqCount":20},{"id":"c10_ch10","cls":"10","num":10,"pa":"ਅਧਿਆਇ 10: ਮਨੁੱਖੀ ਅੱਖ ਅਤੇ ਰੰਗ-ਬਰੰਗਾ ਸੰਸਾਰ (The Human Eye and the Colourful World)","en":"Ch 10: The Human Eye and the Colourful World","term":"Oct–Nov","mcqCount":18},{"id":"c10_ch11","cls":"10","num":11,"pa":"ਅਧਿਆਇ 11: ਬਿਜਲੀ (Electricity)","en":"Ch 11: Electricity","term":"Dec–Jan","mcqCount":20},{"id":"c10_ch12","cls":"10","num":12,"pa":"ਅਧਿਆਇ 12: ਬਿਜਲਈ ਧਾਰਾ ਦੇ ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ (Magnetic Effects of Electric Current)","en":"Ch 12: Magnetic Effects of Electric Current","term":"Dec–Jan","mcqCount":18},{"id":"c10_ch13","cls":"10","num":13,"pa":"ਅਧਿਆਇ 13: ਸਾਡਾ ਵਾਤਾਵਰਨ (Our Environment)","en":"Ch 13: Our Environment","term":"Dec–Jan","mcqCount":16}];
+
+    const CH_MAP = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
+
+    function escHtml(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
     function fillChapters() {
       const cls = document.getElementById('pubClass').value;
       const sel = document.getElementById('pubChapter');
       sel.innerHTML = CHAPTERS.filter(c => c.cls === cls).map(c => `<option value="${c.id}">${c.pa}</option>`).join('');
     }
+
+    function fillMgrChapters() {
+      const cls = document.getElementById('mgrClass').value;
+      const sel = document.getElementById('mgrChapter');
+      const list = cls ? CHAPTERS.filter(c => c.cls === cls) : CHAPTERS;
+      sel.innerHTML = '<option value="">ਸਾਰੇ ਅਧਿਆਇ (All Chapters)</option>' +
+        list.map(c => `<option value="${c.id}">${cls ? '' : ('Class ' + c.cls + ' • ')}${c.pa}</option>`).join('');
+    }
+
+    function isMediaSelection(val) {
+      return val === 'Media_Video' || val === 'Media_Audio' || val === 'Media_PPT';
+    }
+
+    function updateFormUIForTab() {
+      const val = document.getElementById('pubTab').value;
+      const mediaLangRow = document.getElementById('mediaLangRow');
+      const wrapF3 = document.getElementById('wrapField3');
+      const wrapF4 = document.getElementById('wrapField4');
+      const pdfWrap = document.getElementById('pdfDownloadWrap');
+      const l1 = document.getElementById('lblField1');
+      const l2 = document.getElementById('lblField2');
+      const l3 = document.getElementById('lblField3');
+      const l4 = document.getElementById('lblField4');
+      const f1 = document.getElementById('pubField1');
+      const f2 = document.getElementById('pubField2');
+      const f3 = document.getElementById('pubField3');
+      const f4 = document.getElementById('pubField4');
+
+      if (isMediaSelection(val)) {
+        const kind = val === 'Media_Audio' ? 'ਆਡੀਓ (Audio)' : val === 'Media_PPT' ? 'PPT / Slides' : 'ਵੀਡੀਓ (Video)';
+        mediaLangRow.classList.remove('hidden');
+        wrapF4.classList.add('hidden');
+        wrapF3.classList.add('sm:col-span-2');
+        pdfWrap.classList.toggle('hidden', val !== 'Media_PPT');
+        l1.textContent = `ਪੰਜਾਬੀ ਟਾਈਟਲ (${kind}) *`;
+        f1.placeholder = val === 'Media_Audio' ? 'ਜਿਵੇਂ: ਪਾਠ 1: ਆਡੀਓ ਲੈਕਚਰ (ਪੰਜਾਬੀ)' : val === 'Media_PPT' ? 'ਜਿਵੇਂ: ਪਾਠ 1: PPT ਸਲਾਈਡਾਂ' : 'ਜਿਵੇਂ: ਪਾਠ 1: ਪੂਰਾ ਵੀਡੀਓ ਲੈਕਚਰ';
+        l2.textContent = `English Title (ਖ਼ਾਲੀ ਛੱਡ ਸਕਦੇ ਹੋ ਜੇ ਸਿਰਫ਼ ਪੰਜਾਬੀ ਹੈ)`;
+        f2.placeholder = 'Optional English Title (only needed for English / Both)';
+        l3.textContent = `${kind} ਦਾ Google Drive / YouTube ਲਿੰਕ *`;
+        f3.placeholder = 'https://drive.google.com/file/d/... ਜਾਂ https://youtu.be/...';
+        f3.required = true;
+      } else {
+        mediaLangRow.classList.add('hidden');
+        wrapF4.classList.remove('hidden');
+        wrapF3.classList.remove('sm:col-span-2');
+        pdfWrap.classList.remove('hidden');
+        f3.required = false;
+        if (val === 'Formulas') {
+          l1.textContent = 'ਫਾਰਮੂਲਾ / ਸਮੀਕਰਣ *'; f1.placeholder = 'ਜਿਵੇਂ: V = I × R ਜਾਂ 2Mg + O₂ → 2MgO';
+          l2.textContent = 'ਨਾਮ / Name'; f2.placeholder = 'ਜਿਵੇਂ: ਓਮ ਦਾ ਨਿਯਮ / Ohm’s Law';
+          l3.textContent = 'ਪੰਜਾਬੀ ਵਿਆਖਿਆ'; f3.placeholder = 'ਪੰਜਾਬੀ ਵਿੱਚ ਸੰਖੇਪ ਵਿਆਖਿਆ';
+          l4.textContent = 'English Explanation'; f4.placeholder = 'Brief English explanation';
+        } else if (val === 'Flashcards') {
+          l1.textContent = 'ਪੰਜਾਬੀ ਸਵਾਲ (Front) *'; f1.placeholder = 'ਫਲੈਸ਼ਕਾਰਡ ਦਾ ਪੰਜਾਬੀ ਸਵਾਲ';
+          l2.textContent = 'English Question (Front)'; f2.placeholder = 'Flashcard English question';
+          l3.textContent = 'ਪੰਜਾਬੀ ਉੱਤਰ (Back)'; f3.placeholder = 'ਪੰਜਾਬੀ ਉੱਤਰ';
+          l4.textContent = 'English Answer (Back)'; f4.placeholder = 'English answer';
+        } else if (val === 'MindMaps') {
+          l1.textContent = 'ਪੰਜਾਬੀ ਮਾਈਂਡ ਮੈਪ ਟਾਈਟਲ *'; f1.placeholder = 'ਜਿਵੇਂ: ਪਾਠ 1 — ਮਾਈਂਡ ਮੈਪ';
+          l2.textContent = 'English Mind Map Title'; f2.placeholder = 'e.g. Chapter 1 — Mind Map';
+          l3.textContent = 'ਪੰਜਾਬੀ PDF / ਚਿੱਤਰ ਦਾ Google Drive ਲਿੰਕ (ਜਾਂ ਮੈਨੂਅਲ ਟੈਕਸਟ)'; f3.placeholder = 'https://drive.google.com/file/d/...';
+          l4.textContent = 'English PDF / ਚਿੱਤਰ ਦਾ Google Drive ਲਿੰਕ (ਵਿਕਲਪਿਕ)'; f4.placeholder = 'https://drive.google.com/file/d/...';
+        } else if (val === 'Revision') {
+          l1.textContent = 'ਪੰਜਾਬੀ ਰਿਵੀਜ਼ਨ ਟਾਈਟਲ / ਸਿਰਲੇਖ *'; f1.placeholder = 'ਜਿਵੇਂ: ਪਾਠ 1 — Quick Revision Notes';
+          l2.textContent = 'English Title / Heading'; f2.placeholder = 'e.g. Chapter 1 — Quick Revision Notes';
+          l3.textContent = 'ਪੰਜਾਬੀ ਰਿਵੀਜ਼ਨ ਨੋਟਸ (ਮੈਨੂਅਲ) ਜਾਂ ਪੰਜਾਬੀ PDF ਦਾ Drive ਲਿੰਕ'; f3.placeholder = 'ਮੈਨੂਅਲ ਪੰਜਾਬੀ ਨੋਟਸ ਲਿਖੋ ਜਾਂ Google Drive PDF ਲਿੰਕ ਪੇਸਟ ਕਰੋ';
+          l4.textContent = 'English Revision Notes (Auto-Translate) ਜਾਂ English PDF ਲਿੰਕ'; f4.placeholder = 'Auto-Translate ਨਾਲ ਭਰੋ ਜਾਂ English PDF Drive ਲਿੰਕ ਪੇਸਟ ਕਰੋ';
+        } else if (val === 'Activities') {
+          l1.textContent = 'ਪੰਜਾਬੀ ਕਿਰਿਆ ਦਾ ਨਾਮ / ਟਾਈਟਲ *'; f1.placeholder = 'ਜਿਵੇਂ: ਕਿਰਿਆ 1.1 — ਮੈਗਨੀਸ਼ੀਅਮ ਰਿਬਨ ਦਾ ਜਲਣਾ';
+          l2.textContent = 'English Activity Title'; f2.placeholder = 'e.g. Activity 1.1 — Burning of Magnesium Ribbon';
+          l3.textContent = 'ਪੰਜਾਬੀ ਵਿਧੀ / ਸਿੱਟਾ (ਮੈਨੂਅਲ) ਜਾਂ ਪੰਜਾਬੀ PDF ਲਿੰਕ'; f3.placeholder = 'ਮੈਨੂਅਲ ਕਿਰਿਆ ਲਿਖੋ ਜਾਂ Google Drive PDF ਲਿੰਕ ਪੇਸਟ ਕਰੋ';
+          l4.textContent = 'English Activity (Auto-Translate) ਜਾਂ English PDF ਲਿੰਕ'; f4.placeholder = 'Auto-Translate ਨਾਲ ਭਰੋ ਜਾਂ English PDF ਲਿੰਕ ਪੇਸਟ ਕਰੋ';
+        } else if (val === 'ExtraQs') {
+          l1.textContent = 'ਪੰਜਾਬੀ ਵਾਧੂ ਪ੍ਰਸ਼ਨ / PDF ਟਾਈਟਲ *'; f1.placeholder = 'ਮੈਨੂਅਲ ਪੰਜਾਬੀ ਪ੍ਰਸ਼ਨ ਲਿਖੋ ਜਾਂ PDF ਟਾਈਟਲ';
+          l2.textContent = 'English Extra Question / PDF Title'; f2.placeholder = 'Auto-Translate ਨਾਲ ਭਰੋ ਜਾਂ English Title';
+          l3.textContent = 'ਪੰਜਾਬੀ ਉੱਤਰ (ਮੈਨੂਅਲ) ਜਾਂ ਪੰਜਾਬੀ PDF ਦਾ Drive ਲਿੰਕ'; f3.placeholder = 'ਮੈਨੂਅਲ ਪੰਜਾਬੀ ਉੱਤਰ ਜਾਂ Google Drive PDF ਲਿੰਕ';
+          l4.textContent = 'English Answer (Auto-Translate) ਜਾਂ English PDF ਲਿੰਕ'; f4.placeholder = 'Auto-Translate ਨਾਲ ਭਰੋ ਜਾਂ English PDF ਲਿੰਕ';
+        } else if (val === 'Diagrams' || val === 'Papers') {
+          l1.textContent = 'ਪੰਜਾਬੀ ਟਾਈਟਲ *'; f1.placeholder = 'ਪੰਜਾਬੀ ਟਾਈਟਲ';
+          l2.textContent = 'English Title'; f2.placeholder = 'English Title';
+          l3.textContent = 'ਪੰਜਾਬੀ / ਮੁੱਖ Google Drive ਲਿੰਕ *'; f3.placeholder = 'https://drive.google.com/file/d/...';
+          l4.textContent = val === 'Papers' ? 'ਸਾਲ / ਕਿਸਮ (ਜਿਵੇਂ PSEB 2026)' : 'English Drive ਲਿੰਕ (ਵਿਕਲਪਿਕ) ਜਾਂ Diagram'; f4.placeholder = val === 'Papers' ? 'PSEB 2026' : 'https://drive.google.com/... ਜਾਂ Diagram';
+        } else {
+          l1.textContent = 'ਪੰਜਾਬੀ ਸਵਾਲ / ਟਾਈਟਲ *'; f1.placeholder = 'ਪੰਜਾਬੀ ਸਵਾਲ / PDF ਟਾਈਟਲ *';
+          l2.textContent = 'English Question / Title'; f2.placeholder = 'English Question / PDF Title';
+          l3.textContent = 'ਪੰਜਾਬੀ ਉੱਤਰ ਜਾਂ ਪੰਜਾਬੀ PDF ਦਾ Drive ਲਿੰਕ'; f3.placeholder = 'ਪੰਜਾਬੀ ਉੱਤਰ ਜਾਂ Google Drive URL';
+          l4.textContent = 'English Answer ਜਾਂ English PDF ਦਾ Drive ਲਿੰਕ'; f4.placeholder = 'English Answer ਜਾਂ Google Drive URL';
+        }
+      }
+    }
+
+    function resetEditMode() {
+      document.getElementById('editRowNum').value = '';
+      document.getElementById('editSheetTab').value = '';
+      document.getElementById('editBanner').classList.add('hidden');
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      document.getElementById('pubTab').disabled = false;
+      document.getElementById('formHeading').textContent = '➕ Google Sheet ਵਿੱਚ ਨਵਾਂ ਕੰਟੈਂਟ ਜੋੜੋ (Solutions / Video / Audio / PPT / Formulas)';
+      const btn = document.getElementById('submitCmsBtn');
+      btn.textContent = '🚀 Google Sheet ਵਿੱਚ ਪਬਲਿਸ਼ ਕਰੋ';
+      btn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold';
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('cmsUrlInput').value = localStorage.getItem('amaredu_cms_url_v1') || 'https://script.google.com/macros/s/AKfycbz8RgOeC5zoyAm4poSx2O4PFUmj7mX9G4bKPEH0KTuzkPGs5ZdvNxMhmdFEk0U0FkGCzQ/exec';
       fillChapters();
+      fillMgrChapters();
+      updateFormUIForTab();
+
       document.getElementById('pubClass').addEventListener('change', fillChapters);
+      document.getElementById('mgrClass').addEventListener('change', () => { fillMgrChapters(); renderManagerList(); });
+      document.getElementById('pubTab').addEventListener('change', updateFormUIForTab);
+      document.getElementById('cancelEditBtn').addEventListener('click', () => {
+        document.getElementById('cmsPublishForm').reset();
+        resetEditMode();
+        fillChapters();
+        updateFormUIForTab();
+      });
+
       document.getElementById('saveCmsConfigBtn').addEventListener('click', () => {
         localStorage.setItem('amaredu_cms_url_v1', document.getElementById('cmsUrlInput').value.trim());
         document.getElementById('cmsStatusLbl').textContent = '✅ CMS URL ਸੇਵ ਹੋ ਗਿਆ!';
       });
+
+      // Publish OR Update Form
       document.getElementById('cmsPublishForm').addEventListener('submit', async (e) => {
-        const submitBtn = e.target.querySelector('button[type="submit"]');
-        if (submitBtn && submitBtn.disabled) return;
         e.preventDefault();
+        const submitBtn = document.getElementById('submitCmsBtn');
+        if (submitBtn.disabled) return;
         const url = document.getElementById('cmsUrlInput').value.trim();
         const pin = document.getElementById('adminPinInput').value.trim();
         const msg = document.getElementById('pubMsg');
-        if (!url.startsWith('https://script.google.com/')) { msg.textContent = '⚠️ ਪਹਿਲਾਂ Google Apps Script URL ਭਰੋ।'; return; }
+        if (!url.startsWith('https://script.google.com/')) { msg.textContent = '⚠️ ਪਹਿਲਾਂ Google Apps Script URL ਭਰੋ।'; msg.className = 'text-xs font-bold text-rose-600'; return; }
+        if (!pin) { msg.textContent = '⚠️ ਪਹਿਲਾਂ ਉੱਪਰ Admin PIN ਭਰੋ।'; msg.className = 'text-xs font-bold text-amber-700'; return; }
+
+        const pubSel = document.getElementById('pubTab').value;
+        const isEdit = Boolean(document.getElementById('editRowNum').value);
+        const sheetTab = isEdit ? document.getElementById('editSheetTab').value : (isMediaSelection(pubSel) ? 'Media' : pubSel);
+        const dlAllowed = document.getElementById('allowPdfDownloadChk').checked;
+        const applyViewOnly = (v) => (!dlAllowed && /^https?:\/\//i.test(v) && !/#viewonly/i.test(v)) ? (v + '#viewonly') : v;
+
+        let f1 = document.getElementById('pubField1').value.trim();
+        let f2 = document.getElementById('pubField2').value.trim();
+        let f3 = document.getElementById('pubField3').value.trim();
+        let f4 = document.getElementById('pubField4').value.trim();
+
+        if (isMediaSelection(pubSel)) {
+          const mType = pubSel === 'Media_Audio' ? 'Audio' : pubSel === 'Media_PPT' ? 'PPT' : 'Video';
+          const mLang = document.getElementById('pubMediaLang').value;
+          f4 = `${mType}|${mLang}`;
+          if (pubSel === 'Media_PPT') f3 = applyViewOnly(f3);
+        } else {
+          f3 = applyViewOnly(f3);
+          f4 = applyViewOnly(f4);
+        }
+
+        const payload = {
+          action: isEdit ? 'cms_update' : 'cms_add',
+          pin,
+          tab: sheetTab,
+          rowNum: isEdit ? parseInt(document.getElementById('editRowNum').value, 10) : undefined,
+          cls: document.getElementById('pubClass').value,
+          ch: document.getElementById('pubChapter').value,
+          f1, f2, f3, f4
+        };
+
+        submitBtn.disabled = true;
+        msg.textContent = isEdit ? '💾 Google Sheet ਵਿੱਚ ਬਦਲਾਅ ਸੇਵ ਹੋ ਰਹੇ ਹਨ...' : '🚀 Google Sheet ਵਿੱਚ ਪਬਲਿਸ਼ ਹੋ ਰਿਹਾ ਹੈ...';
+        msg.className = 'text-xs font-bold text-sky-700';
+
         try {
-          await fetch(url, {
-            method: 'POST', mode: 'no-cors',
-            body: JSON.stringify({
-              action: 'cms_add', pin,
-              tab: document.getElementById('pubTab').value,
-              cls: document.getElementById('pubClass').value,
-              ch: document.getElementById('pubChapter').value,
-              f1: document.getElementById('pubField1').value.trim(),
-              f2: document.getElementById('pubField2').value.trim(),
-              f3: ((v, dl) => (!dl && /^https?:\/\//i.test(v) && !/#viewonly/i.test(v)) ? (v + '#viewonly') : v)(document.getElementById('pubField3').value.trim(), document.getElementById('allowPdfDownloadChk').checked),
-              f4: ((v, dl) => (!dl && /^https?:\/\//i.test(v) && !/#viewonly/i.test(v)) ? (v + '#viewonly') : v)(document.getElementById('pubField4').value.trim(), document.getElementById('allowPdfDownloadChk').checked)
-            })
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
           });
-          msg.textContent = '✅ ਡਾਟਾ Google Sheet ਵਿੱਚ ਭੇਜ ਦਿੱਤਾ ਗਿਆ ਹੈ!';
-          e.target.reset(); if (submitBtn) submitBtn.disabled = false; fillChapters();
-        } catch (err) { if (submitBtn) submitBtn.disabled = false; msg.textContent = '⚠️ ਕਨੈਕਸ਼ਨ ਵਿੱਚ ਗੜਬੜ ਆਈ।'; }
+          const data = await res.json();
+          if (data && data.status === 'ok') {
+            msg.textContent = isEdit ? '✅ Google Sheet ਵਿੱਚ ਬਦਲਾਅ ਸੇਵ ਹੋ ਗਏ ਹਨ!' : '✅ ਨਵਾਂ ਕੰਟੈਂਟ Google Sheet ਵਿੱਚ ਪਬਲਿਸ਼ ਹੋ ਗਿਆ ਹੈ!';
+            msg.className = 'text-xs font-bold text-emerald-700';
+            document.getElementById('cmsPublishForm').reset();
+            resetEditMode();
+            document.getElementById('pubTab').value = pubSel;
+            fillChapters();
+            updateFormUIForTab();
+            if (document.getElementById('mgrTab').value === sheetTab) loadManagerRows();
+          } else {
+            msg.textContent = '❌ ' + ((data && data.msg) || 'ਪਬਲਿਸ਼ ਨਹੀਂ ਹੋ ਸਕਿਆ — PIN ਜਾਂ Apps Script ਚੈੱਕ ਕਰੋ।');
+            msg.className = 'text-xs font-bold text-rose-600';
+          }
+        } catch (err) {
+          msg.textContent = '⚠️ ਕਨੈਕਸ਼ਨ ਵਿੱਚ ਗੜਬੜ ਆਈ — ਕਿਰਪਾ ਕਰਕੇ ਨਵਾਂ Apps Script ਕੋਡ Deploy (New Version) ਕਰੋ।';
+          msg.className = 'text-xs font-bold text-rose-600';
+        } finally {
+          submitBtn.disabled = false;
+        }
       });
+
+      // ---------------- Live Content Manager (Edit / Delete) ----------------
+      let mgrRows = [];
+
+      async function loadManagerRows() {
+        const url = document.getElementById('cmsUrlInput').value.trim();
+        const pin = document.getElementById('adminPinInput').value.trim();
+        const tab = document.getElementById('mgrTab').value;
+        const st = document.getElementById('mgrStatus');
+        const list = document.getElementById('mgrList');
+        if (!url.startsWith('https://script.google.com/')) { st.textContent = '⚠️ ਪਹਿਲਾਂ ਉੱਪਰ CMS URL ਭਰੋ।'; st.className = 'text-xs font-bold text-rose-600'; return; }
+        if (!pin) { st.textContent = '⚠️ ਪਹਿਲਾਂ ਉੱਪਰ Admin PIN ਭਰੋ।'; st.className = 'text-xs font-bold text-amber-700'; return; }
+
+        st.textContent = `🔄 Google Sheet (${tab}) ਤੋਂ ਕੰਟੈਂਟ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...`;
+        st.className = 'text-xs font-bold text-sky-700';
+        list.innerHTML = '';
+
+        try {
+          const u = new URL(url);
+          u.searchParams.set('action', 'cms_get_admin');
+          u.searchParams.set('pin', pin);
+          u.searchParams.set('tab', tab);
+          const res = await fetch(u.toString());
+          const data = await res.json();
+          if (data.status !== 'ok') {
+            st.textContent = '❌ ' + (data.msg || 'PIN ਗ਼ਲਤ ਹੈ ਜਾਂ ਨਵਾਂ Apps Script ਕੋਡ Deploy ਨਹੀਂ ਕੀਤਾ ਗਿਆ।');
+            st.className = 'text-xs font-bold text-rose-600';
+            return;
+          }
+          mgrRows = (data.rows || []).slice().reverse();
+          st.textContent = `✅ ${tab} ਟੈਬ ਵਿੱਚ ਕੁੱਲ ${mgrRows.length} ਆਈਟਮਾਂ ਮਿਲੀਆਂ।`;
+          st.className = 'text-xs font-bold text-emerald-700';
+          renderManagerList();
+        } catch (err) {
+          st.textContent = '❌ ਲੋਡ ਕਰਨ ਵਿੱਚ ਗੜਬੜ ਆਈ। ਕਿਰਪਾ ਕਰਕੇ ਹੇਠਾਂ ਦਿੱਤਾ ਨਵਾਂ Apps Script ਕੋਡ Deploy (New Version) ਕਰੋ।';
+          st.className = 'text-xs font-bold text-rose-600';
+        }
+      }
+
+      function renderManagerList() {
+        const list = document.getElementById('mgrList');
+        const tab = document.getElementById('mgrTab').value;
+        const cls = document.getElementById('mgrClass').value;
+        const ch = document.getElementById('mgrChapter').value;
+        const q = (document.getElementById('mgrSearch').value || '').trim().toLowerCase();
+
+        const filtered = mgrRows.filter(r => {
+          if (cls && String(r.cls || '') !== cls) return false;
+          if (ch && String(r.ch || '') !== ch) return false;
+          if (q) {
+            const hay = `${r.f1 || ''} ${r.f2 || ''} ${r.f3 || ''} ${r.f4 || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          list.innerHTML = '<div class="text-center py-6 text-xs font-bold text-slate-400 border border-dashed border-slate-300 rounded-xl">ਕੋਈ ਕੰਟੈਂਟ ਨਹੀਂ ਮਿਲਿਆ।</div>';
+          return;
+        }
+
+        list.innerHTML = filtered.map(r => {
+          const chObj = CH_MAP[String(r.ch || '')];
+          const chLabel = chObj ? `Class ${r.cls} • ${chObj.pa}` : `Class ${r.cls} • ${r.ch}`;
+          let badges = `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">Row #${r._row}</span>`;
+          if (tab === 'Media') {
+            const parts = String(r.f4 || 'Video').split('|');
+            const mType = parts[0] || 'Video';
+            const mLang = parts[1] || (r.f1 && !r.f2 ? 'pa' : 'both');
+            const tColor = mType === 'Audio' ? 'bg-purple-100 text-purple-800' : mType === 'PPT' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800';
+            const tIcon = mType === 'Audio' ? '🎧' : mType === 'PPT' ? '📊' : '🎬';
+            const lLbl = mLang === 'pa' ? 'ਪੰਜਾਬੀ' : mLang === 'en' ? 'English' : 'ਦੋਵੇਂ (Both)';
+            badges += ` <span class="px-2 py-0.5 rounded-md ${tColor} text-[11px] font-extrabold">${tIcon} ${escHtml(mType)}</span>`;
+            badges += ` <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">🌐 ${lLbl}</span>`;
+          }
+          const linkUrl = /^https?:\/\//i.test(String(r.f3 || '')) ? String(r.f3) : (/^https?:\/\//i.test(String(r.f4 || '')) ? String(r.f4) : '');
+          return `<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">${badges} <span class="text-[11px] font-bold text-slate-500">${escHtml(chLabel)}</span></div>
+              <div class="font-extrabold text-sm text-[#0f3d5e] break-words">${escHtml(r.f1 || r.f2 || '(No Title)')}</div>
+              ${r.f2 ? `<div class="text-xs text-slate-600 break-words">${escHtml(r.f2)}</div>` : ''}
+              ${linkUrl ? `<a href="${escHtml(linkUrl)}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-sky-700 underline truncate max-w-full">${escHtml(linkUrl)}</a>` : (r.f3 ? `<div class="text-xs text-slate-500 line-clamp-2">${escHtml(r.f3)}</div>` : '')}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-edit-row="${r._row}" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold">✏️ ਐਡਿਟ</button>
+              <button type="button" data-del-row="${r._row}" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold">🗑️ ਡਿਲੀਟ</button>
+            </div>
+          </div>`;
+        }).join('');
+
+        // Wire Edit buttons
+        list.querySelectorAll('[data-edit-row]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rNum = parseInt(btn.getAttribute('data-edit-row'), 10);
+            const row = mgrRows.find(x => x._row === rNum);
+            if (!row) return;
+            document.getElementById('editRowNum').value = String(rNum);
+            document.getElementById('editSheetTab').value = tab;
+
+            if (tab === 'Media') {
+              const parts = String(row.f4 || 'Video').split('|');
+              const mType = (parts[0] || 'Video').trim();
+              const mLang = (parts[1] || (row.f1 && !row.f2 ? 'pa' : 'both')).trim().toLowerCase();
+              document.getElementById('pubTab').value = mType === 'Audio' ? 'Media_Audio' : mType === 'PPT' ? 'Media_PPT' : 'Media_Video';
+              document.getElementById('pubMediaLang').value = ['pa','en','both'].includes(mLang) ? mLang : 'both';
+            } else {
+              document.getElementById('pubTab').value = tab;
+            }
+            document.getElementById('pubTab').disabled = (tab !== 'Media');
+            document.getElementById('pubClass').value = String(row.cls || '10');
+            fillChapters();
+            document.getElementById('pubChapter').value = String(row.ch || '');
+            updateFormUIForTab();
+
+            document.getElementById('pubField1').value = String(row.f1 || '');
+            document.getElementById('pubField2').value = String(row.f2 || '');
+            document.getElementById('pubField3').value = String(row.f3 || '');
+            document.getElementById('pubField4').value = String(row.f4 || '');
+
+            document.getElementById('editBanner').textContent = `✏️ Edit Mode: ਤੁਸੀਂ ${tab} ਟੈਬ ਦੀ Row #${rNum} ਐਡਿਟ ਕਰ ਰਹੇ ਹੋ। ਬਦਲਾਅ ਕਰਕੇ ਹੇਠਾਂ "ਬਦਲਾਅ ਸੇਵ ਕਰੋ" ਦਬਾਓ।`;
+            document.getElementById('editBanner').classList.remove('hidden');
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            document.getElementById('formHeading').textContent = `✏️ ਕੰਟੈਂਟ ਐਡਿਟ ਕਰੋ (${tab} — Row #${rNum})`;
+            const sBtn = document.getElementById('submitCmsBtn');
+            sBtn.textContent = '💾 ਬਦਲਾਅ ਸੇਵ ਕਰੋ (Update Sheet)';
+            sBtn.className = 'px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-extrabold';
+            document.getElementById('publishSection').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        // Wire Delete buttons
+        list.querySelectorAll('[data-del-row]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const rNum = parseInt(btn.getAttribute('data-del-row'), 10);
+            const row = mgrRows.find(x => x._row === rNum);
+            const title = (row && (row.f1 || row.f2)) || `Row #${rNum}`;
+            if (!confirm(`ਕੀ ਤੁਸੀਂ "${title}" ਨੂੰ Google Sheet (${tab}, Row #${rNum}) ਤੋਂ ਪੱਕੇ ਤੌਰ 'ਤੇ ਡਿਲੀਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?`)) return;
+            const url = document.getElementById('cmsUrlInput').value.trim();
+            const pin = document.getElementById('adminPinInput').value.trim();
+            const st = document.getElementById('mgrStatus');
+            btn.disabled = true;
+            btn.textContent = '⏳...';
+            try {
+              const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'cms_delete', pin, tab, rowNum: rNum })
+              });
+              const data = await res.json();
+              if (data && data.status === 'ok') {
+                st.textContent = `✅ "${title}" Google Sheet ਤੋਂ ਡਿਲੀਟ ਹੋ ਗਿਆ ਹੈ!`;
+                st.className = 'text-xs font-bold text-emerald-700';
+                loadManagerRows();
+              } else {
+                st.textContent = '❌ ' + ((data && data.msg) || 'ਡਿਲੀਟ ਨਹੀਂ ਹੋ ਸਕਿਆ।');
+                st.className = 'text-xs font-bold text-rose-600';
+                btn.disabled = false; btn.textContent = '🗑️ ਡਿਲੀਟ';
+              }
+            } catch (err) {
+              st.textContent = '❌ ਡਿਲੀਟ ਕਰਨ ਵਿੱਚ ਗੜਬੜ ਆਈ — ਨਵਾਂ Apps Script ਕੋਡ Deploy ਕਰੋ।';
+              st.className = 'text-xs font-bold text-rose-600';
+              btn.disabled = false; btn.textContent = '🗑️ ਡਿਲੀਟ';
+            }
+          });
+        });
+      }
+
+      document.getElementById('loadContentBtn').addEventListener('click', loadManagerRows);
+      document.getElementById('mgrTab').addEventListener('change', loadManagerRows);
+      document.getElementById('mgrChapter').addEventListener('change', renderManagerList);
+      document.getElementById('mgrSearch').addEventListener('input', renderManagerList);
+
       document.getElementById('copyCmsCodeBtn').addEventListener('click', () => {
         navigator.clipboard.writeText(document.getElementById('cmsScriptPre').textContent);
         document.getElementById('copyCmsCodeBtn').textContent = '✅ ਕਾਪੀ ਹੋ ਗਿਆ!';
@@ -328,7 +803,7 @@ function jsonOut(str) {
         try {
           async function trText(txt) {
             if (!txt || /^https?:\/\//i.test(txt)) return '';
-            const r = await fetch(url, { method: 'POST', body: JSON.stringify({ action: 'translate', text: txt, from: 'pa', to: 'en' }) });
+            const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'translate', text: txt, from: 'pa', to: 'en' }) });
             const d = await r.json();
             return (d && d.status === 'ok') ? (d.translated || '') : '';
           }
@@ -336,7 +811,7 @@ function jsonOut(str) {
             const t1 = await trText(f1);
             if (t1) document.getElementById('pubField2').value = t1;
           }
-          if (f3 && !/^https?:\/\//i.test(f3) && !document.getElementById('pubField4').value.trim()) {
+          if (!isMediaSelection(document.getElementById('pubTab').value) && f3 && !/^https?:\/\//i.test(f3) && !document.getElementById('pubField4').value.trim()) {
             const t3 = await trText(f3);
             if (t3) document.getElementById('pubField4').value = t3;
           }
@@ -391,10 +866,10 @@ function jsonOut(str) {
           const badgeCls = p >= 80 ? 'bg-emerald-100 text-emerald-800' : p >= 50 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
           return `<tr class="hover:bg-slate-50">
             <td class="p-2 text-slate-500 whitespace-nowrap">${fmtDateCell(r.Date)}</td>
-            <td class="p-2 font-bold text-slate-800">${String(r.Name || '-')}</td>
-            <td class="p-2">${String(r.Class || '-')}</td>
-            <td class="p-2 text-slate-600">${String(r.District || '-')}</td>
-            <td class="p-2 text-slate-600 max-w-[200px] truncate" title="${String(r.Chapter || '')}">${String(r.Chapter || '-')}</td>
+            <td class="p-2 font-bold text-slate-800">${escHtml(r.Name || '-')}</td>
+            <td class="p-2">${escHtml(r.Class || '-')}</td>
+            <td class="p-2 text-slate-600">${escHtml(r.District || '-')}</td>
+            <td class="p-2 text-slate-600 max-w-[200px] truncate" title="${escHtml(r.Chapter || '')}">${escHtml(r.Chapter || '-')}</td>
             <td class="p-2 font-bold whitespace-nowrap">${r.Score ?? '-'}/${r.Total ?? '-'}</td>
             <td class="p-2"><span class="px-2 py-0.5 rounded-full text-xs font-extrabold ${badgeCls}">${p}%</span></td>
           </tr>`;
@@ -424,8 +899,8 @@ function jsonOut(str) {
           const cSel = document.getElementById('resChapterFilter');
           const dists = [...new Set(allAdminResults.map(r => String(r.District || '').trim()).filter(Boolean))].sort();
           const chs = [...new Set(allAdminResults.map(r => String(r.Chapter || '').trim()).filter(Boolean))];
-          dSel.innerHTML = '<option value="">ਸਾਰੇ ਜ਼ਿਲ੍ਹੇ (All Districts)</option>' + dists.map(x => `<option value="${x.replace(/"/g,'&quot;')}">${x}</option>`).join('');
-          cSel.innerHTML = '<option value="">ਸਾਰੇ ਅਧਿਆਇ (All Chapters)</option>' + chs.map(x => `<option value="${x.replace(/"/g,'&quot;')}">${x}</option>`).join('');
+          dSel.innerHTML = '<option value="">ਸਾਰੇ ਜ਼ਿਲ੍ਹੇ (All Districts)</option>' + dists.map(x => `<option value="${escHtml(x)}">${escHtml(x)}</option>`).join('');
+          cSel.innerHTML = '<option value="">ਸਾਰੇ ਅਧਿਆਇ (All Chapters)</option>' + chs.map(x => `<option value="${escHtml(x)}">${escHtml(x)}</option>`).join('');
           document.getElementById('resDashBody').classList.remove('hidden');
           document.getElementById('exportAdminCsvBtn').classList.remove('hidden');
           st.textContent = `✅ ਕੁੱਲ ${allAdminResults.length} ਵਿਦਿਆਰਥੀ ਰਿਕਾਰਡ ਲੋਡ ਹੋ ਗਏ!`;
@@ -450,7 +925,6 @@ function jsonOut(str) {
         a.download = 'AmaREduDesk_All_Student_Results.csv';
         a.click();
       });
-
     });
   </script>
 </body>
