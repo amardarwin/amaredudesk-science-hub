@@ -1396,8 +1396,17 @@ body.dark-mode .zoom-img-wrap text { color: initial; }
       ctx.fillStyle = '#92400e'; ctx.font = 'bold 18px Inter, Noto Sans Gurmukhi, sans-serif';
       ctx.fillText(lang === 'pa' ? 'ਮੁੱਖ ਬੋਰਡ ਪ੍ਰੀਖਿਆ ਨੁਕਤੇ:' : 'Key Board Exam Points:', 52, y + 34);
       ctx.fillStyle = '#1e293b'; ctx.font = '600 15px Inter, Noto Sans Gurmukhi, sans-serif';
-      UI[lang].tips.forEach(([h, b], i) => {
-        ctx.fillText('• ' + h + ': ' + b.slice(0, 96), 52, y + 76 + i * 52);
+      let ty = y + 72;
+      UI[lang].tips.forEach(([h, b]) => {
+        const words = ('• ' + h + ': ' + b).split(/\s+/);
+        let cur = '';
+        for (let wi = 0; wi < words.length; wi++) {
+          const test = cur ? cur + ' ' + words[wi] : words[wi];
+          if (ctx.measureText(test).width > (w - 110) && cur) {
+            ctx.fillText(cur, 52, ty); ty += 21; cur = '  ' + words[wi];
+          } else { cur = test; }
+        }
+        if (cur) { ctx.fillText(cur, 52, ty); ty += 28; }
       });
 
       canvasToPdfDownload(c, false, 'AmaREduDesk_Covalent_Bonding_A4_Worksheet.pdf');

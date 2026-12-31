@@ -1480,7 +1480,21 @@ body.dark-mode .zoom-img-wrap text { color: initial; }
 
       PARTS.forEach((p, idx) => {
         const t = p[lang];
-        const rowH = 84;
+        const wrapTxt = (str, maxW) => {
+          const words = String(str || '').trim().split(/\s+/);
+          const out = []; let cur = '';
+          for (let wi = 0; wi < words.length; wi++) {
+            const test = cur ? cur + ' ' + words[wi] : words[wi];
+            if (ctx.measureText(test).width > maxW && cur) { out.push(cur); cur = words[wi]; }
+            else { cur = test; }
+          }
+          if (cur) out.push(cur);
+          return out.length ? out : [''];
+        };
+        ctx.font = '500 14px Noto Sans Gurmukhi, Inter, sans-serif';
+        const rLines = wrapTxt(t.role, w - 110);
+        const eLines = wrapTxt('★ ' + t.exam, w - 110);
+        const rowH = Math.max(76, 34 + (rLines.length + eLines.length) * 19 + 8);
         ctx.fillStyle = idx % 2 === 0 ? '#f8fafc' : '#ffffff';
         ctx.fillRect(36, y, w - 72, rowH);
         ctx.strokeStyle = '#d5dfef'; ctx.lineWidth = 1.2;
@@ -1489,14 +1503,13 @@ body.dark-mode .zoom-img-wrap text { color: initial; }
         ctx.fillStyle = p.group === 'hc' ? '#1d4ed8' : '#dc2626';
         ctx.fillRect(36, y, 7, rowH);
 
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 18px Noto Sans Gurmukhi, Inter, sans-serif';
-        ctx.fillText(`${t.name}   [${p.formula} | ${p.suffix}]`, 54, y + 28);
-        ctx.fillStyle = '#334155'; ctx.font = '500 15.5px Noto Sans Gurmukhi, Inter, sans-serif';
-        const line1 = t.role.length > 98 ? t.role.slice(0, 96) + '…' : t.role;
-        const line2 = t.exam.length > 98 ? t.exam.slice(0, 96) + '…' : t.exam;
-        ctx.fillText(line1, 54, y + 52);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 17px Noto Sans Gurmukhi, Inter, sans-serif';
+        ctx.fillText(`${t.name}   [${p.formula} | ${p.suffix}]`, 54, y + 25);
+        ctx.fillStyle = '#334155'; ctx.font = '500 14px Noto Sans Gurmukhi, Inter, sans-serif';
+        let cy = y + 46;
+        rLines.forEach((ln) => { ctx.fillText(ln, 54, cy); cy += 19; });
         ctx.fillStyle = '#0f766e';
-        ctx.fillText('★ ' + line2, 54, y + 73);
+        eLines.forEach((ln) => { ctx.fillText(ln, 54, cy); cy += 19; });
         y += rowH;
       });
 

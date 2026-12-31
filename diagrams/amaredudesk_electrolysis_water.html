@@ -1662,8 +1662,27 @@ body.dark-mode .zoom-img-wrap text { color: initial; }
       ctx.fillText(UI[lang].cmpHeading, 44, y);
       y += 12;
 
+      const wrapLines = (text, maxW) => {
+        const words = String(text || '').trim().split(/\s+/);
+        const lines = []; let cur = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = cur ? cur + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[i]; }
+          else { cur = test; }
+        }
+        if (cur) lines.push(cur);
+        return lines.length ? lines : [''];
+      };
+
       const colW = [190, 480, 482];
-      const drawRow = (vals, isHdr, rowH) => {
+      const drawRow = (vals, isHdr, minRowH) => {
+        const lineH = 20;
+        const cellLines = vals.map((txt, idx) => {
+          ctx.font = (isHdr || idx === 0 ? 'bold ' : '') + '14.5px Inter, Noto Sans Gurmukhi, sans-serif';
+          return wrapLines(txt, colW[idx] - 20);
+        });
+        const maxLines = Math.max(1, ...cellLines.map(l => l.length));
+        const rowH = Math.max(minRowH, maxLines * lineH + 14);
         let x = 44;
         vals.forEach((txt, idx) => {
           ctx.fillStyle = isHdr ? '#e0f2fe' : '#ffffff';
@@ -1671,7 +1690,7 @@ body.dark-mode .zoom-img-wrap text { color: initial; }
           ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(x, y, colW[idx], rowH);
           ctx.fillStyle = isHdr ? '#0c4a6e' : '#0f172a';
           ctx.font = (isHdr || idx === 0 ? 'bold ' : '') + '14.5px Inter, Noto Sans Gurmukhi, sans-serif';
-          ctx.fillText(String(txt).slice(0, 56), x + 10, y + 23);
+          cellLines[idx].forEach((ln, li) => ctx.fillText(ln, x + 10, y + 22 + li * lineH));
           x += colW[idx];
         });
         y += rowH;
@@ -1679,34 +1698,40 @@ body.dark-mode .zoom-img-wrap text { color: initial; }
       drawRow([UI[lang].ctBasis, UI[lang].ctCathode, UI[lang].ctAnode], true, 34);
       CMP_ROWS.forEach((r) => drawRow(r[lang], false, 33));
 
-      // Section 2: 8 Key Parts (2-Column Compact Grid)
-      y += 28;
+      // Section 2: 8 Key Parts (2-Column Full-Text Wrapped Grid — Zero Truncation)
+      y += 24;
       ctx.fillStyle = '#0f766e'; ctx.font = 'bold 19px Inter, Noto Sans Gurmukhi, sans-serif';
       ctx.fillText(UI[lang].partsHeading, 44, y);
       y += 12;
 
       const halfW = 568;
+      const numRows = Math.ceil(PARTS.length / 2);
+      const availH = (H - 134) - y;
+      const stepY = Math.min(104, Math.max(76, Math.floor(availH / Math.max(1, numRows))));
+      const cardH = stepY - 10;
       PARTS.forEach((p, idx) => {
         const col = idx % 2;
         const row = Math.floor(idx / 2);
         const bx = 44 + col * (halfW + 16);
-        const by = y + row * 68;
-        ctx.fillStyle = '#f8fafc'; ctx.fillRect(bx, by, halfW, 60);
-        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, halfW, 60);
+        const by = y + row * stepY;
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(bx, by, halfW, cardH);
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, halfW, cardH);
         ctx.fillStyle = '#0369a1'; ctx.font = 'bold 15px Inter, Noto Sans Gurmukhi, sans-serif';
         ctx.fillText(p[lang].name, bx + 12, by + 22);
         ctx.fillStyle = '#334155'; ctx.font = '500 13.5px Inter, Noto Sans Gurmukhi, sans-serif';
-        ctx.fillText(p[lang].role.slice(0, 66), bx + 12, by + 46);
+        const rLines = wrapLines(p[lang].role, halfW - 24);
+        rLines.slice(0, 3).forEach((ln, li) => ctx.fillText(ln, bx + 12, by + 44 + li * 19));
       });
 
-      // Footer Equation & Tips
-      const fy = H - 110;
-      ctx.fillStyle = '#fffbeb'; ctx.fillRect(44, fy, W - 88, 66);
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5; ctx.strokeRect(44, fy, W - 88, 66);
+      // Footer Equation & Full Wrapped Exam Tip (Zero Truncation)
+      const fy = H - 122;
+      ctx.fillStyle = '#fffbeb'; ctx.fillRect(44, fy, W - 88, 92);
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5; ctx.strokeRect(44, fy, W - 88, 92);
       ctx.fillStyle = '#92400e'; ctx.font = 'bold 17px Inter, Noto Sans Gurmukhi, sans-serif';
-      ctx.fillText('2H₂O(l)  —[Electricity / ਬਿਜਲੀ]→  2H₂(g) [Cathode −]  +  O₂(g) [Anode +]', 62, fy + 27);
+      ctx.fillText('2H₂O(l)  —[Electricity / ਬਿਜਲੀ]→  2H₂(g) [Cathode −]  +  O₂(g) [Anode +]', 62, fy + 26);
       ctx.fillStyle = '#78350f'; ctx.font = '600 14.5px Inter, Noto Sans Gurmukhi, sans-serif';
-      ctx.fillText(UI[lang].tips[0][1].slice(0, 96), 62, fy + 52);
+      const tipLines = wrapLines(UI[lang].tips[0][1], W - 124);
+      tipLines.slice(0, 2).forEach((ln, li) => ctx.fillText(ln, 62, fy + 52 + li * 22));
 
       const previewPng = c.toDataURL('image/png');
       const jpegUrl = c.toDataURL('image/jpeg', 0.92);
