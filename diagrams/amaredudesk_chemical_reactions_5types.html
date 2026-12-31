@@ -490,6 +490,97 @@ body.dark-mode .canvas-stage {
 }
 body.dark-mode .diagram-wrap text,
 body.dark-mode .zoom-img-wrap text { color: initial; }
+
+/* AMAREDU_DARK_CONTRAST_V2 — Crisp Dark Mode for All Quiz Chips, Score Pills, Segmented Toggles & Toolbars */
+body.dark-mode .stage-toolbar,
+body.dark-mode .quiz-bar,
+body.dark-mode .quiz-hdr,
+body.dark-mode .quiz-top,
+body.dark-mode .chip-bank,
+body.dark-mode .chip-tray,
+body.dark-mode .word-bank,
+body.dark-mode .eq-banner {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+body.dark-mode .seg,
+body.dark-mode .seg-switch,
+body.dark-mode .seg-control,
+body.dark-mode .style-switch {
+  background: #0f172a !important;
+  border-color: #475569 !important;
+}
+body.dark-mode .seg button:not(.active),
+body.dark-mode .seg-switch button:not(.active),
+body.dark-mode .seg-control button:not(.active),
+body.dark-mode .style-switch button:not(.active) {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+}
+body.dark-mode .seg button.active,
+body.dark-mode .seg-switch button.active,
+body.dark-mode .seg-control button.active,
+body.dark-mode .style-switch button.active {
+  background: #334155 !important;
+  color: #ffffff !important;
+}
+body.dark-mode .pill-btn:not(.active):not(.zoom-cta),
+body.dark-mode .pill-toggle:not(.active):not(.on),
+body.dark-mode .chip-toggle:not(.active):not(.on),
+body.dark-mode .stage-chip:not(.active),
+body.dark-mode .stage-pill:not(.active),
+body.dark-mode .stim-pill:not(.active),
+body.dark-mode .whorl-pill:not(.active),
+body.dark-mode .hormone-pill:not(.active),
+body.dark-mode .div-pill:not(.active),
+body.dark-mode .zone-chip:not(.active),
+body.dark-mode .math-pill:not(.active),
+body.dark-mode .readout-pill,
+body.dark-mode .eq-pill,
+body.dark-mode .dl-btn.secondary,
+body.dark-mode .chip-bank button:not(.selected):not(.active):not(.correct):not(.wrong):not(.used):not(.matched),
+body.dark-mode .chip-tray button:not(.selected):not(.active):not(.correct):not(.wrong):not(.used):not(.matched),
+body.dark-mode .word-bank button:not(.selected):not(.active):not(.correct):not(.wrong):not(.used):not(.matched),
+body.dark-mode .quiz-bar button:not(.active):not(.selected):not(.correct):not(.wrong):not(.zoom-cta),
+body.dark-mode .quiz-top button:not(.active):not(.selected):not(.correct):not(.wrong) {
+  background: #0f172a !important;
+  border-color: #475569 !important;
+  color: #f1f5f9 !important;
+}
+body.dark-mode .pill-btn.active:not(.zoom-cta),
+body.dark-mode .pill-toggle.active,
+body.dark-mode .pill-toggle.on,
+body.dark-mode .chip-toggle.active,
+body.dark-mode .chip-toggle.on,
+body.dark-mode .chip-bank button.selected,
+body.dark-mode .chip-tray button.selected,
+body.dark-mode .word-bank button.selected {
+  background: #4f46e5 !important;
+  border-color: #818cf8 !important;
+  color: #ffffff !important;
+}
+body.dark-mode .score-pill,
+body.dark-mode .stat-chip {
+  background: #0f172a !important;
+  border-color: #475569 !important;
+  color: #7dd3fc !important;
+}
+body.dark-mode .chip-bank button.used,
+body.dark-mode .chip-tray button.used,
+body.dark-mode .word-bank button.used,
+body.dark-mode .chip-bank button.matched,
+body.dark-mode .chip-tray button.matched {
+  background: #064e3b !important;
+  border-color: #10b981 !important;
+  color: #a7f3d0 !important;
+}
+body.dark-mode .quiz-feedback,
+body.dark-mode .quiz-prompt,
+body.dark-mode .quiz-sub {
+  color: #e2e8f0 !important;
+}
+
 @media print {
   .amaredu-back-btn, .amaredu-theme-btn { display: none !important; }
   body.dark-mode { background: #ffffff !important; color: #0f172a !important; }
