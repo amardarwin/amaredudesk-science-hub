@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AmaЯEduDesk — ਲੜੀ-ਕ੍ਰਮ ਅਤੇ ਸਮਾਂਤਰ-ਕ੍ਰਮ ਵਿੱਚ ਪ੍ਰਤੀਰੋਧਕ | Resistors in Series &amp; Parallel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f1f5fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cfe0f5;
+    --primary: #1d4ed8;
+    --primary-2: #0f766e;
+    --accent: #d97706;
+    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  .topbar {
+    background: linear-gradient(120deg, #0f172a 0%, #1d4ed8 52%, #0f766e 100%);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.22);
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-badge {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .brand-badge .mir { color: #fde047; }
+  .title-block h1 { font-size: 17px; font-weight: 800; line-height: 1.25; }
+  .title-block p { font-size: 12px; opacity: 0.92; }
+
+  .hdr-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .lang-btn {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    transition: all 0.2s;
+  }
+  .lang-btn.active { background: #fff; color: #0f172a; box-shadow: 0 2px 8px rgba(0,0,0,0.16); }
+
+  .fs-btn {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .fs-btn:hover { background: rgba(255,255,255,0.26); }
+
+  body.smartboard-mode .shell { max-width: 100%; padding: 10px 14px 20px; }
+  body.smartboard-mode .topbar { padding: 8px 16px; }
+
+  .shell { max-width: 1240px; margin: 0 auto; padding: 14px 14px 36px; }
+  .mode-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .mode-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.04);
+    transition: all 0.2s;
+  }
+  .mode-btn:hover { border-color: #60a5fa; transform: translateY(-1px); }
+  .mode-btn.active {
+    background: linear-gradient(135deg, #1d4ed8, #0f766e);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(29,78,216,0.25);
+  }
+
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+  }
+  .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .seg-pill { display: inline-flex; background: #eff6ff; border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+  .seg-btn { padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--muted); transition: all 0.2s; }
+  .seg-btn.active { background: #fff; color: #0f172a; box-shadow: 0 2px 6px rgba(15,23,42,0.1); }
+
+  .toggle-chip {
+    border: 1.5px solid var(--border);
+    background: #f8fbff;
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .toggle-chip.on { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+  .toggle-chip.amber.on { background: #fef3c7; border-color: #d97706; color: #78350f; }
+
+  .zoom-cta {
+    background: linear-gradient(135deg, #b45309, #d97706);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 6px 16px rgba(180,83,9,0.28);
+    transition: transform 0.15s;
+  }
+  .zoom-cta:hover { transform: translateY(-1px); }
+
+  .stage-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 14px; }
+  .filter-bar { padding: 10px 14px; border-bottom: 1px solid #e2ecf8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #fafcff; }
+  .filter-label { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+  .filter-chip { padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; border: 1.5px solid var(--border); background: #fff; color: var(--ink); transition: all 0.15s; }
+  .filter-chip.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+
+  .diagram-wrap { position: relative; width: 100%; background: #ffffff; padding: 8px; }
+  .diagram-svg { width: 100%; height: auto; display: block; user-select: none; }
+
+  .hotspot-group { cursor: pointer; }
+  .hotspot-ring { fill: rgba(29, 78, 216, 0.18); stroke: #1d4ed8; stroke-width: 2.5; transition: all 0.2s; }
+  .hotspot-core { fill: #ffffff; stroke: #1d4ed8; stroke-width: 3; transition: all 0.2s; }
+  .hotspot-group:hover .hotspot-ring { fill: rgba(29, 78, 216, 0.34); }
+  .hotspot-group.active .hotspot-ring { fill: rgba(217, 119, 6, 0.3); stroke: #d97706; stroke-width: 3.5; }
+  .hotspot-group.active .hotspot-core { fill: #d97706; stroke: #ffffff; stroke-width: 3; }
+
+  .label-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; rx: 10; filter: drop-shadow(0 3px 6px rgba(15,23,42,0.08)); transition: all 0.2s; }
+  .hotspot-group:hover .label-card { stroke: #2563eb; }
+  .hotspot-group.active .label-card { stroke: #1d4ed8; stroke-width: 2.6; fill: #eff6ff; }
+  .leader-line { fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: all 0.2s; }
+  .hotspot-group.active .leader-line { stroke: #1d4ed8; stroke-width: 3; }
+
+  .flow-dash { stroke-dasharray: 9 7; animation: flowMove 1.2s linear infinite; }
+  @keyframes flowMove { to { stroke-dashoffset: -32; } }
+  @keyframes pulseRing { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.16); opacity: 0.55; } }
+  .pulse-dot { transform-box: fill-box; transform-origin: center; animation: pulseRing 2s ease-in-out infinite; }
+
+  .detail-card { background: var(--card); border: 1px solid var(--border); border-left: 6px solid var(--primary); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+  .detail-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .detail-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .detail-badge { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1e40af; }
+  .detail-title { font-size: 19px; font-weight: 800; color: var(--ink); }
+  .detail-en { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .speak-btn { background: #eff6ff; border: 1.5px solid #2563eb; color: #1e3a8a; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .speak-btn:hover { background: #dbeafe; }
+  .detail-body { font-size: 15px; color: #1e293b; }
+  .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .mini-box { background: #f8fbff; border: 1px solid #dbe8fa; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; }
+  .mini-box strong { display: block; font-size: 12px; color: #1d4ed8; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.2px; }
+  .part-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+  .part-pill { padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; }
+  .part-pill.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+
+  .quiz-panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .quiz-hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .stat-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stat-pill { background: #eff6ff; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; color: #1e40af; }
+  .quiz-prompt-box { background: linear-gradient(135deg, #eff6ff, #fffbeb); border: 1.5px solid #93c5fd; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .quiz-q { font-size: 16.5px; font-weight: 800; color: #0f172a; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+  .quiz-opt { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; text-align: left; font-size: 14px; font-weight: 700; transition: all 0.15s; }
+  .quiz-opt:hover { border-color: #2563eb; background: #eff6ff; }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .quiz-feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: #dcfce7; color: #14532d; }
+  .quiz-feedback.no { background: #fee2e2; color: #991b1b; }
+
+  .draw-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; }
+  .draw-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+  .canvas-stage { position: relative; width: 100%; aspect-ratio: 16 / 10; border: 2px dashed #60a5fa; border-radius: 12px; background: #ffffff; overflow: hidden; touch-action: none; }
+  .canvas-stage svg, .canvas-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .step-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .step-item { border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; text-align: left; background: #fafcff; font-size: 13.5px; transition: all 0.15s; }
+  .step-item.active { background: #dbeafe; border-color: #1d4ed8; font-weight: 700; }
+  .pen-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .color-dot { width: 26px; height: 26px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #94a3b8; }
+  .color-dot.active { box-shadow: 0 0 0 3px #1d4ed8; transform: scale(1.1); }
+
+  .exam-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-top: 14px; }
+  .exam-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .btn-primary { background: linear-gradient(135deg, #1d4ed8, #0f766e); color: #fff; padding: 9px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .btn-secondary { background: #fef3c7; border: 1.5px solid #d97706; color: #78350f; padding: 9px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--ink); padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .table-wrap { overflow-x: auto; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { border: 1px solid #d5e3f5; padding: 9px 10px; text-align: left; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 800; }
+  tr:nth-child(even) td { background: #fafcff; }
+  .sub-h { font-size: 15px; font-weight: 800; color: #1e3a8a; margin: 12px 0 8px; }
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+  .tip-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 12px; font-size: 13.5px; }
+  .tip-box strong { color: #92400e; display: block; margin-bottom: 4px; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 80; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: #fff; border-radius: 18px; max-width: 980px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.35); border: 1px solid var(--border); }
+  .modal-hdr { background: linear-gradient(120deg, #b45309, #d97706); color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .modal-hdr h2 { font-size: 17px; font-weight: 800; }
+  .modal-close { background: rgba(255,255,255,0.2); color: #fff; width: 34px; height: 34px; border-radius: 999px; font-size: 18px; font-weight: 800; }
+  .modal-body { padding: 16px; }
+  .zoom-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .zoom-tab { padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--border); font-size: 13px; font-weight: 700; background: #f8fbff; }
+  .zoom-tab.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  .zoom-img-wrap { position: relative; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #fff; }
+  .zoom-info { margin-top: 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+
+  /* Live Calculator in Modal */
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .calc-card { background: #f8fbff; border: 1px solid #cfe0f5; border-radius: 14px; padding: 14px; }
+  .slider-row { margin-bottom: 10px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+  .slider-row input[type=range] { width: 100%; accent-color: #1d4ed8; }
+  .res-kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .kpi-box { background: #fff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 10px; }
+  .kpi-box.par { border-color: #5eead4; background: #f0fdfa; }
+  .kpi-box h4 { font-size: 12.5px; color: #1e40af; margin-bottom: 4px; }
+  .kpi-box.par h4 { color: #0f766e; }
+  .kpi-val { font-size: 20px; font-weight: 800; color: #0f172a; }
+  .kpi-sub { font-size: 12px; color: #475569; margin-top: 3px; }
+
+  .hidden { display: none !important; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700; z-index: 99; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 820px) {
+    .mode-tabs { grid-template-columns: repeat(2, 1fr); }
+    .draw-grid, .calc-grid { grid-template-columns: 1fr; }
+    .title-block h1 { font-size: 15px; }
+  }
+
+  .demo-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+  .demo-btn {
+    padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    border: 1.5px solid var(--border); background: #fff; color: var(--ink); transition: all 0.15s;
+  }
+  .demo-btn:hover { transform: translateY(-1px); border-color: #2563eb; }
+  .demo-btn.on { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .demo-btn.fuse { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .demo-btn.off { background: #f1f5f9; border-color: #64748b; color: #1e293b; }
+  .sim-clickable { cursor: pointer; }
+  .sim-clickable:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brand-badge">Ama<span class="mir">Я</span>EduDesk</div>
+    <div class="title-block">
+      <h1 id="hdrTitle">ਲੜੀ-ਕ੍ਰਮ ਅਤੇ ਸਮਾਂਤਰ-ਕ੍ਰਮ ਵਿੱਚ ਪ੍ਰਤੀਰੋਧਕ (Resistors in Series &amp; Parallel)</h1>
+      <p id="hdrSub">ਜਮਾਤ 10 ਸਾਇੰਸ • ਅਧਿਆਇ 11: ਬਿਜਲੀ (PSEB / NCERT)</p>
+    </div>
+  </div>
+  <div class="hdr-controls">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="btnPa">ਪੰਜਾਬੀ</button>
+      <button type="button" class="lang-btn" id="btnEn">English</button>
+    </div>
+    <button type="button" class="fs-btn" id="btnFullscreen">⛶ <span id="fsLabel">ਸਮਾਰਟਬੋਰਡ</span></button>
+  </div>
+</header>
+
+<main class="shell">
+  <nav class="mode-tabs" aria-label="Interactive Modes">
+    <button type="button" class="mode-btn active" data-mode="explore" id="tabExplore">🔍 <span>ਦੇਖੋ ਤੇ ਸਮਝੋ</span></button>
+    <button type="button" class="mode-btn" data-mode="quiz" id="tabQuiz">🎮 <span>ਖੇਡ-ਖੇਡ ਵਿੱਚ</span></button>
+    <button type="button" class="mode-btn" data-mode="draw" id="tabDraw">✏️ <span>ਬਣਾਉਣਾ ਸਿੱਖੋ</span></button>
+    <button type="button" class="mode-btn" data-mode="exam" id="tabExam">📝 <span>ਪ੍ਰੀਖਿਆ ਤੇ ਡਾਊਨਲੋਡ</span></button>
+  </nav>
+
+  <section class="toolbar" id="mainToolbar">
+    <div class="tool-group">
+      <div class="seg-pill" role="group" aria-label="Artwork Style">
+        <button type="button" class="seg-btn active" id="btnStyleReal">🎨 ਰੀਅਲ HD</button>
+        <button type="button" class="seg-btn" id="btnStyleSketch">✏️ ਸਕੈੱਚ</button>
+      </div>
+      <button type="button" class="toggle-chip on" id="btnMicro">💡 <span id="lblMicro">ਫੰਕਸ਼ਨ: ON</span></button>
+      <button type="button" class="toggle-chip amber on" id="btnFlow">⚡ <span id="lblFlow">ਧਾਰਾ ਪ੍ਰਵਾਹ: ON</span></button>
+    </div>
+    <div class="tool-group">
+      <button type="button" class="zoom-cta" id="btnOpenZoom">⚡ <span id="lblZoomBtn">ਲਾਈਵ ਬਲਬ ਤੇ ਫਿਊਜ਼ ਡੈਮੋ + ਕੈਲਕੁਲੇਟਰ</span></button>
+    </div>
+  </section>
+
+  <section class="stage-card" id="diagramCard">
+    <div class="filter-bar" id="filterBar">
+      <span class="filter-label" id="lblFilter">ਸਰਕਟ ਚੁਣੋ:</span>
+      <button type="button" class="filter-chip active" data-group="all" id="fAll">ਸਭ (8)</button>
+      <button type="button" class="filter-chip" data-group="series" id="fSeries">🔗 ਲੜੀ-ਕ੍ਰਮ (4)</button>
+      <button type="button" class="filter-chip" data-group="parallel" id="fParallel">⚡ ਸਮਾਂਤਰ-ਕ੍ਰਮ (4)</button>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg id="mainSvg" class="diagram-svg" viewBox="0 0 1120 760" style="width:100%;height:auto;display:block;" role="img" aria-label="Resistors in Series and Parallel Interactive Diagram">
+        <defs>
+          <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"></path>
+          </marker>
+          <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"></path>
+          </marker>
+        </defs>
+
+        <rect x="0" y="0" width="1120" height="760" fill="#ffffff"></rect>
+
+        <!-- Realistic HD Layer -->
+        <g id="realLayer">
+          <image href="data:image/webp;base64,UklGRvxyAABXRUJQVlA4IPByAADwqQGdASoABEACPlUqkUajoqGhIxMZeHAKiWlu+ut87w7ffVQ39fc6XV/oBWUusc2r/lcEn9t/UD8425jzyYvbjZgPRM8d/mBtAU+HySfY+R18197uUZV+N/2P8l6f3Hfev88kS8t+ZX0j5s/9p+xHvW/s/qC/3Xy1PXN/bf/F6kP5r/svVa9P/m7dU96O/TTf37Jx/U/+T/G73n+KX5P8qfN38Z+hfx/9v/zn/L/xPuAf5fiK6o/5X+n9S/5l+Afzv9z/eP/L/uz8w/8L/H+N/yL/qvuY+Qv8k/on+f/vn7i/334Zvy+2A2z/jf+L1C/a36z/l/8N+7H+B9Nn/S/0Pq19dv9X/ivxy+wH+Y/1X/Qf3n97f8L///sz/aeFP9v/437Q/AL/JP65/wf7/+WH00/1n/g/x/+w/cb3W/nX+U/63+Q/1H7YfYZ/Lv61/vv77/nf/v/qP///+PvT///uy/e72Vf2l//4yBJbXpLQqYZrKkHktCpil2VIPJaFTDNZUg9pKKmGaypB5LQqYZrKkHktCphmsqQeS0KmGaypB5LQqYZrKkHktCphmsqQeS0KmGaypB5LQqYZrKkHktCphmsqQeSy31x4WVVf2QeS0KmGaypB5LQqYZrKkHktCphmsqQeS0KmGaypB5LQqYZrKkHktCphmsqQeS0KmGaypB5LQqYZrKkHktCphmsqQeS0KmGaypB5LQqYZrKkHktCphmsqQeS0E2B4WVVf2QeS0KmGaypB5LQqYZrKkHktCphmsqQeS0KmGakz+0R462vEXyfSfBU/Q3594pkHktCphmsqQeS0KjtZfe///yamzVhi7L3NWcrqqpNhZVV/ZB5LQqYZrKTKOnT7b1qsgZ0+Lr6T8YtZP6NJgWUEpz9bERYsZVV/ZB5LQqYZrKkDsODiU63qmfqHgif//EJeJuFkuErG4ModbotjB9YHoVVf2QeS0KmGXgaXTXsxDfEXMVJC5d2IbgzHF3sDci+TV1ulgqJpMiIK6MyLx1HP4D1FN2v4/6ZAA5mOS02jmXIbzqB7QeN61uAAhB5KEiS0Cf8vwmz1A9oPG9K3G7RrXmVjlfV4cS59pzTvE3qepz91LYL9VUIsohjI8YjJ8Ix5zMo3DLX7CjuqJaFTDNZUWzWxfyCfs7YcnQoUojbuF1Zkyerx1e+WO38I2nzwmCRGNw+slvRMndxBCDWbsIyIeD5grtT2v9tUVMM1lRiSx8yDBxTsP6GgrdvXH/Q/d9Xtpc+IlDUFnqv/WEtX0weuavrIRYwL0E1YZkE2aWIusePEhoSoUsCqZlWPbwAeFlVNnEWlWLhD/tzhKHIBeOxk0Rx7TU95ASyOZu4hpsXe/eY8roV84aqPjOAyhJsLKqv05FUZ8Ifjc5HdAvl2blYzb1le7kEV0OtBYkNm9v37/tIo9cc82DkdO5kHktCphmpyClCkDnlzspzJVnIQXUKDLao9JaB/bsg8loVMLpUQougHl+EQ2ssvHDCd/lc1TC6gar+sDZUg6SusWhUwzWVIPG2N9YAHhZVTZqUhJaFTDNTnYqFItVRod8k3xSLjhVuONoA6t9ee+q4woWe/ZddZIOjVyr9xT+ZCmFpmGhoB0+yaZzwygBnK1XWw94bJ2CPPvjHvaOTympZglbGMoV6fxMCjRYJ0mXsg8bon024x2c5w8k9M2RuhljGP5+QkAzzr/mPtOvlqoqiWYT546BBqt5LQqYXg0UjtOdCYg+l9LuM16sMXFZ6KmGi9mv/B39FA5TdxwfHw2/0o7j+XaTFzbEence9z9MDmG++hjtXu/6pQJMO9xDEnVaQeOb3jHNP4uJi89s5EJd0JvxLpNzRqa/dA+QK/tnzyMtHV+GVlfWiChmOI0Dg0pwXuxezWviF4ikXE6FhwwU+8fPTGbPk9249fwxNghFfvpDQNPzjmxy5VqKNZ6S201Ys0WDm5OwQCcshNa2d2BOf9DOMyYpTjeqOfa+peLGFYVh3w36/fi9Sk/y1k2moSeo0LsjqUeRkG/rLIF/TycwUpJTKIR/8yq/rA2UpB3cNX3hbjqXvaHQy/qrsCZPqL4UdB2WqnthvozsdZCw2YDDCsE5InWlVJuf4z8adXE0f5Xo1fKteKt25cKNZTsnTGEeoaeVgxWePYw7jncEBbQgi++C1z4U6j5jqMoQv0SBLrk7XIHjRVX89s9V/IFIbHuo8rqnjKpYBEMq6W3rHWagdfKf4toUbt4lIMsfs4l316ItTsS71f0dFEQdpklWeZbGengRYi0RvGPv6oVHPkGLOGQmbYv5VhtzacFDzC5By9W5XZy3Gccdq3P0sY2pWaNlqU+1AaSOEkHFPPMdzEkxLj1h2L/lBVEplAnE6bh8F2MdPPjk9w/dyqQGE0tdd2LhP0Q4i27S7EpKya0fvw8ClH68HlrEhbMffP640QHQwUjevI0U2DikcQRA9QUPyGGGEW+v8b7vPJZv5InyharPshPkSQrTEqlO533thPcC9Yd8cQBXWpNGmHRYn0m2BNne6/hYRrWUu2VM69Ymy/JmRqr+yDyWhUwzWVGXMZqkUc30x644euRXwdaSM931zLGmmlPPaqb1g+NiTaps1zxTtf2Cbu5FVTmkKOT/OPwI+h1tCahSEloVMM1Rb5rnreKOY4nczoMZfmlU/EhHvQuk7Tod0UQ8NS4NGCZzmm7H+BuDiqayp/y0EdlEMIT7OvhWOeE9arcF746/51M7Yj+UbB6LMAbNZwkqHYy42EaPcEymG7FWQ56l2NVfO9DpiCxHtTEuPwxRJKsOIkOCX/vPJp5Jp2tKRHHsgnF4VSFa1b3+5WXn4eBF1Uy12+zyKei/p+hAJKdL7tMWhUvCPcGgw03oQnJbW26hW+3nV89qDonj6CS7JxCX7DQ1naWngwVSTmXz/b6xQ95bGak4jGEjX4cMoRaypB5LQqYZrKjLmMxVTSgzh16zy0vCY7//6JRde+/tKYlM7SAKwQCJCJk+iMGVIPJaFTDNZUgU/e7sp40uHb+0qrLo+iGP0YWzfV/UIN7GtLpFtz1SHOdaBTDDCLfX/UJPJLtjkK0ueTYglpXekmcZ6Ck+sWL5gAVbHXNe6NSiBY/IVI/UawSadrSkRxxyOUMUuQgfDeN+gxw98+X5Qb4aE8vBZDfl286dAOLm5d5zfTc0M1lSDyWgmwPCux1WUEvHzKTW2CoAUPICmb/lEWbcfcQ6GUEezoKGao/Ql0XwHhZVV/Y00peW3tT49MlBJKtaR0ubGC/gx8y3vmS7yzwk2FlVX9kHktCpCb+pHtvJJmtTZLB56A+0Aev22SGdvnaic6/6tLuAJReMg8loVMM1lSDyTyHN7xkJHNu5aNDJChoePcYeyJ5fs1STsOgswQwXy8jhWJn1DaP0AUuRnGrkI/UZhFvu87qeeeHl5uiVhqeC607H0ZCSkathDx3JhuFQYVTXcDnRJeCrGhZx9OP8wNq9UhT5n5JYK3uMPKiYWxSiVWOFkwaPcOyovhIuFy1UvFgIsBHl26Afvv9+C07kyIcANkuBjXPeQNbJtkZN6/HWBspQqOfGaR8GcE4jZvYxKy8wUw/MnZKcEIwe20NsxpD99JNv7Zy1C7cCYvnJBLg4B9zHIUzE4VOlBpqZXHpX22fVlfLXM2bvcvvrwCrE3cUbuKxWAK3yJQr0k36HWLp8dyGvuRUACQwHJokweqPQo03jLakW8IQN0DdhF247a6TLtpWC73UArPkoTduziGFQXuzWC031CK69E1M+dNqAyneLVPlo3gWAh6czKhP/84Sda0EmBtXfHeQopS/4Czl2emztMz0GAqziOL/JTAqPx2SGlhitxkk8ldi2w3iC3cgOh51VnyhxU9H2ai+KJUewaXi/dOvpnHNALVhmHrLniiQAl/TE/TXAHnM7lWWeIjjEaC3dpDjVqyZl1HzM6etWHU/M9jEkjssjuTXAXVocnBGdWWjvkAy0WsRpt7neO8x+q4byyOO8Fn/dxsa2qE1OtN6qULqv/l15b4mTM8qX/gslUbHOz2QK57smN638GgmkGw8nBEFppWSfSZei/WlP1MbZvlQDoQ9wXzJUw+8HanBIgpi765NUqtDcZuB7g0aY77QSCuvBasZpb2ub3slJ8gernINZfqT/I2sHlpBTy5BW8CbPupUhJaf3AnOJfxrHBVaMvmMeGqo/nXl49YUZ1R7Ik5FQho8tG/Eey4fCqulWZV6YzxzMLQVnKjSuhDBsNbkhmG97ZqDqthD/o4aZ39/+GbKGuyS+Pr2Oa3sTBF1Orvyvs4lIkkMM1j3e/WeB11z1xjJrdbvah7euBHBSdZUj7KfNfXyWNzuX263DXjkQ153PG+y/T7wbJb9XfCWLXnd8Zgc3YPMVsjmZlNtjeuGYf4WWDNQIUkkf8ADCzEeJxsAQ4hsxN2O7CdvAB4WVVf2QeS0KmGaypB5LQqYZrKkHktCphmsqQPzKQktCphmqLfOKkD8yjPMpCS0KmGaypB5LQqRnIUgpu1pSJLQoz6CmH64xiwTYGMWFGhrcPZ5Q5lGYTosDXoHbYAAD+/sJDST1eTpz9BsTbXIh0UopL4eIgEGE2pZxHJAlLk50ALcwExkAgeHFwsHHAAAAAA/ArgAFMQAIiUeRqI+ngU5OhMOqTyfkpa0JqAAAAAADsnJ6yrc+HQhHhDnvpW55LSJWIJyVgtw4t7dSO9EmJ++VYEUtPcTxAHvHFe/dMyHO2+g9fnSKEDwsT/ud9NzOfyoXElmFQHi4xMqyCMQSpWMrqzWtNVXBEFnmsf/ocFOr5gB3VmaWkG5HvaChhSkSFztQPJKdfZuKqmv0jBN2e/4equEpMggS2yzzKoVwaV8TJm4KRrkrm0rWso9tGuncsDdHwRphrft1ZHBVWR2T7uCIFaqyIdqBJtMHTxNGw2COQISIHwrhZlTz7xkAFbjGR9dFznYYkcgqyFt8wsKAMGdGAl1BTucZq5VUTWnhruUDiq72ET9Y/8EEbLA0VMAbINYwotrBQ5Vzb1vXjGQ9wLU/L8AABi/yWHZ+wwrLc6ingzv6ZuqIgEoFN7KOc2g3Y1dbobFrchFGADdNSDtOamlhtZAxpZV76ZSxVxzoA7RN9TwuIeUfpn49apJRkZUdXb5g1hZPbzYEbt6Tr+sucBBQB6OWLBnPioThdWMwN3Eq2o3mLBxy10WDs2MWL+vTRapUs0EubxODWCx5Kz8pXox9woZnvks/Tcp4UBDEZRHA2FyR+9P57clpUL1F4Wbc0gQnkxWJSbvpzLzwR6EW86b+72p6prR5SkyUX16GhVAnmlMHGIDQ9FpVOqOa/bqbZqOs39N6aEyMpqakCK6gOLCvOCgJD3RVc0tgkVpxs2kghi2O6wdpYEgUokOkj88e+lnS655ACkk2tRyW5EZD6wNSF7x4qkWcOlxZAY3yu2ki31H4IEIrXQKbtCbT1cJQfzIlv1M6l3C3bPGIB2SV0qCK9kjR/aSGzeoNDLwD20NOJeXzN3g7UKUqG9Bz3lakIwmhH95Xdy/7+EHHUMsdUMgrz6KyzRAyoQ17mcXnp1tXeFCt+RBtrD5r0zSCu+27q+QPaf0l8EiPVvAtK+Gyt/5DUftTI9t9c7c31ldHPtOLbRJLOyK/fW9R+Qou3sT4zwmhzUYt5Z6dwCJEkMi+5upJNaXTYoYomifOy8OH+9ORoKTSlZOwXnyc0xp5dfQVQLlkKJnGNnoBKxyst0z9G4+BBfAvXiFI/pWZbxvCO7OtFdJ80ohvoZ3biRtrxliWiltRDrk2fVJ02KPeYRrAGW4eIbkJ68CNWU1n7hSTQlMZhp4JG0ef7WLxhFABKrxUhNtd0ho0sIb6AU4Ewc3q98ZNrpWURgqqaefAAF0okH9iSAk3lWox4xCN0emj9pBpWVB8utGCWOpSCu3YCv634b2nny9Sf4/L73nz43CUbAYzVryDPyxl+bRTuxV2HFBwSsuZx5LF0ZbgzAY2y8IY9TMEYuSdpWxdGQE8fYf/Cd+2CAx1a2LwCjo74iG3hodist76rFkiM7fujqbTcMyXGF0fboK1YTuCELcNx7UlvVyLMfAukwLpgfjNMtCY+gb7ErgASItQwTzdAwREFPqIucJiR270ZJPrN3TKK8sj77VSbv9ajf2Hh+Tc5HpdVSqKI5zap3LNTSmlzekhbsLZxyzZ3U3elqMiOWXnsacX6q2Hh9wJg1tm82+fYfjU19DuPynYlCMF+zDn+8S2iLmYc9V1PjcEOgBevAUSKbeGzhv+dyjypuGCe7EtuFLAnQ1PKL/uUzVvIhINwIHIIRKRvgZAHJkHVkYcSxG+TwlpUWO8smDUN/CZzTYNH4Ce2kv24d1/ZteNL+nrC9YzqUSVRs7wI42e1MuzgbkiEw5ZhBeQY82PHbR8QxPULGDFFL027y9C4EdZPNBJ7AKVJDuLlv1jB/kvte43CFdTYtfAWVfO+fgmbMgupP20GNvb392WxDJt8kXQ1xITguSIUmAMA/gG3PxKxnAhGDn92kVt/wqll48YEgsl1k8l0poJVVaVWp+W89hcOzVHhbvpscgDjR9Jedn+mG5dLP/CAEQl/w4ZYZCnbXCj6subUlQqT3x6xZ4imUbum799LWZy6/ueQTfpOADoPedrS4hgvHepI9wXJAl5t8IwZT8aiXemD1YDBikq4O9VKNCXkhwJYBSks4Sz1YyR0k6vuZMHsrxS0Q7ovU20s20wJ+k548nEJJibEfT1ilrxw7XsjrJxvZMFdl24t1+YH3+RxFP6irMPiJPgRi140ftLY9hhnYZ+jEdSU9n4oBML+sx+r4vyDAQN6CQk0xA4/XDE7RaFKbvEPJShLrAcOT6e2D6jAFgaJgz5V8xxlb0NdifZsQQqY+G8mD7bCllx2EkcuTGpb/lWs8Qjdq0DZfUWb8ysMAE/xbBW1MopJu9iW2LUCS/ksuFelzL11wOOmIhHkqyEb571EYMqVP04vIymr3GYgt9t4un4rSSjUhvxMX9L+ilmUL3CQSf/fbl6EK5nPp3zKfvjxKyQZ1Z18/C00pdvc/aBtqO6e/BDDROzQ0l0UKfrPW7lDgdQKXVr2M8MwvFVREzS6P7nkRtaSAZ0jE2cW4VobZNIXqfpQ5ZCBYJgJ+orMwQ35HpP1VzTCACvycePzvptnyt8UbRaSqcAENxF+3EXovVhzRnmE2FYyB1iRHPDBYer4MoXINX/IMlwTuFSTVO6lPb2OucLB/mOsgyUzenaT1Q8FJ/Ba4Uo8bcrQ9UemzjgH4aWAqTAgy4atjV/dWcO8khho+SyQVtn93pgVGHFNR05wOuijqN5YuIEAH2DkfvAxJ1jNLch6tonJa/czHVorJPzuIRxyXoJ/FW1tSKo2UGWBZP+IuGRilYoAmab8DNt9SBwy9eUSaU+9xWa6y+/d54knh3z8Jq/8fX9umXlfEdsu8ddOiswZxXnvaAVjww9kgMVuLGyflM67HnBqb0vbCzVz+bOsgoYdU17E0r2q+kb5t5qK1l2Z25DJKwp604d59Cpmu3qz9qxmBpjuwiT7TfbDJgw+H2vAQ3dJ3e9jU/eSXqT0wMDekGJecmqRDPH1kBp7WgxeRk743WDwAjMxxABUOW5h5lhP96uNdKPDKO5lKgtYDesHMegM4CIzt78CiuhL5f7WiK51z82Id7vzqER8eipLJ5Tcll+1syHlaezfqFFqXrxd7mUFkTV9dwE0zyWPNbx2nBejgDF+Nyxv9SiiVvNub7O/Ovri9gDcbJlHNVmVQdX7z625WHynARZ/eUBbSRzohjeRupVy5maHFWmCwN+96/44F03PHs7KVpLJT9zGQwZqvEohxkT8dUQrCmjcEK5fFy4MOvn3JIcJ7nWN8ZLzI5ZeTfyfwTnPWZqvDNXhHDdly9ZFx5qYInszeuSdcfHVw7jrYfXxfdO9mPJOq1Uu5KpEWddsS6F3k0Mt5CIL/dUdSNTMb6qE99f1jJa3NKcEZrMPeSgsO3Za+gdHasrxN4wcmR/4PwMtwkoGiULLe/NCi1vkaV+ULXr43gKHjFvS2atHDtBD6VxvtW0sbU010EUm0tQ1SUP24I5feLNTByqTfJyaP5sQVAUT04gajnu3MWTz6GXdCsp8TjXxfBZzKDFPex8EFYvBZ2UOf99OYj0D8Gf8hRWjVJyf7pHBX1tFNjas0VHJMY8rSwZwfg4I14+/8UTsACPTE7RUiVL31xrwBx9FEHyMnNMmCCOQkNjSIebsjT3BCD6QxfgRHGAagzvF8zTsbTtuPQGYiJ8UbLDiRhC8/7N5VHe4jaJjkkYVvAvtxxZua7KZKrmcES46s+NlPHJRMrlVjfDVp5tnnhJbBvvKZpmVaPXgwrKuAmqaFiCRDxLaJQfnBBSmco04LjpjCytYWKJds/8Hpkg8hRzVoy5bT9gPl2kJgCQPTyWy7bhvAD+CXW7Mf5AkoMigL6jnfbY2jriZsUJrwuIWx4W7hMbsEEBwQDPn1aDDwJTdJbCU7bomppCxfyz3TbkDGlHXFDefot+0GJRQ30BrrZtzWHEXh+D/vM3FR44kZgq7bNteS2uTYKMBTjw+DTqfCTvey9NmnT0eGfphOqP8h95rC5g9T//16/9+7Rxx2YecYxkUOnuz+nmGgB7SlTGNDQMJWRYN8FJU9zkMOaWa4LJ6/ClZatcsirScl4JTczOuuA6ow7hpdHVHikknthtgL5kGrypnad7h2Wel2app7YLFAkRTW7ZWd+RCXzm2MNroDsVQkjhGjZ4GH+QvzRYfJHk2JTtm2tR/O/+0F4XwX7RXd7o+PFc4ayJY2f95cF8um2LeAZKQhV6MEC2GviPWOIz6NBUFjl7oPWTTw6rU+nUqXuQncRn2pKa1zrW0MDcrIyLsJKZoAZw2hC3VjFHunRfdUpAxQuGN/k8DuPZFVKqw28Cah6e6nMRN6PJlMNBcL8nrG1FnbxCibfQqkfJVNZSILzQqq462MDE8HSJfgJbkRS5tm/3IRPDK+DhjIh64OC9kWUdpGEK5QTIYCnvfopyD87ov6s7dNgYFyKd95ZIKSCkRQ5ewHP1I2FlEPStArqLx8OVIuNDnpcGDrGyNGfW//GVmh1cbKv/dF8W1CbBPS8rz7XjknBdh/cZ8yBwNP5gewT0/5vZWeqBlJbNehmEv9FdMGmP6/hx15JxH6PoXuzR57s21wrLf1HYNZKjtyv6LiIrat8sFmlsoFMYXvohyp8/kbSecS/bdpc0+nQ/D+PMCNM+3IinGBUh9hEE/fvTFAeqdfPDVs0XWCiKt0eJJ/sg1PoUaiOmHPQvtjJ6In7J2VZcSJeaiAwuuWhwyiTi87H/QkW7RQDB7jBR0bmYU41kKBrIj/kBdOiBTnY9LSwqWw1yQSWz/hF4d7IxOrU1H6OeqFcgRqv730EQSRwIrf+ZSaDG3xQDUVtB9mWz63Zcj+aD+O5NGirgWQa99/lK6W5/fGhx2+Q47x+302tJqlWn+/k6q/CVdT8vCLZsrbxzSGZm+yRZA3V2U65E/FJF+1X6DinpH3eeQy1/9yg6OFLEb18UaJl3Bc/6owAL9VZj2Q7hOYpLWjrSFvC2ifYn8Pdr3P049ebHPV4rZjCh/+kS/1MvZd8d/AfBHloPaQdhjLxyWgH3RNzimOPKyqIx2s373wnh1wxPfUV4CVT0sjz/cv1AKiGkZKQOMqU23wTylTLb6tR2RJ6q4negcSBpZYaXXz/9zMsSdh8PrXIbezLUThcQq7Lp3O7vAPrqj/myoYLymUd6TBL76tezRVu07IfhzwIil1VX1cMrObSmYt9nap2nJkjEgv5qErcMWzOFNaMNzkgsplx/4YdET3OsvUV3QNAQpvpctATE+ZkKWOG/MYRPdyWEM3m7ofZX+lh0QzLt519qpzlhf1xyw9Th0tiL6S0VoVg5MQpPdGClZaNBdPKR+xdnnEhW/f35gk7ug2QhJHOmIs+Ju1qdsIMrK2k+07P2uAjXePfhB2AVoFloCbcivu/wIRGl4BKQJR0doBaiPR8DkelRp3RobS8VPa3fxApbfv6BFqKRkBrw2PacQFPvD6kttLM02sP8ov5xtbqVyfQre+AHYgiTyKSBmSEkGtIM8tfQOAOULsXsGXGj+PsnxSGfQTAx7FnIbiiEzWDrL1yfyV3Zlo9CJ2CQNpc1AMsxMLG7s+F7yE08/5uy9mnBtev3JByY2xqKYcOh2Axx7iUznX+hYIDpVvTKxyklGuBFNRNe0hILng3ESGaHbk6dg8vrPJkP8Fh9JmnyxO2R+RZRC9V63K+c1vxY+XUPD1a0onmR3zLv77wOvIdH5S/oVqivKfQ47OvxvqFBVAnxkK6cFve/ZoD3gCa3LMU2r995M6qHdtNdPDPowbQUOvldAMaBm0NsdZh1X9wYydidQwIEnCAb0w4CisIR1wO+giD99IpoNLZ6vLU7J9a94Ado/4rDC8EewzAxeXD86TAj+AKGylaFYMIAkhv4DG6AnDHJYnfnOzwQoBLHfjTuJqFoZQppR1d/0gpmUn8jkMhRPJgaJ/mXVwGkP0gGmw+55L/8Z+Yx67FjiSkjBsdhnjvbUH2DvON/dBJu/RrD+Q64jN30v1HpJQukFBL+LZiJX9uVG4i7AfvS5rmMQ3FCrbymQ/SNd4Xfp90aJKamWEyK7iQoJLvP4bA7WBuIXJWT4IRXlL8wcDDUc7Bt9KwmsjB1kryxnMg3K/Qz15f+LB+j2zsA91EfU3S9js1GuK5e4jlp0U5R2EQJ2EyeGF75OZ4HZ40ieB5nLYKtTbAHWXos83KnH0bWJWN9xWfuABjDtzEastavORC5Vvdh5qmxCXi2TXtZ8+dLBnKCpfHOGQrNVgMp1Be0v2DHInUsLNYB0Ah0g1jfFbJzUcIXjQGKuhUMrYXGzkqU15Ze+bCEAfiGZSKcWNILWHUu3tpOYKTrNemCBkRSh5XkiPeRVP4F63Fyd2bQaWHTBt9OcBlHCwnFBKxER+kKM3OdQ3IK0hPfRUmWb9NOqGTcBx4SlDRpiMRDyMFfAZm2L1KBhTHNm13b8zTizySNcgLJAxjgq68hKfEMFrwZKw07iZVN+5lARO/3YTyCUD4IIL0w43DMA8OYHldqcp0AooRqycNXrcEbx6D9ptacGlpgUVC2v1Eq6qPtczLIzR16hzSHEtqDnACJxyr/jRvjmchlNioUvB8NcPZL+7jseOicY3hTkBFurGUfWAVv7+ryLuNzQQHDLGTl2b1fO2G32lx40ZAJioefGErF1xIlDHszUysF0OPZkZDdrFQ4OExnUcMgzbl+PBsEKCVAuSp+7fL/R1/ehcDekLEkRZCGirxVOjB0h+WGJ8gCUADShj0KuUexMHU+yCMZ8BEu6/P4zUQxGACYCoSJ9wbEcTN7H+ERxtxs2m73vgAFZoR7UDthBqbwEpxoAeExasNWEI2EHC8BqyixkZwN1ydRfH47Xb13vXAAEBy3LuBfxbwyKoqedgsY0ngQESnpry1Su2Mr8h+kzJ6IE1IZTfP8YbnDEUhsOKTH1QfSHM53/4Y06DVhQCVQW18QgV+gLODVBiQSoEdidQ8TcR5pjeW7DjdojE18e3xSDJ3KPtSfGaVPoNmS/YoCIGuj5CV/g/EdhFeLMWl1BR4qR44PrIf6mgIDcKn7J8/6peBKRE0JDU0BZIDViS7c2VvhQse+q/s/S3SsL/aif5L+Su8rXHtQHlU2DpEFEAkm2Jrb2Ub+rBYb+a5C6W4/auPHuI+BLavauiwqNvRqwZKgRl+6V2b7/R4AK+N4qLP1L8dlDZSQ5NBdBszBkRE5OOXOmy+E9eaDt8GMCauqLnWWCfFRkFAd4gt9lHUTVSrciNOu9D6QsbENR/l8br8bjVR2159+7j8IDCRW6pTKeV87rBxTmwM/uE1fql0z5lKuf+x8rwAukrTd0FMStBeMHCHeixVL6sNuJgJYK8T6Sdsy4cDA9AX3M2Tn9jFI6ZolOTpg27wfT3+e1QFHHlF4J0j/L18vKwphts8swolCbS2rGQnWad7JJZ/DTIlA0E840dYRopPOLlKqrNwUMbREbi80so/n/euV1xXgZCpHJrz4VaqtvHi0m2/CgdqKiMwYIfMGdlKAlE3RCYXOtBxbsNuWfOE2TN09QBCNm/WgO03qW4KfklY+9k3fMdZfN3PbhXSMEEjO0JiKItJveZF0oElCb1sst7Wgs6P1lSG7wMtyCKpECVIVgxzTakw/NzqVK0KWwPxTPvhOkBHuUA/T6yzEr72dQv4Vt9LRQFOTougwAiqC5ALzCjw8UhtBvrsrdMF2rsbHsNhl+eZU3kDe2Pm7wM8nw3anJGxEFQBG79i4P3bGBsGvGgJvsw8oU0120W9OdppzHwo9lTee1p97bWR6ZbG3YBDk3NuXPnvLXV6/cuJPJ74iaZkARK+lZy7b6nExb5Q4uoAdLKUkcbiKsSXbZoXLShBk0xlHxpBeiYA1sV+ekcFuY1iwCtKnAQjSDYL+D7AK6NyKIUq04G5YWi5em6XTVJzdo2fpjN+aYwLNHC0gUUQQZHmMrOhVlsAU980SsUWivjVcV99pPr7SqcTHu61L+0Ta1kmYdLOhZ+kOvg5n581dzHZLa84HbRt+xXEbWYBVQrmVqxq21CuC+2O2enkmGaz1eDUdgFJHfILV5/ekXEXzNMmo6wJOLHDgDphbTXVuqZHIUIDpzIxft84iEK2XsFx6NaVzWaSCWuQQkpqvezsv9UtEId8be7nwLdLSHRFExQoK40pxg1AxfuoUSJCwDLnFfeIE5Ovax1lA8BDWNmzfYwt96PIFNfCUpD9yHI7RSYhe4udmik2r3/Ix62qr1BXAsfw4cUHFfB70cSE/St8vdNn+E7AFOeMkSl4NH/JSvq8gA5qhK1OZhRSM62DJS8aNg8mmEj2v4YG5NLtBNwLTCunyUfwNeo1f62skmMBpOmCEufumPFChYglFpSD3ACp3tBznnwT1nm3Ij5iKNVIX9mZGXgj8H3V8gdqFgh4D7KqQNNtC+rkgS1+m14l2U3538ps/WwrPcNtQz3hz4yL/FvBwF+JlY+m19X4W2YOn60qjAjNy9FMDs9CONJL7DScu8lqwgmsE574ea/43ASVmdlZMKju/Uv7/eaEXziNN2zs29Ex/OkK6D3PLR6aueZ7xLokuhS3oyIo5V46Nx11zmS3bu8BXBT1zGkSAgTpVfbBiPRW6kwsWJflln3adTSlvi5ebnzMbI/268HbUyKJQQbI18bHilXxZkh6lKihjHB9fLsBzrNaZFOJ7oAr8XascxKH+tqsu1s/1cIItEfHJPjACj0vDjvWS3Oo9jcSU3T/wESdUcjdAL3ZunhunebOkJlgaJJHKJvftHz8VMuLqmo5YKfHPdzlOlcPTzpM6ILKt8PuR3UVxt4XwXr0QlMeIMSaLZu9ADUtKCYy4TfnLPbleF6d51VkR3kR6pPkcE6A+6CrVW34OeXDCjRwbvd6CpeFVpivm3WeZxvAj2jTb87Yrgv/iT7CW5mjdFg+jq+HLZFCNhhBrINEwc0IN6pAZkp7QvSo1Dioy11fP8Avfw/jd1YEvDMQEUkDBL7dCUCqrqJp/dHzBxbnsazDo7bLUAe6PNRdsUVgj3vGnRzFFqWK28w0GmdV8qzA5hJF93Pg/dT43C5P3srGGYzeoOoYZFFQpImbacH6clSJ0/SeIfpZXS+LQnTl65ZNlwJfvv78miHVnmxVDOY+CbcEIFzMLNbbATUm6FgfkQ2dQlxwONqojZ9vXjHyXtmQqyFb3LqftRggNMUZlTR7lj6hDSRyRSo8F0KviZ4TkLYIsYlxuiU+lW3TQcrwZGXrtylh9LbffxN9YIbR+SOaESC86hoJlbEKVn6e4Ss87F1T5Bgs8o0YdrGJlbOQ6Y4su2849HGeqmjuMnvLh9HwjHnGFAXNXClO7Mj8nGtKNmflh93MCmdq5zMbBO+bnpoJdshsFheQiPDF3rL0G5sQW1MgtEmsP20RpeVLy2tEBzjCtbFS8qBUdsAIoTc3EE7NeTox2dTiVwE6LN2esB6eIMcOKbHTaWsDyoLCdUISU2g7lMX9tsfr/RkC7zYYwfm+O8VdWVLFGRhEE55qI0DL8d97w+iag3KXYteYzbNv71A1iZ6jylpNg75e7qKnl7d4okKf71z7pXp2ZyBG3pNHRw9O8lwGZ4JB6tC0BxNtY3YqpR5Cg1QmqkgSpBvCEaipmiLYFnbnp+T+PT7d1z72YO+AFk1FICery1sjBq39eYPlSCtZ2nVxnkdK2Pif/GmXZBBSGFWbptf81h+mN/sBVS7LWnkB1JQ8SR9HAhEnoUFjJqW/IomYFd3S06hQao77p2xzvgYHVX+Paa55B/OQsuCNF5TbLEWrUR6bJ5f1R+FWqfUJTHNSaFPj09rvqH3pLsz071Yl/KF0hAyvbTrCbc0y11BiTDFoJ1u64hmW5ruAGdD6XTGN/yTmKBwZo4KbLvGB9nVa2x2Ds3RaAam7azROnFnsiNoztr8XsL+rBqxX+486OfD9WQRyem2qX2NJ79xqZ2K3kODO7+z7C81iLjjR9AFDm4Rtbtfat62gzIGLnDFuuZlLpttwGgBoJwoJ6I6gM5w34K0wQTmMUpD50UU8Tx5C2kec10Xhcc4ZFzXBMZ6v2riGn27LXpgOhohEglCESbjH5YDN2UsdcD/7rGoUWjzwQTeYcgE1g8razcC1laz3CCdSpAhy6e1OsCTr4dSipW2yPiZjwJNPEpYk9ZgADMb+vrpEFsRqOBJgZ5wsM7uFKhu3X49skyFe+ulSqhFAIbHvi18CzAenq0dLqQkonXSVEJleVdiRak613L4uCAT66acUonxFt+EBUAb+MsFREP8IxVC8tVrU0qn3TRwgCNJday+kxu0OcRdHDH0Ca2cMiyil7uHHMcLmL6v+7goklqJMsr3dqAp0f9Y9gyO5QZ3jbR35zUF59Xfi0obJckVgcZyd6efcsnVarPSRK+nN7noe8JAjVRTWU9rYaGSX5Sw5qpKOc0qE+mCf9K0dCv8ONO/vdKDT3rc6Kuz7iwzmELdiMCyjxUNJ42lNY19rnB45sQWn+eddDw6zSnzvbybim9HraSOxRFlBxP7pspbm+9zWPHoNP/HtFBKxubGwRlpPxC0OAtMTxQrJWjrc7AouKrtBOSQP6N6OnWes8YfFuZa5aKltVRIwrbEnQfD20e50OcU2xYBSdlWfFD++w5kXZCR8FTR0Qif7Z56cZ0VLg8WM14vXHq7OwGerUi/bOZYXHUSvTGR6MgR3HyPV+PtQc3toO80713ClCXzcYSVhiESwn+a9flJb2qtBwsRnyDBpA6kcvhGZTLy6teo7gnNp7flFVSBPEJrTGRUHRySIULtjshMl2freMdRE9ORmRGJLZCCdC7HAe/yrplSUlaVn5aHWGskyVAVrooZ7lqufVlLVJC/JiTxJwb83bewc6umxESZvt5JTGoamzRlTJllXOLmpvoyJnCLixEjE5kYfpixlrsQw2+YdB1MVNGTYHcGtzKmkLP7jqNKm2N+rEZNHgoqV19dyBIfvUdo4w0pFL+gTvS9s8Jin5pm3w1AVK5Q2bVFT5hbQzwXJihVGQqqFHmYDRy8YPcd4iXIH4AlVdMw/bPjYR3GbAtJTZLoJTX7TAimfUTdleMqbvCwY60VEjBLPM3LXygzB/oQetNNvLesB7sGIj484W82v+dEJ7uH4sRf4gBzHmtOnDh6rukQRIyma1tg1zgoHGcfDIIy80yjdhWk0BAK15FcDDYSBCU7FBDyL0ItPzKd90gf/yL6Qy+xIIOK5q13H/DnJ16uBiROgSwaRmhJq9q1y+45ZFmu4a+2CnmkzkUeS8RisImE/dfBOcOpwIw0Jt+I6sH6xE5QBn6lNA/jRcrjUrtg/epjKbzBxjWOb9Np75EU2ZTO5gOsU+BT/MQ06DTB2NAUegCQtBUZBiZ7VKqCQgmaA9FmQu6ucUZc/AeArtzleOYDGcgcKISRFWNhcv4qID8/gj/Sn4S3i+zQIpQfvaQdvOJe/rXGt/bg5+pFNXZ7+Pl5MDzBMN7QAAJbcJFLQMhmyYTt/zczVRR7ccmqdSMzyfDGcER+sjcTm/LQE9JVPJ4POgdMeFZ38eN/E4cxTON2xbTTcBtk4r1w5QB2aoVDfW2EmhUnF6Sk3X21PKMn5OU0z++ENj2geEChtQ3b0e3PDnLl4cJtrlZZwhcDT9zxPC1V5VJbOri7c1WBtxl9sT/kRrZqsG2Hdki6b3JwJTiGba0Ql4zDHi+bpekHK1tVL71s5kY9T7dMWEFy1JLeeij3XCibTlT4ug7FJHTJCjzDPD/XWWBnO5c9M/sg325WTH8RfbSbCmbwBbQxkLlbltXWOVswfSgon6i9m+yjkMLZ3v2gSJLVuPF3a0K80WZ67rkmj5uEQdArOhspIHgMbcexjn+T4Wefir+hAK5GondK+U8VO7vY5qD4bhSeONcgme2l0qw+0/1Df0fgKM5dkch34tLnwmZBv8FukdP7GyYIkyLUA5r3yTkUrsyQAME+QYkPDRxGSHs2mPCaAaMJOr9Rmya7bpVZSC7tfZv5zVQGi3NyxJ8p8Up1BG3WzAlFEodNYxL7LSti2WLy7SXENo4lMFnvJUfQpbmmzB58PQ6LfGtJ65AOr2F0IfRhKBVul2Jh0S0rxo0/SPdwPBR1vnJjUCRAbIOm669AmaymeYvb0IhVbLBHcCckMcwCDqe14PfFDgSWyLS2h6i5rceXY4ulxZ86tHxpm2Pe4ZLrTD8v+lBX/G2fIeFfnQJkcWE/QSi5eCs+E9AHFlRwIB/hQAk21eu6tQzNiFPvoYxCaA/PYaQ+qKBxsIEPb2gq/jSxwOgF+rk1q77oshJqQNVLIsBNWXob8xBwy9QK2fPeB9Yw40FUhNUtNndE7xkf8qyTndMN4/5/+e1M+Xn7LAGPSV/Dq70mwtvGaIJb9GWTjr7QbicTwEgBB4qhQyEYdH9bskNmptXQAD1j0uJEd7g6v8BHsjkvK/K+lVfZpMNcnthjro8f8EA2ZUyI+wWy9TRFARmV1QTHyWTKsPRN8zMmYuyKQ9yeQKW0jN2LX/vdvC387gaEMOCHtWJoGz5kmU5KX8BuZSeFR+g4dDEIEBq6dmQc7Be8QJYNn1Px0kvgxnPq3FD9R4cPNdyQUrhkvASFZguJMO61bOhey0NeRdZaInuNh7nDfHhTxc40WKZgti3o9HsENsjjXT5Js9o323r7b7dccBCj5d0rxKrpwWV+wPNHxcbNjaMh0XeDE7ttWdsIrGfGFYcwi7Qx+GVijWzNqDRP5gQ+Ci/K5kNLchP0wOnemvSjaZT5MoOtTTmUXNPhMwNCp51Qrg6JncaC5GP9rP6USQ1em9u+m1+tRtS57lDotdhkSaz5AOwLl1CdmD0h5T/1aDRZQ1rj7rVw8zlBxzbMfW8MqaRNFCgL/mKvvSBnDyfIb290rBLFHbbnbVASIT1VNdqfSj2ZH8oPInj0U5ZlrHdAAzD/G7yerfmMV/p6pnmrXNeaM49DQJVIy+gr9dA0Q1Ndr/kUxWsk0RoiRbWnIkf+DHnFGg1z4U7gYkDGpO4jvn7b/ZaSQ6Qy/fZ4d6CHQ2Xm0zHIW4lu4329RYbxkKSjGpSy7cmWeaAVOjpRvWcPveQO+wD6ZvfQMtuyPxeRLrvgruwAO8T2opO/5x5CH7Tqb/iv0/xaHb5IGcDpB3cPxCRvwQf4If36R6taS5QtMB20F2JGIw/flc98ItnuJr3Ca69QyJv4Yid1VvfpdVDB8BMSuhgpxnOvGq62imS1SC3XM/wTIbxwXNtkx2xl+6X3vL7NHxZFcMbZRr6geBDRsNa8NSptWU+57T1+FkYX48DSBPfaMfiE/R59+DcbuO6i/x8PDIrRE8mQQWp161lWbw0Exj2Nfls4jZZoLOApcD7kEEw1r4GgnfhWhNe75Pr8IRc8+1qmZPs7LC5tBtAgWs40d2HA9PvIoyH/N58A5FFVPblk4fd8R2epI2ebiVkWo54BxsRkXHdAmPknEalpOXFe+YHWYJdAxCIvKzxonfYq4NHcdrVE7uk3XJOlq9VnCV9/wyhvhqT6vXlgR+hGHoiYE8s+R6yKI+1Fyz24nu30sDFU11Y2cQOI/AWPe8SpqOQQpsyFkcZqsw1+DBQ5Fdw3gVXxZNyj1hBhK+8bzZ+hYqnyDRPzkcbX32O1Kfyzin+JYAx/8jlrXwUFgC0aZuFtmlgjJ7yeaKUcXLuul72Ye/qENqfcY9f2pRttQVNnxBxHqYzqm042l+v/VXZwMYLm5tKYe5gNlDpoHAu0SUbQ7sEvoIKkSS41fhF0HZwWfw0rirLCkpenpcJ19/HDr7SNBGtQ/jK69vSiDLW3ahS0WcQuQWFqYP2wWqA64fvE50ENxPetJFB2n+tNXJaiWyBenHp9b4Z4yYAAAAAAAAdDtwfPUrG9BEXVhggNuxzKfzFBq+4GcR5wgeJxQGvf30n1PBqj56XfQsfVtuh7lr3yUPszbhxwTAAmk+dYPxO5TmsE9Pjzva7hAtFRjfY9lXk9aaxdSyXw8hRU6NUzfZE+407bt+xdD3+dqy2RO/MprppxCdhkqQtBaxmGIgL3Bgjw8TEfzyJ6O6vN1kfcxlStMAltcrvFxC8Uq1vpRyTqUOokqckn0Ez8yyd3rrGC8burEgvktDQVW5ui/l5G6sYY5T2axLYzjT6pNGJC3atcnJidPQMmiEsBNj2zOcjUzkxJj5prQJa2GOqlMP+m+0n1ax/uq8FMC+pQAAnJSuJJR25TVmFYwPAgYZFuPSCQmaEdiwZHeWcqefl3t7DG/uj6Cxml+jCC3LzfnR+SRtwkOnCvzgm7ANliJE0xdisOnEPE1Li6iG11dmBo8p7dlTamEk1Xvv9+haUyxvd86TwmoHSV/U/ezzsP9YszTH+HC3oUS6QOLz3m07uudjjhFCk+div+kTHTfT1332ZrWRP+uQTJTcEgF4swqIgMb0k+lEXXiVr9XujIk3+PRJrJbbHAsJmrMtd6UeD3csJenAoyJkJlN/ho36WiuHEPCODsGVZriy3Cwh25t/S2cdTIzZzH9fF8DREqYe+423NgwqiKTw/e/Vu8P6DuMEYFlCym4EDErZwmYIo31Ivv/2LJd3iZW1WnPDqpaAcyh5DaFCq6jkawca5sfhgCU5cNwaQ/uf3TSMmB02NAmmM29w+kVe11QtjmngH8ZKqY5XrsSuZm5/4oxh/bzBfbAWQehcbYPBJN4e3ZxiM+QPuqkc/QZC/YP3U91MFGZl3xYTF44jJbq33brzQOw9dzmnoND5SIa2n9gcKy0RTQa0xHFhvqnvZC7TfH7zNC748rR+O0c4BNRpgPl+6Y6i64CU+KDm9nH7rjEVjifloEbSohQGhz66/z2bydFDNNgSwciKfS5OPb7g2v27giztMN3Q3n8hXF4GbThV72Oj/fjaL+2rhQlJF2y8IZ4BmatlycWcF8dT6/U2TYP2zz+2CmnEHK7hdgFjRQNFNvolSc02aQro5HyvtpmLX4R05sR0p9KB/VMAHYTcYcYExOKzkWSOF6nEh6T7zIOEY5/ybHXaiskRvzSvOKNvE4XtdrDs+NV2w3I9QRozxHPJ6Y4DUxQ9OHhEOLC6Tvlcc67W27/KzlhKk2Om+bMDyWB+dxIjpiI4F62peeWNx/0mqIf9LMODtwuSVM9TUmaI4SNsw7KY5qEw8V+d5W15r6fM9H8YrbVEEPxMztU1bNdJsM6ppDlZihsO8mQyEfYRXyWvdlmZAno7/wEGbM0EracKfqsKdl4l6pX+wp1XcA18r4XpDZ2Kl2G6yaUFyZwLiVFT19sLB5VlQkmOVI89YHmjgSWOKvCbH90/jSCF8BOLzuyRBItziI8PlXuxhQPhlHezOQVJl9aDT/XPMkO/XRlJcJa+Oh6Cr03imkSxotvQuVzL8UOr3F/4VpmJUrEuQMkOvVzklaBcLxYslS46CfKawEUDiTwKDAJCGB/vSUTobEp6xupMFHvTlpSn3+izf8hiUyhmHHc2F2SUHBa0HVYyYDk+cWwlLMfjfZI+zvtzq/ooaN9zZ98KZc8j3J44rPYUhL7Z9UwjiAu95VyPmIeaPcv04r2nrOJXfPlvDVA6DB1rtjTbuU5CdAzPj9IDsG5sGdnmp71a48lgNvKgWLKnjmdiQepeEWKg5BDFS2MXAAAk/3su9Y4uqG0pgYh+9SPl6EvO9m6oBKg7nK5MuRJhfunPTeERUfMRXVWm8e47G5xBVM9XGPvxRD7y+SmEi1ODI+b1WoSgOurr6uYtcWrB194DrYRc93Fs98uFvzwaqd+arw2T+LeegfugLhGeAMCWPLH4gARmAVNRWE5DIp118/NFUIHDmmyd9aZkpBx2xk1qVClvvNYOPsQurv3BjnA6+Jh7F1TMN2G5O8HV+iSY3n+0NbB2mgT3p1XIV4bsiEPzYFCW3nRZpK19F67qTmMiNQoWY+oS69TGHO5CEb5weQuW5FlU+ILg5n8GTodbTS/BwpBn1bJW2XSbag+gKJVxzq0pyiki9IyCo4/7y5I/50EhnqlN9E6Z4tt8JHAn4/j7O7OwykxhlF4G/XwN99XLnNhpNxk31+HaZYtTxD3x4zuuVeynyBJDJIcizIv3JSFOl9lLvPy3VJD/8KLCqbw7iz7lp/Ka5J5HNFqh4xL3xQGCzCqtM71PrtXSdo+IavLVN2aqWghgR6n8PE7opST8zvjpVqF9qi5UytnuFrJ8iqEIAAg6CXzB8q699EWpicNAOiSOQFE1Y43vKF5FJvpi0nQJy6amEgJ75CpMrvLVLl30nVWhic97wxaCi1tWIaFnSSq2yl/86NJhKhzrYTl9rPdLz35ED4g6LgmD5L9U/5S/yjSXyRj7rc1TqUjj1q2nEepBPCO3L42Me7bNTCOmQLhaO6pHFMLfcRaOGfnkZmnA5kz6KyezgiWr4qQp0jSaxDCUlEWrbM7CfRvhJVl2zzOibdtOF93lJQpBiybpCSkbRYndRr/7toOmPdzQB1vxPzAwge3GIat4/COV9uGEKIcCJWOQqlPGPjk58rVABI75igQobfugfsZCfyDEYvk3XX65RD8eY6P9JWyf57egW0eJcST4zoaQu//nbM3CRqmf4NZZYsqxwf67wIck81H3obzIx1ycnoo0KmdepoDQ3gKgiisqQpldPPa7JBxOcaoFulXuT8dDBHcPIO0EBVpSXK+RXeQreYWtfQP/p8ZKc6/KadLRfNpTU+KM7E6ENGqU/0jarK3vwv6nd/i/24MiHaaIc//sjSvVycoMk9PGH2+VvpnolIJH8FPVJHrwDFEzNOF7tJNexcD60pZ8g7us003c3iq1KTgLoFUHwZ2x1J4e7Zm4OLV3i7UoMXuXTLO+R9j50bUbiIQzXjgArOzIyJ0NDojGmEgPvx419a1qzsKb9euror0aFhQciEElg6RuzqmP0rZX5ZZfS9/HNmCWp+e1PNZNdBPZMNI/IiWJymyuxxQg+7hGOdCNOtiX14AZVr59T1QodYoeQr5ihBIgerwZwlXxsHe2YM+XP7EVIcyI/f3CacoqDOrOOzxq9KMJUn2C8J0ewVyMozOARwe5XjKKy2v40wNljBTJi6rytwyuAXUtIlj+eREDEeJfkzzG/Rp8Rj9iabIJGuerBUlqg+QSFmtOJ7D5CuPYrLILow0CSdd+j/L1qY4iYjNRnweI9oLl14SdWs4uNj5g0sekh6Zl/fBp5fR7Rg2vftVD4o8kjxg1Z/j/zVNnv2Tj8o2pIkRPc3KYSOZGYCD8Iw2kHuSAyjlr32zXKRT6IcQPMrOFrwxp1VYq609EnzIBbqPO7Wr/Utsk0rtXAwTMhP+V+M587FYqIPMXRv6tz7uonotVN2C9XpFWPBfKI8jw69AQhHwi7ty4/+dIyayKIHa+KMvf9h0zQ06zojjkFqJkiRM35nemB0ife5pFz/Eewyyy6cHy2ZR+60d+3NlF909V7K71ptAwFYi+kUDmIODRupF1k0egO8t/vcGOtMzrBStScnA3gHfqARWTV6XPcmdX/uJrxQRwNshEXCsP4MAD8CUReN5pgej2j7frbNAuX9YaIXR2hnZcnbo929QRVmm/LgvbBX3uF33JnQIK3CSi/iOoYj2QGn1iRBS/HvPacg02EsoQ8idJ8z7d+tb/ztV5GXIdINWcmL0+7/7u/kOnYyf7MtVk5oudWrwaTtBmTeLS1UBevcoidYCLOPNqic9+LlCBR+2qtbPu6M+pcSzK5J8BIoHPi8J+xOszzW+oATl71Ti05ibHpxiDH0lZXHVBHpTAYRgJ8jAlod07uXzwb4U5jaX1GMJY23UY2iNgjyovMG3alVqWJxctLXBq+29FTOdADiPaaia4izam2Iwk6PzUMni3q0pOfojeFfCWXUM3Ol1C0viVJHO3AKDcyVi991C5loQP0XKn+UCuv03ZuqeaLMaWQazfT79k7d4L9aLvEdot+Y+Uw+pbo+mzbSA7+C7s3CT3wWUgJgX7liQCSrqw+/PS6cssNgTMHKhVREpMLSRhaV2+pab7ej8ooN/JUipC9/Jm7hxkadvz/S81SpPtGFfTvXIRtpDQhEKVHH6V8+RJ6JKOmo/mtRj7PSuAlV3btWhOA1l32OH07WkxKuvvTjhQj52/G/4WK4PQWd0NEly7uv8pMT2MqTjHfl1lccsOxRdtxL6o/EvvdLizM3NkcklBPsukiE4QccwY19Z9ju1WcRAON7PFVbkpBzgeMxUWD/pAHHwjKUZxdcN8LZQ2498Gwt97X/rJ2sJjX3sTdgujxbAuRdKqyN8V8TqY9bdUh5jqo9jiDoi17uuEd7i8WS0kJw6j3tA2u6sjwKW2Z+C/Mznf0KnJ7AhpIHl1B2Wq+7PZqOKiqOaZIsSHuvxVxoNPOH5R8YIB4zI5RQeqtoMmWraL0BIko4vQW4OczjjKoobnQPbVQzqG8T66Cx1FNt6gys63ZL998w92UROUGuqt+IMoQXZvAk3Rliv5u+7eYtv7Be8LZ7XPXBeHPqQO9EE0qx19wmV+sqMy+rMiA7KonR2mZ1Rrv0VDEiNtn28CD2CZKK9voQbelcDboz3raAcfVAgNHITOcyNirxQRIN6hZVmrBW/lxVW2ifVWykOzFoTcaam5HG3Lb6v6LkyHhQPESaVqtTxgsttxXTLWCJzZPRcX04yuDfOLK3fCGOXpi5t2XAxeA3oRH6sxSBrou4P9ajtWYmdL6Vjs0agIP9kSfthNImUccKeWh+Jb05ShGyz+m/VreAiP2tU1SoNvVfWNtFgbgA3cFgcwR6f9DAGuJHLlQSxdLYPccEx2GBunLjM0AAAUz8df5qCQBt+sIIS3TYcglXSUFkAhmBNZEIo2fpUJlj5QcOpOh4qcoXzzhtHXNN+ksDgtmjcfOyBWtSDRK/MBLjcnJE9yST/QTHpzXbmPs6EAWUCYX+MlQ1ClPwrt4QO7/SQxQq6FJN8+syvh5q+bfHURkDKekPI+nQ4/OZsCF3e3QXpZnR3dkI2iDZlfbyn3HboIBn+2ECn6dVzzy+HK1F7BFnQ3LI1jJnsZJr75/HEksRc3qEm1nOXzS2fPj6s0teHNYglAFRMTBTvs/4T+WWomiuur/gkKar9bOu22zquX73pcAMbNK7slIiihPEUU0FiAGFuqPZQbf/a1IGxhO8s25jQdl2Sg8C4LNZ+cegVId8H8CY8tkGSmBuNP3+Wd86SOS+aLGQkhpR2tHZV40vvZemJNs/uJaiNSZJUc20hwfFBvx0AT9b7ALdEqB71BiqZR42a81tCUL67gYpREIxwpSIPJ/l5UgWmSM+01lSmmXEXxxrdXmvis4YmeK56e5ybX8ghoEfHnbz/BEEhqmQLWcYP55B5m8/nqqYtAVW26KCLfsMQZNuFGeC2NunkvQ92YUk1BXy36DBXMEpSuXLdAtCBtlilTKBDK8oUu1JnPRO7Hj4G4z92losyllMwZUR4hfuwhEYN/wBQk8g9S8vuxcmnyCNGX/xhM6CuaA5iYnuO5Dv1S4Cc94rJZUzoElqO7WN+htHgAeY//3l6cnj6q71rQUIl2NNUkFn0Z/wPGccgav4oLeuxA1QhmQx8uzD3UGPU7UDJE8FVy34jbO4L1lfZe5qOluOK8AVROsSQDRiF1JuSBdi8yvgZIK3053k2/jHgg7wOuxRBImC4q7zvMSkIs1d/Yugk4SuN0hq9yIaVu0JVB6KPZua6rbdjnorejQrcKXQYPdF40tm8LDgM25l8WEBKNgiuMhtIkiO5jtcHKCRUAGita+Z+3ovzJcGTO38Pb9NqXzJt/Y/8SdRkpKt51TaUZIausstM7reCnN/CKYxXQADAuXMt/scYRL94dKN55BCLCjtO7cKugblMaGQX/aU0zdR+YtwNNxWZn5lBHH9bJ0mfhb4y0WOZqTVrh7D183YHAytU2SJhbOLGxls97T5KPL5OsJkPmSuSL8tQRRfuFT5ITz6yJWryxn5Dql6Js3acIpK5DQUd1oHu0GBdI+Q1pCiW2RTGWpYnxHtr/2trtpS8048TInmAGGgjXwVPhDwN9n8p5pt51/uBNrllifzGrB6ksuAX6uU23guxo0N3UpmKe/KATWARGW9GPkSqpFDfA1R4v9DQAAdfLfwdfiDspdnrGCs+WT3X6Cw3qFVbOQ84yzXQ7sKhewhhPMNKmvnzvJf+J1kFWisV4BRO8OabcvM4tYmoidU7Sx+lhCgv/YPkdk087Lj3HLAcL56khw2eZ1jm+HAtGIZ5h/tpg5u1cMn9wwoXfZRpLzhzM42pkLG3zRd7m/xYD/GYXfaN2pWEH7wHd65E3EVBUPGRMudFQ0P9krNtfTkQMwDOLqZuu/7xklazmcd5tppO4QI+S2eG2n8UFmC5geyF9IH5o9unuMLKPhY+F+iZwYjkj8TeWqbPppuTEvFtg1732IG3821rgsGBaR5mWhMt43FU4d7ic08nq077AoyTkJnypZd39uWU1wRUJtQzjvg5tJi4YH1kFqXQwWoGWq9nywrZvLgMNTZptSAsSMt9U5Gb9PFrY8Q6Nq0yeiV+J1c+bRvYtwLwF/Cd7w13PhC0DwUwDW0nKqPhpTrn7iKM5uQ4g6yRvuMQJp0xg5sly3kv9pCINLshkSEdbpk7GTDj+SsXHuVJj9iyqq3ZbFNWPcfrPbQRCjL2RAhChodS4EFdjNl9Q2tRXSyDVY2LHgj85IJcXlGNnO6r0fdTYUFDgFI+uAAAGAc3kFlaLoZIG4mTGUHR5px1TR0romL7XCbYy1IRGAHGNlfh48bJoUhsyvx28kkqVBH1zfN8mM+rupa4+eKUg0FIo+n2ACXmC/ra06L1Pa0h1qqQGAQibztmQ8TSSKRq6Vo8+nNAeS9WJlYN/e1pl2LCWK+rjDAA9JytecfZiLb5b3YBSH4wZ34U5DRlIYPvigKAClMgnVPt/tsvYiaZWCYT8K/w+8pXQyZPckmHZh4Q7w/M8PPK9nwT22PEaTSeQ5oZqrD7POTWG4aBRIwlcSiXBC/zijTHuU14nUxheEH3xymr0w3u5V20Va68avCc/XW4tqaAfPAMkmTMVe2lMgsZvoavUXilrz38gv3nvz6evtB+AqI4rABGeo4DX8GUX8JgEWfaIMFUMqA7y9bWx/Z9VKMpFbcgyb/jK1N4KJyty+BDIONO7SuIYo8qw8tgg5SXtcEhQWjQ53UOnJNauoSQS9HL/U3uAABlEPFSfMcSsGsQwQkgflqBs+mAXwocLYGd/n34jpeYX4+bMR3YxtFlxY4ckyrv39ee449X9kQJ9VCJa+BqABJVm7sCg+cwRsEFe6WQ9jttjZ5ENujVXppm2wTw4ONU56poI7fcX/4M2XP/3ebEz3pkJHPX/1tDWZ5jnpdvMttIMQp9SM+mmCMIbNPvlWz/gUsKvKz0YL5Yg/JmWTNmMsiBsQmvDHIxL9XwtK6CR9QmA1TLdFIInbQaQKwCRN5lghy8NfsA6KyoAVtpcI7o7BWP+9P4xAWXURmXQo+p37zoaFWO/FEyMFC9wJ+HVJRKIcIO3olE50J9Q59vO51veAACREMUS5ymdu2trf4YPHI5r4fUybs1a8PH9kMzvaur/iSJfqqgjVT9MvKesLdQEUBjf+XlQMlc+pbZ5pIME6eJzA1t3OFfRzlmaMunaXv25QCrkac/Owyo8X7XZsLpueahvKg4eRogdEk5/wH6a84opKYvm0fne15vrOoNR1VBIUVbTZ2/4f3oAcSxfcvwB8qrXnE+LyWQertvsB7vyM3kJgD0OfZP+OZeBIqGrqW3yE+AEP13E7T4hZkXodsDkXdOExRDIr64Hrrr6qt07r7sOji6qFZ+4gcws241iYAjeC7oHUIQ9P/gsErRSQWdrbO9mUHE+QrgwxTWJ99/ibrsZP2FkUBa0WcwGr/0g6nomI6wlg4QXiBbkARoVbc8sJxj8FMtnZ7o1RhHeEbLPc16qMUMK7hoqlwJ9yXBb2VHJ41OxeTmmOJMkLoOZ+CJJVEB1c8Hfl66OoowUCFP856bb5tErqjTliABXrilez6faMd6lP8CWkR8E0V/DQYSOA+j5Hl/SogdYOQLIcijwwYDgEVa/ybzbibxKBmShyLd7NrYPzGYwRc402fdk4DlHVWjlpIWlbuETF0t9isn+pvRiVooUpcOX7Jtpv1QXZjZfwh+Zt30W2VtVCmSO4nQ8C9QmNhm/Cks9+yHpzVfVLLqeiySfF9kWYJFQuz1PxWKStkzgYDunk1R9yO3bB8UhdquPxi3NJQdb/YwnEfM+qooC6X3ckVbDWQVPLAuDqaYa7G536k82hH3vtCj7lI2nlo5fx0yNFtj7k/YgCaJOGbqihVB8ZVK2cpcsN18VGX4YtfYnBjeqCchLFxOyq0qQMqbZB35uSOSxuERAEwA44z60+O61K5HycaIedvZE6wwPkxnp7m6lgwrmLucQqZUns2W7FqhXkwAj68xIPj7yApMkASdNtqPjO00xUaKqqCeIbmWKDhNqOWJNSjZj8FWPz1yqpBP7UIhbSfjerSOWncH7X7aC/8dCHgjcbouYnNfndQAAF7eJAOEKQPLsCx22BVBEZQyHavB+VnvHdZCA+s3WOw/1HRSZfgTpoBysyxuR7P5PSRdLEdc6cQLLGCYDRjYpCfUWltg/deCRKlDC2uSiku2+/lrifrj0+NwI+dWrzjeXIIYiH5XCJl83o/kKjyfAyFbq8WB/Vc7+o6KmKErwjSXW0I1mz8pTjbyI+QepXNcmhoYIXErpogvhZlJw73odrCza9g7MQGxyez89Xxp/pf2of5c0nORenyctZATQtnMkAAAYTz1fv7iFxK36DxZ0VvliUt3gcEusR4jUb5di2U4r3OQFG4dwuaYXcuGVOmQMsSeRlz7XNYsEsC+PbvxUwkl6Cjl6xjYESCk+O/ZifiN/o2XzQFFwpiFhaN356SpI6JnhUYhRi8Ady6Fk2yLRfneik/baBLTyTALFLxkEaXG8Er69YD8OP+6t7lrWgjYVmFchvlLXGeEA64CfH3Fr6uuWY9N26adjAd6YZ6RFV74DmICjxYMh0qcLR0qZTKJPYY+jldIxjd7ypt5QpfIeIDKaJUzJzsRSo2tnB15V4ed8auVXgj7U7WZ+cXNUMLsm7KZOtjt0cUyCHlCUAXGLbZhzwi1xLTzJP0jvOO4IGgQUW7KWmeWsvEslhyGHpx/RPb9uzYsNNfMHQN1X09ReIJ2skxpdpISFBraZVZTOFjBwRWhkOCHi0djylOtJZz2vRXEEnwDd2Uwee7J4o8TZaQwZgEc/gx6ztTIvGGkEfs/y4RXK+gCSg2ecxvhPer4xP2WH6ojM2kanTk/BrAKs3GV+NPlK/GWIk8gYtWTBG3mAAemOg0Tk30s4UVZgUQtycSsWlbfMjgdnJMzKbWXketP003p/6+QyW3LPH5RXI/905BhVK3vpC/epf34WyEAI4D0P9gpQSUVWcM940IulzVulHpZaNCfjGtNDGJgex6/FgTx4u2htJzEixvWjjHA6mondZRQCg5e3h+eGaQUHXZDaW/8EjKuWAIo84/CRsVoAD0yx+lvuRxG6ncihT9S31l3EAL/ljXqJCo0exSsWFBpph4LGpn9CWAR0Ns8e0qklBgTTfxT+3uAwnRZgKZzgdra2zIlsYtfcCh4G4gJa2UzkxpU2S4P+HtmVi/Lfo76dlad0YfZ3xsng2hX4VuYap+tPHiAp5lT8mCYivAiA7/ke9G0HvPWiKguwAADZRYvryXnxVW9A66DXcXMCDMHPfGEsyqAUU7TkYE3WgZbSkLrH8AqgwozVjxC6VV1l6LlAhgp3rUz1NrZ/nHNLrODB5WXBX3c57duId1AyUdPRGiG2q9M5ZBo4EgJWXWfh6oWVKm56O3kcXx1oFQZMn5a//o5lpcEeQNdhFElYcBrNaAS+xg/XWt6zbvICSBvYiFDJ1AM2r2AXddUZyjrUhjWvbD/lV5WW5M8WdpyTJH9qzlstkP7wwkGD827ZMqpdxVh9qQuKpUA+E4hGPJYNrQDaYPUakpGDFfsbZ/NM28W0/948AexLoU+KTbRg4lkm22TOEPYyaIO5sPI2fffKHOLtuL9MAv2Klj1dkTwI+RoRv6vKDoHdQ7aI8kf4svvPDajWbHzaDqz4HfDZ2wAw6fzn584PWaZ6HWRXmr2bTttKIz9f0TpeF81er6zYPguuLkcbRk39eZry7f4I6IR+v57DfDCs+jLE4/HEMj0jbP+HU0FzOfZS9sV/aPK4eWPgqzeSPXCbBjWtZ0zLGhtf/z9AipRQVrDBV6Qtdda91pecJzd1Ft7S0WdJb0k0YDBQBlb0WqzrLDPTkWN9vz4fTlFD0Y/ytK+JRTqkFTJZAeyXT+MDuyjramV0+GodvpGqitOozONO4AfhggivYPBH9e5s+sV6/1lAh0ulrf3pR4BdxWnSuHa0IEYYkjZPZieMUgsbxuoH6ybB0WRcgiMn/1+JFyUPKVGUKJ2cWa/KBIMth5t1uwJCA24xkke+bpsgenoBmO5IzzRfGQc+b1UJrneEWdzGNBsLajefuVeG1VJZqfAqW6edYgzDu8MlzmLgh45fSqSYIpoorYP4BsjoH2WxXkxQz/YaPvdh02o59iv03if++J74cPAeQJvUeMlI/UuEO/mzlB3jrvoQ6U8dcsxNK5oCTU1Qdz5DaGrbAytY2U+xOvwyevIlSClygQx6EsRKCEMWcmwUbVloZ+W/ELojn7JKEmjr6kFEN+wctGRUtoKaFWusrLT6fEg+1JTtLE0DYP8O70b1ZtZtghNwzm8wHKDov1ZICwwOLlEFqMa8CLgEMFjXy3qrt5BbJBl5W+gBG3dYDoi/NjiiQAJzuWC8abEnP27lg0vrKroM4A8V97UA5ncq1oVTMPcgGmFYWl1rxC3UEkr80M4SWPMJqcr6wBBTnKkAvEumYhgRzE71HebZkizPkK5h3i/BDQ5/KJBG6Ws9YIrhgN3Q/wzYRK7SiU+mxW7hqZbMmOimYms7jo+Y03fCQL/Mzn5JtCT3HXcGnB1a0uT2GE0C0vAlBbhAGKtUqrZnRcJIsbi+ZHPQqxJzrM6pRGNwxJMfsL59jXEtJ6UJlymBC9HywNhpKJihuJAAg3Vma3vx0Y5qu/VxcTqPE9KruS/fHlVhAPIW8gXhrF3mkP4u/BAH/GHQWZmyPi3TkxQ/LQ2sXmetSBdfOHSREV97brBRuIuqTkE9V1CcLPzv6CqeSASvfJ0pXsJVN5Pxs9c9T8P19Dbg1u0nx7Ccb6OOhKEbB65KuILVy0WByhhhgA+n3RsZrcvvdfKPCpouWMEAqL+K+5ygQkyil9Qv5p8FDgUo4hOFJxtrTCWMSqlYyIfVcrQrphLMNI58UNT65x9phHHaTEA9oIuQ8/SIWvXLM4WTTa6Hg5kDawyWdnRvk4WB616P5q0ChAbhc7w6u5SO8eiCruZVKXiOGTtdaWPrQmjYjaYN/DxZGp1KDQi9fpVvwKku1bVyzCw1Sb9Gm3Cqe7cXW17JdMh/r8jsXcy9U3XkNI+TqnCE9x5O65VYa9lUS3lzPO+N3/RoG0NydDHLjOWOoRr6CunrY8jkzS59nLn5A81Q+1Vv+Ivcvx79GxzFc1nu5hg5m4PVYb+65bUK2w4gDXyjEXA/FAK3YmXrtx3e9Y6vbWzAL4SLosdtzCxmR/8kXzLemRPnMyX5rCylLf7wpyEV/6x/kyNMeCW1RANT8oCD5ePtrPKy5ojl/5zyD43p7W5x9uGYyue883+8zejxO6/lqrLQhffxkTfFcoEsK1e+El+ZLZO8Q9JnrpUzv/Fdn9PUy56Kcfu6VyTsX9aGiwh173HUEeFbYsRcCSwVO6NpmAPnvBGbLMpg5O0d8xlvr7kyMi3as5UnWgrw139HCaZupFhMSgf9nc4FaFRCezx8PTApPj3/fWJJGahARDmHv5Qk91aIW5b0Xb10VeKI2HTkNQ7Miw/XHUoOomZDlWIPLPHWQPhkwzUw4LX0IzEwwK6xiE4NPlx/9NevBYzEprlDWlPnTrL+fcUR27qFJ7VNJVxc3SWuuvHX9nI9XmfIYMTdJUnLFxvoeru8E5XHR2adDE6RImyyRPKrxlX6LHHuHmYUlAKSA/cNCbNasVLj/bRIpKAaHFiftxBVZPDZrx3Bve0k727IamCNKC/XsseRJP3uXyymMFkz+hBfNDSZHmcOyDuQOP0QR+6lrGtX5X2biGxhZUtXPdARm39xD3gRf3Xn2WtDfTsCvsmxR5tOMCSbKFhmOTkCfjVGBUhJSRH6ZFk68qzs67w/Py8eGklkgL77Ez4zwzj38VCHiEXU6qlnBgZ6OOZq1zooBkjthuOwxBM7oag7DcBd0tYDaiG8H80n1gYbaLdHAjNZcLpBge2hRtSKYopjs+ujgHju50fvSp/xL8qa6fQZBDJRNI/cnvQJXTTaUzxgwz+QHCgAcDVePOvJMfRvK0Us4Y9u6Tp/sKSNeyoozgyMBNB6kcBG2sFof18LKXKfmX25VPj/lSyuHTEL6M4vQPwqq3/9AiCm4QPcBdpXF36bb+1tQuQl0iwPBR5BNIQSU7Lh7F2OxWgJYc0SvrXzMmD3zJo+l9701FpvfJ8ia9Dj2H+I681PTANmc+y2G674uR6ag+IkLnj4Hl/zMaLiKUdcVzj1zdjAfNzS+0nPjPMGDQZA1HSNYyFl/mOMVzaQRuyvVm+H7tt9J0/PqF2/PWzYmbKcqAyUSe3ya7ds8eZCbzYk2qr/R6OTx0GpVGLi1k9LM6POUfBK7irEdI2EKhjXgNW5UX+1h06+JFhjLqMm1x9FANb8f7lf1Tsm+20ewajVf8YRLuB6Y7RhMitIZ7lRXObgfwujvJH+FWZHLeAPSK6kGDFqISKaPWFlg3XdM5cSx1BZEPevS78OzNvsVw1b3CwG7cdVVcwjup9r3rCdKsDuzFeWSTP+CebprALimDvyt03ye+RGDmbqh22WDFp3vw5k2E/+/XOFz+cjxyfRRF5IeJ59bUYaEFPmZ7QRIVr/doXvI8bXWZo0Lon6cmeOQ2u91r1+jMbMcNpUbtnQWH94lS+L4MFKyZN/yQYDjurOvhAcUmEAa8h9l/OxPf+//3EdKja6vLwm/zM4fG1aAXTQ+g9C/+wcs7JUrsPwdNlISb8GfsmiIpPotElAxxvbQqJgdVujfpN7SNffcg8ZhRs44lGx5sQysLr1CL6V2kjBzOesO2CaDCiAEtqkYlz8enp08liETs1ItGBZprzBtGlPOOag3NEivOO+5yM5B7CZ2LHmVCFGizkI9amf9aubfvvqdUwQnV88T6AYaP1nkPhavKc02iyJW2oMrVyHxMBRW6JJbuGbrGCm6+s6CKpxwevRtJ6J7QzrE2AN1jerLo7RlONOQ+5MOgyLOhR27/M6iqDKGIqkbsG+MRvJThnitThGKgnWKr/OxOOAmy3ytbaGdviOHUe6+O9w8d4M0qGmvDBSDTyyKIhQ8img9BFEqB7mQT5ruFCmeIPol6NJ443kj/DXF3neZMpd9QkbVNXuO7G86DhuQR23G33haAwtNyxRyyPjUKmHpR4WOB8cQvMAx+mAyQ30/fXKHsflapykJluardmnjfb3b+wvA+CNuPGs7z66g02ARiNoyMz+p93cNtFkhnmcZppt0sSYL4yerunyoYrZTQHf/XBwr+dz/o0PZqMqra0hw7Md1Nk9lZTFRv8uzPJDnfe+kLnh75PWG3KVC9pGV1JrGxUTQP0Vms0JQ4LkKYQHSrXL2ApjIixCiYIi9rfipeTETtuX7QV7MEFiiP8JnhaAYIHEVQ/AAqqnwi+bhkvjA9N2SEyBWFojTt0p0E1QQlPmVBga2l08mPN07Ggpo2PWVnra/cgP5Au7ecP6kzFH5am3QO9dENbM5zWON6hYUDKmkrRVsL2t+X3FayZXGbg4HPcRbkciODFRfA32c7B1ItKpN/JPemO9Rv/5EWjqIwb50QnSaT0goHzthkhl4fIKY/1XJrW8BUVMOFA2h+k0uK1afhNHRxF1/EVsw0sSw3v5TN9cDZABRYYIxikwtglY43317hq7NkS4JvEqrOzZiG10QfQWZedV54JGhYVOgMkiqceGJjoVEUPw/4al2JgZCmZPJFnxcdYuTwB3+en5yrA7/Pi9blcMC1H6Rq75UOOoiFRj+CTBywvgfjGSjmkQ6aias40vZwM3qhkgbbDW5wLXc8/WzubUI+TU+IXoMk6grXpXrK/bpP0JlnzXQBYXca3ywEg4KJZM0Iohfj1KYKepXkZ3wF1nS2msr389eKEQlnjRt6vZuFIKobvoLPOiwj+xSwII7FgbbAiDz5D2C0svgBOxcccNyd85Slqv6KVOldgzmwzt+jZXCWurpxAVJbusJ/xAJop5PxVFQlgJyh7wVFE291N7cS+HqUQxzpq9Ygw3uENi2Tg1GvzIiBa1Pr6bAhHYkrNauQ3GsembN6GIMpldTxJxeWEzqojL4XW/loGvfJlna8r1MCj7TXMcyztnnr9GzjgN7F9FpMKnr0UhFYenou2d8qGmTolGgHz2cg8dR2+ubOVD+iPd6B1FbtnK1zkfgo/o9W0DTl+CMGaP8hq/8jpYb7KLKXBMoexE7El3qLj10gr6Y82daAyFVyaBVF+D117bKd41M4lz/GXFbCMbv1BxWrH9PTh66CK1tYWBbQ5o7q124WugN9XpUUOe8GehWw+3jf3tUezvu7iqLfKK56Vg7WTn0y6Hhd12FOTxD0xNpmpSSrJLxQ534klhg2iGKJ0CfEOfYzJmqisWdUFcD4+Qj4tmwbCj5/WlrW7Ny7SFM2ZOQWGo7C53o/UBt23IBC2v7w2KKN7pdtyCoZsnYlV8TbGFcQujZ2Kg15OQK+X7OWazZmfHGjWTxZSw4pCRWa8Wul3Itu1rMpZqass4xDyfW0LD7Gk9+tulB9wZ3AIQG6dJYTXrG5LVzFiC+ZUdNA4GX/gDCCyk8o82pLxg94s+Seqem0hDGPkH7RJixvR5tpnvEL6xAgf4I0w7U/uEJZPAOBMbi2fZwh8GlgojoKbeXZ20TFAF+zxjXi+JD+7OkeIdRzQFzWPtI4ITYQge4+J3eWH/kXa1lSDWnAEh8fbzrVspXa5JLijUqdV3X4AsXL53Wh4yKRGwhZ6CrtdTtPEfXPfGY7ikhRuh0iiI3GwYqv3iWwQuofu0qxG452Y1KWRr0n8Sxx7FzTh9gjxZI/Iqo87KcmQ8TJPF930mhndbgjUo8fvfjgzsbJrn4cD13QhAzfjBNAj/+Hs/1Pu0G7Gr521ARnFeo7+VAz7kxzdU5459EDWv/uQ7trQyBYq78Ru14Wr+Pi/91/Bv3qfddXJlejfvbO+LEDLxdbVH2sVnt4m7ZOilMHtTbcAzgmio8PgCytbcGnRKU9BYIcupA3/DtOvVZnhyHbeDPcJwHVc/LPFlMya8Kq/UqF/hfiUfw57kGH+mu5bbwhxnRjoQTn6Bq1eRcg+U4Y67BKtyIZSa8klZkecvyK8CJa1cjSzpgQiViCfrQS43wcq89nTfRjLB9aKHCELjHvrqLQZRE6yUe+ZUPHhNo1DqC1XkvTnDtuxHAzNqoR52ZcUjkqUejlUboGtrXmSGWVTE16obkLIvCpuvqcC8HL8eymihA0dHH5lPu7SL3wgsxm7DJCAWyQU5F+yTBAU3o74K+3jRwW7C2qOh/3JkyEGX2v8BnL37mvHNN2x6BWkxOmjeHMCswB/0wD/u9eDj5mKbh3oiktWipTuXp10EWjLTol6wzbqkhR1XWEUyior7bNvxpays8kEFjjT4SnM2uMBQCFv6DZ49LDVuEDgLjBIJZJHqf2d2y2K5KIkKY1aoodQdsDDes9sbzL23ntzS7muh4AMCjVgTSqHbyrbUQKODFVo9cNMlj06DU3yXcqnDxm0L8vpN44xi23KzDZinXpZnnmoowcaM4MiV0abwaWVODy/fJ/loAXN0F2z1eAky/UhrR6wdfHWkXv5jMTTuULjw3ShpKd6PRsYV63jHp1MwNArxZmUHfe/tSF01AUn29/ngCs5EaBHAJ5LPgBuCVy3g+e82YCqRKuXJ3fDtszo7eyTIOskUpHpc/atXvrFuym7eFI3lUnLPGdxzukSDnEMSoHBiISmoda1R4hHm3oOR/7Y+cWNUiY/JIlwfP7GuZUHa0AIcWFWEts2/o1APrvQYjn4FCGh9LCGoL88VxRaqJ2Hety6bNuo8VkGprFzY5GWMtM0Sqj/w2FshwImbKfg5lwYd+yjMC0HyAUok+Q1+1vjKULsyf4PUtMIEPbuSriZTu8XcLdNTVMDDYnhgxtTfdTjOxqDiA0qTIpkIf5HFgR+1/VBphMwbSw26tvtET5cQSpZqqwWr6LMLKVqao4OwKTllSdi1iRXvp1ilhewJkJhfgJFsefE/F0zEKI3G8wWg3jSFJHPI9ZXwcCUJLYbXWKf/IumqSGnHFrngE3MXk74CmpaFSVg8Se7oaMVcjG7ucBKbEDBfKSu9whRRXIDkvWbT+IouN8apAI6OAMBpvxXBlYtjAZxLhlBfc1Lk1MLiq1b5c4lbGw1Qqr1M/e5uln9HFX9ix6uzh/tIMQgzLd0a3pu89wjkJd5V9zmiQ9fS7F3HvECr/78E2SByaFRNlsB4j3vgJ7HKLTjHGg+lU1SOFTbxoKriBVxSsKpYuycTpygM3T32jO1G22yJvvC+rmCAigU9BlDthiJX9TjDphu9OHlCc109LGsGpj28IRLpXV9XPWGy2597t6MWtIGly06u8u6v4C/FsNhMw6Yw6BDLuF5IKLjzDOMFuHWz90VgHegk3t4apPq+XWYHw3AIwjz3W/k47qmwYRP3iRrrSMIv4fUi1rj1SIGsAXv4uOIXz2rAu0LxVqvQ1cMeLweC4SYYwE7A/dylD0Sxfcyt+g88FnLqH3mX86kGAYUv/j//H/1SRJmRoWpCo3xHeDVOs6xk1z4hdjEVezWWeJVkAdMOK+QFvxG05KWWI8WkN2IlwpIMWGEXEFSARL7uGW33enJE5p6kQMzGVMXEyTCJ/BQOxu1VEq0/pExLoAMaXu+iSnN3AjjMVO0b7ch8CXjv573/R8+7DZx9J/Qf9SvmSLUj/T6vWvDx3+gfgp4Dx9lGwfvjcY2+LBOR6z0JlU+v934TcXfwkvEBaRJcC5woQIVCLtedmEl9jl80mOFZLWHVNK4m/09l2jzY4ZuDNcFdhV1Z42piSCSE26H5lTCcqD0RaLJ6naykAD899AVO4wTk/l/UCz1nXgKMok0SdXpr4NjpnqdYW1HW5tKbTSTFh2Peft+gXIUP196dFn6A84scrzWr9HomNRDX+1jSiBjnxEAbCAAAYUsUtEEs5QGlUAjeiXRyrkO3OAfgqtw16HHDQUKOcsnAvR+xnAMp14h9cFMaP/GKBdw19sHh51ok9FPbtM95UULu/RZgisboGmHH0z7fuKHExUxJlgA9kjuhvcRp14oPOnrM7StIeQ0eMmwwOO/8t1t7nESHu6qDUT78qzfRzhQXUQFFpLSEWTN1/fEqB8BEzLpu+whDZiY/7pGOu2Bc1+gg3UxHjwWn47RwTXsKEZxW2wKWnGy5YgFF1EKO9+gLVGasblpzLmOVlrvu11cEuVzoddRfWDaVi6K/Mb9sqcp8h6BdLZevnBvuADFH/zTwkvjEjxHF8de7oNLmJkFNb++3mdZf06cdizRfQMEfE3869T14WAwjEjN/YFp5Lw7hoFO1UvXL4Teqg8LtV6QGyAXLGTmlgpRIUO7rRUWU+wZd/EXjwc3HqCPuqIlm+NPVVzF60AmGHwccFdFU+onhBOb5A39EyjTJ2eV9xaMkTbchI+KbINX5BML8uzW4ZlQIB+E1PPTlF0d3A9WQX33MAH3jr7PjXGqWjvmvA/mqHj7ks3ey3x3whZkgwIAIx8kCI5goFCX/rZF6+Zlk/JIx4BB+7x3Esyzcmuk2vbPJUDM9eWJ+g55ZfdT0Wlf9YEX7M9Brjg4yK8P+qHflllnlegGg+b79fH/Fkfd5rv8q1FMIKSQQ7G+09TSvNh04DtNHFIw+1rXnK5v7HgRhTaaZEL7KApmemk6/4T+nGbSTRdWK6CTNQlkBgDNaHFco5kir64JgIxA9b8ILICWAG+k4nVJb+2xrsR+OKE/iDbv+OjCZk4uvNdIFrziC4kIkb6Fllh98cpxq0fq6E/wqmRiCHxVTsiMPriCq5matPXmCJSqeSs8R9dXbtaJk9PqV3doW8IRio5hFcGVGfTZgzOKSKgF52RtYo750b6NQS8S6ReAQ4fiPjZxLrU50f9yfE8s0dnzX+CfwWXG3sIhX2bU3ZHBD06NsUTQfE7Ww8zOov3dDVNVoUmys//eP3m4XKYz9YTFqrD67L7JQKilWxJBsONjGdPJQ3X+dfiPEEq0yMIuplajY9LXKU9xtA7s35RuIT0EV7rACloWl0KV/0sai96JWv5F1gLSbOJPRUtK8oHc/tNM3BPX/LjYN49DL2ljg6mVbKjkIcZKgHQvUNPczrWxvkiilpKqHfZgxSgzfKgsn9dYXrRNm+PrzZZirwF1LGMjvn3/1xwaOypSAADFNgAH3qjy2J1pvOewP0in7FlvGm31Wp5iO6l4A153m2Ss++gqjrOKnGb0f47nNNcl3pxYuY/J5JMdB0zu/oEVPGtrq+UKTXAEfnnudR9YLOlZSo8JFc0mIS1gyki91WpBkwUGFGNrWrQ8qhUDfrkVvAreZ27sbG3VTORkdRtjsF5XQuww13vn+4Ve7LrXtTN+HEQkLdUuKMXK/N4dmlevnnBJyAkZzh8Dub61OabHIHlEZMKBvYlpPb5irgQpPepJ6WT09GlK3qrL3dhvCnfvckI4gXtz/E2jAAdbl4lvzPIRkRyzTI9qRjCMcO7HfAtsN0GQKRHui7q1ZPUZ5wycC/zlIFdXSN+WKMuoKfBvMLutMopUpIcgq88tXNePtiOPm4o+EbvVo44RYX2I3VT78pYj1OOmB77xni29SWM8qxUS0HK9n7Az6MwrJQtsUbYx7YWzgSXRT+mRs9jBxsj+rijZ8zjWFJ79kZAG2tdSAmASWx6ncrk3p1zJSRjTDKo6tg0ocJvX0n7tQbjrwU3nkZSyD9rwym8OgApaZQ0miScFkidfCxUkilfGgvUcH59W/Pig9TafL/zxdpL5WBWeZUn3MWSXRIGV1o0qwmEa5+iCfEPvJxiBstF620u2mnR0bJT5JbvOX3A3z0RmYAmX8MIq5YfxRvEw3/diuDFwVn0vJNz22PHFU2M1DtDXM3cqbQeNz/R7qEyRD5WUNoBycxHlgribJeJYteTwXWhCRUPb78qR1VbwtFmUXtxDpO5m6oXGzBh4qwAAzP6Aw4YLGTQp4yWAhf0nOy2sdNaJX3bnhWbwmGzNtT6BFE488SiXLPr07w3fe3VmDLpF9fqvu8y1yIaKfU0JW84FpPvi+76TxcSFn7mO3Cn567+NfQFwWlbWyDOhj1hAV26hZsfuz+j35svut2TrTiLfBar/YMOW54Js1P7QAVGRHqvGyB7GGiJAH8mx2QQToSUwCzYJMenLXqWBkrcGtSniAXL8stPbjVUSXxs3PcVemY9hhtoJCzZ5I83cSAVFc7iZf9Ly1OuS00MujZsHWcRB+ND5mTYnhm1BE1zEHfV8bzM3H+MAc7ae+QNmbdfxsumDOwuSYmAVwURoz2AbT8Llo3n4yTCdcO8eVsj5TrK1YieOyIHQ4O9L6BEWlq84HRRZQoTxbY8Lvi7aGWiA3XngNMB0TMrhPumzo3YDco6jiBEpjWuyRB+efhj0SnQXEomF4Mco5dVCtZGvy6YwKICy9bLhErDGU+uSA148Mf6tQwtsg8uR6EQHbttMMIakgaqZo5pWu1VQFrYSxF4d/i1QiRKx9ksNAR4pk+2tTQ1g+eAZVBuy8zzTyaXL/IUd+e0bDoMstl5xyQ5xs7JkYMq/mOoNfFVnVwdAt9acBzZQ3TeZEAZd/wYvAHMaRVlqWMjNEz330vVGVeHuk2JlLCvoPXHF+XXM6pD7Q7TmSRre8GRxNDJZCDfJ8JOgQABMNsfE74CszQP8rmLN8q8LnFspeM5toDxKZqHvTeL7FlBLb7hgWfyS8pJQJ4/Py8+2kuzwCsMiyWiAUiLVrc03ueAwAW8rDQ3VRi6tDCZ68nrY5KxHbpwTSctSZkghpubvvX44HHiIoc9cNN/M2HIkSv15fSElz3YenJIAEGgAj3zM1dJ6+ex1NCwqYkaQFM9VghKE3dIQbsItzOOC8EMXhJs9qLnF/fuXG0EOwrAZvW0VaiwMoovQ0txu0+tnromwjP6qjY1zNsuEiCXm3cri6e0I+d+YIc6mz/2UGgBjbeyDGgvEy3Mhujuff3gR7f4dnexxcxcId8mu8feXrPs7FLkLpmsbVXMKaY/CXa3RH4wX3FV2laT4yT6kRBqCU1sUmEwi8R1Nf1rh+RC+FgWynhZt5dhMditzNMwzgD+yq9hH09I0njXfnkgwI9orgAzwVu0cz7mwKMnxCFRrZstrRmQKIl4qF3Kb3sxVv0w6BfwkMUi0igsUh48M66lj0Cu+A6sb+bYWW1Yi2a5Sqm8PTBEmoTyLBfPkOi+tA7xnDyFfY0fpUKpN6XuPUSJJIalPNxUnyHK1TPAbmHI8CgOMAAAAAAACNQAAAAAAAAAAAAAAAAAAA=" x="0" y="80" width="1120" height="630" preserveAspectRatio="xMidYMid meet"></image>
+        </g>
+
+        <!-- Exam Copy Standard Physics Circuit Sketch Layer -->
+        <g id="sketchLayer" class="hidden">
+          <!-- SERIES CIRCUIT (LEFT) -->
+          <g stroke="#0f172a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 86 372 L 154 372 M 234 372 L 260 372 M 340 372 L 366 372 M 446 372 L 516 372 L 516 612 L 456 612 M 412 612 L 310 612 M 224 612 L 86 612 L 86 372"></path>
+            <!-- Zigzag R1, R2, R3 -->
+            <polyline points="154,372 162,356 174,388 186,356 198,388 210,356 222,388 234,372" stroke="#1d4ed8"></polyline>
+            <polyline points="260,372 268,356 280,388 292,356 304,388 316,356 328,388 340,372" stroke="#1d4ed8"></polyline>
+            <polyline points="366,372 374,356 386,388 398,356 410,388 422,356 434,388 446,372" stroke="#1d4ed8"></polyline>
+            <!-- Voltmeter V -->
+            <path d="M 134 372 L 134 253 L 270 253 M 330 253 L 470 253 L 470 372"></path>
+            <circle cx="300" cy="253" r="30" fill="#eff6ff" stroke="#1d4ed8"></circle>
+            <text x="300" y="261" text-anchor="middle" font-size="22" font-weight="800" fill="#1d4ed8" stroke="none">V</text>
+            <!-- Ammeter A -->
+            <circle cx="86" cy="496" r="28" fill="#fef3c7" stroke="#b45309"></circle>
+            <text x="86" y="504" text-anchor="middle" font-size="22" font-weight="800" fill="#b45309" stroke="none">A</text>
+            <!-- Battery -->
+            <line x1="224" y1="590" x2="224" y2="634" stroke-width="3"></line>
+            <line x1="240" y1="600" x2="240" y2="624" stroke-width="5"></line>
+            <line x1="258" y1="590" x2="258" y2="634" stroke-width="3"></line>
+            <line x1="274" y1="600" x2="274" y2="624" stroke-width="5"></line>
+            <line x1="292" y1="590" x2="292" y2="634" stroke-width="3"></line>
+            <line x1="308" y1="600" x2="308" y2="624" stroke-width="5"></line>
+            <!-- Plug Key -->
+            <text x="434" y="620" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a" stroke="none">( • )</text>
+            <text x="194" y="346" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a" stroke="none">R₁</text>
+            <text x="300" y="346" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a" stroke="none">R₂</text>
+            <text x="406" y="346" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a" stroke="none">R₃</text>
+          </g>
+
+          <!-- PARALLEL CIRCUIT (RIGHT) -->
+          <g stroke="#0f172a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 636 400 L 728 400 M 968 400 L 1068 400 L 1068 612 L 1006 612 M 962 612 L 860 612 M 774 612 L 636 612 L 636 400"></path>
+            <!-- 3 Parallel Branches -->
+            <path d="M 728 342 L 796 342 M 896 342 L 968 342"></path>
+            <path d="M 728 400 L 796 400 M 896 400 L 968 400"></path>
+            <path d="M 728 460 L 796 460 M 896 460 L 968 460"></path>
+            <line x1="728" y1="342" x2="728" y2="460"></line>
+            <line x1="968" y1="342" x2="968" y2="460"></line>
+            <circle cx="728" cy="400" r="6" fill="#0f766e" stroke="none"></circle>
+            <circle cx="968" cy="400" r="6" fill="#0f766e" stroke="none"></circle>
+            <!-- Zigzag R1, R2, R3 -->
+            <polyline points="796,342 806,328 820,356 834,328 848,356 862,328 876,356 896,342" stroke="#0f766e"></polyline>
+            <polyline points="796,400 806,386 820,414 834,386 848,414 862,386 876,414 896,400" stroke="#0f766e"></polyline>
+            <polyline points="796,460 806,446 820,474 834,446 848,474 862,446 876,474 896,460" stroke="#0f766e"></polyline>
+            <!-- Voltmeter V -->
+            <path d="M 728 342 L 728 253 L 816 253 M 876 253 L 968 253 L 968 342"></path>
+            <circle cx="846" cy="253" r="30" fill="#f0fdfa" stroke="#0f766e"></circle>
+            <text x="846" y="261" text-anchor="middle" font-size="22" font-weight="800" fill="#0f766e" stroke="none">V</text>
+            <!-- Ammeter A -->
+            <circle cx="636" cy="508" r="28" fill="#fef3c7" stroke="#b45309"></circle>
+            <text x="636" y="516" text-anchor="middle" font-size="22" font-weight="800" fill="#b45309" stroke="none">A</text>
+            <!-- Battery -->
+            <line x1="774" y1="590" x2="774" y2="634" stroke-width="3"></line>
+            <line x1="790" y1="600" x2="790" y2="624" stroke-width="5"></line>
+            <line x1="808" y1="590" x2="808" y2="634" stroke-width="3"></line>
+            <line x1="824" y1="600" x2="824" y2="624" stroke-width="5"></line>
+            <line x1="842" y1="590" x2="842" y2="634" stroke-width="3"></line>
+            <line x1="858" y1="600" x2="858" y2="624" stroke-width="5"></line>
+            <text x="984" y="620" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a" stroke="none">( • )</text>
+            <text x="846" y="320" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e" stroke="none">R₁</text>
+            <text x="846" y="382" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e" stroke="none">R₂</text>
+            <text x="846" y="442" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e" stroke="none">R₃</text>
+          </g>
+        </g>
+
+        <!-- Clean Center Divider & Non-Crossing Formula Badges -->
+        <line x1="550" y1="104" x2="550" y2="640" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"></line>
+        <g id="subBadges">
+          <rect x="334" y="102" width="204" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"></rect>
+          <text id="badgeLeft" x="436" y="123" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">(a) ਲੜੀ-ਕ੍ਰਮ: Rₛ = R₁+R₂+R₃</text>
+
+          <rect x="564" y="102" width="214" height="32" rx="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"></rect>
+          <text id="badgeRight" x="671" y="123" text-anchor="middle" font-size="12.5" font-weight="800" fill="#115e59">(b) ਸਮਾਂਤਰ: 1/Rₚ = 1/R₁+1/R₂+1/R₃</text>
+        </g>
+
+        <!-- Animated Electric Current Flow -->
+        <g id="flowLayer">
+          <!-- Series Single Current Path I -->
+          <path d="M 130 372 L 474 372" fill="none" stroke="#2563eb" stroke-width="3.5" class="flow-dash" marker-end="url(#arrowBlue)" opacity="0.85"></path>
+          <rect x="266" y="396" width="68" height="24" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"></rect>
+          <text x="300" y="413" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e40af">I (ਇੱਕੋ)</text>
+
+          <!-- Parallel Split Current Paths I1, I2, I3 -->
+          <path d="M 744 342 L 948 342" fill="none" stroke="#0f766e" stroke-width="3" class="flow-dash" marker-end="url(#arrowTeal)" opacity="0.85"></path>
+          <path d="M 744 400 L 948 400" fill="none" stroke="#0f766e" stroke-width="3" class="flow-dash" marker-end="url(#arrowTeal)" opacity="0.85"></path>
+          <path d="M 744 460 L 948 460" fill="none" stroke="#0f766e" stroke-width="3" class="flow-dash" marker-end="url(#arrowTeal)" opacity="0.85"></path>
+        </g>
+
+        <g id="hotspotsLayer"></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- EXPLORE DETAIL CARD -->
+  <section class="detail-card" id="explorePanel">
+    <div class="detail-top">
+      <div class="detail-title-wrap">
+        <span class="detail-badge" id="dGroupBadge">ਲੜੀ-ਕ੍ਰਮ ਸਰਕਟ</span>
+        <h2 class="detail-title" id="dTitle">ਲੜੀ-ਕ੍ਰਮ ਪ੍ਰਤੀਰੋਧਕ (R₁, R₂, R₃)</h2>
+        <span class="detail-en" id="dSubTitle">End-to-End Connection</span>
+      </div>
+      <button type="button" class="speak-btn" id="btnSpeak">🔊 <span id="lblSpeak">ਸੁਣੋ</span></button>
+    </div>
+    <p class="detail-body" id="dDesc"></p>
+    <div class="detail-grid">
+      <div class="mini-box">
+        <strong id="lblRoleHdr">ਮੁੱਖ ਨਿਯਮ / ਸੂਤਰ</strong>
+        <span id="dRole"></span>
+      </div>
+      <div class="mini-box">
+        <strong id="lblExamHdr">ਬੋਰਡ ਪ੍ਰੀਖਿਆ ਨੁਕਤਾ</strong>
+        <span id="dExam"></span>
+      </div>
+    </div>
+    <div class="part-pills" id="partPills"></div>
+  </section>
+
+  <!-- QUIZ MODE -->
+  <section class="quiz-panel hidden" id="quizPanel">
+    <div class="quiz-hdr">
+      <div class="seg-pill">
+        <button type="button" class="seg-btn active" id="btnQuizL1">🎯 ਪੱਧਰ 1: ਭਾਗ ਪਛਾਣੋ</button>
+        <button type="button" class="seg-btn" id="btnQuizL2">🧠 ਪੱਧਰ 2: ਸੂਤਰ ਤੇ ਨਿਯਮ</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat-pill" id="qScore">ਅੰਕ: 0</div>
+        <div class="stat-pill" id="qStreak">ਲਗਾਤਾਰ: 0 🔥</div>
+        <div class="stat-pill" id="qProgress">ਸਵਾਲ: 1 / 8</div>
+      </div>
+    </div>
+    <div class="quiz-prompt-box">
+      <div class="quiz-q" id="quizQuestion">...</div>
+      <div class="tool-group">
+        <button type="button" class="btn-outline" id="btnQuizHint">💡 ਸੰਕੇਤ</button>
+        <button type="button" class="btn-outline" id="btnQuizReset">🔄 ਮੁੜ ਸ਼ੁਰੂ</button>
+      </div>
+    </div>
+    <div class="quiz-opts" id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+  </section>
+
+  <!-- DRAW STUDIO MODE -->
+  <section class="draw-grid hidden" id="drawPanel">
+    <div class="draw-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <strong id="drawHeading" style="font-size:15px;">✏️ ਕਦਮ-ਦਰ-ਕਦਮ ਅਭਿਆਸ ਪੈਡ (Trace Canvas)</strong>
+        <div class="tool-group">
+          <button type="button" class="btn-outline" id="btnToggleGuide">👁️ ਗਾਈਡ: ON</button>
+          <button type="button" class="btn-outline" id="btnClearPad">🧹 ਸਾਫ਼ ਕਰੋ</button>
+        </div>
+      </div>
+      <div class="canvas-stage" id="canvasStage">
+        <svg id="guideSvg" viewBox="0 0 800 500" style="width:100%;height:100%;pointer-events:none;opacity:0.42;"></svg>
+        <canvas id="traceCanvas"></canvas>
+      </div>
+      <div class="pen-bar">
+        <span style="font-size:12.5px;font-weight:700;color:var(--muted);" id="lblPenColor">ਪੈਨ ਰੰਗ:</span>
+        <button type="button" class="color-dot active" data-color="#0f172a" style="background:#0f172a;" aria-label="Black"></button>
+        <button type="button" class="color-dot" data-color="#1d4ed8" style="background:#1d4ed8;" aria-label="Blue"></button>
+        <button type="button" class="color-dot" data-color="#0f766e" style="background:#0f766e;" aria-label="Teal"></button>
+        <button type="button" class="color-dot" data-color="#d97706" style="background:#d97706;" aria-label="Amber"></button>
+        <button type="button" class="btn-outline" id="btnEraser" style="margin-left:auto;">🧽 ਰਬੜ</button>
+      </div>
+    </div>
+    <div class="draw-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+        <strong id="stepsHeading" style="font-size:15px;">📋 6 ਸੌਖੇ ਕਦਮ (ਕਾਪੀ ਵਿੱਚ ਸਰਕਟ ਬਣਾਉਣ ਲਈ)</strong>
+        <button type="button" class="btn-primary" id="btnNextStep" style="padding:6px 12px;font-size:12.5px;">ਅਗਲਾ ਕਦਮ ➡️</button>
+      </div>
+      <div class="step-list" id="drawStepsList"></div>
+    </div>
+  </section>
+
+  <!-- EXAM & DOWNLOAD MODE -->
+  <section class="exam-card hidden" id="examPanel">
+    <div class="exam-actions">
+      <button type="button" class="btn-outline" id="btnFlashcard">🙈 <span id="lblFlash">ਸਾਰੇ ਲੇਬਲ ਲੁਕਾਓ (Flashcard)</span></button>
+      <button type="button" class="btn-primary" id="btnDlExam">📥 <span id="lblDlExam">ਪ੍ਰੀਖਿਆ ਕਾਪੀ ਸਕੈੱਚ PNG ਡਾਊਨਲੋਡ</span></button>
+      <button type="button" class="btn-secondary" id="btnDlPoster">🖼️ <span id="lblDlPoster">ਰਿਵੀਜ਼ਨ HD ਪੋਸਟਰ PNG ਡਾਊਨਲੋਡ</span></button>
+    </div>
+
+    <div class="sub-h" id="cmpHeading">⚖️ ਲੜੀ-ਕ੍ਰਮ ਬਨਾਮ ਸਮਾਂਤਰ-ਕ੍ਰਮ (PSEB ਬੋਰਡ ਅੰਤਰ ਸਾਰਣੀ)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th id="ctBasis">ਆਧਾਰ</th>
+            <th id="ctSeries">ਲੜੀ-ਕ੍ਰਮ (Series)</th>
+            <th id="ctParallel">ਸਮਾਂਤਰ-ਕ੍ਰਮ (Parallel)</th>
+          </tr>
+        </thead>
+        <tbody id="cmpTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="sub-h" id="partsHeading">📋 ਸਾਰੇ 8 ਸਰਕਟ ਭਾਗਾਂ ਦਾ ਸੰਖੇਪ</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th id="thPart">ਭਾਗ / ਸੂਤਰ</th>
+            <th id="thGroup">ਕਿਸਮ</th>
+            <th id="thFunc">ਮੁੱਖ ਨਿਯਮ ਅਤੇ ਭੂਮਿਕਾ</th>
+          </tr>
+        </thead>
+        <tbody id="examTableBody"></tbody>
+      </table>
+    </div>
+    <div class="tips-grid" id="examTips"></div>
+  </section>
+</main>
+
+<!-- ZOOM INSIDE MODAL: DOMESTIC PARALLEL WIRING + LIVE OHM CALCULATOR -->
+<div class="modal-backdrop" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h2 id="zoomTitle">⚡ ਅੰਦਰ ਝਾਕੋ: ਘਰੇਲੂ ਵਾਇਰਿੰਗ (ਸਮਾਂਤਰ-ਕ੍ਰਮ) ਅਤੇ ਲਾਈਵ ਪ੍ਰਤੀਰੋਧ ਕੈਲਕੁਲੇਟਰ</h2>
+      <button type="button" class="modal-close" id="btnCloseZoom" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="zoom-tabs">
+        <button type="button" class="zoom-tab active" id="btnZoom1">💡 ਲਾਈਵ ਬਲਬ, ਸਵਿੱਚ ਤੇ ਫਿਊਜ਼ ਡੈਮੋ</button>
+        <button type="button" class="zoom-tab" id="btnZoom2">🧮 ਲਾਈਵ Rₛ / Rₚ ਕੈਲਕੁਲੇਟਰ</button>
+      </div>
+
+      <!-- TAB 1: Live Interactive Series vs Parallel Bulb & Switch Simulator -->
+      <div id="zoomPane1">
+        <div class="demo-bar">
+          <button type="button" class="demo-btn on" id="btnDemoAllOn">⚡ ਸਭ ON ਕਰੋ</button>
+          <button type="button" class="demo-btn fuse" id="btnDemoFuseMid">💥 ਵਿਚਕਾਰਲਾ B₂ ਫਿਊਜ਼ ਕਰੋ</button>
+          <button type="button" class="demo-btn off" id="btnDemoAllOff">🔌 ਮੇਨ ਸਵਿੱਚ OFF (ਖੁੱਲ੍ਹਾ ਸਰਕਟ)</button>
+          <button type="button" class="demo-btn" id="btnDemoReset">🔄 ਰੀਸੈੱਟ</button>
+        </div>
+        <div class="zoom-img-wrap" style="background:#f8fafc;padding:6px;">
+          <svg id="liveCircuitSvg" viewBox="0 0 1120 560" style="width:100%;height:auto;display:block;" role="img" aria-label="Live Series and Parallel Bulb Circuit Simulator"></svg>
+        </div>
+        <div class="zoom-info" id="zoomInfoText"></div>
+      </div>
+
+      <!-- TAB 2: Live Series vs Parallel Calculator -->
+      <div id="zoomPane2" class="hidden">
+        <div class="calc-grid">
+          <div class="calc-card">
+            <h3 id="calcInHdr" style="font-size:15px;margin-bottom:10px;color:#1e3a8a;">🎛️ ਪ੍ਰਤੀਰੋਧਕ ਅਤੇ ਵੋਲਟੇਜ ਬਦਲ ਕੇ ਦੇਖੋ:</h3>
+            <div class="slider-row">
+              <label><span>R₁</span><span id="valR1">2 Ω</span></label>
+              <input type="range" id="inR1" min="1" max="20" step="1" value="2" />
+            </div>
+            <div class="slider-row">
+              <label><span>R₂</span><span id="valR2">3 Ω</span></label>
+              <input type="range" id="inR2" min="1" max="20" step="1" value="3" />
+            </div>
+            <div class="slider-row">
+              <label><span>R₃</span><span id="valR3">6 Ω</span></label>
+              <input type="range" id="inR3" min="1" max="20" step="1" value="6" />
+            </div>
+            <div class="slider-row" style="margin-bottom:0;">
+              <label><span id="lblVoltIn">ਬੈਟਰੀ ਵੋਲਟੇਜ (V)</span><span id="valV">12 V</span></label>
+              <input type="range" id="inV" min="3" max="24" step="3" value="12" />
+            </div>
+          </div>
+          <div class="calc-card">
+            <h3 id="calcOutHdr" style="font-size:15px;margin-bottom:8px;color:#0f766e;">📊 ਤੁਰੰਤ ਗਣਨਾ (ਓਹਮ ਦੇ ਨਿਯਮ I = V/R ਅਨੁਸਾਰ):</h3>
+            <div class="res-kpi">
+              <div class="kpi-box">
+                <h4 id="kSerTitle">🔗 ਲੜੀ-ਕ੍ਰਮ (Series)</h4>
+                <div class="kpi-val" id="outRs">Rₛ = 11 Ω</div>
+                <div class="kpi-sub" id="outIs">ਧਾਰਾ I = 1.09 A (ਸਭ ਵਿੱਚ ਇੱਕੋ)</div>
+                <div class="kpi-sub" id="outVs">V₁, V₂, V₃ ਵੰਡੇ ਗਏ</div>
+              </div>
+              <div class="kpi-box par">
+                <h4 id="kParTitle">⚡ ਸਮਾਂਤਰ-ਕ੍ਰਮ (Parallel)</h4>
+                <div class="kpi-val" id="outRp">Rₚ = 1.00 Ω</div>
+                <div class="kpi-sub" id="outIp">ਕੁੱਲ ਧਾਰਾ I = 12.00 A</div>
+                <div class="kpi-sub" id="outIb">I₁, I₂, I₃ ਵੱਖ-ਵੱਖ</div>
+              </div>
+            </div>
+            <div class="zoom-info" id="calcSummary" style="margin-top:10px;font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  let lang = params.get('lang') === 'en' ? 'en' : 'pa';
+  let mode = 'explore', styleMode = 'real', showMicro = true, showFlow = true;
+  let activeFilter = 'all', selectedId = 'series_resistors', flashHidden = false, zoomTab = 1;
+  let quizLevel = 1, quizQueue = [], quizIndex = 0, quizScore = 0, quizStreak = 0, quizLocked = false;
+  let drawStep = 0, showGuide = true, penColor = '#0f172a', isEraser = false, isDrawing = false;
+
+  const PARTS = [
+    {
+      id: 'series_resistors', group: 'series',
+      hx: 196, hy: 372, bx: 16, by: 14, bw: 254, bh: 68, anchorX: 166, anchorY: 82,
+      pa: {
+        name: 'ਲੜੀ-ਕ੍ਰਮ ਪ੍ਰਤੀਰੋਧਕ (R₁, R₂, R₃)', enSub: 'Connected End-to-End', micro: 'ਸਿਰੇ-ਨਾਲ-ਸਿਰਾ ਜੁੜੇ, ਇੱਕੋ ਰਸਤਾ', groupLbl: 'ਲੜੀ-ਕ੍ਰਮ ਸਰਕਟ',
+        desc: 'ਜਦੋਂ ਦੋ ਜਾਂ ਵੱਧ ਪ੍ਰਤੀਰੋਧਕਾਂ ਨੂੰ ਇੱਕੋ ਲਾਈਨ ਵਿੱਚ ਸਿਰੇ-ਨਾਲ-ਸਿਰਾ (End-to-End) ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਵਹਿਣ ਲਈ ਸਿਰਫ਼ ਇੱਕ ਹੀ ਰਸਤਾ ਹੁੰਦਾ ਹੈ।',
+        role: 'ਸਾਰੇ ਪ੍ਰਤੀਰੋਧਕਾਂ ਵਿੱਚੋਂ ਇੱਕੋ ਜਿਹੀ ਬਿਜਲੀ ਧਾਰਾ (I) ਵਹਿੰਦੀ ਹੈ ਅਤੇ ਕੁੱਲ ਪ੍ਰਤੀਰੋਧ ਵਧ ਜਾਂਦਾ ਹੈ।',
+        exam: 'ਲੜੀ-ਕ੍ਰਮ ਵਿੱਚ ਕੁੱਲ ਪ੍ਰਤੀਰੋਧ Rₛ ਹਮੇਸ਼ਾ ਸਭ ਤੋਂ ਵੱਡੇ ਵਿਅਕਤੀਗਤ ਪ੍ਰਤੀਰੋਧਕ ਤੋਂ ਵੀ ਵੱਡਾ ਹੁੰਦਾ ਹੈ।'
+      },
+      en: {
+        name: 'Resistors in Series (R₁, R₂, R₃)', enSub: 'End-to-End Connection', micro: 'Single path for current', groupLbl: 'Series Circuit',
+        desc: 'When resistors are connected end-to-end along a single wire loop, electric current has only one continuous path to flow.',
+        role: 'Same electric current (I) passes through every resistor, increasing total resistance.',
+        exam: 'In series, total resistance Rₛ is always greater than the largest individual resistor.'
+      }
+    },
+    {
+      id: 'series_voltmeter', group: 'series',
+      hx: 300, hy: 253, bx: 282, by: 14, bw: 258, bh: 68, anchorX: 310, anchorY: 82,
+      pa: {
+        name: 'ਵੋਲਟਮੀਟਰ — V = V₁ + V₂ + V₃', enSub: 'Potential Difference Divides', micro: 'ਹਰੇਕ ਪ੍ਰਤੀਰੋਧਕ ਤੇ ਵੋਲਟੇਜ ਵੰਡੀ ਜਾਂਦੀ ਹੈ', groupLbl: 'ਲੜੀ-ਕ੍ਰਮ ਸਰਕਟ',
+        desc: 'ਲੜੀ-ਕ੍ਰਮ ਵਿੱਚ ਬੈਟਰੀ ਦਾ ਕੁੱਲ ਪੁਟੈਂਸ਼ਲ ਅੰਤਰ (V) ਹਰੇਕ ਪ੍ਰਤੀਰੋਧਕ ਦੇ ਮੁੱਲ ਅਨੁਸਾਰ V₁, V₂ ਅਤੇ V₃ ਵਿੱਚ ਵੰਡਿਆ ਜਾਂਦਾ ਹੈ (V = V₁ + V₂ + V₃)।',
+        role: 'ਵੋਲਟਮੀਟਰ ਨੂੰ ਹਮੇਸ਼ਾ ਪ੍ਰਤੀਰੋਧਕਾਂ ਦੇ ਸਮਾਂਤਰ-ਕ੍ਰਮ ਵਿੱਚ ਜੋੜ ਕੇ ਪੁਟੈਂਸ਼ਲ ਅੰਤਰ ਮਾਪਿਆ ਜਾਂਦਾ ਹੈ।',
+        exam: 'ਓਹਮ ਦੇ ਨਿਯਮ ਅਨੁਸਾਰ V₁ = IR₁, V₂ = IR₂, V₃ = IR₃ → IRₛ = I(R₁+R₂+R₃)।'
+      },
+      en: {
+        name: 'Voltmeter — V = V₁ + V₂ + V₃', enSub: 'Voltage Divides in Series', micro: 'Total V equals sum of drops', groupLbl: 'Series Circuit',
+        desc: 'In a series circuit, the total battery voltage divides across each resistor in proportion to its resistance: V = V₁ + V₂ + V₃.',
+        role: 'A voltmeter is always connected in parallel across points to measure potential difference.',
+        exam: 'Derivation step: V = IR₁ + IR₂ + IR₃ ⇒ Rₛ = R₁ + R₂ + R₃.'
+      }
+    },
+    {
+      id: 'series_ammeter', group: 'series',
+      hx: 86, hy: 496, bx: 16, by: 672, bw: 246, bh: 68, anchorX: 86, anchorY: 672,
+      pa: {
+        name: 'ਐਮੀਟਰ — ਇੱਕੋ ਧਾਰਾ (I)', enSub: 'Constant Current in Series', micro: 'ਸਰਕਟ ਵਿੱਚ ਹਰ ਥਾਂ ਧਾਰਾ I ਬਰਾਬਰ', groupLbl: 'ਲੜੀ-ਕ੍ਰਮ ਸਰਕਟ',
+        desc: 'ਲੜੀ-ਕ੍ਰਮ ਵਿੱਚ ਐਮੀਟਰ ਨੂੰ ਸਰਕਟ ਵਿੱਚ ਕਿਸੇ ਵੀ ਥਾਂ (ਪ੍ਰਤੀਰੋਧਕਾਂ ਦੇ ਵਿਚਕਾਰ ਜਾਂ ਬੈਟਰੀ ਕੋਲ) ਲਗਾਇਆ ਜਾਵੇ, ਇਹ ਹਮੇਸ਼ਾ ਇੱਕੋ ਜਿਹੀ ਧਾਰਾ I ਦਿਖਾਉਂਦਾ ਹੈ।',
+        role: 'ਐਮੀਟਰ ਦਾ ਪ੍ਰਤੀਰੋਧ ਬਹੁਤ ਘੱਟ ਹੁੰਦਾ ਹੈ ਅਤੇ ਇਸ ਨੂੰ ਹਮੇਸ਼ਾ ਲੜੀ-ਕ੍ਰਮ ਵਿੱਚ ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ।',
+        exam: 'PSEB MCQ: ਐਮੀਟਰ ਨੂੰ ਸਰਕਟ ਵਿੱਚ ਕਿਵੇਂ ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ? ਉੱਤਰ — ਲੜੀ-ਕ੍ਰਮ (Series) ਵਿੱਚ।'
+      },
+      en: {
+        name: 'Ammeter — Same Current (I)', enSub: 'Series Current Meter', micro: 'Identical I everywhere in loop', groupLbl: 'Series Circuit',
+        desc: 'No matter where you place the ammeter in a series loop, it reads the exact same current I through R₁, R₂, and R₃.',
+        role: 'Has very low resistance and is always connected in series to measure current.',
+        exam: 'Board MCQ: How is an ammeter connected in a circuit? Answer — Always in Series.'
+      }
+    },
+    {
+      id: 'series_formula', group: 'series',
+      hx: 266, hy: 612, bx: 274, by: 672, bw: 268, bh: 68, anchorX: 312, anchorY: 672,
+      pa: {
+        name: 'ਲੜੀ-ਕ੍ਰਮ ਸੂਤਰ: Rₛ = R₁ + R₂ + R₃', enSub: 'Maximum Total Resistance', micro: 'ਵੱਧ ਤੋਂ ਵੱਧ ਪ੍ਰਤੀਰੋਧ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ', groupLbl: 'ਲੜੀ-ਕ੍ਰਮ ਸਰਕਟ',
+        desc: 'ਲੜੀ-ਕ੍ਰਮ ਵਿੱਚ ਕੁੱਲ ਪ੍ਰਤੀਰੋਧ ਸਾਰੇ ਵਿਅਕਤੀਗਤ ਪ੍ਰਤੀਰੋਧਕਾਂ ਦੇ ਸਿੱਧੇ ਜੋੜ ਦੇ ਬਰਾਬਰ ਹੁੰਦਾ ਹੈ। ਉਦਾਹਰਣ: 2Ω, 3Ω, 6Ω ਲੜੀ ਵਿੱਚ = 11Ω।',
+        role: 'ਬਿਜਲੀ ਧਾਰਾ ਨੂੰ ਘੱਟ ਕਰਨ ਅਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਪ੍ਰਤੀਰੋਧ ਬਣਾਉਣ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।',
+        exam: 'ਨੁਕਸਾਨ: ਜੇ ਇੱਕ ਉਪਕਰਨ ਖ਼ਰਾਬ ਹੋ ਜਾਵੇ ਤਾਂ ਪੂਰਾ ਸਰਕਟ ਟੁੱਟ ਕੇ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ।'
+      },
+      en: {
+        name: 'Series Formula: Rₛ = R₁ + R₂ + R₃', enSub: 'Maximum Equivalent Resistance', micro: 'Direct sum of all resistances', groupLbl: 'Series Circuit',
+        desc: 'Total resistance in series equals the simple sum of individual resistances. Example: 2Ω, 3Ω, 6Ω in series = 11Ω.',
+        role: 'Used when maximum resistance or reduced current is needed.',
+        exam: 'Disadvantage: If one component fails, the entire circuit breaks and stops working.'
+      }
+    },
+    {
+      id: 'parallel_voltmeter', group: 'parallel',
+      hx: 846, hy: 253, bx: 562, by: 14, bw: 262, bh: 68, anchorX: 796, anchorY: 82,
+      pa: {
+        name: 'ਵੋਲਟਮੀਟਰ — ਇੱਕੋ ਵੋਲਟੇਜ (V)', enSub: 'Same Voltage Across Branches', micro: 'ਹਰ ਸ਼ਾਖਾ ਨੂੰ ਪੂਰੀ ਵੋਲਟੇਜ V ਮਿਲਦੀ ਹੈ', groupLbl: 'ਸਮਾਂਤਰ-ਕ੍ਰਮ ਸਰਕਟ',
+        desc: 'ਸਮਾਂਤਰ-ਕ੍ਰਮ ਵਿੱਚ ਸਾਰੇ ਪ੍ਰਤੀਰੋਧਕ ਇੱਕੋ ਦੋ ਬਿੰਦੂਆਂ (X ਅਤੇ Y) ਵਿਚਕਾਰ ਜੁੜੇ ਹੁੰਦੇ ਹਨ, ਇਸ ਲਈ ਹਰੇਕ ਪ੍ਰਤੀਰੋਧਕ ਉੱਤੇ ਪੁਟੈਂਸ਼ਲ ਅੰਤਰ (V) ਬਿਲਕੁਲ ਬਰਾਬਰ ਰਹਿੰਦਾ ਹੈ।',
+        role: 'ਘਰ ਵਿੱਚ ਹਰ ਬਲਬ, ਪੱਖੇ ਅਤੇ ਟੀ.ਵੀ. ਨੂੰ ਪੂਰੀ 220 V ਵੋਲਟੇਜ ਮਿਲਦੀ ਹੈ।',
+        exam: 'ਸਮਾਂਤਰ-ਕ੍ਰਮ ਵਿੱਚ V ਸਥਿਰ (Constant) ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਧਾਰਾ I ਵੰਡੀ ਜਾਂਦੀ ਹੈ।'
+      },
+      en: {
+        name: 'Voltmeter — Same Voltage (V)', enSub: 'Constant Potential Difference', micro: 'Every branch gets full voltage V', groupLbl: 'Parallel Circuit',
+        desc: 'Because all parallel resistors connect across the same two junction points, each branch receives the exact same potential difference V.',
+        role: 'Ensures every household appliance receives full 220 V mains voltage.',
+        exam: 'In parallel, potential difference V stays identical across every branch.'
+      }
+    },
+    {
+      id: 'parallel_resistors', group: 'parallel',
+      hx: 846, hy: 342, bx: 838, by: 14, bw: 266, bh: 68, anchorX: 954, anchorY: 82,
+      pa: {
+        name: 'ਸਮਾਂਤਰ ਪ੍ਰਤੀਰੋਧਕ (R₁, R₂, R₃)', enSub: 'Independent Parallel Branches', micro: 'ਵੱਖ-ਵੱਖ ਸ਼ਾਖਾਵਾਂ — ਸੁਤੰਤਰ ਸਵਿੱਚ', groupLbl: 'ਸਮਾਂਤਰ-ਕ੍ਰਮ ਸਰਕਟ',
+        desc: 'ਤਿੰਨੋਂ ਪ੍ਰਤੀਰੋਧਕ ਵੱਖ-ਵੱਖ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਸਮਾਂਤਰ ਜੁੜੇ ਹਨ। ਜੇ ਇੱਕ ਸ਼ਾਖਾ ਖੁੱਲ੍ਹ ਜਾਂ ਖ਼ਰਾਬ ਹੋ ਜਾਵੇ, ਤਾਂ ਬਾਕੀ ਸ਼ਾਖਾਵਾਂ ਬਿਨਾਂ ਰੁਕਾਵਟ ਕੰਮ ਕਰਦੀਆਂ ਰਹਿੰਦੀਆਂ ਹਨ।',
+        role: 'ਹਰੇਕ ਉਪਕਰਨ ਨੂੰ ਵੱਖਰਾ ਸਵਿੱਚ ਅਤੇ ਆਪਣੀ ਲੋੜ ਅਨੁਸਾਰ ਧਾਰਾ ਦੇਣਾ।',
+        exam: 'ਘਰੇਲੂ ਬਿਜਲੀ ਸਰਕਟ ਹਮੇਸ਼ਾ ਸਮਾਂਤਰ-ਕ੍ਰਮ (Parallel) ਵਿੱਚ ਜੋੜੇ ਜਾਂਦੇ ਹਨ।'
+      },
+      en: {
+        name: 'Resistors in Parallel (R₁, R₂, R₃)', enSub: 'Independent Branches', micro: 'Separate paths & switches', groupLbl: 'Parallel Circuit',
+        desc: 'Each resistor sits on its own independent branch. If one branch breaks or switches off, current keeps flowing normally through the other branches.',
+        role: 'Allows independent ON/OFF switches and optimal current for each appliance.',
+        exam: 'All domestic household wiring is connected in parallel for this reason.'
+      }
+    },
+    {
+      id: 'parallel_junction', group: 'parallel',
+      hx: 728, hy: 400, bx: 560, by: 672, bw: 264, bh: 68, anchorX: 696, anchorY: 672,
+      pa: {
+        name: 'ਸੰਧੀ ਬਿੰਦੂ — ਧਾਰਾ ਦੀ ਵੰਡ (I)', enSub: 'Current Splits: I = I₁ + I₂ + I₃', micro: 'ਕੁੱਲ ਧਾਰਾ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵੰਡੀ ਜਾਂਦੀ ਹੈ', groupLbl: 'ਸਮਾਂਤਰ-ਕ੍ਰਮ ਸਰਕਟ',
+        desc: 'ਸੰਧੀ ਬਿੰਦੂ (Junction) ਉੱਤੇ ਮੁੱਖ ਧਾਰਾ I ਤਿੰਨ ਹਿੱਸਿਆਂ I₁, I₂ ਅਤੇ I₃ ਵਿੱਚ ਵੰਡ ਜਾਂਦੀ ਹੈ। ਘੱਟ ਪ੍ਰਤੀਰੋਧ ਵਾਲੀ ਸ਼ਾਖਾ ਵਿੱਚ ਵੱਧ ਧਾਰਾ ਵਹਿੰਦੀ ਹੈ।',
+        role: 'I = I₁ + I₂ + I₃ = V/R₁ + V/R₂ + V/R₃।',
+        exam: 'ਕੁੱਲ ਧਾਰਾ ਵਧਣ ਨਾਲ ਸਰਕਟ ਦਾ ਕੁੱਲ ਪ੍ਰਤੀਰੋਧ Rₚ ਘੱਟ ਜਾਂਦਾ ਹੈ।'
+      },
+      en: {
+        name: 'Junction — Current Splits', enSub: 'I = I₁ + I₂ + I₃', micro: 'Total current divides by branch', groupLbl: 'Parallel Circuit',
+        desc: 'At the copper junction node, main current I divides into branch currents I₁, I₂, and I₃. Lower-resistance branches draw larger current.',
+        role: 'Derivation basis: I = I₁ + I₂ + I₃ ⇒ V/Rₚ = V/R₁ + V/R₂ + V/R₃.',
+        exam: 'Adding more parallel branches decreases the total equivalent resistance.'
+      }
+    },
+    {
+      id: 'parallel_formula', group: 'parallel',
+      hx: 816, hy: 612, bx: 838, by: 672, bw: 266, bh: 68, anchorX: 874, anchorY: 672,
+      pa: {
+        name: 'ਸਮਾਂਤਰ ਸੂਤਰ: 1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃', enSub: 'Minimum Total Resistance', micro: 'ਘੱਟ ਤੋਂ ਘੱਟ ਪ੍ਰਤੀਰੋਧ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ', groupLbl: 'ਸਮਾਂਤਰ-ਕ੍ਰਮ ਸਰਕਟ',
+        desc: 'ਸਮਾਂਤਰ-ਕ੍ਰਮ ਵਿੱਚ ਕੁੱਲ ਪ੍ਰਤੀਰੋਧ ਦਾ ਉਲਟ-ਕ੍ਰਮ (Reciprocal) ਸਾਰੇ ਪ੍ਰਤੀਰੋਧਕਾਂ ਦੇ ਉਲਟ-ਕ੍ਰਮਾਂ ਦੇ ਜੋੜ ਦੇ ਬਰਾਬਰ ਹੁੰਦਾ ਹੈ। ਉਦਾਹਰਣ: 2Ω, 3Ω, 6Ω ਸਮਾਂਤਰ ਵਿੱਚ = 1Ω!',
+        role: 'ਘੱਟ ਤੋਂ ਘੱਟ ਪ੍ਰਤੀਰੋਧ ਅਤੇ ਵੱਧ ਬਿਜਲੀ ਧਾਰਾ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ।',
+        exam: 'PSEB ਗਲਤੀ ਤੋਂ ਬਚੋ: 1/Rₚ ਕੱਢਣ ਮਗਰੋਂ ਉੱਤਰ ਨੂੰ ਉਲਟਾ (Reciprocal) ਕਰਕੇ Rₚ ਲਿਖਣਾ ਕਦੇ ਨਾ ਭੁੱਲੋ!'
+      },
+      en: {
+        name: 'Parallel: 1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃', enSub: 'Minimum Equivalent Resistance', micro: 'Always smaller than smallest R', groupLbl: 'Parallel Circuit',
+        desc: 'The reciprocal of equivalent resistance equals the sum of reciprocals of individual resistances. Example: 2Ω, 3Ω, 6Ω in parallel = 1Ω!',
+        role: 'Provides minimum total resistance and higher total current.',
+        exam: 'Common Exam Mistake: Never forget to invert (take reciprocal of) 1/Rₚ at the final step to get Rₚ!'
+      }
+    }
+  ];
+
+  const CMP_ROWS = [
+    { pa: ['ਜੋੜਨ ਦਾ ਢੰਗ', 'ਪ੍ਰਤੀਰੋਧਕ ਸਿਰੇ-ਨਾਲ-ਸਿਰਾ ਇੱਕੋ ਲਾਈਨ ਵਿੱਚ ਜੁੜੇ ਹੁੰਦੇ ਹਨ।', 'ਪ੍ਰਤੀਰੋਧਕ ਇੱਕੋ ਦੋ ਬਿੰਦੂਆਂ ਵਿਚਕਾਰ ਵੱਖ-ਵੱਖ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਜੁੜੇ ਹੁੰਦੇ ਹਨ।'], en: ['Connection', 'Connected end-to-end in a single loop.', 'Connected across the same two points on separate branches.'] },
+    { pa: ['ਬਿਜਲੀ ਧਾਰਾ (I)', 'ਸਾਰੇ ਪ੍ਰਤੀਰੋਧਕਾਂ ਵਿੱਚ ਧਾਰਾ I ਬਰਾਬਰ ਰਹਿੰਦੀ ਹੈ।', 'ਕੁੱਲ ਧਾਰਾ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵੰਡੀ ਜਾਂਦੀ ਹੈ: I = I₁ + I₂ + I₃।'], en: ['Current (I)', 'Identical current I flows through all resistors.', 'Total current divides: I = I₁ + I₂ + I₃.'] },
+    { pa: ['ਵੋਲਟੇਜ (V)', 'ਵੋਲਟੇਜ ਵੰਡੀ ਜਾਂਦੀ ਹੈ: V = V₁ + V₂ + V₃।', 'ਸਾਰੀਆਂ ਸ਼ਾਖਾਵਾਂ ਉੱਤੇ ਵੋਲਟੇਜ V ਬਰਾਬਰ ਰਹਿੰਦੀ ਹੈ।'], en: ['Voltage (V)', 'Voltage divides: V = V₁ + V₂ + V₃.', 'Same full voltage V across every branch.'] },
+    { pa: ['ਕੁੱਲ ਪ੍ਰਤੀਰੋਧ', 'Rₛ = R₁ + R₂ + R₃ (ਸਭ ਤੋਂ ਵੱਡੇ R ਤੋਂ ਵੀ ਵੱਧ)।', '1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃ (ਸਭ ਤੋਂ ਛੋਟੇ R ਤੋਂ ਵੀ ਘੱਟ)।'], en: ['Total Resistance', 'Rₛ = R₁ + R₂ + R₃ (larger than largest R).', '1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃ (smaller than smallest R).'] },
+    { pa: ['ਵਰਤੋਂ', 'ਸਜਾਵਟੀ ਲੜੀਆਂ (Fairy lights), ਫਿਊਜ਼ ਤਾਰ।', 'ਘਰੇਲੂ ਵਾਇਰਿੰਗ (ਬਲਬ, ਪੱਖੇ, ਟੀ.ਵੀ., ਫਰਿੱਜ)।'], en: ['Applications', 'Decorative string lights, safety fuse wire.', 'Domestic household wiring (lights, fans, TVs).'] }
+  ];
+
+  const DRAW_STEPS = [
+    { pa: 'ਕਦਮ 1: ਖੱਬੇ ਪਾਸੇ ਲੜੀ-ਕ੍ਰਮ ਲਈ ਇੱਕ ਆਇਤਾਕਾਰ ਸਰਕਟ ਲੂਪ ਬਣਾਓ ਅਤੇ ਉੱਪਰਲੀ ਤਾਰ ਵਿੱਚ ਤਿੰਨ ਜ਼ਿਗ-ਜ਼ੈਗ ਪ੍ਰਤੀਰੋਧਕ R₁, R₂, R₃ ਲਗਾਤਾਰ ਬਣਾਓ।', en: 'Step 1: On the left, draw a rectangular circuit loop with 3 zigzag resistors R₁, R₂, R₃ end-to-end on the top wire.', svg: '<rect x="55" y="150" width="290" height="220" fill="none" stroke="#0f172a" stroke-width="2.5"/><polyline points="90,150 100,136 112,164 124,136 136,164 148,150" fill="none" stroke="#1d4ed8" stroke-width="3"/><polyline points="170,150 180,136 192,164 204,136 216,164 228,150" fill="none" stroke="#1d4ed8" stroke-width="3"/><polyline points="250,150 260,136 272,164 284,136 296,164 308,150" fill="none" stroke="#1d4ed8" stroke-width="3"/>' },
+    { pa: 'ਕਦਮ 2: ਲੜੀ-ਕ੍ਰਮ ਵਿੱਚ ਉੱਪਰ ਸਮਾਂਤਰ ਵੋਲਟਮੀਟਰ (V), ਖੱਬੇ ਐਮੀਟਰ (A), ਹੇਠਾਂ ਬੈਟਰੀ (|ㅣ|ㅣ) ਅਤੇ ਪਲੱਗ-ਕੁੰਜੀ (•) ਬਣਾਓ।', en: 'Step 2: Add Voltmeter (V) in parallel across R₁–R₃, Ammeter (A) in series, Battery, and Plug Key (•).', svg: '<path d="M 80 150 L 80 85 L 320 85 L 320 150" fill="none" stroke="#1d4ed8" stroke-width="2"/><circle cx="200" cy="85" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/><text x="200" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#1d4ed8">V</text><circle cx="55" cy="260" r="20" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/><text x="55" y="266" text-anchor="middle" font-size="16" font-weight="800" fill="#b45309">A</text>' },
+    { pa: 'ਕਦਮ 3: ਸੱਜੇ ਪਾਸੇ ਸਮਾਂਤਰ-ਕ੍ਰਮ ਲਈ ਦੋ ਸੰਧੀ ਬਿੰਦੂ X ਅਤੇ Y ਬਣਾਓ ਅਤੇ ਉਨ੍ਹਾਂ ਵਿਚਕਾਰ 3 ਸਮਾਂਤਰ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ R₁, R₂, R₃ ਬਣਾਓ।', en: 'Step 3: On the right, mark two nodes X and Y and draw 3 parallel branches with zigzag resistors R₁, R₂, R₃.', svg: '<line x1="510" y1="120" x2="510" y2="240" stroke="#0f766e" stroke-width="2.5"/><line x1="690" y1="120" x2="690" y2="240" stroke="#0f766e" stroke-width="2.5"/><polyline points="550,120 562,108 576,132 590,108 604,132 618,108 632,120" fill="none" stroke="#0f766e" stroke-width="2.5"/><polyline points="550,180 562,168 576,192 590,168 604,192 618,168 632,180" fill="none" stroke="#0f766e" stroke-width="2.5"/><polyline points="550,240 562,228 576,252 590,228 604,252 618,228 632,240" fill="none" stroke="#0f766e" stroke-width="2.5"/><line x1="510" y1="120" x2="550" y2="120" stroke="#0f766e" stroke-width="2.5"/><line x1="632" y1="120" x2="690" y2="120" stroke="#0f766e" stroke-width="2.5"/><line x1="510" y1="180" x2="550" y2="180" stroke="#0f766e" stroke-width="2.5"/><line x1="632" y1="180" x2="690" y2="180" stroke="#0f766e" stroke-width="2.5"/><line x1="510" y1="240" x2="550" y2="240" stroke="#0f766e" stroke-width="2.5"/><line x1="632" y1="240" x2="690" y2="240" stroke="#0f766e" stroke-width="2.5"/>' },
+    { pa: 'ਕਦਮ 4: ਸਮਾਂਤਰ-ਕ੍ਰਮ ਦੇ ਹੇਠਾਂ ਮੁੱਖ ਲੂਪ ਪੂਰਾ ਕਰੋ — ਬੈਟਰੀ, ਪਲੱਗ-ਕੁੰਜੀ, ਐਮੀਟਰ (A) ਅਤੇ ਉੱਪਰ ਵੋਲਟਮੀਟਰ (V) ਜੋੜੋ।', en: 'Step 4: Complete the outer loop with Battery, Plug Key, Ammeter (A), and Voltmeter (V) across X–Y.', svg: '<path d="M 510 180 L 445 180 L 445 370 L 745 370 L 745 180 L 690 180" fill="none" stroke="#0f172a" stroke-width="2.5"/><circle cx="445" cy="275" r="20" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/><text x="445" y="281" text-anchor="middle" font-size="16" font-weight="800" fill="#b45309">A</text><path d="M 510 120 L 510 65 L 690 65 L 690 120" fill="none" stroke="#0f766e" stroke-width="2"/><circle cx="600" cy="65" r="20" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/><text x="600" y="71" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">V</text>' },
+    { pa: 'ਕਦਮ 5: ਦੋਵਾਂ ਸਰਕਟਾਂ ਵਿੱਚ ਬੈਟਰੀ ਦੇ ਧਨਾਤਮਕ (+) ਸਿਰੇ ਤੋਂ ਰਿਣਾਤਮਕ (-) ਸਿਰੇ ਵੱਲ ਧਾਰਾ I ਦੇ ਤੀਰ ਲਗਾਓ (ਸਮਾਂਤਰ ਵਿੱਚ I₁, I₂, I₃)।', en: 'Step 5: Mark current arrows from (+) to (-) terminal: single I in series, and split I₁, I₂, I₃ in parallel.', svg: '<text x="200" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">I →  R₁  R₂  R₃</text><text x="600" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">I₁ → R₁</text>' },
+    { pa: 'ਕਦਮ 6: ਹੇਠਾਂ ਦੋਵਾਂ ਦੇ ਸੂਤਰ ਸਾਫ਼-ਸਾਫ਼ ਲਿਖੋ — Rₛ = R₁ + R₂ + R₃ ਅਤੇ 1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃।', en: 'Step 6: Write both key formulas neatly below: Rₛ = R₁ + R₂ + R₃ and 1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃.', svg: '<text x="200" y="420" text-anchor="middle" font-size="15" font-weight="800" fill="#1d4ed8">Rₛ = R₁ + R₂ + R₃</text><text x="600" y="420" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃</text>' }
+  ];
+
+  const UI = {
+    pa: {
+      hdrTitle: 'ਲੜੀ-ਕ੍ਰਮ ਅਤੇ ਸਮਾਂਤਰ-ਕ੍ਰਮ ਵਿੱਚ ਪ੍ਰਤੀਰੋਧਕ (Resistors in Series & Parallel)',
+      hdrSub: 'ਜਮਾਤ 10 ਸਾਇੰਸ • ਅਧਿਆਇ 11: ਬਿਜਲੀ (PSEB / NCERT)',
+      fsLabel: 'ਸਮਾਰਟਬੋਰਡ', fsExit: 'ਬਾਹਰ ਨਿਕਲੋ',
+      tabs: ['ਦੇਖੋ ਤੇ ਸਮਝੋ', 'ਖੇਡ-ਖੇਡ ਵਿੱਚ', 'ਬਣਾਉਣਾ ਸਿੱਖੋ', 'ਪ੍ਰੀਖਿਆ ਤੇ ਡਾਊਨਲੋਡ'],
+      styleReal: '🎨 ਰੀਅਲ HD', styleSketch: '✏️ ਸਕੈੱਚ',
+      microOn: 'ਫੰਕਸ਼ਨ: ON', microOff: 'ਫੰਕਸ਼ਨ: OFF', flowOn: 'ਧਾਰਾ ਪ੍ਰਵਾਹ: ON', flowOff: 'ਧਾਰਾ ਪ੍ਰਵਾਹ: OFF',
+      zoomBtn: 'ਲਾਈਵ ਬਲਬ ਤੇ ਫਿਊਜ਼ ਡੈਮੋ + ਕੈਲਕੁਲੇਟਰ',
+      filterLbl: 'ਸਰਕਟ ਚੁਣੋ:', fAll: 'ਸਭ (8)', fSeries: '🔗 ਲੜੀ-ਕ੍ਰਮ (4)', fParallel: '⚡ ਸਮਾਂਤਰ-ਕ੍ਰਮ (4)',
+      badgeLeft: '(a) ਲੜੀ-ਕ੍ਰਮ: Rₛ = R₁+R₂+R₃', badgeRight: '(b) ਸਮਾਂਤਰ: 1/Rₚ = 1/R₁+1/R₂+1/R₃',
+      speak: 'ਸੁਣੋ', roleHdr: 'ਮੁੱਖ ਨਿਯਮ / ਸੂਤਰ', examHdr: 'ਬੋਰਡ ਪ੍ਰੀਖਿਆ ਨੁਕਤਾ',
+      qL1: '🎯 ਪੱਧਰ 1: ਭਾਗ ਪਛਾਣੋ', qL2: '🧠 ਪੱਧਰ 2: ਸੂਤਰ ਤੇ ਨਿਯਮ', qHint: '💡 ਸੰਕੇਤ', qReset: '🔄 ਮੁੜ ਸ਼ੁਰੂ',
+      qFindPrefix: 'ਡਾਇਗ੍ਰਾਮ ਵਿੱਚ ਇਸ ਭਾਗ/ਸੂਤਰ ਤੇ ਟੈਪ ਕਰੋ: ',
+      qRight: 'ਸ਼ਾਬਾਸ਼! ਬਿਲਕੁਲ ਸਹੀ ਜਵਾਬ 🎉', qWrong: 'ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ — ਲੜੀ-ਕ੍ਰਮ ਅਤੇ ਸਮਾਂਤਰ-ਕ੍ਰਮ ਦੇ ਨਿਯਮ ਧਿਆਨ ਨਾਲ ਦੇਖੋ।',
+      qDone: 'ਵਧਾਈਆਂ! ਤੁਸੀਂ ਸਾਰੇ 8 ਸਵਾਲ ਪੂਰੇ ਕਰ ਲਏ ਹਨ। ਮੁੜ ਖੇਡਣ ਲਈ "ਮੁੜ ਸ਼ੁਰੂ" ਦਬਾਓ।',
+      drawHeading: '✏️ ਕਦਮ-ਦਰ-ਕਦਮ ਅਭਿਆਸ ਪੈਡ (Trace Canvas)', stepsHeading: '📋 6 ਸੌਖੇ ਕਦਮ (ਕਾਪੀ ਵਿੱਚ ਸਰਕਟ ਬਣਾਉਣ ਲਈ)',
+      guideOn: '👁️ ਗਾਈਡ: ON', guideOff: '👁️ ਗਾਈਡ: OFF', clearPad: '🧹 ਸਾਫ਼ ਕਰੋ', penColor: 'ਪੈਨ ਰੰਗ:', eraser: '🧽 ਰਬੜ', nextStep: 'ਅਗਲਾ ਕਦਮ ➡️',
+      flashHide: 'ਸਾਰੇ ਲੇਬਲ ਲੁਕਾਓ (Flashcard)', flashShow: 'ਸਾਰੇ ਲੇਬਲ ਦਿਖਾਓ',
+      dlExam: 'ਪ੍ਰੀਖਿਆ ਕਾਪੀ ਸਕੈੱਚ PNG ਡਾਊਨਲੋਡ', dlPoster: 'ਰਿਵੀਜ਼ਨ HD ਪੋਸਟਰ PNG ਡਾਊਨਲੋਡ',
+      cmpHeading: '⚖️ ਲੜੀ-ਕ੍ਰਮ ਬਨਾਮ ਸਮਾਂਤਰ-ਕ੍ਰਮ (PSEB ਬੋਰਡ ਅੰਤਰ ਸਾਰਣੀ)', ctBasis: 'ਆਧਾਰ', ctSeries: 'ਲੜੀ-ਕ੍ਰਮ (Series)', ctParallel: 'ਸਮਾਂਤਰ-ਕ੍ਰਮ (Parallel)',
+      partsHeading: '📋 ਸਾਰੇ 8 ਸਰਕਟ ਭਾਗਾਂ ਦਾ ਸੰਖੇਪ', thPart: 'ਭਾਗ / ਸੂਤਰ', thGroup: 'ਕਿਸਮ', thFunc: 'ਮੁੱਖ ਨਿਯਮ ਅਤੇ ਭੂਮਿਕਾ',
+      zoomTitle: '⚡ ਅੰਦਰ ਝਾਕੋ: ਘਰੇਲੂ ਵਾਇਰਿੰਗ (ਸਮਾਂਤਰ-ਕ੍ਰਮ) ਅਤੇ ਲਾਈਵ ਪ੍ਰਤੀਰੋਧ ਕੈਲਕੁਲੇਟਰ',
+      zBtn1: '💡 ਲਾਈਵ ਬਲਬ, ਸਵਿੱਚ ਤੇ ਫਿਊਜ਼ ਡੈਮੋ', zBtn2: '🧮 ਲਾਈਵ Rₛ / Rₚ ਕੈਲਕੁਲੇਟਰ',
+      zTxtLeft: 'ਲੜੀ-ਕ੍ਰਮ: 1 ਬਲਬ ਫਿਊਜ਼ → ਸਾਰਾ ਸਰਕਟ ਬੰਦ ✗', zTxtRight: 'ਘਰੇਲੂ ਸਮਾਂਤਰ-ਕ੍ਰਮ: 1 ਬਲਬ ਫਿਊਜ਼ → ਬਾਕੀ ਉਪਕਰਨ ਚੱਲਦੇ ਰਹਿੰਦੇ ਹਨ ✓',
+      zInfo: '<strong>ਘਰੇਲੂ ਸਰਕਟ ਸਮਾਂਤਰ-ਕ੍ਰਮ ਵਿੱਚ ਕਿਉਂ ਜੋੜੇ ਜਾਂਦੇ ਹਨ?</strong> (1) ਜੇ ਇੱਕ ਬਲਬ ਫਿਊਜ਼ ਹੋ ਜਾਵੇ ਤਾਂ ਬਾਕੀ ਪੱਖੇ ਤੇ ਲਾਈਟਾਂ ਚੱਲਦੀਆਂ ਰਹਿੰਦੀਆਂ ਹਨ; (2) ਹਰ ਉਪਕਰਨ ਨੂੰ ਆਪਣਾ ਵੱਖਰਾ ਸਵਿੱਚ ਅਤੇ ਪੂਰੀ 220 V ਵੋਲਟੇਜ ਮਿਲਦੀ ਹੈ; (3) ਕੁੱਲ ਪ੍ਰਤੀਰੋਧ ਘੱਟ ਰਹਿੰਦਾ ਹੈ।',
+      calcInHdr: '🎛️ ਪ੍ਰਤੀਰੋਧਕ ਅਤੇ ਵੋਲਟੇਜ ਬਦਲ ਕੇ ਦੇਖੋ:', lblVoltIn: 'ਬੈਟਰੀ ਵੋਲਟੇਜ (V)', calcOutHdr: '📊 ਤੁਰੰਤ ਗਣਨਾ (ਓਹਮ ਦੇ ਨਿਯਮ I = V/R ਅਨੁਸਾਰ):',
+      kSerTitle: '🔗 ਲੜੀ-ਕ੍ਰਮ (Series)', kParTitle: '⚡ ਸਮਾਂਤਰ-ਕ੍ਰਮ (Parallel)',
+      tips: [
+        ['📌 PSEB 3-5 ਅੰਕ ਨਿਊਮੈਰੀਕਲ ਟਿੱਪ', 'ਸਮਾਂਤਰ-ਕ੍ਰਮ ਦੇ ਸਵਾਲਾਂ ਵਿੱਚ 1/Rₚ ਕੱਢਣ ਤੋਂ ਬਾਅਦ ਅੰਤ ਵਿੱਚ ਉਸ ਨੂੰ ਉਲਟਾ (Reciprocal) ਕਰਕੇ Rₚ ਦਾ ਮੁੱਲ ਕੱਢਣਾ ਕਦੇ ਨਾ ਭੁੱਲੋ।'],
+        ['⚡ ਯਾਦ ਰੱਖਣ ਦਾ 1-ਲਾਈਨ ਮੰਤਰ', 'ਲੜੀ-ਕ੍ਰਮ (Series) → I ਇੱਕੋ, V ਵੰਡਿਆ | ਸਮਾਂਤਰ-ਕ੍ਰਮ (Parallel) → V ਇੱਕੋ, I ਵੰਡਿਆ।'],
+        ['🔌 ਐਮੀਟਰ ਬਨਾਮ ਵੋਲਟਮੀਟਰ', 'ਐਮੀਟਰ ਹਮੇਸ਼ਾ ਲੜੀ-ਕ੍ਰਮ (Series) ਵਿੱਚ ਅਤੇ ਵੋਲਟਮੀਟਰ ਹਮੇਸ਼ਾ ਸਮਾਂਤਰ-ਕ੍ਰਮ (Parallel) ਵਿੱਚ ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ।']
+      ]
+    },
+    en: {
+      hdrTitle: 'Resistors in Series & Parallel',
+      hdrSub: 'Class 10 Science • Chapter 11: Electricity (PSEB / NCERT)',
+      fsLabel: 'Smartboard', fsExit: 'Exit Full',
+      tabs: ['Explore & Tap', 'Play & Quiz', 'Draw Studio', 'Exam & Download'],
+      styleReal: '🎨 Real HD', styleSketch: '✏️ Sketch',
+      microOn: 'Functions: ON', microOff: 'Functions: OFF', flowOn: 'Current Flow: ON', flowOff: 'Current Flow: OFF',
+      zoomBtn: 'Zoom Inside: Home Wiring & Live Calculator',
+      filterLbl: 'Circuit:', fAll: 'All (8)', fSeries: '🔗 Series (4)', fParallel: '⚡ Parallel (4)',
+      badgeLeft: '(a) Series: Rₛ = R₁+R₂+R₃', badgeRight: '(b) Parallel: 1/Rₚ = 1/R₁+1/R₂+1/R₃',
+      speak: 'Listen', roleHdr: 'Key Rule / Formula', examHdr: 'Board Exam Key Point',
+      qL1: '🎯 Level 1: Identify Part', qL2: '🧠 Level 2: Formula & Rules', qHint: '💡 Hint', qReset: '🔄 Restart',
+      qFindPrefix: 'Tap this part/formula on the diagram: ',
+      qRight: 'Excellent! Correct answer 🎉', qWrong: 'Try again — review Series vs Parallel rules carefully.',
+      qDone: 'Great job! You completed all 8 questions. Click Restart to play again.',
+      drawHeading: '✏️ Step-by-Step Practice Pad (Trace Canvas)', stepsHeading: '📋 6 Easy Steps (For Exam Notebook)',
+      guideOn: '👁️ Guide: ON', guideOff: '👁️ Guide: OFF', clearPad: '🧹 Clear', penColor: 'Pen Color:', eraser: '🧽 Eraser', nextStep: 'Next Step ➡️',
+      flashHide: 'Hide All Labels (Flashcard)', flashShow: 'Show All Labels',
+      dlExam: 'Download Exam Copy Sketch PNG', dlPoster: 'Download Revision HD Poster PNG',
+      cmpHeading: '⚖️ Series vs Parallel Combination (Board Exam Table)', ctBasis: 'Property', ctSeries: 'Series Combination', ctParallel: 'Parallel Combination',
+      partsHeading: '📋 Summary of All 8 Circuit Elements', thPart: 'Element / Formula', thGroup: 'Circuit', thFunc: 'Rule & Role',
+      zoomTitle: '⚡ Zoom Inside: Domestic Parallel Wiring & Live R Calculator',
+      zBtn1: '🏠 Home Parallel Wiring vs Series', zBtn2: '🧮 Live Rₛ / Rₚ Calculator',
+      zTxtLeft: 'Series: 1 Fused Bulb → Entire Circuit Stops ✗', zTxtRight: 'Domestic Parallel: 1 Fused Bulb → Others Keep Working ✓',
+      zInfo: '<strong>Why are domestic circuits wired in Parallel?</strong> (1) If one appliance fuses, others keep working; (2) Each appliance gets its own switch and full 220 V supply; (3) Total circuit resistance remains low.',
+      calcInHdr: '🎛️ Adjust Resistors & Battery Voltage:', lblVoltIn: 'Battery Voltage (V)', calcOutHdr: '📊 Instant Calculation (Ohm’s Law I = V/R):',
+      kSerTitle: '🔗 Series Circuit', kParTitle: '⚡ Parallel Circuit',
+      tips: [
+        ['📌 3-5 Mark Numerical Tip', 'In parallel problems, never forget to take the reciprocal of 1/Rₚ at the final step to find Rₚ!'],
+        ['⚡ 1-Line Memory Rule', 'Series → Same I, Voltage divides | Parallel → Same V, Current divides.'],
+        ['🔌 Meter Connection Rule', 'Ammeter is ALWAYS connected in Series; Voltmeter is ALWAYS connected in Parallel.']
+      ]
+    }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  function showToast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2200); }
+  function playBeep(ok) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)(), osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = ok ? 'sine' : 'triangle'; osc.frequency.setValueAtTime(ok ? 660 : 240, ctx.currentTime);
+      if (ok) osc.frequency.exponentialRampToValueAtTime(980, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.19);
+    } catch (_) {}
+  }
+
+  function updateCalculator() {
+    const r1 = Number($('inR1').value), r2 = Number($('inR2').value), r3 = Number($('inR3').value), v = Number($('inV').value);
+    $('valR1').textContent = r1 + ' Ω'; $('valR2').textContent = r2 + ' Ω'; $('valR3').textContent = r3 + ' Ω'; $('valV').textContent = v + ' V';
+    const rs = r1 + r2 + r3;
+    const is = v / rs;
+    const rp = 1 / (1 / r1 + 1 / r2 + 1 / r3);
+    const ip = v / rp;
+    $('outRs').textContent = `Rₛ = ${rs.toFixed(1)} Ω`;
+    $('outRp').textContent = `Rₚ = ${rp.toFixed(2)} Ω`;
+    if (lang === 'pa') {
+      $('outIs').textContent = `ਧਾਰਾ I = ${is.toFixed(2)} A (ਸਭ ਵਿੱਚ ਇੱਕੋ)`;
+      $('outVs').textContent = `V₁=${(is*r1).toFixed(1)}V, V₂=${(is*r2).toFixed(1)}V, V₃=${(is*r3).toFixed(1)}V`;
+      $('outIp').textContent = `ਕੁੱਲ ਧਾਰਾ I = ${ip.toFixed(2)} A`;
+      $('outIb').textContent = `I₁=${(v/r1).toFixed(1)}A, I₂=${(v/r2).toFixed(1)}A, I₃=${(v/r3).toFixed(1)}A`;
+      $('calcSummary').innerHTML = `<strong>ਨਤੀਜਾ:</strong> ਸਮਾਂਤਰ-ਕ੍ਰਮ ਦਾ ਕੁੱਲ ਪ੍ਰਤੀਰੋਧ (<strong>${rp.toFixed(2)} Ω</strong>) ਸਭ ਤੋਂ ਛੋਟੇ ਪ੍ਰਤੀਰੋਧਕ (<strong>${Math.min(r1,r2,r3)} Ω</strong>) ਤੋਂ ਵੀ ਘੱਟ ਹੈ, ਜਦਕਿ ਲੜੀ-ਕ੍ਰਮ ਦਾ (<strong>${rs} Ω</strong>) ਸਭ ਤੋਂ ਵੱਡੇ ਤੋਂ ਵੀ ਵੱਧ ਹੈ।`;
+    } else {
+      $('outIs').textContent = `Current I = ${is.toFixed(2)} A (Same in all)`;
+      $('outVs').textContent = `V₁=${(is*r1).toFixed(1)}V, V₂=${(is*r2).toFixed(1)}V, V₃=${(is*r3).toFixed(1)}V`;
+      $('outIp').textContent = `Total Current I = ${ip.toFixed(2)} A`;
+      $('outIb').textContent = `I₁=${(v/r1).toFixed(1)}A, I₂=${(v/r2).toFixed(1)}A, I₃=${(v/r3).toFixed(1)}A`;
+      $('calcSummary').innerHTML = `<strong>Observation:</strong> Parallel Rₚ (<strong>${rp.toFixed(2)} Ω</strong>) is smaller than the smallest resistor (<strong>${Math.min(r1,r2,r3)} Ω</strong>), while Series Rₛ (<strong>${rs} Ω</strong>) is larger than the largest!`;
+    }
+  }
+
+  function renderHotspots() {
+    const layer = $('hotspotsLayer'); layer.innerHTML = '';
+    const hideLabels = (mode === 'quiz' && quizLevel === 1) || (mode === 'exam' && flashHidden);
+    PARTS.forEach((p) => {
+      if (activeFilter !== 'all' && p.group !== activeFilter) return;
+      const t = p[lang], isSelected = (mode === 'explore' && selectedId === p.id);
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'hotspot-group' + (isSelected ? ' active' : ''));
+
+      const midY = p.anchorY < p.hy ? Math.min(p.hy - 28, p.anchorY + 34) : Math.max(p.hy + 28, p.anchorY - 34);
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      line.setAttribute('class', 'leader-line');
+      line.setAttribute('points', `${p.hx},${p.hy} ${p.anchorX},${midY} ${p.anchorX},${p.anchorY}`);
+      if (hideLabels) line.setAttribute('opacity', '0.35');
+      g.appendChild(line);
+
+      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      ring.setAttribute('cx', p.hx); ring.setAttribute('cy', p.hy); ring.setAttribute('r', isSelected ? 17 : 14);
+      ring.setAttribute('class', 'hotspot-ring' + (isSelected ? ' pulse-dot' : ''));
+      g.appendChild(ring);
+
+      const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      core.setAttribute('cx', p.hx); core.setAttribute('cy', p.hy); core.setAttribute('r', 6.5);
+      core.setAttribute('class', 'hotspot-core');
+      g.appendChild(core);
+
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', p.bx); rect.setAttribute('y', p.by); rect.setAttribute('width', p.bw);
+      rect.setAttribute('height', showMicro && !hideLabels ? p.bh : 44);
+      rect.setAttribute('class', 'label-card');
+      g.appendChild(rect);
+
+      const accentBar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      accentBar.setAttribute('x', p.bx); accentBar.setAttribute('y', p.by); accentBar.setAttribute('width', 6);
+      accentBar.setAttribute('height', showMicro && !hideLabels ? p.bh : 44); accentBar.setAttribute('rx', 3);
+      accentBar.setAttribute('fill', p.group === 'series' ? '#1d4ed8' : '#0f766e');
+      g.appendChild(accentBar);
+
+      const titleTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      titleTxt.setAttribute('x', p.bx + 14); titleTxt.setAttribute('y', p.by + 27);
+      titleTxt.setAttribute('font-size', '13.5'); titleTxt.setAttribute('font-weight', '800'); titleTxt.setAttribute('fill', '#0f172a');
+      titleTxt.textContent = hideLabels ? '❓ ???' : t.name;
+      g.appendChild(titleTxt);
+
+      if (showMicro && !hideLabels) {
+        const subTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        subTxt.setAttribute('x', p.bx + 14); subTxt.setAttribute('y', p.by + 51);
+        subTxt.setAttribute('font-size', '11.5'); subTxt.setAttribute('font-weight', '600'); subTxt.setAttribute('fill', '#475569');
+        subTxt.textContent = t.micro;
+        g.appendChild(subTxt);
+      }
+
+      g.addEventListener('click', () => {
+        if (mode === 'quiz' && quizLevel === 1) { checkQuizAnswer(p.id); return; }
+        selectedId = p.id; renderHotspots(); renderDetail();
+      });
+      layer.appendChild(g);
+    });
+  }
+
+  function renderDetail() {
+    const p = PARTS.find((x) => x.id === selectedId) || PARTS[0], t = p[lang];
+    $('dGroupBadge').textContent = t.groupLbl; $('dTitle').textContent = t.name; $('dSubTitle').textContent = t.enSub;
+    $('dDesc').textContent = t.desc; $('dRole').textContent = t.role; $('dExam').textContent = t.exam;
+    const pills = $('partPills'); pills.innerHTML = '';
+    PARTS.forEach((item) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'part-pill' + (item.id === selectedId ? ' active' : '');
+      b.textContent = item[lang].name;
+      b.addEventListener('click', () => { selectedId = item.id; renderHotspots(); renderDetail(); });
+      pills.appendChild(b);
+    });
+  }
+
+  function speakCurrent() {
+    if (!('speechSynthesis' in window)) { showToast(lang === 'pa' ? 'ਆਵਾਜ਼ ਸਪੋਰਟ ਨਹੀਂ ਹੈ' : 'Speech unsupported'); return; }
+    try {
+      window.speechSynthesis.cancel();
+      const t = (PARTS.find((x) => x.id === selectedId) || PARTS[0])[lang];
+      const u = new SpeechSynthesisUtterance(`${t.name}. ${t.desc} ${t.role}`);
+      u.lang = lang === 'pa' ? 'pa-IN' : 'en-IN'; u.rate = 0.95; window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function initQuiz() { quizQueue = [...PARTS].sort(() => Math.random() - 0.5); quizIndex = 0; quizScore = 0; quizStreak = 0; quizLocked = false; renderQuiz(); }
+  function renderQuiz() {
+    const u = UI[lang];
+    $('qScore').textContent = (lang === 'pa' ? 'ਅੰਕ: ' : 'Score: ') + quizScore;
+    $('qStreak').textContent = (lang === 'pa' ? 'ਲਗਾਤਾਰ: ' : 'Streak: ') + quizStreak + ' 🔥';
+    $('qProgress').textContent = (lang === 'pa' ? 'ਸਵਾਲ: ' : 'Q: ') + Math.min(quizIndex + 1, quizQueue.length) + ' / ' + quizQueue.length;
+    $('quizFeedback').className = 'quiz-feedback'; $('quizFeedback').textContent = '';
+    if (quizIndex >= quizQueue.length) { $('quizQuestion').textContent = u.qDone; $('quizOptions').innerHTML = ''; return; }
+    const cur = quizQueue[quizIndex], t = cur[lang];
+    if (quizLevel === 1) { $('quizQuestion').textContent = u.qFindPrefix + t.name; $('quizOptions').innerHTML = ''; }
+    else {
+      $('quizQuestion').textContent = (lang === 'pa' ? 'ਇਹ ਨਿਯਮ/ਭੂਮਿਕਾ ਕਿਸ ਦੀ ਹੈ? — ' : 'Which circuit part matches? — ') + t.role;
+      const opts = [cur, ...PARTS.filter((x) => x.id !== cur.id).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+      $('quizOptions').innerHTML = '';
+      opts.forEach((opt) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-opt'; b.textContent = opt[lang].name;
+        b.addEventListener('click', () => checkQuizAnswer(opt.id, b)); $('quizOptions').appendChild(b);
+      });
+    }
+    renderHotspots();
+  }
+  function checkQuizAnswer(pickedId, btnEl) {
+    if (quizLocked || quizIndex >= quizQueue.length) return;
+    const cur = quizQueue[quizIndex], fb = $('quizFeedback');
+    if (pickedId === cur.id) {
+      quizLocked = true; quizScore += 10; quizStreak += 1; playBeep(true);
+      if (btnEl) btnEl.classList.add('correct');
+      fb.textContent = UI[lang].qRight; fb.className = 'quiz-feedback show ok';
+      setTimeout(() => { quizIndex += 1; quizLocked = false; renderQuiz(); }, 950);
+    } else {
+      quizStreak = 0; playBeep(false);
+      if (btnEl) btnEl.classList.add('wrong');
+      fb.textContent = UI[lang].qWrong; fb.className = 'quiz-feedback show no';
+      $('qStreak').textContent = (lang === 'pa' ? 'ਲਗਾਤਾਰ: ' : 'Streak: ') + quizStreak + ' 🔥';
+    }
+  }
+
+  function renderDrawSteps() {
+    const list = $('drawStepsList'); list.innerHTML = '';
+    DRAW_STEPS.forEach((s, idx) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'step-item' + (idx === drawStep ? ' active' : '');
+      b.textContent = s[lang];
+      b.addEventListener('click', () => { drawStep = idx; renderDrawSteps(); renderGuideSvg(); });
+      list.appendChild(b);
+    });
+    renderGuideSvg();
+  }
+  function renderGuideSvg() {
+    const svg = $('guideSvg'); svg.style.opacity = showGuide ? '0.45' : '0';
+    let html = ''; for (let i = 0; i <= drawStep; i++) html += DRAW_STEPS[i].svg;
+    svg.innerHTML = html;
+  }
+  function setupCanvas() {
+    const canvas = $('traceCanvas'), rect = $('canvasStage').getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    canvas.width = Math.round(rect.width * 2); canvas.height = Math.round(rect.height * 2);
+    const ctx = canvas.getContext('2d'); ctx.scale(2, 2); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  }
+  function bindCanvasEvents() {
+    const canvas = $('traceCanvas');
+    const getPos = (e) => { const r = canvas.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e; return { x: pt.clientX - r.left, y: pt.clientY - r.top }; };
+    const start = (e) => { isDrawing = true; const ctx = canvas.getContext('2d'), p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.strokeStyle = isEraser ? '#ffffff' : penColor; ctx.lineWidth = isEraser ? 16 : 3; };
+    const move = (e) => { if (!isDrawing) return; e.preventDefault(); const ctx = canvas.getContext('2d'), p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    const end = () => { isDrawing = false; };
+    canvas.addEventListener('mousedown', start); canvas.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+    canvas.addEventListener('touchstart', start, { passive: false }); canvas.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', end);
+  }
+
+  function renderExam() {
+    const cBody = $('cmpTableBody'); cBody.innerHTML = '';
+    CMP_ROWS.forEach((row) => {
+      const r = row[lang], tr = document.createElement('tr');
+      tr.innerHTML = `<td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td>`;
+      cBody.appendChild(tr);
+    });
+    const tbody = $('examTableBody'); tbody.innerHTML = '';
+    PARTS.forEach((p) => {
+      const t = p[lang], tr = document.createElement('tr');
+      tr.innerHTML = `<td><strong>${t.name}</strong></td><td>${t.groupLbl}</td><td>${t.role}</td>`;
+      tbody.appendChild(tr);
+    });
+    const tipsWrap = $('examTips'); tipsWrap.innerHTML = '';
+    UI[lang].tips.forEach(([h, body]) => {
+      const d = document.createElement('div'); d.className = 'tip-box';
+      d.innerHTML = `<strong>${h}</strong><span>${body}</span>`;
+      tipsWrap.appendChild(d);
+    });
+  }
+
+  function downloadPng(posterMode) {
+    const prevStyle = styleMode, prevFlash = flashHidden;
+    styleMode = posterMode ? 'real' : 'sketch'; flashHidden = false;
+    applyArtworkStyle(); renderHotspots();
+    let svgStr = new XMLSerializer().serializeToString($('mainSvg'));
+    if (!svgStr.includes('xmlns=')) svgStr = svgStr.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    const img = new Image();
+    img.onload = () => {
+      const w = 1400, h = 1040, c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = posterMode ? '#1d4ed8' : '#0f172a'; ctx.fillRect(0, 0, w, 78);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 25px Inter, Noto Sans Gurmukhi, sans-serif';
+      ctx.fillText('AmaЯEduDesk  |  ' + UI[lang].hdrTitle, 28, 48);
+      ctx.drawImage(img, 20, 92, w - 40, 900);
+      ctx.fillStyle = '#64748b'; ctx.font = '600 18px Inter, Noto Sans Gurmukhi, sans-serif';
+      ctx.fillText(UI[lang].hdrSub, 28, h - 18);
+      const a = document.createElement('a');
+      a.download = posterMode ? 'AmaREduDesk_Resistors_Poster.png' : 'AmaREduDesk_Resistors_ExamSketch.png';
+      a.href = c.toDataURL('image/png'); a.click();
+      styleMode = prevStyle; flashHidden = prevFlash; applyArtworkStyle(); renderHotspots();
+      showToast(lang === 'pa' ? 'PNG ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ਹੋ ਗਿਆ ਹੈ ✓' : 'PNG download started ✓');
+    };
+    img.onerror = () => { styleMode = prevStyle; flashHidden = prevFlash; applyArtworkStyle(); renderHotspots(); showToast('Export failed'); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+  }
+
+  function applyArtworkStyle() {
+    $('realLayer').classList.toggle('hidden', styleMode !== 'real');
+    $('sketchLayer').classList.toggle('hidden', styleMode === 'real');
+    $('btnStyleReal').classList.toggle('active', styleMode === 'real');
+    $('btnStyleSketch').classList.toggle('active', styleMode === 'sketch');
+    $('flowLayer').classList.toggle('hidden', !showFlow);
+  }
+
+  // === LIVE SERIES & PARALLEL BULB / SWITCH SIMULATOR (100% PHYSICS-ACCURATE) ===
+  let simState = {
+    sMain: true,
+    sFused: [false, false, false],
+    pMain: true,
+    pSw: [true, true, true],
+    pFused: [false, false, false]
+  };
+
+  function renderLiveCircuit() {
+    const svg = $('liveCircuitSvg');
+    if (!svg) return;
+    const isPa = (lang === 'pa');
+
+    // Exact Physics Evaluation
+    const sAnyFused = simState.sFused.some(Boolean);
+    const sFlowing = simState.sMain && !sAnyFused;
+    const sCurrent = sFlowing ? '1.0 A' : '0.0 A';
+
+    const pBranchOn = [0, 1, 2].map((i) => simState.pMain && simState.pSw[i] && !simState.pFused[i]);
+    const pActiveCount = pBranchOn.filter(Boolean).length;
+    const pMainFlowing = simState.pMain && pActiveCount > 0;
+    const pTotalCurrent = (pActiveCount * 3.0).toFixed(1) + ' A';
+
+    // Update preset button texts by language
+    $('btnDemoAllOn').textContent = isPa ? '⚡ ਸਭ ON ਕਰੋ' : '⚡ Turn All ON';
+    $('btnDemoFuseMid').textContent = isPa ? '💥 ਵਿਚਕਾਰਲਾ B₂ ਫਿਊਜ਼ ਕਰੋ' : '💥 Fuse Middle Bulb B₂';
+    $('btnDemoAllOff').textContent = isPa ? '🔌 ਮੇਨ ਸਵਿੱਚ OFF (ਖੁੱਲ੍ਹਾ ਸਰਕਟ)' : '🔌 Main Switch OFF (Open)';
+    $('btnDemoReset').textContent = isPa ? '🔄 ਰੀਸੈੱਟ' : '🔄 Reset';
+
+    // Status banners
+    let sBannerColor = '#15803d', sBannerTxt = '';
+    if (!simState.sMain) {
+      sBannerColor = '#475569';
+      sBannerTxt = isPa ? '🔌 ਖੁੱਲ੍ਹਾ ਸਰਕਟ (OFF) • ਧਾਰਾ I = 0.0 A • ਸਾਰੇ ਬਲਬ ਬੰਦ' : '🔌 Open Circuit (OFF) • I = 0.0 A • All Bulbs OFF';
+    } else if (sAnyFused) {
+      sBannerColor = '#dc2626';
+      const fIdx = simState.sFused.map((f, i) => f ? 'B' + (i + 1) : '').filter(Boolean).join(', ');
+      sBannerTxt = isPa ? `💥 ${fIdx} ਫਿਊਜ਼ → ਸਰਕਟ ਟੁੱਟਿਆ! I = 0.0 A • ਸਾਰੇ ਬਲਬ ਬੰਦ ✗` : `💥 ${fIdx} Fused → Circuit Broken! I = 0.0 A • All Bulbs OFF ✗`;
+    } else {
+      sBannerColor = '#1d4ed8';
+      sBannerTxt = isPa ? '⚡ ਬੰਦ ਸਰਕਟ (ON) • I = 1.0 A • ਤਿੰਨੋਂ ਬਲਬ ਜਗ ਰਹੇ ਹਨ' : '⚡ Closed Circuit (ON) • I = 1.0 A • All 3 Bulbs Glowing';
+    }
+
+    let pBannerColor = '#0f766e', pBannerTxt = '';
+    if (!simState.pMain) {
+      pBannerColor = '#475569';
+      pBannerTxt = isPa ? '🔌 ਮੇਨ ਸਵਿੱਚ OFF (ਖੁੱਲ੍ਹਾ ਸਰਕਟ) • I = 0.0 A • ਸਾਰੇ ਬਲਬ ਬੰਦ' : '🔌 Main Switch OFF (Open) • I = 0.0 A • All Bulbs OFF';
+    } else if (pActiveCount === 0) {
+      pBannerColor = '#b45309';
+      pBannerTxt = isPa ? '⚠️ ਕੋਈ ਸ਼ਾਖਾ ਚਾਲੂ ਨਹੀਂ • I = 0.0 A • ਸਾਰੇ ਬਲਬ ਬੰਦ' : '⚠️ No Active Branch • I = 0.0 A • All Bulbs OFF';
+    } else {
+      pBannerColor = '#0f766e';
+      pBannerTxt = isPa ? `⚡ ਬੰਦ ਸਰਕਟ (ON) • I = ${pTotalCurrent} • ${pActiveCount}/3 ਬਲਬ ਜਗ ਰਹੇ ਹਨ ✓` : `⚡ Closed Circuit (ON) • I = ${pTotalCurrent} • ${pActiveCount}/3 Bulbs Glowing ✓`;
+    }
+
+    function bulbMarkup(cx, cy, label, isOn, isFused, glowRadius, clickAttr) {
+      const glassFill = isOn ? '#fef08a' : (isFused ? '#fee2e2' : '#e2e8f0');
+      const glassStroke = isOn ? '#d97706' : (isFused ? '#dc2626' : '#64748b');
+      const glow = isOn ? `<circle cx="${cx}" cy="${cy - 8}" r="${glowRadius}" fill="url(#bulbGlowGrad)" opacity="${glowRadius > 34 ? '0.95' : '0.68'}"/>` : '';
+      const filament = isFused
+        ? `<path d="M ${cx - 9} ${cy + 5} L ${cx - 3} ${cy - 6} M ${cx + 9} ${cy + 5} L ${cx + 4} ${cy - 2}" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/><path d="M ${cx - 7} ${cy - 14} L ${cx + 7} ${cy - 2} M ${cx + 7} ${cy - 14} L ${cx - 7} ${cy - 2}" stroke="#dc2626" stroke-width="2.5"/>`
+        : `<path d="M ${cx - 8} ${cy + 5} L ${cx - 5} ${cy - 7} Q ${cx} ${cy - 13} ${cx + 5} ${cy - 7} L ${cx + 8} ${cy + 5}" fill="none" stroke="${isOn ? '#b45309' : '#64748b'}" stroke-width="2.4"/>`;
+      const stateTag = isFused
+        ? (isPa ? '💥 ਫਿਊਜ਼' : '💥 FUSED')
+        : (isOn ? (isPa ? '💡 ON' : '💡 ON') : (isPa ? '⚫ OFF' : '⚫ OFF'));
+      const pillBg = isFused ? '#fee2e2' : (isOn ? '#fef9c3' : '#f1f5f9');
+      const pillClr = isFused ? '#b91c1c' : (isOn ? '#854d0e' : '#475569');
+      return `
+        <g class="sim-clickable" ${clickAttr}>
+          ${glow}
+          <circle cx="${cx}" cy="${cy - 8}" r="22" fill="${glassFill}" stroke="${glassStroke}" stroke-width="2.5"/>
+          ${filament}
+          <rect x="${cx - 11}" y="${cy + 12}" width="22" height="11" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.6"/>
+          <text x="${cx}" y="${cy - 36}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${label}</text>
+          <rect x="${cx - 34}" y="${cy + 28}" width="68" height="22" rx="11" fill="${pillBg}" stroke="${glassStroke}" stroke-width="1.2"/>
+          <text x="${cx}" y="${cy + 43}" text-anchor="middle" font-size="11" font-weight="800" fill="${pillClr}">${stateTag}</text>
+        </g>`;
+    }
+
+    function switchMarkup(x1, y, isClosed, label, clickAttr, compact) {
+      const x2 = x1 + (compact ? 48 : 66);
+      const bladeEndX = isClosed ? x2 : x2 - 6;
+      const bladeEndY = isClosed ? y : y - 22;
+      const clr = isClosed ? '#15803d' : '#dc2626';
+      const txt = isClosed ? 'ON' : 'OFF';
+      return `
+        <g class="sim-clickable" ${clickAttr}>
+          <rect x="${x1 - 8}" y="${y - 30}" width="${(x2 - x1) + 16}" height="56" rx="10" fill="transparent"/>
+          <line x1="${x1}" y1="${y}" x2="${bladeEndX}" y2="${bladeEndY}" stroke="${clr}" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="${x1}" cy="${y}" r="5.5" fill="#fff" stroke="#0f172a" stroke-width="2.4"/>
+          <circle cx="${x2}" cy="${y}" r="5.5" fill="#fff" stroke="#0f172a" stroke-width="2.4"/>
+          <rect x="${(x1 + x2)/2 - 28}" y="${y + 11}" width="56" height="20" rx="10" fill="${isClosed ? '#dcfce7' : '#fee2e2'}" stroke="${clr}" stroke-width="1.2"/>
+          <text x="${(x1 + x2)/2}" y="${y + 25}" text-anchor="middle" font-size="11" font-weight="800" fill="${clr}">${label}: ${txt}</text>
+        </g>`;
+    }
+
+    const sWireClr = sFlowing ? '#2563eb' : '#94a3b8';
+    const pMainClr = pMainFlowing ? '#0f766e' : '#94a3b8';
+
+    let html = `
+      <defs>
+        <radialGradient id="bulbGlowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0.95"/>
+          <stop offset="55%" stop-color="#facc15" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+        </radialGradient>
+        <marker id="simArrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+        <marker id="simArrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+        </marker>
+      </defs>
+
+      <!-- LEFT PANEL: SERIES CIRCUIT -->
+      <rect x="12" y="10" width="536" height="538" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="280" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">${isPa ? '(a) ਲੜੀ-ਕ੍ਰਮ ਸਰਕਟ (Series Circuit — ਇੱਕੋ ਰਸਤਾ)' : '(a) Series Circuit (Single Current Path)'}</text>
+      <rect x="28" y="48" width="504" height="32" rx="16" fill="${sBannerColor}"/>
+      <text x="280" y="69" text-anchor="middle" font-size="12.8" font-weight="800" fill="#ffffff">${sBannerTxt}</text>
+
+      <!-- Series Wire Loop -->
+      <path d="M 76 420 L 76 210 L 146 210 M 190 210 L 258 210 M 302 210 L 370 210 M 414 210 L 490 210 L 490 420 L 404 420 M 338 420 L 236 420 M 184 420 L 76 420" fill="none" stroke="${sWireClr}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      ${sFlowing ? `
+        <path d="M 76 380 L 76 210 L 490 210 L 490 420 L 245 420" fill="none" stroke="#2563eb" stroke-width="3.5" class="flow-dash" marker-end="url(#simArrBlue)"/>
+      ` : ''}
+
+      <!-- Series Battery (12V) -->
+      <line x1="184" y1="398" x2="184" y2="442" stroke="#0f172a" stroke-width="3.5"/>
+      <line x1="196" y1="408" x2="196" y2="432" stroke="#0f172a" stroke-width="6"/>
+      <line x1="210" y1="398" x2="210" y2="442" stroke="#0f172a" stroke-width="3.5"/>
+      <line x1="222" y1="408" x2="222" y2="432" stroke="#0f172a" stroke-width="6"/>
+      <line x1="222" y1="420" x2="236" y2="420" stroke="${sWireClr}" stroke-width="4"/>
+      <text x="204" y="462" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">12V ${isPa ? 'ਬੈਟਰੀ' : 'Battery'}</text>
+
+      <!-- Series Ammeter -->
+      <circle cx="76" cy="316" r="28" fill="${sFlowing ? '#dbeafe' : '#f1f5f9'}" stroke="${sFlowing ? '#2563eb' : '#64748b'}" stroke-width="2.5"/>
+      <text x="76" y="313" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">A</text>
+      <text x="76" y="330" text-anchor="middle" font-size="11.5" font-weight="800" fill="${sFlowing ? '#1d4ed8' : '#64748b'}">${sCurrent}</text>
+
+      <!-- Series Main Switch -->
+      ${switchMarkup(338, 420, simState.sMain, isPa ? 'ਮੇਨ' : 'Main', 'data-sim="s-main"', false)}
+
+      <!-- Series 3 Bulbs (Dimmer shared glow radius = 32) -->
+      ${bulbMarkup(168, 210, 'B₁', sFlowing, simState.sFused[0], 32, 'data-sim="s-bulb-0"')}
+      ${bulbMarkup(280, 210, 'B₂', sFlowing, simState.sFused[1], 32, 'data-sim="s-bulb-1"')}
+      ${bulbMarkup(392, 210, 'B₃', sFlowing, simState.sFused[2], 32, 'data-sim="s-bulb-2"')}
+
+      <text x="280" y="528" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${isPa ? '👆 ਕਿਸੇ ਵੀ ਬਲਬ (ਜਿਵੇਂ B₂) ਜਾਂ ਮੇਨ ਸਵਿੱਚ ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਪਰਖੋ' : '👆 Click any bulb (e.g. B₂) to fuse/fix or click Main switch'}</text>
+
+      <!-- RIGHT PANEL: PARALLEL CIRCUIT -->
+      <rect x="572" y="10" width="536" height="538" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="840" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">${isPa ? '(b) ਸਮਾਂਤਰ-ਕ੍ਰਮ ਸਰਕਟ (Parallel Circuit — ਵੱਖ-ਵੱਖ ਸ਼ਾਖਾਵਾਂ)' : '(b) Parallel Circuit (Independent Branches)'}</text>
+      <rect x="588" y="48" width="504" height="32" rx="16" fill="${pBannerColor}"/>
+      <text x="840" y="69" text-anchor="middle" font-size="12.8" font-weight="800" fill="#ffffff">${pBannerTxt}</text>
+
+      <!-- Parallel Main Trunk Wires -->
+      <path d="M 632 452 L 632 146 L 688 146 M 1044 146 L 1068 146 L 1068 452 L 966 452 M 900 452 L 796 452 M 744 452 L 632 452" fill="none" stroke="${pMainClr}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Vertical Bus Bars -->
+      <line x1="688" y1="146" x2="688" y2="354" stroke="${pMainClr}" stroke-width="4"/>
+      <line x1="1044" y1="146" x2="1044" y2="354" stroke="${pMainClr}" stroke-width="4"/>
+      ${pMainFlowing ? `
+        <path d="M 632 420 L 632 146 L 688 146" fill="none" stroke="#0f766e" stroke-width="3.5" class="flow-dash" marker-end="url(#simArrTeal)"/>
+        <path d="M 1068 190 L 1068 452 L 975 452" fill="none" stroke="#0f766e" stroke-width="3.5" class="flow-dash" marker-end="url(#simArrTeal)"/>
+      ` : ''}
+
+      <!-- Parallel 3 Branches -->
+      ${[0, 1, 2].map((i) => {
+        const by = 146 + i * 104;
+        const active = pBranchOn[i];
+        const bClr = active ? '#0f766e' : '#94a3b8';
+        return `
+          <line x1="688" y1="${by}" x2="736" y2="${by}" stroke="${bClr}" stroke-width="3.5"/>
+          <line x1="784" y1="${by}" x2="884" y2="${by}" stroke="${bClr}" stroke-width="3.5"/>
+          <line x1="928" y1="${by}" x2="1044" y2="${by}" stroke="${bClr}" stroke-width="3.5"/>
+          <circle cx="688" cy="${by}" r="5" fill="${bClr}"/>
+          <circle cx="1044" cy="${by}" r="5" fill="${bClr}"/>
+          ${active ? `<path d="M 796 ${by} L 878 ${by}" fill="none" stroke="#0f766e" stroke-width="3" class="flow-dash" marker-end="url(#simArrTeal)"/>` : ''}
+          ${switchMarkup(736, by, simState.pSw[i], 'S' + (i + 1), `data-sim="p-sw-${i}"`, true)}
+          ${bulbMarkup(906, by, 'B' + (i + 1), active, simState.pFused[i], 40, `data-sim="p-bulb-${i}"`)}
+          <text x="1000" y="${by - 8}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${active ? '#0f766e' : '#94a3b8'}">${active ? '3.0 A' : '0.0 A'}</text>
+        `;
+      }).join('')}
+
+      <!-- Parallel Battery (12V) -->
+      <line x1="744" y1="430" x2="744" y2="474" stroke="#0f172a" stroke-width="3.5"/>
+      <line x1="756" y1="440" x2="756" y2="464" stroke="#0f172a" stroke-width="6"/>
+      <line x1="770" y1="430" x2="770" y2="474" stroke="#0f172a" stroke-width="3.5"/>
+      <line x1="782" y1="440" x2="782" y2="464" stroke="#0f172a" stroke-width="6"/>
+      <line x1="782" y1="452" x2="796" y2="452" stroke="${pMainClr}" stroke-width="4"/>
+      <text x="764" y="494" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">12V ${isPa ? 'ਬੈਟਰੀ' : 'Battery'}</text>
+
+      <!-- Parallel Ammeter -->
+      <circle cx="632" cy="316" r="28" fill="${pMainFlowing ? '#ccfbf1' : '#f1f5f9'}" stroke="${pMainFlowing ? '#0f766e' : '#64748b'}" stroke-width="2.5"/>
+      <text x="632" y="313" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">A</text>
+      <text x="632" y="330" text-anchor="middle" font-size="11.5" font-weight="800" fill="${pMainFlowing ? '#0f766e' : '#64748b'}">${pTotalCurrent}</text>
+
+      <!-- Parallel Main Switch -->
+      ${switchMarkup(900, 452, simState.pMain, isPa ? 'ਮੇਨ' : 'Main', 'data-sim="p-main"', false)}
+
+      <text x="840" y="528" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${isPa ? '👆 S₁, S₂, S₃ ਜਾਂ ਕਿਸੇ ਵੀ ਬਲਬ ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਵੱਖਰਾ ਕੰਟਰੋਲ ਦੇਖੋ' : '👆 Click S₁, S₂, S₃, Main switch, or any bulb to test independently'}</text>
+    `;
+
+    svg.innerHTML = html;
+
+    // Bind SVG click handlers
+    svg.querySelectorAll('[data-sim]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const key = el.getAttribute('data-sim');
+        if (key === 's-main') simState.sMain = !simState.sMain;
+        else if (key === 'p-main') simState.pMain = !simState.pMain;
+        else if (key.startsWith('s-bulb-')) { const i = Number(key.slice(-1)); simState.sFused[i] = !simState.sFused[i]; }
+        else if (key.startsWith('p-bulb-')) { const i = Number(key.slice(-1)); simState.pFused[i] = !simState.pFused[i]; }
+        else if (key.startsWith('p-sw-')) { const i = Number(key.slice(-1)); simState.pSw[i] = !simState.pSw[i]; }
+        playBeep(true);
+        renderLiveCircuit();
+      });
+    });
+
+    // Update live explanation box below simulator
+    if (isPa) {
+      $('zoomInfoText').innerHTML = `<strong>ਲਾਈਵ ਨਤੀਜਾ:</strong> ਲੜੀ-ਕ੍ਰਮ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕੋ ਰਸਤਾ ਹੋਣ ਕਾਰਨ ਜਿਵੇਂ ਹੀ ਵਿਚਕਾਰਲਾ ਬਲਬ <strong>B₂</strong> ਫਿਊਜ਼ ਹੁੰਦਾ ਹੈ (ਜਾਂ ਮੇਨ ਸਵਿੱਚ OFF ਹੁੰਦਾ ਹੈ), ਧਾਰਾ <strong>0.0 A</strong> ਹੋ ਜਾਂਦੀ ਹੈ ਅਤੇ <strong>B₁, B₂, B₃ ਤਿੰਨੋਂ ਬੰਦ</strong> ਹੋ ਜਾਂਦੇ ਹਨ। ਪਰ ਸਮਾਂਤਰ-ਕ੍ਰਮ ਵਿੱਚ ਹਰ ਬਲਬ ਦਾ ਆਪਣਾ ਰਸਤਾ ਤੇ ਆਪਣਾ ਸਵਿੱਚ (S₁, S₂, S₃) ਹੁੰਦਾ ਹੈ — ਇਸ ਲਈ <strong>B₂</strong> ਫਿਊਜ਼ ਜਾਂ OFF ਹੋਣ ਤੇ ਵੀ <strong>B₁ ਅਤੇ B₃ ਪੂਰੀ ਰੋਸ਼ਨੀ ਨਾਲ ਜਗਦੇ ਰਹਿੰਦੇ ਹਨ</strong>, ਅਤੇ ਮੇਨ ਸਵਿੱਚ OFF ਕਰਨ ਤੇ ਸਾਰੇ ਬਲਬ ਪੂਰੀ ਤਰ੍ਹਾਂ ਬੰਦ ਹੋ ਜਾਂਦੇ ਹਨ।`;
+    } else {
+      $('zoomInfoText').innerHTML = `<strong>Live Takeaway:</strong> In a Series circuit, all bulbs share one single loop—if middle bulb <strong>B₂</strong> fuses (or Main Switch is OFF), current drops to <strong>0.0 A</strong> and <strong>every bulb turns completely OFF</strong>. In a Parallel circuit, each branch has its own path and switch (S₁, S₂, S₃)—so even if <strong>B₂</strong> fuses or S₂ is turned OFF, <strong>B₁ and B₃ keep glowing at full brightness</strong>; turning the Main Switch OFF stops all current and turns all bulbs OFF.`;
+    }
+  }
+
+  function setZoomTab(n) {
+    zoomTab = n;
+    $('btnZoom1').classList.toggle('active', n === 1);
+    $('btnZoom2').classList.toggle('active', n === 2);
+    $('zoomPane1').classList.toggle('hidden', n !== 1);
+    $('zoomPane2').classList.toggle('hidden', n !== 2);
+    if (n === 1) renderLiveCircuit();
+    if (n === 2) updateCalculator();
+  }
+
+  function applyLanguage() {
+    const u = UI[lang]; document.documentElement.lang = lang;
+    $('btnPa').classList.toggle('active', lang === 'pa'); $('btnEn').classList.toggle('active', lang === 'en');
+    $('hdrTitle').textContent = u.hdrTitle; $('hdrSub').textContent = u.hdrSub;
+    $('fsLabel').textContent = document.body.classList.contains('smartboard-mode') ? u.fsExit : u.fsLabel;
+    $('tabExplore').querySelector('span').textContent = u.tabs[0]; $('tabQuiz').querySelector('span').textContent = u.tabs[1];
+    $('tabDraw').querySelector('span').textContent = u.tabs[2]; $('tabExam').querySelector('span').textContent = u.tabs[3];
+    $('btnStyleReal').textContent = u.styleReal; $('btnStyleSketch').textContent = u.styleSketch;
+    $('lblMicro').textContent = showMicro ? u.microOn : u.microOff; $('lblFlow').textContent = showFlow ? u.flowOn : u.flowOff;
+    $('lblZoomBtn').textContent = u.zoomBtn;
+    $('lblFilter').textContent = u.filterLbl; $('fAll').textContent = u.fAll; $('fSeries').textContent = u.fSeries; $('fParallel').textContent = u.fParallel;
+    $('badgeLeft').textContent = u.badgeLeft; $('badgeRight').textContent = u.badgeRight;
+    $('lblSpeak').textContent = u.speak; $('lblRoleHdr').textContent = u.roleHdr; $('lblExamHdr').textContent = u.examHdr;
+    $('btnQuizL1').textContent = u.qL1; $('btnQuizL2').textContent = u.qL2; $('btnQuizHint').textContent = u.qHint; $('btnQuizReset').textContent = u.qReset;
+    $('drawHeading').textContent = u.drawHeading; $('stepsHeading').textContent = u.stepsHeading;
+    $('btnToggleGuide').textContent = showGuide ? u.guideOn : u.guideOff; $('btnClearPad').textContent = u.clearPad;
+    $('lblPenColor').textContent = u.penColor; $('btnEraser').textContent = u.eraser; $('btnNextStep').textContent = u.nextStep;
+    $('lblFlash').textContent = flashHidden ? u.flashShow : u.flashHide; $('lblDlExam').textContent = u.dlExam; $('lblDlPoster').textContent = u.dlPoster;
+    $('cmpHeading').textContent = u.cmpHeading; $('ctBasis').textContent = u.ctBasis; $('ctSeries').textContent = u.ctSeries; $('ctParallel').textContent = u.ctParallel;
+    $('partsHeading').textContent = u.partsHeading; $('thPart').textContent = u.thPart; $('thGroup').textContent = u.thGroup; $('thFunc').textContent = u.thFunc;
+    $('zoomTitle').textContent = u.zoomTitle; $('btnZoom1').textContent = u.zBtn1; $('btnZoom2').textContent = u.zBtn2;
+    renderLiveCircuit();
+    $('calcInHdr').textContent = u.calcInHdr; $('lblVoltIn').textContent = u.lblVoltIn; $('calcOutHdr').textContent = u.calcOutHdr;
+    $('kSerTitle').textContent = u.kSerTitle; $('kParTitle').textContent = u.kParTitle;
+    renderHotspots(); renderDetail(); renderDrawSteps(); renderExam(); updateCalculator();
+    if (mode === 'quiz') renderQuiz();
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+    $('mainToolbar').classList.toggle('hidden', mode === 'draw');
+    $('diagramCard').classList.toggle('hidden', mode === 'draw');
+    $('explorePanel').classList.toggle('hidden', mode !== 'explore');
+    $('quizPanel').classList.toggle('hidden', mode !== 'quiz');
+    $('drawPanel').classList.toggle('hidden', mode !== 'draw');
+    $('examPanel').classList.toggle('hidden', mode !== 'exam');
+    if (mode === 'quiz') { activeFilter = 'all'; document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c.dataset.group === 'all')); initQuiz(); }
+    else if (mode === 'draw') { setTimeout(() => { setupCanvas(); renderDrawSteps(); }, 40); }
+    else { renderHotspots(); }
+  }
+
+  function toggleSmartboard() {
+    const isNow = !document.body.classList.contains('smartboard-mode');
+    document.body.classList.toggle('smartboard-mode', isNow);
+    $('fsLabel').textContent = isNow ? UI[lang].fsExit : UI[lang].fsLabel;
+    try {
+      if (isNow) {
+        if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+          const p = document.documentElement.requestFullscreen(); if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        const p = document.exitFullscreen(); if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  $('btnPa').addEventListener('click', () => { lang = 'pa'; applyLanguage(); });
+  $('btnEn').addEventListener('click', () => { lang = 'en'; applyLanguage(); });
+  $('btnFullscreen').addEventListener('click', toggleSmartboard);
+  document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('btnStyleReal').addEventListener('click', () => { styleMode = 'real'; applyArtworkStyle(); });
+  $('btnStyleSketch').addEventListener('click', () => { styleMode = 'sketch'; applyArtworkStyle(); });
+  $('btnMicro').addEventListener('click', () => { showMicro = !showMicro; $('btnMicro').classList.toggle('on', showMicro); $('lblMicro').textContent = showMicro ? UI[lang].microOn : UI[lang].microOff; renderHotspots(); });
+  $('btnFlow').addEventListener('click', () => { showFlow = !showFlow; $('btnFlow').classList.toggle('on', showFlow); $('lblFlow').textContent = showFlow ? UI[lang].flowOn : UI[lang].flowOff; applyArtworkStyle(); });
+  document.querySelectorAll('.filter-chip').forEach((chip) => chip.addEventListener('click', () => { activeFilter = chip.dataset.group; document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip)); renderHotspots(); }));
+  $('btnSpeak').addEventListener('click', speakCurrent);
+  $('btnQuizL1').addEventListener('click', () => { quizLevel = 1; $('btnQuizL1').classList.add('active'); $('btnQuizL2').classList.remove('active'); initQuiz(); });
+  $('btnQuizL2').addEventListener('click', () => { quizLevel = 2; $('btnQuizL2').classList.add('active'); $('btnQuizL1').classList.remove('active'); initQuiz(); });
+  $('btnQuizReset').addEventListener('click', initQuiz);
+  $('btnQuizHint').addEventListener('click', () => { if (quizIndex < quizQueue.length) showToast('💡 ' + quizQueue[quizIndex][lang].micro); });
+  $('btnToggleGuide').addEventListener('click', () => { showGuide = !showGuide; $('btnToggleGuide').textContent = showGuide ? UI[lang].guideOn : UI[lang].guideOff; renderGuideSvg(); });
+  $('btnClearPad').addEventListener('click', () => { const c = $('traceCanvas'); c.getContext('2d').clearRect(0, 0, c.width, c.height); });
+  $('btnNextStep').addEventListener('click', () => { drawStep = (drawStep + 1) % DRAW_STEPS.length; renderDrawSteps(); });
+  document.querySelectorAll('.color-dot').forEach((dot) => dot.addEventListener('click', () => { isEraser = false; penColor = dot.dataset.color; document.querySelectorAll('.color-dot').forEach((d) => d.classList.toggle('active', d === dot)); $('btnEraser').style.background = '#fff'; }));
+  $('btnEraser').addEventListener('click', () => { isEraser = !isEraser; $('btnEraser').style.background = isEraser ? '#dbeafe' : '#fff'; });
+  $('btnFlashcard').addEventListener('click', () => { flashHidden = !flashHidden; $('lblFlash').textContent = flashHidden ? UI[lang].flashShow : UI[lang].flashHide; renderHotspots(); });
+  $('btnDlExam').addEventListener('click', () => downloadPng(false));
+  $('btnDlPoster').addEventListener('click', () => downloadPng(true));
+  $('btnOpenZoom').addEventListener('click', () => { $('zoomModal').classList.add('open'); setZoomTab(zoomTab); });
+  $('btnCloseZoom').addEventListener('click', () => $('zoomModal').classList.remove('open'));
+  $('zoomModal').addEventListener('click', (e) => { if (e.target === $('zoomModal')) $('zoomModal').classList.remove('open'); });
+  $('btnZoom1').addEventListener('click', () => setZoomTab(1));
+  $('btnZoom2').addEventListener('click', () => setZoomTab(2));
+  ['inR1', 'inR2', 'inR3', 'inV'].forEach((id) => $(id).addEventListener('input', updateCalculator));
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('zoomModal').classList.remove('open'); });
+
+  $('btnDemoAllOn').addEventListener('click', () => {
+    simState = { sMain: true, sFused: [false, false, false], pMain: true, pSw: [true, true, true], pFused: [false, false, false] };
+    playBeep(true); renderLiveCircuit();
+  });
+  $('btnDemoFuseMid').addEventListener('click', () => {
+    simState = { sMain: true, sFused: [false, true, false], pMain: true, pSw: [true, true, true], pFused: [false, true, false] };
+    playBeep(false); renderLiveCircuit();
+  });
+  $('btnDemoAllOff').addEventListener('click', () => {
+    simState.sMain = false; simState.pMain = false;
+    playBeep(true); renderLiveCircuit();
+  });
+  $('btnDemoReset').addEventListener('click', () => {
+    simState = { sMain: true, sFused: [false, false, false], pMain: true, pSw: [true, true, true], pFused: [false, false, false] };
+    renderLiveCircuit();
+  });
+  bindCanvasEvents(); applyArtworkStyle(); applyLanguage();
+})();
+</script>
+
+
+
+
+
+<!-- AMAREDUDESK_ZOOM_PDF_START -->
+<style id="aedZoomPdfStyle">
+  .aed-zoom-viewport {
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+    background: #ffffff;
+    border-radius: 12px;
+  }
+  .aed-zoom-viewport.is-zoomed {
+    touch-action: none;
+    cursor: grab;
+  }
+  .aed-zoom-viewport.is-zoomed.is-dragging {
+    cursor: grabbing;
+  }
+  .aed-zoom-inner {
+    transform-origin: center center;
+    transition: transform 0.14s ease-out;
+    will-change: transform;
+  }
+  .aed-zoom-viewport.is-dragging .aed-zoom-inner {
+    transition: none;
+  }
+  .aed-zoom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 6px 10px;
+  }
+  .aed-zoom-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #0f172a;
+    padding: 3px 6px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+  }
+  .aed-z-btn {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    font-family: 'Inter', 'Noto Sans Gurmukhi', sans-serif;
+    transition: background 0.15s, transform 0.12s;
+  }
+  .aed-z-btn:hover { background: rgba(255, 255, 255, 0.28); }
+  .aed-z-btn:active { transform: scale(0.95); }
+  .aed-z-btn.aed-pdf-mini {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    border-color: rgba(255, 255, 255, 0.35);
+    padding: 4px 10px;
+  }
+  .aed-z-btn.aed-ws-mini {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border-color: rgba(255, 255, 255, 0.35);
+    padding: 4px 10px;
+  }
+  .aed-z-pct {
+    color: #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 800;
+    min-width: 40px;
+    text-align: center;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+  }
+  .aed-z-pct:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+  .aed-pdf-btn {
+    background: linear-gradient(135deg, #dc2626, #991b1b) !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.24);
+  }
+  .aed-print-btn {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+    border: none !important;
+    color: #ffffff !important;
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+  }
+  .aed-float-pdf-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 4px;
+  }
+</style>
+<script id="aedZoomPdfScript">
+(function() {
+  if (window.__aedZoomPdfInit) return;
+  window.__aedZoomPdfInit = true;
+
+  function getLang() {
+    var l = (document.documentElement.lang || '').toLowerCase();
+    return l.indexOf('en') === 0 ? 'en' : 'pa';
+  }
+
+  function findMainSvg() {
+    var ids = ['mainSvg', 'diagramSvg', 'digestiveSvg', 'neuronSvg', 'raySvg'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.querySelector('svg[id="' + ids[i] + '"]');
+      if (el) return el;
+    }
+    return document.querySelector('svg.diagram-svg') || document.querySelector('main svg');
+  }
+
+  function showAedToast(msg) {
+    var t = document.querySelector('[id="toast"]');
+    if (t) {
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._aedTimer);
+      t._aedTimer = setTimeout(function() { t.classList.remove('show'); }, 2600);
+      return;
+    }
+    var el = document.getElementById('aedMiniToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'aedMiniToast';
+      el.style.cssText = 'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:700;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.3);';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(el._timer);
+    el._timer = setTimeout(function() { el.style.display = 'none'; }, 2600);
+  }
+
+  function getSafeSlug() {
+    var raw = (document.title || 'AmaREduDesk_Diagram').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    return raw.slice(0, 48) || 'AmaREduDesk_Diagram';
+  }
+
+  function getTitleAndSubtitle() {
+    var h1 = document.querySelector('header h1, .topbar h1, #hdrTitle, #headerTitle, .brand-title');
+    var sub = document.querySelector('header p, .topbar p, #hdrSub, #headerSub, .brand-sub');
+    var title = (h1 && h1.textContent.trim()) ? h1.textContent.trim() : (document.title || 'AmaЯEduDesk Class 10 Science');
+    title = title.replace(/^AmaЯEduDesk\s*[—\-|:]\s*/i, '').trim();
+    var subtitle = (sub && sub.textContent.trim()) ? sub.textContent.trim() : (getLang() === 'pa' ? 'ਜਮਾਤ 10 ਸਾਇੰਸ • PSEB / NCERT' : 'Class 10 Science • PSEB / NCERT');
+    return { title: title, subtitle: subtitle };
+  }
+
+  // Collect SVG-relevant CSS rules from page stylesheets so standalone SVG never has black boxes
+  function collectSvgCss() {
+    var rules = [
+      'text { font-family: "Noto Sans Gurmukhi", "Inter", system-ui, sans-serif; }',
+      '.label-card, .lbl-box, .label-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.6; }',
+      '.leader-line, .leader { fill: none; stroke: #475569; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }',
+      '.hotspot-ring { fill: #ffffff; stroke: #2563eb; stroke-width: 3; }',
+      '.hotspot-core { fill: #2563eb; }',
+      '.label-text, .label-title { fill: #0f172a; font-weight: 700; }',
+      '.label-sub { fill: #475569; }',
+      '.hidden { display: none !important; }'
+    ];
+    try {
+      for (var i = 0; i < document.styleSheets.length; i++) {
+        var sheet = document.styleSheets[i];
+        var cssRules;
+        try { cssRules = sheet.cssRules || sheet.rules; } catch (e) { continue; }
+        if (!cssRules) continue;
+        for (var j = 0; j < cssRules.length; j++) {
+          var r = cssRules[j];
+          if (r.type === 1 && r.selectorText) {
+            var s = r.selectorText;
+            if (/(svg|label|leader|hotspot|badge|flow|sketch|real|organ|part|step|pulse|ray|mirror|lens|arrow|hidden|node|pill|chip)/i.test(s)) {
+              rules.push(r.cssText);
+            }
+          }
+        }
+      }
+    } catch (e) {}
+    return rules.join('\n');
+  }
+
+  // Explicitly stamp presentation attributes on SVG elements so iOS/Safari/Chrome never render black boxes
+  function hardenSvgClone(clone, useReal) {
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+
+    var realSelectors = '#realLayer, #realisticLayer, #layerRealistic, #realArtworkLayer, #layerHd';
+    var sketchSelectors = '#sketchLayer, #layerSketch, #sketchArtworkLayer';
+
+    if (useReal) {
+      clone.querySelectorAll(sketchSelectors).forEach(function(el) { el.remove(); });
+      clone.querySelectorAll(realSelectors).forEach(function(el) {
+        el.classList.remove('hidden');
+        el.style.display = 'inline';
+        el.style.opacity = '1';
+        el.removeAttribute('opacity');
+      });
+    } else {
+      clone.querySelectorAll(realSelectors).forEach(function(el) { el.remove(); });
+      clone.querySelectorAll(sketchSelectors).forEach(function(el) {
+        el.classList.remove('hidden');
+        el.style.display = 'inline';
+        el.style.opacity = '1';
+        el.removeAttribute('opacity');
+      });
+    }
+
+    // Remove hidden zoom/overlay badges if any
+    clone.querySelectorAll('.hidden, [style*="display: none"], [style*="display:none"]').forEach(function(el) {
+      if (!el.matches(realSelectors) && !el.matches(sketchSelectors)) {
+        el.remove();
+      }
+    });
+
+    // Stamp explicit attributes on label cards, leader lines, and hotspot circles
+    clone.querySelectorAll('.label-card, .lbl-box, .label-box').forEach(function(el) {
+      if (!el.getAttribute('fill') || el.getAttribute('fill') === 'currentColor') el.setAttribute('fill', '#ffffff');
+      if (!el.getAttribute('stroke')) el.setAttribute('stroke', '#94a3b8');
+      if (!el.getAttribute('stroke-width')) el.setAttribute('stroke-width', '1.6');
+      if (!el.getAttribute('rx')) el.setAttribute('rx', '10');
+    });
+    clone.querySelectorAll('.leader-line, .leader').forEach(function(el) {
+      el.setAttribute('fill', 'none');
+      if (!el.getAttribute('stroke')) el.setAttribute('stroke', '#475569');
+      if (!el.getAttribute('stroke-width')) el.setAttribute('stroke-width', '2.2');
+    });
+    clone.querySelectorAll('.hotspot-ring').forEach(function(el) {
+      if (!el.getAttribute('fill')) el.setAttribute('fill', '#ffffff');
+      if (!el.getAttribute('stroke')) el.setAttribute('stroke', '#2563eb');
+      if (!el.getAttribute('stroke-width')) el.setAttribute('stroke-width', '3');
+    });
+    clone.querySelectorAll('.hotspot-core').forEach(function(el) {
+      if (!el.getAttribute('fill')) el.setAttribute('fill', '#2563eb');
+    });
+    clone.querySelectorAll('polyline, line, path').forEach(function(el) {
+      var cls = el.getAttribute('class') || '';
+      if (/leader|flow|arrow|ray/i.test(cls) && !el.getAttribute('fill')) {
+        el.setAttribute('fill', 'none');
+      }
+    });
+
+    // Inject full SVG stylesheet
+    var styleNode = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    styleNode.textContent = collectSvgCss();
+    clone.insertBefore(styleNode, clone.firstChild);
+  }
+
+  // Ultra-reliable iOS/Desktop SVG -> Canvas renderer:
+  // Draws embedded HD <image> directly onto Canvas first (avoiding iOS Safari nested-image drop),
+  // then composites the hardened vector SVG labels/leaders on top!
+  function renderSvgToCanvas(svgEl, useReal, targetW, callback) {
+    if (!svgEl) { callback(null); return; }
+    var vb = (svgEl.getAttribute('viewBox') || '0 0 1120 760').trim().split(/[\s,]+/).map(Number);
+    var vbX = vb[0] || 0, vbY = vb[1] || 0, vbW = vb[2] || 1120, vbH = vb[3] || 760;
+    var outW = targetW || 1600;
+    var outH = Math.round(outW * (vbH / vbW));
+
+    var clone = svgEl.cloneNode(true);
+    clone.setAttribute('width', String(vbW));
+    clone.setAttribute('height', String(vbH));
+    hardenSvgClone(clone, useReal);
+
+    // Extract any raster <image> elements to draw directly onto canvas (100% iOS Safari safe)
+    var rasterItems = [];
+    clone.querySelectorAll('image').forEach(function(imgEl) {
+      var href = imgEl.getAttribute('href') || imgEl.getAttribute('xlink:href') || imgEl.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
+      if (href && href.indexOf('data:image/') === 0) {
+        rasterItems.push({
+          href: href,
+          x: parseFloat(imgEl.getAttribute('x') || '0'),
+          y: parseFloat(imgEl.getAttribute('y') || '0'),
+          w: parseFloat(imgEl.getAttribute('width') || String(vbW)),
+          h: parseFloat(imgEl.getAttribute('height') || String(vbH)),
+          opacity: parseFloat(imgEl.getAttribute('opacity') || '1')
+        });
+        imgEl.remove();
+      }
+    });
+
+    var canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, outW, outH);
+
+    var scaleX = outW / vbW;
+    var scaleY = outH / vbH;
+
+    function drawVectorOverlay() {
+      var svgStr = new XMLSerializer().serializeToString(clone);
+      var overlayImg = new Image();
+      overlayImg.onload = function() {
+        ctx.drawImage(overlayImg, 0, 0, outW, outH);
+        callback(canvas);
+      };
+      overlayImg.onerror = function() {
+        callback(canvas);
+      };
+      overlayImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+    }
+
+    if (rasterItems.length === 0) {
+      drawVectorOverlay();
+      return;
+    }
+
+    var idx = 0;
+    function drawNextRaster() {
+      if (idx >= rasterItems.length) {
+        drawVectorOverlay();
+        return;
+      }
+      var item = rasterItems[idx++];
+      var rImg = new Image();
+      rImg.onload = function() {
+        ctx.save();
+        ctx.globalAlpha = isNaN(item.opacity) ? 1 : item.opacity;
+        // Preserve aspect ratio like SVG preserveAspectRatio="xMidYMid meet"
+        var boxX = (item.x - vbX) * scaleX;
+        var boxY = (item.y - vbY) * scaleY;
+        var boxW = item.w * scaleX;
+        var boxH = item.h * scaleY;
+        var ir = rImg.naturalWidth / (rImg.naturalHeight || 1);
+        var br = boxW / (boxH || 1);
+        var dw = boxW, dh = boxH, dx = boxX, dy = boxY;
+        if (ir > br) {
+          dh = boxW / ir;
+          dy = boxY + (boxH - dh) / 2;
+        } else {
+          dw = boxH * ir;
+          dx = boxX + (boxW - dw) / 2;
+        }
+        ctx.drawImage(rImg, dx, dy, dw, dh);
+        ctx.restore();
+        drawNextRaster();
+      };
+      rImg.onerror = function() { drawNextRaster(); };
+      rImg.src = item.href;
+    }
+    drawNextRaster();
+  }
+
+  // Multi-page offline PDF 1.4 builder from an array of Canvas elements (zero CDN)
+  function buildMultiPagePdf(canvases, landscape) {
+    var pageW = landscape ? 841.89 : 595.28;
+    var pageH = landscape ? 595.28 : 841.89;
+    var enc = new TextEncoder();
+    var parts = [];
+    var offsets = [0];
+    var pos = 0;
+    var nextObj = 3; // 1 = Catalog, 2 = Pages
+
+    function pushStr(s) { var b = enc.encode(s); parts.push(b); pos += b.length; }
+    function pushBytes(b) { parts.push(b); pos += b.length; }
+    function beginObj(num) { offsets[num] = pos; pushStr(num + ' 0 obj\n'); }
+
+    var pageObjs = [];
+    for (var p = 0; p < canvases.length; p++) {
+      var c = canvases[p];
+      var jpegUrl = c.toDataURL('image/jpeg', 0.92);
+      var bin = atob(jpegUrl.split(',')[1]);
+      var bytes = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+      pageObjs.push({
+        pageNum: nextObj++,
+        imgNum: nextObj++,
+        contentNum: nextObj++,
+        w: c.width,
+        h: c.height,
+        bytes: bytes
+      });
+    }
+
+    pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+    beginObj(1);
+    pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+    beginObj(2);
+    var kidsStr = pageObjs.map(function(po) { return po.pageNum + ' 0 R'; }).join(' ');
+    pushStr('<< /Type /Pages /Kids [' + kidsStr + '] /Count ' + pageObjs.length + ' >>\nendobj\n');
+
+    pageObjs.forEach(function(po) {
+      beginObj(po.pageNum);
+      pushStr('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageW + ' ' + pageH + '] /Resources << /XObject << /Im0 ' + po.imgNum + ' 0 R >> >> /Contents ' + po.contentNum + ' 0 R >>\nendobj\n');
+
+      beginObj(po.imgNum);
+      pushStr('<< /Type /XObject /Subtype /Image /Width ' + po.w + ' /Height ' + po.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + po.bytes.length + ' >>\nstream\n');
+      pushBytes(po.bytes);
+      pushStr('\nendstream\nendobj\n');
+
+      var stream = 'q\n' + pageW + ' 0 0 ' + pageH + ' 0 0 cm\n/Im0 Do\nQ\n';
+      beginObj(po.contentNum);
+      pushStr('<< /Length ' + stream.length + ' >>\nstream\n' + stream + 'endstream\nendobj\n');
+    });
+
+    var xrefPos = pos;
+    pushStr('xref\n0 ' + nextObj + '\n0000000000 65535 f \n');
+    for (var n = 1; n < nextObj; n++) {
+      pushStr(String(offsets[n]).padStart(10, '0') + ' 00000 n \n');
+    }
+    pushStr('trailer\n<< /Size ' + nextObj + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  function triggerDownload(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    var words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+    var lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? (cur + ' ' + words[i]) : words[i];
+      if (ctx.measureText(test).width > maxW && cur) {
+        lines.push(cur);
+        cur = words[i];
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
+
+  // Extract live language-matched explanations from the page's revision/exam tables
+  function extractPageExplanations() {
+    var tables = document.querySelectorAll('table');
+    var bestRows = [];
+    var headers = [];
+    tables.forEach(function(tbl) {
+      var ths = Array.prototype.slice.call(tbl.querySelectorAll('thead th')).map(function(th) { return th.textContent.trim(); });
+      var trs = tbl.querySelectorAll('tbody tr');
+      if (trs.length > 0) {
+        var rows = [];
+        trs.forEach(function(tr) {
+          var tds = Array.prototype.slice.call(tr.querySelectorAll('td')).map(function(td) { return td.textContent.replace(/\s+/g, ' ').trim(); });
+          if (tds.length > 0 && tds.join('').length > 0) rows.push(tds);
+        });
+        if (rows.length > bestRows.length) {
+          bestRows = rows;
+          headers = ths;
+        }
+      }
+    });
+
+    // Also collect exam tips if present
+    var tips = [];
+    document.querySelectorAll('.tip-card, .tips-grid > div, .exam-tip').forEach(function(el) {
+      var txt = el.textContent.replace(/\s+/g, ' ').trim();
+      if (txt && txt.length > 6) tips.push(txt);
+    });
+    return { headers: headers, rows: bestRows, tips: tips.slice(0, 4) };
+  }
+
+  // Export clean branded PNG (Sketch or Real HD)
+  function exportCleanPng(svgEl, useReal, resetZoomFn) {
+    if (typeof resetZoomFn === 'function') resetZoomFn();
+    var lang = getLang();
+    showAedToast(lang === 'pa' ? 'HD ਚਿੱਤਰ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...' : 'Generating clean PNG...');
+    renderSvgToCanvas(svgEl, useReal, 1600, function(diagCanvas) {
+      if (!diagCanvas) return;
+      var meta = getTitleAndSubtitle();
+      var pad = 28, hdrH = 82, ftrH = 44;
+      var c = document.createElement('canvas');
+      c.width = diagCanvas.width + pad * 2;
+      c.height = diagCanvas.height + hdrH + ftrH + pad;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = useReal ? '#0c2340' : '#1e293b'; ctx.fillRect(0, 0, c.width, hdrH);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Inter", "Noto Sans Gurmukhi", sans-serif';
+      ctx.fillText('AmaЯEduDesk  |  ' + meta.title, 30, 52);
+      ctx.drawImage(diagCanvas, pad, hdrH + 14);
+      ctx.fillStyle = '#475569'; ctx.font = '600 18px "Inter", "Noto Sans Gurmukhi", sans-serif';
+      ctx.fillText(meta.subtitle + '  •  ' + (useReal ? (lang === 'pa' ? 'ਰੀਅਲ HD ਪੋਸਟਰ' : 'Real HD Poster') : (lang === 'pa' ? 'ਪ੍ਰੀਖਿਆ ਸਕੈੱਚ' : 'Exam Sketch')), 30, c.height - 16);
+      c.toBlob(function(blob) {
+        if (!blob) return;
+        triggerDownload(blob, getSafeSlug() + (useReal ? '_RealHD.png' : '_ExamSketch.png'));
+        showAedToast(lang === 'pa' ? 'PNG ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'PNG download started ✓');
+      }, 'image/png');
+    });
+  }
+
+  // Export A4 Landscape Real HD Poster PDF
+  function exportA4PosterPdf(svgEl, resetZoomFn) {
+    if (typeof resetZoomFn === 'function') resetZoomFn();
+    var lang = getLang();
+    showAedToast(lang === 'pa' ? 'A4 ਪੋਸਟਰ PDF ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...' : 'Building A4 Poster PDF...');
+    renderSvgToCanvas(svgEl, true, 1600, function(diagCanvas) {
+      if (!diagCanvas) return;
+      var meta = getTitleAndSubtitle();
+      var W = 1684, H = 1190;
+      var c = document.createElement('canvas'); c.width = W; c.height = H;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.strokeRect(20, 20, W - 40, H - 40);
+      ctx.fillStyle = '#0c2340'; ctx.fillRect(20, 20, W - 40, 88);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px "Inter", "Noto Sans Gurmukhi", sans-serif';
+      ctx.fillText('AmaЯEduDesk  |  ' + meta.title, 44, 74);
+
+      var maxW = W - 80, maxH = H - 190;
+      var sc = Math.min(maxW / diagCanvas.width, maxH / diagCanvas.height);
+      var dw = diagCanvas.width * sc, dh = diagCanvas.height * sc;
+      var dx = (W - dw) / 2, dy = 122 + (maxH - dh) / 2;
+      ctx.drawImage(diagCanvas, dx, dy, dw, dh);
+
+      ctx.fillStyle = '#475569'; ctx.font = '600 18px "Inter", "Noto Sans Gurmukhi", sans-serif';
+      ctx.fillText(meta.subtitle + '  •  AmaЯEduDesk Science Hub', 44, H - 36);
+
+      var blob = buildMultiPagePdf([c], true);
+      triggerDownload(blob, getSafeSlug() + '_A4_Poster.pdf');
+      showAedToast(lang === 'pa' ? 'A4 ਪੋਸਟਰ PDF ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'A4 Poster PDF ready ✓');
+    });
+  }
+
+  // Export A4 Portrait Print Worksheet PDF — ALWAYS Real HD Diagram + Full Explanations (multi-page if needed)
+  function exportA4WorksheetPdf(svgEl, resetZoomFn) {
+    if (typeof resetZoomFn === 'function') resetZoomFn();
+    var lang = getLang();
+    showAedToast(lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ (ਵਿਆਖਿਆ ਸਮੇਤ) ਬਣ ਰਹੀ ਹੈ...' : 'Building A4 Worksheet PDF with Explanations...');
+    // ALWAYS force Real HD (true) per user requirement
+    renderSvgToCanvas(svgEl, true, 1500, function(diagCanvas) {
+      if (!diagCanvas) return;
+      var meta = getTitleAndSubtitle();
+      var data = extractPageExplanations();
+      var W = 1240, H = 1754;
+      var pages = [];
+
+      function newPage(isFirst) {
+        var c = document.createElement('canvas'); c.width = W; c.height = H;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.strokeRect(24, 24, W - 48, H - 48);
+        ctx.fillStyle = '#0c2340'; ctx.fillRect(24, 24, W - 48, isFirst ? 86 : 58);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold ' + (isFirst ? 26 : 21) + 'px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        ctx.fillText('AmaЯEduDesk  —  ' + meta.title, 44, isFirst ? 64 : 60);
+        if (isFirst) {
+          ctx.fillStyle = '#bae6fd'; ctx.font = '600 16px "Inter", "Noto Sans Gurmukhi", sans-serif';
+          ctx.fillText(meta.subtitle + '  •  ' + (lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ (ਵਿਆਖਿਆ ਸਮੇਤ)' : 'A4 Printable Worksheet (With Explanation)'), 44, 94);
+        }
+        // Footer
+        ctx.fillStyle = '#64748b'; ctx.font = '600 15px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        ctx.fillText('AmaЯEduDesk Science Hub  •  ' + (lang === 'pa' ? 'ਜਮਾਤ 10 ਸਾਇੰਸ (PSEB / NCERT)' : 'Class 10 Science (PSEB / NCERT)'), 44, H - 36);
+        pages.push(c);
+        return { c: c, ctx: ctx, y: isFirst ? 126 : 100 };
+      }
+
+      var pg = newPage(true);
+      var ctx = pg.ctx;
+
+      // Draw Real HD Diagram in top frame
+      var boxX = 42, boxY = pg.y, boxW = W - 84, boxH = 660;
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; ctx.strokeRect(boxX, boxY, boxW, boxH);
+      var sc = Math.min((boxW - 20) / diagCanvas.width, (boxH - 20) / diagCanvas.height);
+      var dw = diagCanvas.width * sc, dh = diagCanvas.height * sc;
+      ctx.drawImage(diagCanvas, boxX + (boxW - dw) / 2, boxY + (boxH - dh) / 2, dw, dh);
+      pg.y = boxY + boxH + 26;
+
+      // Section Heading: Full Explanations
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 22px "Inter", "Noto Sans Gurmukhi", sans-serif';
+      ctx.fillText(lang === 'pa' ? 'ਮੁੱਖ ਭਾਗ ਅਤੇ ਵਿਸਤ੍ਰਿਤ ਵਿਆਖਿਆ (Key Parts & Explanation)' : 'Key Parts & Detailed Explanation', 44, pg.y);
+      pg.y += 14;
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(44, pg.y, W - 88, 3);
+      pg.y += 16;
+
+      // Table Header & Rows
+      var rows = data.rows || [];
+      var headers = data.headers || [];
+      var colCount = rows.length > 0 ? rows[0].length : (headers.length || 2);
+      var tableX = 44, tableW = W - 88;
+      var colWidths = [];
+      if (colCount === 2) colWidths = [Math.round(tableW * 0.28), Math.round(tableW * 0.72)];
+      else if (colCount === 3) colWidths = [Math.round(tableW * 0.24), Math.round(tableW * 0.22), Math.round(tableW * 0.54)];
+      else {
+        var eq = Math.floor(tableW / Math.max(1, colCount));
+        for (var ci = 0; ci < colCount; ci++) colWidths.push(eq);
+      }
+
+      function drawTableHeader() {
+        if (!headers.length) return;
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(tableX, pg.y, tableW, 38);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 16px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        var cx = tableX;
+        for (var i = 0; i < Math.min(headers.length, colWidths.length); i++) {
+          ctx.fillText(headers[i].slice(0, 42), cx + 10, pg.y + 25);
+          cx += colWidths[i];
+        }
+        pg.y += 38;
+      }
+
+      drawTableHeader();
+
+      var fontSize = rows.length > 9 ? 15 : 16.5;
+      var lineH = rows.length > 9 ? 21 : 23;
+
+      for (var r = 0; r < rows.length; r++) {
+        var row = rows[r];
+        ctx.font = '600 ' + fontSize + 'px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        var cellLines = [];
+        var maxLines = 1;
+        for (var ci = 0; ci < colWidths.length; ci++) {
+          var lines = wrapLines(ctx, row[ci] || '', colWidths[ci] - 20);
+          cellLines.push(lines);
+          if (lines.length > maxLines) maxLines = lines.length;
+        }
+        var rowH = maxLines * lineH + 16;
+        if (pg.y + rowH > H - 72) {
+          pg = newPage(false);
+          ctx = pg.ctx;
+          drawTableHeader();
+        }
+        ctx.fillStyle = (r % 2 === 0) ? '#f8fafc' : '#ffffff';
+        ctx.fillRect(tableX, pg.y, tableW, rowH);
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+        ctx.strokeRect(tableX, pg.y, tableW, rowH);
+
+        var cx = tableX;
+        for (var ci = 0; ci < colWidths.length; ci++) {
+          if (ci > 0) {
+            ctx.beginPath(); ctx.moveTo(cx, pg.y); ctx.lineTo(cx, pg.y + rowH); ctx.stroke();
+          }
+          ctx.fillStyle = (ci === 0) ? '#0c2340' : '#1e293b';
+          ctx.font = (ci === 0 ? 'bold ' : '500 ') + fontSize + 'px "Inter", "Noto Sans Gurmukhi", sans-serif';
+          var lines = cellLines[ci];
+          for (var li = 0; li < lines.length; li++) {
+            ctx.fillText(lines[li], cx + 10, pg.y + 22 + li * lineH);
+          }
+          cx += colWidths[ci];
+        }
+        pg.y += rowH;
+      }
+
+      // Optional Exam Tips block if space permits (or on next page if needed)
+      if (data.tips && data.tips.length > 0) {
+        pg.y += 18;
+        if (pg.y + 110 > H - 72) {
+          pg = newPage(false);
+          ctx = pg.ctx;
+        }
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(tableX, pg.y, tableW, 34);
+        ctx.fillStyle = '#92400e'; ctx.font = 'bold 16px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        ctx.fillText(lang === 'pa' ? '💡 ਪ੍ਰੀਖਿਆ ਲਈ ਜ਼ਰੂਰੀ ਨੁਕਤੇ (Board Exam Tips)' : '💡 Important Board Exam Tips', tableX + 12, pg.y + 23);
+        pg.y += 40;
+        ctx.fillStyle = '#1e293b'; ctx.font = '500 15px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        data.tips.forEach(function(tip) {
+          var tLines = wrapLines(ctx, '• ' + tip, tableW - 24);
+          if (pg.y + tLines.length * 20 > H - 68) return;
+          tLines.forEach(function(tl) {
+            ctx.fillText(tl, tableX + 10, pg.y + 14);
+            pg.y += 20;
+          });
+          pg.y += 4;
+        });
+      }
+
+      var blob = buildMultiPagePdf(pages, false);
+      triggerDownload(blob, getSafeSlug() + '_Worksheet_A4.pdf');
+      showAedToast(lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ PDF ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'A4 Worksheet PDF ready ✓');
+    });
+  }
+
+  function init() {
+    var svgEl = findMainSvg();
+    if (!svgEl) return;
+
+    // 1. Wrap SVG in iOS-friendly Zoom & Pan viewport
+    var parent = svgEl.parentElement;
+    var viewport = document.createElement('div');
+    viewport.className = 'aed-zoom-viewport';
+    var inner = document.createElement('div');
+    inner.className = 'aed-zoom-inner';
+
+    var zoomBar = document.createElement('div');
+    zoomBar.className = 'aed-zoom-bar';
+    zoomBar.innerHTML =
+      '<div class="aed-zoom-pill">' +
+        '<button type="button" class="aed-z-btn" id="aedZoomOut" title="Zoom Out">−</button>' +
+        '<span class="aed-z-pct" id="aedZoomPct" title="Reset Zoom">100%</span>' +
+        '<button type="button" class="aed-z-btn" id="aedZoomIn" title="Zoom In">+</button>' +
+        '<button type="button" class="aed-z-btn" id="aedZoomReset" title="Reset">↺</button>' +
+        '<button type="button" class="aed-z-btn aed-pdf-mini" id="aedBtnQuickPdf" title="A4 Poster PDF">📄 PDF</button>' +
+        '<button type="button" class="aed-z-btn aed-ws-mini" id="aedBtnQuickWs" title="A4 Worksheet PDF">🖨️ A4</button>' +
+      '</div>';
+
+    parent.insertBefore(zoomBar, svgEl);
+    parent.insertBefore(viewport, svgEl);
+    viewport.appendChild(inner);
+    inner.appendChild(svgEl);
+
+    var scale = 1, tx = 0, ty = 0;
+    var MIN_S = 1, MAX_S = 3.2;
+
+    function clampPan() {
+      if (scale <= 1.01) { tx = 0; ty = 0; return; }
+      var rect = viewport.getBoundingClientRect();
+      var maxX = (rect.width * (scale - 1)) / 2 + 24;
+      var maxY = (rect.height * (scale - 1)) / 2 + 24;
+      tx = Math.max(-maxX, Math.min(maxX, tx));
+      ty = Math.max(-maxY, Math.min(maxY, ty));
+    }
+
+    function applyTransform() {
+      clampPan();
+      inner.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+      var pct = document.getElementById('aedZoomPct');
+      if (pct) pct.textContent = Math.round(scale * 100) + '%';
+      viewport.classList.toggle('is-zoomed', scale > 1.02);
+    }
+
+    function setZoom(next) {
+      scale = Math.max(MIN_S, Math.min(MAX_S, next));
+      if (scale <= 1.01) { scale = 1; tx = 0; ty = 0; }
+      applyTransform();
+    }
+
+    function resetForExport() { setZoom(1); }
+
+    document.getElementById('aedZoomIn').addEventListener('click', function() { setZoom(scale + 0.35); });
+    document.getElementById('aedZoomOut').addEventListener('click', function() { setZoom(scale - 0.35); });
+    document.getElementById('aedZoomReset').addEventListener('click', function() { setZoom(1); });
+    document.getElementById('aedZoomPct').addEventListener('click', function() { setZoom(1); });
+    document.getElementById('aedBtnQuickPdf').addEventListener('click', function() { exportA4PosterPdf(svgEl, resetForExport); });
+    document.getElementById('aedBtnQuickWs').addEventListener('click', function() { exportA4WorksheetPdf(svgEl, resetForExport); });
+
+    // Desktop mouse wheel & drag pan
+    viewport.addEventListener('wheel', function(e) {
+      if (!e.ctrlKey && scale <= 1.01) return;
+      e.preventDefault();
+      setZoom(scale + (e.deltaY < 0 ? 0.2 : -0.2));
+    }, { passive: false });
+
+    var dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
+    viewport.addEventListener('mousedown', function(e) {
+      if (scale <= 1.02) return;
+      dragging = true; sx = e.clientX; sy = e.clientY; stx = tx; sty = ty;
+      viewport.classList.add('is-dragging');
+    });
+    window.addEventListener('mousemove', function(e) {
+      if (!dragging) return;
+      tx = stx + (e.clientX - sx);
+      ty = sty + (e.clientY - sy);
+      applyTransform();
+    });
+    window.addEventListener('mouseup', function() {
+      if (!dragging) return;
+      dragging = false; viewport.classList.remove('is-dragging');
+    });
+
+    // Full iOS Safari Touch Pinch-to-Zoom + 1-Finger Pan + Double-Tap Reset
+    var pinchStartDist = 0, pinchStartScale = 1, lastTap = 0;
+    viewport.addEventListener('touchstart', function(e) {
+      if (e.touches.length === 2) {
+        var dx = e.touches[0].clientX - e.touches[1].clientX;
+        var dy = e.touches[0].clientY - e.touches[1].clientY;
+        pinchStartDist = Math.hypot(dx, dy) || 1;
+        pinchStartScale = scale;
+        viewport.classList.add('is-dragging');
+      } else if (e.touches.length === 1) {
+        var now = Date.now();
+        if (now - lastTap < 280 && scale > 1.05) { setZoom(1); lastTap = 0; return; }
+        lastTap = now;
+        if (scale > 1.02) {
+          dragging = true;
+          sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+          stx = tx; sty = ty;
+          viewport.classList.add('is-dragging');
+        }
+      }
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', function(e) {
+      if (e.touches.length === 2 && pinchStartDist > 0) {
+        e.preventDefault();
+        var dx = e.touches[0].clientX - e.touches[1].clientX;
+        var dy = e.touches[0].clientY - e.touches[1].clientY;
+        var dist = Math.hypot(dx, dy);
+        setZoom(pinchStartScale * (dist / pinchStartDist));
+      } else if (e.touches.length === 1 && dragging && scale > 1.02) {
+        e.preventDefault();
+        tx = stx + (e.touches[0].clientX - sx);
+        ty = sty + (e.touches[0].clientY - sy);
+        applyTransform();
+      }
+    }, { passive: false });
+
+    viewport.addEventListener('touchend', function(e) {
+      if (e.touches.length < 2) pinchStartDist = 0;
+      if (e.touches.length === 0) {
+        dragging = false; viewport.classList.remove('is-dragging');
+      }
+    }, { passive: true });
+
+    // 2. Intercept existing Sketch/HD PNG buttons in capture phase so they use our zero-black-box renderer!
+    var sketchIds = ['btnDlExam', 'btnDownloadExam', 'btnDlExamPng'];
+    var hdIds = ['btnDlPoster', 'btnDlRevision', 'btnDownloadRev', 'btnDownloadPoster', 'btnDlRevPng'];
+    sketchIds.forEach(function(id) {
+      var b = document.getElementById(id);
+      if (b) {
+        b.addEventListener('click', function(e) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          exportCleanPng(svgEl, false, resetForExport);
+        }, true);
+      }
+    });
+    hdIds.forEach(function(id) {
+      var b = document.getElementById(id);
+      if (b) {
+        b.addEventListener('click', function(e) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          exportCleanPng(svgEl, true, resetForExport);
+        }, true);
+      }
+    });
+
+    // 3. Add A4 Poster PDF & A4 Portrait Print Worksheet (Real HD + Explanations) buttons in Exam Panel
+    var examActions = document.querySelector('.exam-actions, .download-grid, .dl-actions, .export-actions, #examPanel .btn-row');
+    var pdfBtn = document.createElement('button');
+    pdfBtn.type = 'button';
+    pdfBtn.className = 'aed-pdf-btn';
+    pdfBtn.id = 'aedBtnExamPdf';
+    pdfBtn.addEventListener('click', function() { exportA4PosterPdf(svgEl, resetForExport); });
+
+    var wsBtn = document.createElement('button');
+    wsBtn.type = 'button';
+    wsBtn.className = 'aed-print-btn';
+    wsBtn.id = 'aedBtnExamPrint';
+    wsBtn.addEventListener('click', function() { exportA4WorksheetPdf(svgEl, resetForExport); });
+
+    if (examActions) {
+      examActions.appendChild(pdfBtn);
+      examActions.appendChild(wsBtn);
+    } else {
+      var examPanel = document.getElementById('examPanel') || document.querySelector('main');
+      if (examPanel) {
+        var bar = document.createElement('div');
+        bar.className = 'aed-float-pdf-bar';
+        bar.appendChild(pdfBtn);
+        bar.appendChild(wsBtn);
+        examPanel.insertBefore(bar, examPanel.firstChild);
+      }
+    }
+
+    function updateLabels() {
+      var l = getLang();
+      pdfBtn.textContent = l === 'pa' ? '📄 A4 ਪੋਸਟਰ PDF (HD)' : '📄 A4 Poster PDF (HD)';
+      wsBtn.textContent = l === 'pa' ? '🖨️ A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ (ਵਿਆਖਿਆ ਸਮੇਤ)' : '🖨️ Print A4 Worksheet (With Explanation)';
+    }
+    updateLabels();
+
+    document.addEventListener('click', function(e) {
+      if (e.target && (e.target.id === 'btnPa' || e.target.id === 'btnEn' || (e.target.classList && e.target.classList.contains('lang-btn')))) {
+        setTimeout(updateLabels, 30);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- AMAREDUDESK_ZOOM_PDF_END -->
+</body>
+</html>

@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AmaЯEduDesk — ਹਾਈਡ੍ਰੋਕਾਰਬਨ, ਬੈਂਜ਼ੀਨ ਅਤੇ ਕਿਰਿਆਤਮਕ ਸਮੂਹ | Hydrocarbons &amp; Functional Groups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #d5dfef;
+    --primary: #1d4ed8;
+    --primary-2: #0f766e;
+    --accent: #dc2626;
+    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  .topbar {
+    background: linear-gradient(120deg, #0f172a 0%, #1d4ed8 54%, #0f766e 100%);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.22);
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-badge {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .brand-badge .mir { color: #93c5fd; }
+  .title-block h1 { font-size: 16.5px; font-weight: 800; line-height: 1.25; }
+  .title-block p { font-size: 12px; opacity: 0.92; }
+
+  .hdr-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .lang-btn {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    transition: all 0.2s;
+  }
+  .lang-btn.active { background: #fff; color: #0f172a; box-shadow: 0 2px 8px rgba(0,0,0,0.16); }
+
+  .fs-btn {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .fs-btn:hover { background: rgba(255,255,255,0.26); }
+
+  body.smartboard-mode .shell { max-width: 100%; padding: 10px 14px 20px; }
+  body.smartboard-mode .topbar { padding: 8px 16px; }
+
+  .shell { max-width: 1240px; margin: 0 auto; padding: 14px 14px 36px; }
+  .mode-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .mode-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.04);
+    transition: all 0.2s;
+  }
+  .mode-btn:hover { border-color: #93c5fd; transform: translateY(-1px); }
+  .mode-btn.active {
+    background: linear-gradient(135deg, #1d4ed8, #0f766e);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(29,78,216,0.25);
+  }
+
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+  }
+  .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .seg-pill {
+    display: inline-flex;
+    background: #eff6ff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .seg-btn { padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--muted); transition: all 0.2s; }
+  .seg-btn.active { background: #fff; color: #0f172a; box-shadow: 0 2px 6px rgba(15,23,42,0.1); }
+
+  .toggle-chip {
+    border: 1.5px solid var(--border);
+    background: #f8fafc;
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .toggle-chip.on { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+  .toggle-chip.red.on { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+  .zoom-cta {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 6px 16px rgba(124,58,237,0.28);
+  }
+  .zoom-cta:hover { transform: translateY(-1px); }
+
+  .stage-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .filter-bar {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f8fafc;
+  }
+  .filter-left { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .filter-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .filter-chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+  }
+  .filter-chip.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+
+  .pan-controls { display: inline-flex; align-items: center; gap: 5px; }
+  .pan-btn {
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .pan-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+
+  .diagram-viewport {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .diagram-viewport.grabbing { cursor: grabbing; }
+  .diagram-inner {
+    transform-origin: center center;
+    transition: transform 0.12s ease-out;
+    padding: 8px;
+  }
+  .diagram-svg { width: 100%; height: auto; display: block; user-select: none; }
+
+  .hotspot-group { cursor: pointer; }
+  @keyframes pulseRing {
+    0%, 100% { transform: scale(1); opacity: 0.92; }
+    50% { transform: scale(1.16); opacity: 0.55; }
+  }
+  .pulse-dot { transform-box: fill-box; transform-origin: center; animation: pulseRing 2s ease-in-out infinite; }
+
+  .detail-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .detail-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .detail-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .detail-badge { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1e40af; }
+  .detail-title { font-size: 19px; font-weight: 800; color: var(--ink); }
+  .detail-en { font-size: 13.5px; font-weight: 700; color: #0f766e; background: #f0fdfa; padding: 3px 9px; border-radius: 8px; border: 1px solid #99f6e4; }
+  .speak-btn {
+    background: #eff6ff;
+    border: 1.5px solid #2563eb;
+    color: #1e3a8a;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .speak-btn:hover { background: #dbeafe; }
+  .detail-body { font-size: 15px; color: #1e293b; }
+  .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .mini-box { background: #f8fafc; border: 1px solid #dbe4f3; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; }
+  .mini-box strong { display: block; font-size: 12px; color: #1d4ed8; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.2px; }
+
+  .part-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+  .part-pill { padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; }
+  .part-pill.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+
+  .quiz-panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .quiz-hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .stat-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stat-pill { background: #eff6ff; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; color: #1e40af; }
+  .quiz-prompt-box {
+    background: linear-gradient(135deg, #eff6ff, #f0fdfa);
+    border: 1.5px solid #93c5fd;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .quiz-q { font-size: 16.5px; font-weight: 800; color: #0f172a; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+  .quiz-opt { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; text-align: left; font-size: 14px; font-weight: 700; transition: all 0.15s; }
+  .quiz-opt:hover { border-color: #2563eb; background: #eff6ff; }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .quiz-feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: #dcfce7; color: #14532d; }
+  .quiz-feedback.no { background: #fee2e2; color: #991b1b; }
+
+  .draw-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; }
+  .draw-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+  .canvas-stage { position: relative; width: 100%; aspect-ratio: 16 / 10; border: 2px dashed #93c5fd; border-radius: 12px; background: #ffffff; overflow: hidden; touch-action: none; }
+  .canvas-stage svg, .canvas-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .step-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .step-item { border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; text-align: left; background: #f8fafc; font-size: 13.5px; transition: all 0.15s; }
+  .step-item.active { background: #dbeafe; border-color: #1d4ed8; font-weight: 700; }
+  .pen-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .color-dot { width: 26px; height: 26px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #94a3b8; }
+  .color-dot.active { box-shadow: 0 0 0 3px #1d4ed8; transform: scale(1.1); }
+
+  .exam-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-top: 14px; }
+  .exam-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 14px; }
+  .btn-primary { background: linear-gradient(135deg, #1d4ed8, #0f766e); color: #fff; padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-secondary { background: #fef3c7; border: 1.5px solid #d97706; color: #78350f; padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-pdf { background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff; padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-ws { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--ink); padding: 8px 13px; border-radius: 12px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+
+  .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { border: 1px solid #d5dfef; padding: 9px 10px; text-align: left; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 800; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+  .tip-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 12px; font-size: 13.5px; }
+  .tip-box strong { color: #92400e; display: block; margin-bottom: 4px; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 80; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: #fff; border-radius: 18px; max-width: 1000px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.35); border: 1px solid var(--border); }
+  .modal-hdr { background: linear-gradient(120deg, #4f46e5, #0f766e); color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .modal-hdr h2 { font-size: 17px; font-weight: 800; }
+  .modal-close { background: rgba(255,255,255,0.2); color: #fff; width: 34px; height: 34px; border-radius: 999px; font-size: 18px; font-weight: 800; }
+  .modal-body { padding: 16px; }
+  .zoom-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .zoom-tab { padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--border); font-size: 13px; font-weight: 700; background: #f8fafc; }
+  .zoom-tab.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .zoom-img-wrap { position: relative; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #fff; }
+  .zoom-info { margin-top: 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+
+  .hidden { display: none !important; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700; z-index: 99; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 820px) {
+    .mode-tabs { grid-template-columns: repeat(2, 1fr); }
+    .draw-grid { grid-template-columns: 1fr; }
+    .title-block h1 { font-size: 14.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brand-badge">Ama<span class="mir">Я</span>EduDesk</div>
+    <div class="title-block">
+      <h1 id="hdrTitle">ਹਾਈਡ੍ਰੋਕਾਰਬਨ, ਬੈਂਜ਼ੀਨ ਅਤੇ ਕਿਰਿਆਤਮਕ ਸਮੂਹ (Hydrocarbons &amp; Functional Groups)</h1>
+      <p id="hdrSub">ਜਮਾਤ 10 ਸਾਇੰਸ • ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸ ਦੇ ਯੋਗਿਕ (PSEB / NCERT)</p>
+    </div>
+  </div>
+  <div class="hdr-controls">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="btnPa">ਪੰਜਾਬੀ</button>
+      <button type="button" class="lang-btn" id="btnEn">English</button>
+    </div>
+    <button type="button" class="fs-btn" id="btnFullscreen">⛶ <span id="fsLabel">ਸਮਾਰਟਬੋਰਡ</span></button>
+  </div>
+</header>
+
+<main class="shell">
+  <nav class="mode-tabs" aria-label="Interactive Modes">
+    <button type="button" class="mode-btn active" data-mode="explore" id="tabExplore">🔍 <span>ਦੇਖੋ ਤੇ ਸਮਝੋ</span></button>
+    <button type="button" class="mode-btn" data-mode="quiz" id="tabQuiz">🎮 <span>ਖੇਡ-ਖੇਡ ਵਿੱਚ</span></button>
+    <button type="button" class="mode-btn" data-mode="draw" id="tabDraw">✏️ <span>ਬਣਾਉਣਾ ਸਿੱਖੋ</span></button>
+    <button type="button" class="mode-btn" data-mode="exam" id="tabExam">📝 <span>ਪ੍ਰੀਖਿਆ ਤੇ ਡਾਊਨਲੋਡ</span></button>
+  </nav>
+
+  <section class="toolbar" id="mainToolbar">
+    <div class="tool-group">
+      <div class="seg-pill" role="group" aria-label="Artwork Style">
+        <button type="button" class="seg-btn active" id="btnStyleSketch">✏️ ਸਟ੍ਰਕਚਰਲ ਫਾਰਮੂਲੇ</button>
+        <button type="button" class="seg-btn" id="btnStyleReal">🎨 3D ਮਾਡਲ</button>
+      </div>
+      <button type="button" class="toggle-chip on" id="btnMicro">💡 <span id="lblMicro">ਸੂਤਰ ਤੇ ਪਿਛੇਤਰ: ON</span></button>
+      <button type="button" class="toggle-chip red on" id="btnLegend">⚛️ <span id="lblLegend">ਪਰਮਾਣੂ ਕੁੰਜੀ: ON</span></button>
+    </div>
+    <div class="tool-group">
+      <button type="button" class="zoom-cta" id="btnOpenZoom">🔬 <span id="lblZoomBtn">ਅੰਦਰ ਝਾਕੋ: ਸਮਜਾਤੀ ਲੜੀ ਤੇ ਸ਼ਾਖਾਵਾਂ</span></button>
+    </div>
+  </section>
+
+  <section class="stage-card" id="diagramCard">
+    <div class="filter-bar" id="filterBar">
+      <div class="filter-left">
+        <span class="filter-label" id="lblFilter">ਸ਼੍ਰੇਣੀ ਚੁਣੋ:</span>
+        <button type="button" class="filter-chip active" data-group="all" id="fAll">ਸਭ (8)</button>
+        <button type="button" class="filter-chip" data-group="hc" id="fHc">⛓️ ਹਾਈਡ੍ਰੋਕਾਰਬਨ ਤੇ ਬੈਂਜ਼ੀਨ (4)</button>
+        <button type="button" class="filter-chip" data-group="fg" id="fFg">🧪 ਕਿਰਿਆਤਮਕ ਸਮੂਹ (4)</button>
+      </div>
+      <div class="pan-controls" aria-label="Zoom and Pan Controls">
+        <button type="button" class="pan-btn" id="btnZoomOut" title="Zoom Out">➖</button>
+        <button type="button" class="pan-btn" id="btnZoomReset" title="Reset Zoom">100%</button>
+        <button type="button" class="pan-btn" id="btnZoomIn" title="Zoom In">➕</button>
+      </div>
+    </div>
+
+    <div class="diagram-viewport" id="diagramViewport">
+      <div class="diagram-inner" id="diagramInner">
+        <svg id="mainSvg" class="diagram-svg" viewBox="0 0 1120 760" style="width:100%;height:auto;display:block;" role="img" aria-label="Hydrocarbons Benzene and Functional Groups Interactive Diagram">
+          <rect x="0" y="0" width="1120" height="760" fill="#ffffff"></rect>
+
+          <!-- Realistic 3D HD Layer -->
+          <g id="realLayer">
+            <image href="data:image/webp;base64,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" x="0" y="86" width="1120" height="630" preserveAspectRatio="xMidYMid meet"></image>
+          </g>
+
+          <!-- Textbook Full Expanded Structural Formulas + Molecular Formulas Layer (Default Primary View) -->
+          <g id="sketchLayer">
+            <!-- Subtle Card Frames (4x2 Grid) -->
+            <g stroke-width="1.5">
+              <!-- Row 1: Hydrocarbons & Benzene -->
+              <rect x="14" y="108" width="260" height="266" rx="14" fill="#f8fbff" stroke="#bfdbfe"></rect>
+              <rect x="292" y="108" width="260" height="266" rx="14" fill="#f8fbff" stroke="#bfdbfe"></rect>
+              <rect x="570" y="108" width="260" height="266" rx="14" fill="#f8fbff" stroke="#bfdbfe"></rect>
+              <rect x="848" y="108" width="258" height="266" rx="14" fill="#f8fbff" stroke="#bfdbfe"></rect>
+              <!-- Row 2: Functional Groups -->
+              <rect x="14" y="428" width="260" height="232" rx="14" fill="#fffafa" stroke="#fecaca"></rect>
+              <rect x="292" y="428" width="260" height="232" rx="14" fill="#fffafa" stroke="#fecaca"></rect>
+              <rect x="570" y="428" width="260" height="232" rx="14" fill="#fffafa" stroke="#fecaca"></rect>
+              <rect x="848" y="428" width="258" height="232" rx="14" fill="#fffafa" stroke="#fecaca"></rect>
+            </g>
+
+            <!-- ROW 1: FULL EXPANDED STRUCTURAL FORMULAS (ALKANE, ALKENE, ALKYNE, BENZENE) -->
+            <g stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" font-family="Inter, Noto Sans Gurmukhi, sans-serif" font-weight="800" text-anchor="middle">
+              <!-- 1. Ethane (C2H6) — Single Bond -->
+              <line x1="112" y1="228" x2="176" y2="228" stroke="#15803d" stroke-width="3.6"></line>
+              <line x1="112" y1="228" x2="112" y2="176"></line><line x1="112" y1="228" x2="112" y2="280"></line><line x1="112" y1="228" x2="62" y2="228"></line>
+              <line x1="176" y1="228" x2="176" y2="176"></line><line x1="176" y1="228" x2="176" y2="280"></line><line x1="176" y1="228" x2="226" y2="228"></line>
+              <circle cx="112" cy="228" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="112" y="234" font-size="17" fill="#0f172a" stroke="none">C</text>
+              <circle cx="176" cy="228" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="176" y="234" font-size="17" fill="#0f172a" stroke="none">C</text>
+              <text x="112" y="168" font-size="15" fill="#334155" stroke="none">H</text><text x="112" y="298" font-size="15" fill="#334155" stroke="none">H</text><text x="48" y="234" font-size="15" fill="#334155" stroke="none">H</text>
+              <text x="176" y="168" font-size="15" fill="#334155" stroke="none">H</text><text x="176" y="298" font-size="15" fill="#334155" stroke="none">H</text><text x="240" y="234" font-size="15" fill="#334155" stroke="none">H</text>
+              <rect x="44" y="322" width="200" height="36" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"></rect>
+              <text x="144" y="345" font-size="14" fill="#14532d" stroke="none">C₂H₆  •  ਸਿੰਗਲ ਬੌਂਡ (C—C)</text>
+
+              <!-- 2. Ethene (C2H4) — Double Bond -->
+              <line x1="386" y1="223" x2="458" y2="223" stroke="#1d4ed8" stroke-width="3.2"></line>
+              <line x1="386" y1="233" x2="458" y2="233" stroke="#1d4ed8" stroke-width="3.2"></line>
+              <line x1="386" y1="228" x2="348" y2="184"></line><line x1="386" y1="228" x2="348" y2="272"></line>
+              <line x1="458" y1="228" x2="496" y2="184"></line><line x1="458" y1="228" x2="496" y2="272"></line>
+              <circle cx="386" cy="228" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="386" y="234" font-size="17" fill="#0f172a" stroke="none">C</text>
+              <circle cx="458" cy="228" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="458" y="234" font-size="17" fill="#0f172a" stroke="none">C</text>
+              <text x="338" y="176" font-size="15" fill="#334155" stroke="none">H</text><text x="338" y="290" font-size="15" fill="#334155" stroke="none">H</text>
+              <text x="506" y="176" font-size="15" fill="#334155" stroke="none">H</text><text x="506" y="290" font-size="15" fill="#334155" stroke="none">H</text>
+              <rect x="322" y="322" width="200" height="36" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"></rect>
+              <text x="422" y="345" font-size="14" fill="#1e3a8a" stroke="none">C₂H₄  •  ਡਬਲ ਬੌਂਡ (C=C)</text>
+
+              <!-- 3. Ethyne (C2H2) — Triple Bond -->
+              <line x1="664" y1="220" x2="736" y2="220" stroke="#7c3aed" stroke-width="2.8"></line>
+              <line x1="664" y1="228" x2="736" y2="228" stroke="#7c3aed" stroke-width="2.8"></line>
+              <line x1="664" y1="236" x2="736" y2="236" stroke="#7c3aed" stroke-width="2.8"></line>
+              <line x1="664" y1="228" x2="612" y2="228"></line><line x1="736" y1="228" x2="788" y2="228"></line>
+              <circle cx="664" cy="228" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="664" y="234" font-size="17" fill="#0f172a" stroke="none">C</text>
+              <circle cx="736" cy="228" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="736" y="234" font-size="17" fill="#0f172a" stroke="none">C</text>
+              <text x="598" y="234" font-size="15" fill="#334155" stroke="none">H</text><text x="802" y="234" font-size="15" fill="#334155" stroke="none">H</text>
+              <rect x="600" y="322" width="200" height="36" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"></rect>
+              <text x="700" y="345" font-size="14" fill="#4c1d95" stroke="none">C₂H₂  •  ਟ੍ਰਿਪਲ ਬੌਂਡ (C≡C)</text>
+
+              <!-- 4. Benzene (C6H6) — Hexagonal Ring -->
+              <polygon points="977,166 1024,193 1024,247 977,274 930,247 930,193" fill="#eff6ff" stroke="#0f172a" stroke-width="2.4"></polygon>
+              <line x1="977" y1="176" x2="1015" y2="198" stroke="#1d4ed8" stroke-width="2.6"></line>
+              <line x1="1015" y1="242" x2="977" y2="264" stroke="#1d4ed8" stroke-width="2.6"></line>
+              <line x1="939" y1="242" x2="939" y2="198" stroke="#1d4ed8" stroke-width="2.6"></line>
+              <line x1="977" y1="166" x2="977" y2="144"></line><text x="977" y="138" font-size="13.5" fill="#334155" stroke="none">H</text>
+              <line x1="977" y1="274" x2="977" y2="296"></line><text x="977" y="310" font-size="13.5" fill="#334155" stroke="none">H</text>
+              <line x1="1024" y1="193" x2="1044" y2="181"></line><text x="1054" y="182" font-size="13.5" fill="#334155" stroke="none">H</text>
+              <line x1="1024" y1="247" x2="1044" y2="259"></line><text x="1054" y="268" font-size="13.5" fill="#334155" stroke="none">H</text>
+              <line x1="930" y1="193" x2="910" y2="181"></line><text x="900" y="182" font-size="13.5" fill="#334155" stroke="none">H</text>
+              <line x1="930" y1="247" x2="910" y2="259"></line><text x="900" y="268" font-size="13.5" fill="#334155" stroke="none">H</text>
+              <rect x="877" y="322" width="200" height="36" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"></rect>
+              <text x="977" y="345" font-size="14" fill="#312e81" stroke="none">C₆H₆  •  6-ਕਾਰਬਨ ਵਲੈ</text>
+
+              <!-- ROW 2: FULL EXPANDED STRUCTURAL FORMULAS (4 FUNCTIONAL GROUPS) -->
+              <!-- 5. Hydroxy / Alcohol (-OH) -> Ethanol (C2H5OH) -->
+              <rect x="176" y="492" width="82" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"></rect>
+              <line x1="78" y1="514" x2="134" y2="514"></line>
+              <line x1="134" y1="514" x2="196" y2="514" stroke="#dc2626" stroke-width="2.6"></line>
+              <line x1="196" y1="514" x2="240" y2="514" stroke="#dc2626" stroke-width="2.6"></line>
+              <line x1="78" y1="514" x2="78" y2="470"></line><line x1="78" y1="514" x2="78" y2="558"></line><line x1="78" y1="514" x2="40" y2="514"></line>
+              <line x1="134" y1="514" x2="134" y2="470"></line><line x1="134" y1="514" x2="134" y2="558"></line>
+              <circle cx="78" cy="514" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="78" y="519" font-size="15.5" fill="#0f172a" stroke="none">C</text>
+              <circle cx="134" cy="514" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="134" y="519" font-size="15.5" fill="#0f172a" stroke="none">C</text>
+              <circle cx="196" cy="514" r="13" fill="#ffffff" stroke="#dc2626" stroke-width="2"></circle><text x="196" y="519" font-size="15.5" fill="#b91c1c" stroke="none">O</text>
+              <text x="246" y="520" font-size="15.5" fill="#b91c1c" stroke="none">H</text>
+              <text x="78" y="462" font-size="13.5" fill="#334155" stroke="none">H</text><text x="78" y="574" font-size="13.5" fill="#334155" stroke="none">H</text><text x="29" y="519" font-size="13.5" fill="#334155" stroke="none">H</text>
+              <text x="134" y="462" font-size="13.5" fill="#334155" stroke="none">H</text><text x="134" y="574" font-size="13.5" fill="#334155" stroke="none">H</text>
+              <rect x="34" y="608" width="220" height="36" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"></rect>
+              <text x="144" y="631" font-size="13.5" fill="#991b1b" stroke="none">C₂H₅OH  (CH₃CH₂OH)</text>
+
+              <!-- 6. Aldehyde (-CHO) -> Ethanal (CH3CHO) -->
+              <rect x="410" y="450" width="128" height="128" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"></rect>
+              <line x1="364" y1="518" x2="432" y2="518"></line>
+              <line x1="364" y1="518" x2="364" y2="474"></line><line x1="364" y1="518" x2="364" y2="562"></line><line x1="364" y1="518" x2="324" y2="518"></line>
+              <!-- C=O upward right & C-H downward right -->
+              <line x1="436" y1="508" x2="478" y2="476" stroke="#dc2626" stroke-width="2.6"></line>
+              <line x1="442" y1="516" x2="484" y2="484" stroke="#dc2626" stroke-width="2.6"></line>
+              <line x1="438" y1="526" x2="486" y2="554" stroke="#dc2626" stroke-width="2.4"></line>
+              <circle cx="364" cy="518" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="364" y="523" font-size="15.5" fill="#0f172a" stroke="none">C</text>
+              <circle cx="432" cy="518" r="13" fill="#ffffff" stroke="#dc2626" stroke-width="2"></circle><text x="432" y="523" font-size="15.5" fill="#b91c1c" stroke="none">C</text>
+              <circle cx="496" cy="472" r="13" fill="#ffffff" stroke="#dc2626" stroke-width="2"></circle><text x="496" y="478" font-size="15.5" fill="#b91c1c" stroke="none">O</text>
+              <text x="502" y="564" font-size="15" fill="#b91c1c" stroke="none">H</text>
+              <text x="364" y="466" font-size="13.5" fill="#334155" stroke="none">H</text><text x="364" y="578" font-size="13.5" fill="#334155" stroke="none">H</text><text x="312" y="523" font-size="13.5" fill="#334155" stroke="none">H</text>
+              <rect x="312" y="608" width="220" height="36" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"></rect>
+              <text x="422" y="631" font-size="13.5" fill="#991b1b" stroke="none">CH₃CHO  (C₂H₄O)</text>
+
+              <!-- 7. Ketone (>C=O) -> Propanone (CH3COCH3) -->
+              <rect x="676" y="444" width="48" height="104" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"></rect>
+              <line x1="636" y1="528" x2="700" y2="528"></line>
+              <line x1="700" y1="528" x2="764" y2="528"></line>
+              <line x1="696" y1="516" x2="696" y2="474" stroke="#dc2626" stroke-width="2.6"></line>
+              <line x1="704" y1="516" x2="704" y2="474" stroke="#dc2626" stroke-width="2.6"></line>
+              <line x1="636" y1="528" x2="636" y2="486"></line><line x1="636" y1="528" x2="636" y2="570"></line><line x1="636" y1="528" x2="600" y2="528"></line>
+              <line x1="764" y1="528" x2="764" y2="486"></line><line x1="764" y1="528" x2="764" y2="570"></line><line x1="764" y1="528" x2="800" y2="528"></line>
+              <circle cx="636" cy="528" r="12.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="636" y="533" font-size="15" fill="#0f172a" stroke="none">C</text>
+              <circle cx="700" cy="528" r="12.5" fill="#ffffff" stroke="#dc2626" stroke-width="2"></circle><text x="700" y="533" font-size="15" fill="#b91c1c" stroke="none">C</text>
+              <circle cx="764" cy="528" r="12.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="764" y="533" font-size="15" fill="#0f172a" stroke="none">C</text>
+              <circle cx="700" cy="466" r="13" fill="#ffffff" stroke="#dc2626" stroke-width="2"></circle><text x="700" y="472" font-size="15.5" fill="#b91c1c" stroke="none">O</text>
+              <text x="636" y="478" font-size="13" fill="#334155" stroke="none">H</text><text x="636" y="586" font-size="13" fill="#334155" stroke="none">H</text><text x="588" y="533" font-size="13" fill="#334155" stroke="none">H</text>
+              <text x="764" y="478" font-size="13" fill="#334155" stroke="none">H</text><text x="764" y="586" font-size="13" fill="#334155" stroke="none">H</text><text x="812" y="533" font-size="13" fill="#334155" stroke="none">H</text>
+              <rect x="590" y="608" width="220" height="36" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"></rect>
+              <text x="700" y="631" font-size="13.5" fill="#991b1b" stroke="none">CH₃COCH₃  (C₃H₆O)</text>
+
+              <!-- 8. Carboxylic Acid (-COOH) -> Ethanoic Acid (CH3COOH) -->
+              <rect x="954" y="450" width="142" height="130" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"></rect>
+              <line x1="910" y1="518" x2="974" y2="518"></line>
+              <line x1="910" y1="518" x2="910" y2="474"></line><line x1="910" y1="518" x2="910" y2="562"></line><line x1="910" y1="518" x2="872" y2="518"></line>
+              <!-- C=O upward right & C-O-H downward right -->
+              <line x1="978" y1="508" x2="1016" y2="476" stroke="#dc2626" stroke-width="2.6"></line>
+              <line x1="984" y1="516" x2="1022" y2="484" stroke="#dc2626" stroke-width="2.6"></line>
+              <line x1="980" y1="526" x2="1022" y2="554" stroke="#dc2626" stroke-width="2.4"></line>
+              <line x1="1038" y1="556" x2="1072" y2="556" stroke="#dc2626" stroke-width="2.4"></line>
+              <circle cx="910" cy="518" r="12.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"></circle><text x="910" y="523" font-size="15" fill="#0f172a" stroke="none">C</text>
+              <circle cx="974" cy="518" r="12.5" fill="#ffffff" stroke="#dc2626" stroke-width="2"></circle><text x="974" y="523" font-size="15" fill="#b91c1c" stroke="none">C</text>
+              <circle cx="1030" cy="472" r="13" fill="#ffffff" stroke="#dc2626" stroke-width="2"></circle><text x="1030" y="478" font-size="15.5" fill="#b91c1c" stroke="none">O</text>
+              <circle cx="1030" cy="556" r="13" fill="#ffffff" stroke="#dc2626" stroke-width="2"></circle><text x="1030" y="562" font-size="15.5" fill="#b91c1c" stroke="none">O</text>
+              <text x="1082" y="562" font-size="15" fill="#b91c1c" stroke="none">H</text>
+              <text x="910" y="466" font-size="13" fill="#334155" stroke="none">H</text><text x="910" y="578" font-size="13" fill="#334155" stroke="none">H</text><text x="860" y="523" font-size="13" fill="#334155" stroke="none">H</text>
+              <rect x="867" y="608" width="220" height="36" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"></rect>
+              <text x="977" y="631" font-size="13.5" fill="#991b1b" stroke="none">CH₃COOH  (C₂H₄O₂)</text>
+            </g>
+          </g>
+
+          <!-- Clean Center Row Divider & Badges -->
+          <line x1="20" y1="406" x2="1100" y2="406" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6 6"></line>
+          <g id="rowBadges">
+            <rect x="20" y="388" width="256" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"></rect>
+            <text id="badgeRow1" x="148" y="409" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">▲ ਹਾਈਡ੍ਰੋਕਾਰਬਨ ਤੇ ਬੈਂਜ਼ੀਨ</text>
+
+            <rect x="292" y="388" width="320" height="32" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"></rect>
+            <text id="badgeRow2" x="452" y="409" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">▼ ਕਿਰਿਆਤਮਕ ਸਮੂਹ (-OH, -CHO, >C=O, -COOH)</text>
+          </g>
+
+          <!-- CPK Atom Color Legend -->
+          <g id="legendLayer">
+            <rect x="760" y="388" width="340" height="32" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"></rect>
+            <circle cx="786" cy="404" r="7" fill="#1f2937" stroke="#0f172a" stroke-width="1"></circle>
+            <text id="legC" x="800" y="409" font-size="12.5" font-weight="800" fill="#0f172a">ਕਾਰਬਨ (C)</text>
+            <circle cx="892" cy="404" r="7" fill="#ffffff" stroke="#64748b" stroke-width="1.5"></circle>
+            <text id="legH" x="906" y="409" font-size="12.5" font-weight="800" fill="#0f172a">ਹਾਈਡ੍ਰੋਜਨ (H)</text>
+            <circle cx="1014" cy="404" r="7" fill="#dc2626" stroke="#991b1b" stroke-width="1"></circle>
+            <text id="legO" x="1028" y="409" font-size="12.5" font-weight="800" fill="#0f172a">ਆਕਸੀਜਨ</text>
+          </g>
+
+          <!-- Hotspots & Label Cards injected by JS with explicit presentation attributes -->
+          <g id="hotspotsLayer"></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE DETAIL CARD -->
+  <section class="detail-card" id="explorePanel">
+    <div class="detail-top">
+      <div class="detail-title-wrap">
+        <span class="detail-badge" id="dGroupBadge">ਹਾਈਡ੍ਰੋਕਾਰਬਨ</span>
+        <h2 class="detail-title" id="dTitle">1. ਅਲਕੇਨ — ਈਥੇਨ (C₂H₆)</h2>
+        <span class="detail-en" id="dFormula">CnH2n+2 • ਪਿਛੇਤਰ: -ane (-ਏਨ)</span>
+      </div>
+      <button type="button" class="speak-btn" id="btnSpeak">🔊 <span id="lblSpeak">ਸੁਣੋ</span></button>
+    </div>
+    <p class="detail-body" id="dDesc"></p>
+    <div class="detail-grid">
+      <div class="mini-box">
+        <strong id="lblRoleHdr">ਬਣਤਰ ਅਤੇ ਪਛਾਣ</strong>
+        <span id="dRole"></span>
+      </div>
+      <div class="mini-box">
+        <strong id="lblExamHdr">ਬੋਰਡ ਪ੍ਰੀਖਿਆ ਨੁਕਤਾ</strong>
+        <span id="dExam"></span>
+      </div>
+    </div>
+    <div class="part-pills" id="partPills"></div>
+  </section>
+
+  <!-- QUIZ MODE -->
+  <section class="quiz-panel hidden" id="quizPanel">
+    <div class="quiz-hdr">
+      <div class="seg-pill">
+        <button type="button" class="seg-btn active" id="btnQuizL1">🎯 ਪੱਧਰ 1: ਅਣੂ/ਸਮੂਹ ਪਛਾਣੋ</button>
+        <button type="button" class="seg-btn" id="btnQuizL2">🧠 ਪੱਧਰ 2: ਸੂਤਰ ਤੇ ਪਿਛੇਤਰ</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat-pill" id="qScore">ਅੰਕ: 0</div>
+        <div class="stat-pill" id="qStreak">ਲਗਾਤਾਰ: 0 🔥</div>
+        <div class="stat-pill" id="qProgress">ਸਵਾਲ: 1 / 8</div>
+      </div>
+    </div>
+    <div class="quiz-prompt-box">
+      <div class="quiz-q" id="quizQuestion">...</div>
+      <div class="tool-group">
+        <button type="button" class="btn-outline" id="btnQuizHint">💡 ਸੰਕੇਤ</button>
+        <button type="button" class="btn-outline" id="btnQuizReset">🔄 ਮੁੜ ਸ਼ੁਰੂ</button>
+      </div>
+    </div>
+    <div class="quiz-opts" id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+  </section>
+
+  <!-- DRAW STUDIO MODE -->
+  <section class="draw-grid hidden" id="drawPanel">
+    <div class="draw-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <strong id="drawHeading" style="font-size:15px;">✏️ ਬਣਤਰ ਸੂਤਰ ਅਭਿਆਸ ਪੈਡ (Trace Canvas)</strong>
+        <div class="tool-group">
+          <button type="button" class="btn-outline" id="btnToggleGuide">👁️ ਗਾਈਡ: ON</button>
+          <button type="button" class="btn-outline" id="btnClearPad">🧹 ਸਾਫ਼ ਕਰੋ</button>
+        </div>
+      </div>
+      <div class="canvas-stage" id="canvasStage">
+        <svg id="guideSvg" viewBox="0 0 800 500" style="width:100%;height:100%;pointer-events:none;opacity:0.44;"></svg>
+        <canvas id="traceCanvas"></canvas>
+      </div>
+      <div class="pen-bar">
+        <span style="font-size:12.5px;font-weight:700;color:var(--muted);" id="lblPenColor">ਪੈਨ ਰੰਗ:</span>
+        <button type="button" class="color-dot active" data-color="#0f172a" style="background:#0f172a;" aria-label="Black"></button>
+        <button type="button" class="color-dot" data-color="#1d4ed8" style="background:#1d4ed8;" aria-label="Blue"></button>
+        <button type="button" class="color-dot" data-color="#dc2626" style="background:#dc2626;" aria-label="Red"></button>
+        <button type="button" class="color-dot" data-color="#0f766e" style="background:#0f766e;" aria-label="Teal"></button>
+        <button type="button" class="btn-outline" id="btnEraser" style="margin-left:auto;">🧽 ਰਬੜ</button>
+      </div>
+    </div>
+    <div class="draw-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+        <strong id="stepsHeading" style="font-size:15px;">📋 6 ਸੌਖੇ ਕਦਮ (ਕਾਪੀ ਵਿੱਚ ਬਣਾਉਣ ਲਈ)</strong>
+        <button type="button" class="btn-primary" id="btnNextStep" style="padding:6px 12px;font-size:12.5px;">ਅਗਲਾ ਕਦਮ ➡️</button>
+      </div>
+      <div class="step-list" id="drawStepsList"></div>
+    </div>
+  </section>
+
+  <!-- EXAM & DOWNLOAD MODE -->
+  <section class="exam-card hidden" id="examPanel">
+    <div class="exam-actions">
+      <button type="button" class="btn-outline" id="btnFlashcard">🙈 <span id="lblFlash">ਸਾਰੇ ਲੇਬਲ ਲੁਕਾਓ (Flashcard)</span></button>
+      <button type="button" class="btn-primary" id="btnDlExam">📥 <span id="lblDlExam">ਪ੍ਰੀਖਿਆ ਸਕੈੱਚ PNG</span></button>
+      <button type="button" class="btn-secondary" id="btnDlPoster">🖼️ <span id="lblDlPoster">HD ਪੋਸਟਰ PNG</span></button>
+      <button type="button" class="btn-pdf" id="btnDlPdfLandscape">📄 <span id="lblDlPdfL">A4 ਪੋਸਟਰ PDF</span></button>
+      <button type="button" class="btn-ws" id="btnDlWorksheet">🖨️ <span id="lblDlWs">A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ PDF</span></button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th id="thPart">ਸ਼੍ਰੇਣੀ / ਕਿਰਿਆਤਮਕ ਸਮੂਹ</th>
+            <th id="thForm">ਸੂਤਰ / ਬੰਧਨ</th>
+            <th id="thSuf">IUPAC ਪਿਛੇਤਰ</th>
+            <th id="thEx">ਉਦਾਹਰਣ ਤੇ ਪਛਾਣ</th>
+          </tr>
+        </thead>
+        <tbody id="examTableBody"></tbody>
+      </table>
+    </div>
+    <div class="tips-grid" id="examTips"></div>
+  </section>
+</main>
+
+<!-- ZOOM INSIDE MODAL: HOMOLOGOUS SERIES & CHAIN TYPES -->
+<div class="modal-backdrop" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h2 id="zoomTitle">🔬 ਅੰਦਰ ਝਾਕੋ: ਸਮਜਾਤੀ ਲੜੀ (Homologous Series) ਅਤੇ ਲੜੀ-ਬਣਤਰਾਂ</h2>
+      <button type="button" class="modal-close" id="btnCloseZoom" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="zoom-tabs">
+        <button type="button" class="zoom-tab active" id="btnZoomA">🪜 ਸਮਜਾਤੀ ਲੜੀ (-CH₂- ਅੰਤਰ)</button>
+        <button type="button" class="zoom-tab" id="btnZoomB">🌿 ਸਿੱਧੀ ਬਨਾਮ ਸ਼ਾਖਾਵਾਂ ਵਾਲੀ ਲੜੀ</button>
+      </div>
+      <div class="zoom-img-wrap">
+        <svg viewBox="0 0 1120 630" style="width:100%;height:auto;display:block;">
+          <image href="data:image/webp;base64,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" x="0" y="0" width="1120" height="630" preserveAspectRatio="xMidYMid meet"></image>
+          <rect id="zBoxA" x="20" y="20" width="490" height="590" rx="16" fill="none" stroke="#0f766e" stroke-width="5"></rect>
+          <rect id="zBoxB" x="530" y="20" width="570" height="590" rx="16" fill="none" stroke="#4f46e5" stroke-width="5" opacity="0.18"></rect>
+
+          <rect x="36" y="34" width="330" height="34" rx="17" fill="#0f766e"></rect>
+          <text id="zTxtA" x="201" y="56" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">CH₄ → C₂H₆ → C₃H₈ (ਹਰ ਕਦਮ +CH₂ / 14u)</text>
+
+          <rect x="556" y="34" width="390" height="34" rx="17" fill="#4f46e5"></rect>
+          <text id="zTxtB" x="751" y="56" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">ਸਿੱਧੀ ਲੜੀ (Straight) vs ਸ਼ਾਖਾਵਾਂ ਵਾਲੀ (Branched)</text>
+        </svg>
+      </div>
+      <div class="zoom-info" id="zoomInfoText"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  let lang = params.get('lang') === 'en' ? 'en' : 'pa';
+  let mode = 'explore';
+  let styleMode = 'sketch';
+  let showMicro = true;
+  let showLegend = true;
+  let activeFilter = 'all';
+  let selectedId = 'alkane';
+  let flashHidden = false;
+  let zoomView = 'A';
+
+  // Zoom & Pan state
+  let scale = 1, panX = 0, panY = 0, isPanning = false, startX = 0, startY = 0;
+
+  let quizLevel = 1, quizQueue = [], quizIndex = 0, quizScore = 0, quizStreak = 0, quizLocked = false;
+  let drawStep = 0, showGuide = true, penColor = '#0f172a', isEraser = false, isDrawing = false;
+
+  const PARTS = [
+    {
+      id: 'alkane', group: 'hc',
+      hx: 144, hy: 108, bx: 14, by: 12, bw: 260, bh: 68, anchorX: 144, anchorY: 80,
+      formula: 'CₙH₂ₙ₊₂ (C—C)', suffix: '-ane (-ਏਨ)',
+      pa: {
+        name: '1. ਐਲਕੇਨ — ਈਥੇਨ (C₂H₆)', micro: 'ਇਕਹਿਰਾ ਬੰਧਨ • CₙH₂ₙ₊₂ • ਸੰਤ੍ਰਿਪਤ', groupLbl: 'ਸੰਤ੍ਰਿਪਤ ਹਾਈਡ੍ਰੋਕਾਰਬਨ',
+        desc: 'ਅਲਕੇਨ ਸੰਤ੍ਰਿਪਤ (Saturated) ਹਾਈਡ੍ਰੋਕਾਰਬਨ ਹਨ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਕਾਰਬਨ-ਕਾਰਬਨ ਵਿਚਕਾਰ ਸਿਰਫ਼ ਇਕਹਿਰਾ ਸਹਿ-ਸੰਯੋਜੀ ਬੰਧਨ (C—C) ਹੁੰਦਾ ਹੈ। ਉਦਾਹਰਣ: ਮੀਥੇਨ (CH₄), ਈਥੇਨ (C₂H₆)।',
+        role: 'ਸਧਾਰਨ ਸੂਤਰ CₙH₂ₙ₊₂; ਇਹ ਘੱਟ ਕਿਰਿਆਸ਼ੀਲ ਹੁੰਦੇ ਹਨ ਅਤੇ ਨੀਲੀ ਸਾਫ਼ ਲਾਟ ਨਾਲ ਬਲਦੇ ਹਨ।',
+        exam: 'PSEB 1-ਅੰਕ: ਈਥੇਨ (C₂H₆) ਵਿੱਚ ਕੁੱਲ 7 ਸਹਿ-ਸੰਯੋਜੀ ਬੰਧਨ (1 C-C + 6 C-H) ਹੁੰਦੇ ਹਨ।'
+      },
+      en: {
+        name: '1. Alkane — Ethane (C₂H₆)', micro: 'Single bond • CₙH₂ₙ₊₂ • Saturated', groupLbl: 'Saturated Hydrocarbon',
+        desc: 'Alkanes are saturated hydrocarbons containing only single covalent bonds (C—C) between carbon atoms. Examples: Methane (CH₄), Ethane (C₂H₆).',
+        role: 'General formula CₙH₂ₙ₊₂; relatively unreactive and burn with a clean blue flame.',
+        exam: 'Board MCQ: Ethane (C₂H₆) has exactly 7 covalent bonds (1 C-C + 6 C-H).'
+      }
+    },
+    {
+      id: 'alkene', group: 'hc',
+      hx: 422, hy: 108, bx: 292, by: 12, bw: 260, bh: 68, anchorX: 422, anchorY: 80,
+      formula: 'CₙH₂ₙ (C=C)', suffix: '-ene (-ਈਨ)',
+      pa: {
+        name: '2. ਐਲਕੀਨ — ਈਥੀਨ (C₂H₄)', micro: 'ਦੋਹਰਾ ਬੰਧਨ (C=C) • CₙH₂ₙ • ਅਸੰਤ੍ਰਿਪਤ', groupLbl: 'ਅਸੰਤ੍ਰਿਪਤ ਹਾਈਡ੍ਰੋਕਾਰਬਨ',
+        desc: 'ਅਲਕੀਨ ਅਸੰਤ੍ਰਿਪਤ (Unsaturated) ਹਾਈਡ੍ਰੋਕਾਰਬਨ ਹਨ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕਾਰਬਨ-ਕਾਰਬਨ ਦੋਹਰਾ ਬੰਧਨ (C=C) ਹੁੰਦਾ ਹੈ। ਸਭ ਤੋਂ ਛੋਟਾ ਅਲਕੀਨ ਈਥੀਨ (C₂H₄) ਹੈ।',
+        role: 'ਸਧਾਰਨ ਸੂਤਰ CₙH₂ₙ; ਇਹ ਜੋੜਾਤਮਕ ਕਿਰਿਆ (Addition Reaction — ਜਿਵੇਂ ਹਾਈਡ੍ਰੋਜਨੀਕਰਨ) ਦਿਖਾਉਂਦੇ ਹਨ।',
+        exam: 'ਬ੍ਰੋਮੀਨ ਪਾਣੀ ਟੈਸਟ: ਅਲਕੀਨ ਬ੍ਰੋਮੀਨ ਪਾਣੀ ਦਾ ਭੂਰਾ ਰੰਗ ਉਡਾ ਦਿੰਦੇ ਹਨ।'
+      },
+      en: {
+        name: '2. Alkene — Ethene (C₂H₄)', micro: 'Double bond (C=C) • CₙH₂ₙ • Unsaturated', groupLbl: 'Unsaturated Hydrocarbon',
+        desc: 'Alkenes are unsaturated hydrocarbons containing at least one carbon-carbon double bond (C=C). The simplest alkene is Ethene (C₂H₄).',
+        role: 'General formula CₙH₂ₙ; undergo addition reactions such as hydrogenation with Ni catalyst.',
+        exam: 'Key Test: Alkenes decolourise reddish-brown bromine water.'
+      }
+    },
+    {
+      id: 'alkyne', group: 'hc',
+      hx: 700, hy: 108, bx: 570, by: 12, bw: 260, bh: 68, anchorX: 700, anchorY: 80,
+      formula: 'CₙH₂ₙ₋₂ (C≡C)', suffix: '-yne (-ਆਈਨ)',
+      pa: {
+        name: '3. ਐਲਕਾਈਨ — ਈਥਾਈਨ (C₂H₂)', micro: 'ਤਿਹਰਾ ਬੰਧਨ (C≡C) • CₙH₂ₙ₋₂ • ਅਸੰਤ੍ਰਿਪਤ', groupLbl: 'ਅਸੰਤ੍ਰਿਪਤ ਹਾਈਡ੍ਰੋਕਾਰਬਨ',
+        desc: 'ਅਲਕਾਈਨ ਅਸੰਤ੍ਰਿਪਤ ਹਾਈਡ੍ਰੋਕਾਰਬਨ ਹਨ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਕਾਰਬਨ-ਕਾਰਬਨ ਵਿਚਕਾਰ ਤਿਹਰਾ ਬੰਧਨ (C≡C) ਹੁੰਦਾ ਹੈ। ਈਥਾਈਨ (ਐਸੀਟੀਲੀਨ, C₂H₂) ਸਿੱਧੀ ਰੇਖੀ ਬਣਤਰ ਰੱਖਦਾ ਹੈ।',
+        role: 'ਸਧਾਰਨ ਸੂਤਰ CₙH₂ₙ₋₂; ਆਕਸੀਜਨ ਨਾਲ ਬਲਣ ਤੇ ਬਹੁਤ ਗਰਮ ਲਾਟ (ਵੈਲਡਿੰਗ ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਹੈ) ਦਿੰਦਾ ਹੈ।',
+        exam: 'ਅਸੰਤ੍ਰਿਪਤ ਯੋਗਿਕ (ਅਲਕੀਨ/ਅਲਕਾਈਨ) ਅਧੂਰੇ ਦਹਿਨ ਤੇ ਪੀਲੀ ਧੂੰਏਂਦਾਰ ਲਾਟ ਦਿੰਦੇ ਹਨ।'
+      },
+      en: {
+        name: '3. Alkyne — Ethyne (C₂H₂)', micro: 'Triple bond (C≡C) • CₙH₂ₙ₋₂ • Unsaturated', groupLbl: 'Unsaturated Hydrocarbon',
+        desc: 'Alkynes are unsaturated hydrocarbons containing a carbon-carbon triple bond (C≡C). Ethyne (acetylene, C₂H₂) has a linear geometry.',
+        role: 'General formula CₙH₂ₙ₋₂; burns with pure oxygen to produce a hot oxy-acetylene welding flame.',
+        exam: 'Board Point: Unsaturated hydrocarbons burn with a yellow sooty flame in air.'
+      }
+    },
+    {
+      id: 'benzene', group: 'hc',
+      hx: 977, hy: 108, bx: 848, by: 12, bw: 258, bh: 68, anchorX: 977, anchorY: 80,
+      formula: 'C₆H₆ (6-Ring)', suffix: 'ਚੱਕਰੀ / Aromatic',
+      pa: {
+        name: '4. ਬੈਂਜ਼ੀਨ (C₆H₆)', micro: '6-ਕਾਰਬਨ ਛੇ-ਕੋਣੀ ਵਲੈ • 3 ਦੋਹਰੇ ਬੰਧਨ', groupLbl: 'ਚੱਕਰੀ ਅਸੰਤ੍ਰਿਪਤ ਹਾਈਡ੍ਰੋਕਾਰਬਨ',
+        desc: 'ਬੈਂਜ਼ੀਨ (C₆H₆) ਇੱਕ ਚੱਕਰੀ (Cyclic) ਅਸੰਤ੍ਰਿਪਤ ਹਾਈਡ੍ਰੋਕਾਰਬਨ ਹੈ ਜਿਸ ਵਿੱਚ 6 ਕਾਰਬਨ ਪਰਮਾਣੂ ਛੇ-ਕੋਣੀ ਵਲੈ ਬਣਾਉਂਦੇ ਹਨ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਇਕਹਿਰੇ ਅਤੇ ਦੋਹਰੇ ਬੰਧਨ ਵਾਰੀ-ਵਾਰੀ ਆਉਂਦੇ ਹਨ।',
+        role: 'ਹਰ ਕਾਰਬਨ ਨਾਲ 1 ਹਾਈਡ੍ਰੋਜਨ ਜੁੜਿਆ ਹੁੰਦਾ ਹੈ — ਕੁੱਲ 9 ਇਕਹਿਰੇ ਬੰਧਨ ਅਤੇ 3 ਦੋਹਰੇ ਬੰਧਨ।',
+        exam: 'PSEB ਵਾਰ-ਵਾਰ ਪੁੱਛਿਆ ਜਾਂਦਾ ਡਾਇਗ੍ਰਾਮ: ਸਾਈਕਲੋਹੈਕਸੇਨ (C₆H₁₂) ਅਤੇ ਬੈਂਜ਼ੀਨ (C₆H₆) ਦੀ ਬਣਤਰ ਬਣਾਓ।'
+      },
+      en: {
+        name: '4. Benzene (C₆H₆)', micro: 'Hexagonal ring • 3 alternating double bonds', groupLbl: 'Cyclic Unsaturated Hydrocarbon',
+        desc: 'Benzene (C₆H₆) is a flat hexagonal ring of 6 carbon atoms connected by alternating single and double bonds, with one hydrogen on each carbon.',
+        role: 'Contains 9 single bonds (6 C-H + 3 C-C) and 3 double bonds (C=C) in a stable aromatic ring.',
+        exam: 'Frequent Board Question: Draw the ring structure of Benzene (C₆H₆) vs Cyclohexane (C₆H₁₂).'
+      }
+    },
+    {
+      id: 'alcohol', group: 'fg',
+      hx: 144, hy: 660, bx: 14, by: 678, bw: 260, bh: 68, anchorX: 144, anchorY: 678,
+      formula: '—OH (Hydroxyl)', suffix: '-ol (-ਓਲ)',
+      pa: {
+        name: '5. ਹਾਈਡ੍ਰੋਕਸੀ / ਅਲਕੋਹਲ (—OH)', micro: 'ਪਿਛੇਤਰ: -ol • ਉਦਾਹਰਣ: ਈਥੇਨੋਲ', groupLbl: 'ਕਿਰਿਆਤਮਕ ਸਮੂਹ',
+        desc: 'ਜਦੋਂ ਹਾਈਡ੍ਰੋਕਾਰਬਨ ਦੀ ਲੜੀ ਵਿੱਚ ਇੱਕ ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਥਾਂ —OH (ਹਾਈਡ੍ਰੋਕਸਿਲ) ਸਮੂਹ ਜੁੜਦਾ ਹੈ, ਤਾਂ ਅਲਕੋਹਲ ਬਣਦਾ ਹੈ। ਉਦਾਹਰਣ: ਈਥੇਨੋਲ (CH₃CH₂OH)।',
+        role: 'IUPAC ਨਾਮ: ਅਲਕੇਨ ਦੇ ਅਖੀਰਲੇ -e ਨੂੰ ਹਟਾ ਕੇ -ol (-ਓਲ) ਲਗਾਓ (Ethane → Ethanol)।',
+        exam: 'ਈਥੇਨੋਲ ਸੋਡੀਅਮ (Na) ਨਾਲ ਕਿਰਿਆ ਕਰਕੇ ਹਾਈਡ੍ਰੋਜਨ (H₂) ਗੈਸ ਛੱਡਦਾ ਹੈ।'
+      },
+      en: {
+        name: '5. Alcohol (—OH)', micro: 'Suffix: -ol • Example: Ethanol', groupLbl: 'Functional Group',
+        desc: 'Formed when a hydrogen atom in a hydrocarbon is replaced by a hydroxyl (—OH) group. Example: Ethanol (CH₃CH₂OH).',
+        role: 'IUPAC Naming: Drop final -e of alkane and add -ol (Ethane → Ethanol).',
+        exam: 'Board Reaction: Ethanol reacts with Sodium (Na) to evolve Hydrogen (H₂) gas.'
+      }
+    },
+    {
+      id: 'aldehyde', group: 'fg',
+      hx: 422, hy: 660, bx: 292, by: 678, bw: 260, bh: 68, anchorX: 422, anchorY: 678,
+      formula: '—CHO', suffix: '-al (-ਅਲ)',
+      pa: {
+        name: '6. ਐਲਡੀਹਾਈਡ (—CHO)', micro: 'ਪਿਛੇਤਰ: -al • ਉਦਾਹਰਣ: ਈਥੇਨਲ', groupLbl: 'ਕਿਰਿਆਤਮਕ ਸਮੂਹ',
+        desc: 'ਐਲਡੀਹਾਈਡ ਸਮੂਹ (—CHO) ਹਮੇਸ਼ਾ ਕਾਰਬਨ ਲੜੀ ਦੇ ਸਿਰੇ (Terminal end) ਤੇ ਹੁੰਦਾ ਹੈ, ਜਿੱਥੇ ਕਾਰਬਨ ਇੱਕ ਆਕਸੀਜਨ ਨਾਲ ਦੋਹਰੇ ਬੰਧਨ ਅਤੇ ਇੱਕ H ਨਾਲ ਜੁੜਿਆ ਹੁੰਦਾ ਹੈ।',
+        role: 'IUPAC ਨਾਮ: ਅਲਕੇਨ ਦੇ ਅਖੀਰਲੇ -e ਦੀ ਥਾਂ -al (-ਅਲ) ਲਗਾਓ (Ethane → Ethanal)।',
+        exam: 'ਧਿਆਨ ਦਿਓ: —CHO ਵਾਲਾ ਕਾਰਬਨ ਵੀ ਮੁੱਖ ਲੜੀ ਦੀ ਗਿਣਤੀ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ!'
+      },
+      en: {
+        name: '6. Aldehyde (—CHO)', micro: 'Suffix: -al • Example: Ethanal', groupLbl: 'Functional Group',
+        desc: 'The aldehyde group (—CHO) is always at the terminal end of the carbon chain, with C=O and C—H on the end carbon.',
+        role: 'IUPAC Naming: Replace final -e with -al (Ethane → Ethanal, CH₃CHO).',
+        exam: 'Exam Tip: Always include the carbon of —CHO when counting the parent chain.'
+      }
+    },
+    {
+      id: 'ketone', group: 'fg',
+      hx: 700, hy: 660, bx: 570, by: 678, bw: 260, bh: 68, anchorX: 700, anchorY: 678,
+      formula: '>C=O (Carbonyl)', suffix: '-one (-ਓਨ)',
+      pa: {
+        name: '7. ਕੀਟੋਨ (>C=O)', micro: 'ਪਿਛੇਤਰ: -one • ਉਦਾਹਰਣ: ਪ੍ਰੋਪੇਨੋਨ', groupLbl: 'ਕਿਰਿਆਤਮਕ ਸਮੂਹ',
+        desc: 'ਕੀਟੋਨ ਸਮੂਹ (>C=O) ਹਮੇਸ਼ਾ ਲੜੀ ਦੇ ਵਿਚਕਾਰਲੇ ਕਾਰਬਨ ਉੱਤੇ ਹੁੰਦਾ ਹੈ, ਜਿਸ ਦੇ ਦੋਵੇਂ ਪਾਸੇ ਹੋਰ ਕਾਰਬਨ ਪਰਮਾਣੂ ਜੁੜੇ ਹੁੰਦੇ ਹਨ। ਸਭ ਤੋਂ ਛੋਟਾ ਕੀਟੋਨ ਪ੍ਰੋਪੇਨੋਨ (CH₃COCH₃) ਹੈ।',
+        role: 'IUPAC ਨਾਮ: ਅਲਕੇਨ ਦੇ -e ਦੀ ਥਾਂ -one (-ਓਨ) ਲਗਾਓ (Propane → Propanone)।',
+        exam: 'MCQ: ਸਭ ਤੋਂ ਛੋਟੇ ਕੀਟੋਨ (ਪ੍ਰੋਪੇਨੋਨ) ਵਿੱਚ ਘੱਟੋ-ਘੱਟ 3 ਕਾਰਬਨ ਪਰਮਾਣੂ ਹੋਣੇ ਜ਼ਰੂਰੀ ਹਨ।'
+      },
+      en: {
+        name: '7. Ketone (>C=O)', micro: 'Suffix: -one • Example: Propanone', groupLbl: 'Functional Group',
+        desc: 'The ketone carbonyl group (>C=O) is always located on an internal carbon flanked by two other carbons. Simplest ketone: Propanone (CH₃COCH₃).',
+        role: 'IUPAC Naming: Replace final -e with -one (Propane → Propanone / Acetone).',
+        exam: 'Board MCQ: A ketone requires at least 3 carbons (Methenone/Ethenone do not exist).'
+      }
+    },
+    {
+      id: 'carboxylic', group: 'fg',
+      hx: 977, hy: 660, bx: 848, by: 678, bw: 258, bh: 68, anchorX: 977, anchorY: 678,
+      formula: '—COOH', suffix: '-oic acid (-ਓਇਕ ਐਸਿਡ)',
+      pa: {
+        name: '8. ਕਾਰਬੋਕਸੀਲਿਕ ਗਰੁੱਪ (—COOH)', micro: 'ਪਿਛੇਤਰ: -oic acid • ਈਥੇਨੋਇਕ ਐਸਿਡ', groupLbl: 'ਕਿਰਿਆਤਮਕ ਸਮੂਹ',
+        desc: 'ਕਾਰਬੋਕਸਿਲਿਕ ਐਸਿਡ ਸਮੂਹ (—COOH) ਵਿੱਚ ਇੱਕ ਹੀ ਕਾਰਬਨ ਨਾਲ =O ਅਤੇ —OH ਦੋਵੇਂ ਜੁੜੇ ਹੁੰਦੇ ਹਨ। ਉਦਾਹਰਣ: ਈਥੇਨੋਇਕ ਐਸਿਡ (CH₃COOH), ਜਿਸਦਾ 5-8% ਘੋਲ ਸਿਰਕਾ (Vinegar) ਹੁੰਦਾ ਹੈ।',
+        role: 'IUPAC ਨਾਮ: -e ਹਟਾ ਕੇ -oic acid (-ਓਇਕ ਐਸਿਡ) ਲਗਾਓ (Ethane → Ethanoic acid)।',
+        exam: 'ਇਹ ਨੀਲੇ ਲਿਟਮਸ ਨੂੰ ਲਾਲ ਕਰਦੇ ਹਨ ਅਤੇ ਅਲਕੋਹਲ ਨਾਲ ਮਿਲ ਕੇ ਖੁਸ਼ਬੂਦਾਰ ਐਸਟਰ (Ester) ਬਣਾਉਂਦੇ ਹਨ।'
+      },
+      en: {
+        name: '8. Carboxylic Acid (—COOH)', micro: 'Suffix: -oic acid • Ethanoic Acid', groupLbl: 'Functional Group',
+        desc: 'Contains both C=O and —OH attached to the same terminal carbon (—COOH). Example: Ethanoic acid (CH₃COOH); 5–8% solution in water is Vinegar.',
+        role: 'IUPAC Naming: Replace final -e with -oic acid (Ethane → Ethanoic acid).',
+        exam: 'Board Reaction: Reacts with Ethanol (with conc. H₂SO₄) to form sweet-smelling Ester.'
+      }
+    }
+  ];
+
+  const DRAW_STEPS = [
+    {
+      pa: 'ਕਦਮ 1: ਈਥੇਨ (C₂H₆) — ਦੋ C ਵਿਚਕਾਰ ਇਕਹਿਰਾ ਬੰਧਨ (—) ਬਣਾਓ ਅਤੇ ਹਰ C ਦੀ 4 ਸੰਯੋਜਕਤਾ ਪੂਰੀ ਕਰਨ ਲਈ 3-3 H ਜੋੜੋ।',
+      en: 'Step 1: Ethane (C₂H₆) — draw C—C single bond and attach 3 H atoms to each C (tetravalency = 4).',
+      svg: '<g stroke="#0f172a" stroke-width="2.5" font-weight="800" font-size="16" text-anchor="middle"><line x1="110" y1="120" x2="180" y2="120"/><line x1="110" y1="120" x2="110" y2="80"/><line x1="110" y1="120" x2="110" y2="160"/><line x1="110" y1="120" x2="70" y2="120"/><line x1="180" y1="120" x2="180" y2="80"/><line x1="180" y1="120" x2="180" y2="160"/><line x1="180" y1="120" x2="220" y2="120"/><circle cx="110" cy="120" r="13" fill="#fff"/><text x="110" y="126">C</text><circle cx="180" cy="120" r="13" fill="#fff"/><text x="180" y="126">C</text><text x="110" y="72" font-size="13">H</text><text x="110" y="176" font-size="13">H</text><text x="58" y="125" font-size="13">H</text><text x="180" y="72" font-size="13">H</text><text x="180" y="176" font-size="13">H</text><text x="232" y="125" font-size="13">H</text></g>'
+    },
+    {
+      pa: 'ਕਦਮ 2: ਈਥੀਨ (C₂H₄) ਅਤੇ ਈਥਾਈਨ (C₂H₂) — C=C ਦੋਹਰੇ ਬੰਧਨ ਨਾਲ 4 H ਅਤੇ C≡C ਤਿਹਰੇ ਬੰਧਨ ਨਾਲ 2 H ਬਣਾਓ।',
+      en: 'Step 2: Ethene (C₂H₄) with C=C double bond (4 H) and Ethyne (C₂H₂) with C≡C triple bond (2 H).',
+      svg: '<g stroke="#1d4ed8" stroke-width="2.5" font-weight="800" font-size="15" text-anchor="middle"><line x1="330" y1="115" x2="395" y2="115"/><line x1="330" y1="125" x2="395" y2="125"/><text x="315" y="125" fill="#0f172a">H₂C</text><text x="415" y="125" fill="#0f172a">CH₂</text><line x1="510" y1="112" x2="575" y2="112" stroke="#7c3aed"/><line x1="510" y1="120" x2="575" y2="120" stroke="#7c3aed"/><line x1="510" y1="128" x2="575" y2="128" stroke="#7c3aed"/><text x="490" y="125" fill="#0f172a">HC</text><text x="595" y="125" fill="#0f172a">CH</text></g>'
+    },
+    {
+      pa: 'ਕਦਮ 3: ਬੈਂਜ਼ੀਨ (C₆H₆) — ਇੱਕ ਸਾਫ਼ ਛੇ-ਕੋਣੀ ਵਲੈ (Hexagon) ਬਣਾਓ, ਅੰਦਰ ਵਾਰੀ-ਵਾਰੀ 3 ਦੋਹਰੇ ਬੰਧਨ ਅਤੇ ਬਾਹਰ 6 H ਜੋੜੋ।',
+      en: 'Step 3: Benzene (C₆H₆) — draw a clean hexagon, 3 alternating inner double bonds, and 6 outer H atoms.',
+      svg: '<g stroke="#0f172a" stroke-width="2.5" fill="none"><polygon points="710,70 755,96 755,148 710,174 665,148 665,96"/><line x1="710" y1="80" x2="746" y2="101" stroke="#1d4ed8"/><line x1="746" y1="143" x2="710" y2="164" stroke="#1d4ed8"/><line x1="674" y1="143" x2="674" y2="101" stroke="#1d4ed8"/></g>'
+    },
+    {
+      pa: 'ਕਦਮ 4: ਅਲਕੋਹਲ (—OH) — 2-ਕਾਰਬਨ ਲੜੀ ਦੇ ਅੰਤ ਵਿੱਚ —O—H ਲਗਾਓ (CH₃—CH₂—OH, ਈਥੇਨੋਲ)।',
+      en: 'Step 4: Alcohol (—OH) — attach —O—H at the end of a 2-carbon chain (Ethanol).',
+      svg: '<text x="150" y="340" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">CH₃ — CH₂ — <tspan fill="#dc2626">OH</tspan></text>'
+    },
+    {
+      pa: 'ਕਦਮ 5: ਐਲਡੀਹਾਈਡ (—CHO) ਅਤੇ ਕੀਟੋਨ (>C=O) — ਸਿਰੇ ਵਾਲੇ C ਤੇ =O ਤੇ —H (ਐਲਡੀਹਾਈਡ); ਵਿਚਕਾਰਲੇ C ਤੇ =O (ਕੀਟੋਨ)।',
+      en: 'Step 5: Aldehyde (—CHO) at terminal C vs Ketone (>C=O) on the middle carbon of 3-carbon Propanone.',
+      svg: '<text x="410" y="340" font-size="21" font-weight="800" fill="#0f172a" text-anchor="middle">CH₃—<tspan fill="#dc2626">CHO</tspan>  |  CH₃—<tspan fill="#dc2626">CO</tspan>—CH₃</text>'
+    },
+    {
+      pa: 'ਕਦਮ 6: ਕਾਰਬੋਕਸਿਲਿਕ ਐਸਿਡ (—COOH) — ਸਿਰੇ ਵਾਲੇ ਕਾਰਬਨ ਨਾਲ =O ਅਤੇ —OH ਦੋਵੇਂ ਜੋੜ ਕੇ ਈਥੇਨੋਇਕ ਐਸਿਡ (CH₃COOH) ਲੇਬਲ ਕਰੋ।',
+      en: 'Step 6: Carboxylic Acid (—COOH) — draw C=O and C—OH on the terminal carbon and label Ethanoic Acid.',
+      svg: '<text x="670" y="340" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">CH₃ — <tspan fill="#dc2626">COOH</tspan></text>'
+    }
+  ];
+
+  const UI = {
+    pa: {
+      hdrTitle: 'ਹਾਈਡ੍ਰੋਕਾਰਬਨ, ਬੈਂਜ਼ੀਨ ਅਤੇ ਕਿਰਿਆਤਮਕ ਸਮੂਹ (Hydrocarbons & Functional Groups)',
+      hdrSub: 'ਜਮਾਤ 10 ਸਾਇੰਸ • ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸ ਦੇ ਯੋਗਿਕ (PSEB / NCERT)',
+      fsLabel: 'ਸਮਾਰਟਬੋਰਡ', fsExit: 'ਬਾਹਰ ਨਿਕਲੋ',
+      tabs: ['ਦੇਖੋ ਤੇ ਸਮਝੋ', 'ਖੇਡ-ਖੇਡ ਵਿੱਚ', 'ਬਣਾਉਣਾ ਸਿੱਖੋ', 'ਪ੍ਰੀਖਿਆ ਤੇ ਡਾਊਨਲੋਡ'],
+      styleReal: '🎨 3D ਮਾਡਲ', styleSketch: '✏️ ਸਟ੍ਰਕਚਰਲ ਫਾਰਮੂਲੇ',
+      microOn: 'ਸੂਤਰ ਤੇ ਪਿਛੇਤਰ: ON', microOff: 'ਸੂਤਰ ਤੇ ਪਿਛੇਤਰ: OFF',
+      legendOn: 'ਪਰਮਾਣੂ ਕੁੰਜੀ: ON', legendOff: 'ਪਰਮਾਣੂ ਕੁੰਜੀ: OFF',
+      zoomBtn: 'ਅੰਦਰ ਝਾਕੋ: ਸਮਜਾਤੀ ਲੜੀ ਤੇ ਸ਼ਾਖਾਵਾਂ',
+      filterLbl: 'ਸ਼੍ਰੇਣੀ ਚੁਣੋ:', fAll: 'ਸਭ (8)', fHc: '⛓️ ਹਾਈਡ੍ਰੋਕਾਰਬਨ ਤੇ ਬੈਂਜ਼ੀਨ (4)', fFg: '🧪 ਕਿਰਿਆਤਮਕ ਸਮੂਹ (4)',
+      badgeRow1: '▲ ਹਾਈਡ੍ਰੋਕਾਰਬਨ ਤੇ ਬੈਂਜ਼ੀਨ', badgeRow2: '▼ ਕਿਰਿਆਤਮਕ ਸਮੂਹ (-OH, -CHO, >C=O, -COOH)',
+      legC: 'ਕਾਰਬਨ (C)', legH: 'ਹਾਈਡ੍ਰੋਜਨ (H)', legO: 'ਆਕਸੀਜਨ',
+      speak: 'ਸੁਣੋ', roleHdr: 'ਬਣਤਰ ਅਤੇ ਪਛਾਣ', examHdr: 'ਬੋਰਡ ਪ੍ਰੀਖਿਆ ਨੁਕਤਾ',
+      qL1: '🎯 ਪੱਧਰ 1: ਅਣੂ/ਸਮੂਹ ਪਛਾਣੋ', qL2: '🧠 ਪੱਧਰ 2: ਸੂਤਰ ਤੇ ਪਿਛੇਤਰ', qHint: '💡 ਸੰਕੇਤ', qReset: '🔄 ਮੁੜ ਸ਼ੁਰੂ',
+      qFindPrefix: 'ਡਾਇਗ੍ਰਾਮ ਵਿੱਚ ਇਸ ਅਣੂ/ਸਮੂਹ ਤੇ ਟੈਪ ਕਰੋ: ',
+      qRight: 'ਸ਼ਾਬਾਸ਼! ਬਿਲਕੁਲ ਸਹੀ ਜਵਾਬ 🎉',
+      qWrong: 'ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ — ਬੰਧਨ (ਇਕਹਿਰਾ/ਦੋਹਰਾ/ਤਿਹਰਾ) ਜਾਂ ਲਾਲ ਆਕਸੀਜਨ ਸਮੂਹ ਧਿਆਨ ਨਾਲ ਦੇਖੋ।',
+      qDone: 'ਵਧਾਈਆਂ! ਤੁਸੀਂ ਸਾਰੇ 8 ਸਵਾਲ ਪੂਰੇ ਕਰ ਲਏ ਹਨ। ਮੁੜ ਖੇਡਣ ਲਈ "ਮੁੜ ਸ਼ੁਰੂ" ਦਬਾਓ।',
+      drawHeading: '✏️ ਬਣਤਰ ਸੂਤਰ ਅਭਿਆਸ ਪੈਡ (Trace Canvas)', stepsHeading: '📋 6 ਸੌਖੇ ਕਦਮ (ਕਾਪੀ ਵਿੱਚ ਬਣਾਉਣ ਲਈ)',
+      guideOn: '👁️ ਗਾਈਡ: ON', guideOff: '👁️ ਗਾਈਡ: OFF', clearPad: '🧹 ਸਾਫ਼ ਕਰੋ', penColor: 'ਪੈਨ ਰੰਗ:', eraser: '🧽 ਰਬੜ', nextStep: 'ਅਗਲਾ ਕਦਮ ➡️',
+      flashHide: 'ਸਾਰੇ ਲੇਬਲ ਲੁਕਾਓ (Flashcard)', flashShow: 'ਸਾਰੇ ਲੇਬਲ ਦਿਖਾਓ',
+      dlExam: 'ਸਟ੍ਰਕਚਰਲ ਚਾਰਟ PNG', dlPoster: '3D ਪੋਸਟਰ PNG', dlPdfL: 'A4 ਸਟ੍ਰਕਚਰਲ PDF', dlWs: 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ PDF',
+      thPart: 'ਸ਼੍ਰੇਣੀ / ਕਿਰਿਆਤਮਕ ਸਮੂਹ', thForm: 'ਸੂਤਰ / ਬੰਧਨ', thSuf: 'IUPAC ਪਿਛੇਤਰ', thEx: 'ਉਦਾਹਰਣ ਤੇ ਪਛਾਣ',
+      zoomTitle: '🔬 ਅੰਦਰ ਝਾਕੋ: ਸਮਜਾਤੀ ਲੜੀ (Homologous Series) ਅਤੇ ਲੜੀ-ਬਣਤਰਾਂ',
+      zBtnA: '🪜 ਸਮਜਾਤੀ ਲੜੀ (-CH₂- ਅੰਤਰ)', zBtnB: '🌿 ਸਿੱਧੀ ਬਨਾਮ ਸ਼ਾਖਾਵਾਂ ਵਾਲੀ ਲੜੀ',
+      zTxtA: 'CH₄ → C₂H₆ → C₃H₈ (ਹਰ ਕਦਮ +CH₂ / 14u)', zTxtB: 'ਸਿੱਧੀ ਲੜੀ (Straight) vs ਸ਼ਾਖਾਵਾਂ ਵਾਲੀ (Branched)',
+      zInfoA: '<strong>ਸਮਜਾਤੀ ਲੜੀ (Homologous Series):</strong> ਇੱਕੋ ਕਿਰਿਆਤਮਕ ਸਮੂਹ ਵਾਲੇ ਯੋਗਿਕਾਂ ਦੀ ਲੜੀ ਜਿਸ ਦੇ ਲਗਾਤਾਰ ਦੋ ਮੈਂਬਰਾਂ ਵਿੱਚ <strong>—CH₂— ਇਕਾਈ</strong> ਅਤੇ <strong>14 u ਅਣਵੀ ਪੁੰਜ</strong> ਦਾ ਅੰਤਰ ਹੁੰਦਾ ਹੈ (ਜਿਵੇਂ ਮੀਥੇਨ CH₄ → ਈਥੇਨ C₂H₆ → ਪ੍ਰੋਪੇਨ C₃H₈)। ਇਨ੍ਹਾਂ ਦੇ ਰਸਾਇਣਕ ਗੁਣ ਸਮਾਨ ਹੁੰਦੇ ਹਨ।',
+      zInfoB: '<strong>ਕਾਰਬਨ ਲੜੀਆਂ (ਸਿੱਧੀ ਬਨਾਮ ਸ਼ਾਖਾਵਾਂ ਵਾਲੀ — Catenation):</strong> ਕਾਰਬਨ ਦੇ ਲੜੀ-ਬਣਾਉਣ (Catenation) ਗੁਣ ਕਾਰਨ ਕਾਰਬਨ ਪਰਮਾਣੂ ਸਿੱਧੀਆਂ ਲੜੀਆਂ (ਜਿਵੇਂ n-ਪੈਂਟੇਨ C₅H₁₂), ਸ਼ਾਖਾਵਾਂ ਵਾਲੀਆਂ ਲੜੀਆਂ (ਜਿਵੇਂ ਆਈਸੋ-ਬਿਊਟੇਨ C₄H₁₀) ਅਤੇ ਬੰਦ ਵਲੈ (ਜਿਵੇਂ ਬੈਂਜ਼ੀਨ) ਬਣਾਉਂਦੇ ਹਨ।',
+      tips: [
+        ['📌 PSEB ਪੱਕਾ ਸੂਤਰ ਟ੍ਰਿਕ', 'ਅਲਕੇਨ = CₙH₂ₙ₊₂ (ਇਕਹਿਰਾ) | ਅਲਕੀਨ = CₙH₂ₙ (ਦੋਹਰਾ) | ਅਲਕਾਈਨ = CₙH₂ₙ₋₂ (ਤਿਹਰਾ) — ਹਰ ਵਾਰ 2 ਹਾਈਡ੍ਰੋਜਨ ਘਟਦੇ ਹਨ!'],
+        ['⚡ ਐਲਡੀਹਾਈਡ vs ਕੀਟੋਨ', 'ਦੋਵਾਂ ਵਿੱਚ C=O ਹੁੰਦਾ ਹੈ: ਜੇ ਸਿਰੇ ਤੇ H ਨਾਲ ਹੈ ਤਾਂ —CHO (-al), ਜੇ ਦੋਵਾਂ ਪਾਸੇ ਕਾਰਬਨ ਹਨ ਤਾਂ >C=O (-one)।'],
+        ['🧪 ਕਾਰਬਨ ਦੀ 4 ਸੰਯੋਜਕਤਾ', 'ਕੋਈ ਵੀ ਬਣਤਰ ਸੂਤਰ ਬਣਾਉਂਦੇ ਸਮੇਂ ਹਮੇਸ਼ਾ ਗਿਣੋ ਕਿ ਹਰ ਕਾਰਬਨ (C) ਦੇ ਆਲੇ-ਦੁਆਲੇ ਪੂਰੇ 4 ਬੰਧਨ (ਲਾਈਨਾਂ) ਹੋਣ।']
+      ]
+    },
+    en: {
+      hdrTitle: 'Hydrocarbons, Benzene & Functional Groups',
+      hdrSub: 'Class 10 Science • Chapter 4: Carbon and its Compounds (PSEB / NCERT)',
+      fsLabel: 'Smartboard', fsExit: 'Exit Full',
+      tabs: ['Explore & Tap', 'Play & Quiz', 'Draw Studio', 'Exam & Download'],
+      styleReal: '🎨 3D Models', styleSketch: '✏️ Structural Formulas',
+      microOn: 'Formulas & Suffix: ON', microOff: 'Formulas & Suffix: OFF',
+      legendOn: 'Atom Key: ON', legendOff: 'Atom Key: OFF',
+      zoomBtn: 'Zoom Inside: Homologous Series & Chains',
+      filterLbl: 'Filter:', fAll: 'All (8)', fHc: '⛓️ Hydrocarbons & Benzene (4)', fFg: '🧪 Functional Groups (4)',
+      badgeRow1: '▲ Hydrocarbons & Benzene', badgeRow2: '▼ Functional Groups (-OH, -CHO, >C=O, -COOH)',
+      legC: 'Carbon (C)', legH: 'Hydrogen (H)', legO: 'Oxygen (O)',
+      speak: 'Listen', roleHdr: 'Structure & Identification', examHdr: 'Board Exam Key Point',
+      qL1: '🎯 Level 1: Identify Molecule/Group', qL2: '🧠 Level 2: Formula & Suffix', qHint: '💡 Hint', qReset: '🔄 Restart',
+      qFindPrefix: 'Tap this molecule/functional group on the diagram: ',
+      qRight: 'Excellent! Correct answer 🎉',
+      qWrong: 'Try again — check single/double/triple bonds or the red oxygen atoms.',
+      qDone: 'Great job! You completed all 8 questions. Click Restart to play again.',
+      drawHeading: '✏️ Structural Formula Practice Pad (Trace Canvas)', stepsHeading: '📋 6 Easy Steps (For Exam Notebook)',
+      guideOn: '👁️ Guide: ON', guideOff: '👁️ Guide: OFF', clearPad: '🧹 Clear', penColor: 'Pen Color:', eraser: '🧽 Eraser', nextStep: 'Next Step ➡️',
+      flashHide: 'Hide All Labels (Flashcard)', flashShow: 'Show All Labels',
+      dlExam: 'Structural Chart PNG', dlPoster: '3D Poster PNG', dlPdfL: 'A4 Structural PDF', dlWs: 'A4 Print Worksheet PDF',
+      thPart: 'Class / Functional Group', thForm: 'Formula / Bond', thSuf: 'IUPAC Suffix', thEx: 'Example & Identification',
+      zoomTitle: '🔬 Zoom Inside: Homologous Series & Carbon Chain Types',
+      zBtnA: '🪜 Homologous Series (-CH₂- Unit)', zBtnB: '🌿 Straight vs Branched Chains',
+      zTxtA: 'CH₄ → C₂H₆ → C₃H₈ (Differs by +CH₂ / 14u)', zTxtB: 'Straight Chain vs Branched Chain (Catenation)',
+      zInfoA: '<strong>Homologous Series:</strong> A family of organic compounds having the same functional group where successive members differ by a <strong>—CH₂— unit</strong> and <strong>14 u molecular mass</strong> (Methane CH₄ → Ethane C₂H₆ → Propane C₃H₈). They share similar chemical properties.',
+      zInfoB: '<strong>Straight vs Branched Chains (Catenation):</strong> Carbon’s unique catenation property lets it form straight chains (e.g., n-Pentane C₅H₁₂), branched chains (e.g., Isobutane C₄H₁₀), and closed rings (like Benzene).',
+      tips: [
+        ['📌 1-Line Formula Trick', 'Alkane = CₙH₂ₙ₊₂ (single) | Alkene = CₙH₂ₙ (double) | Alkyne = CₙH₂ₙ₋₂ (triple) — lose 2 H each step!'],
+        ['⚡ Aldehyde vs Ketone', 'Both have C=O: if terminal with H it is —CHO (-al); if internal between two carbons it is >C=O (-one).'],
+        ['🧪 Tetravalency Check', 'Always verify that every Carbon (C) atom has exactly 4 bonds around it in exam structural formulas.']
+      ]
+    }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  function showToast(msg) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function playBeep(ok) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = ok ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(ok ? 660 : 240, ctx.currentTime);
+      if (ok) osc.frequency.exponentialRampToValueAtTime(980, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.19);
+    } catch (_) {}
+  }
+
+  // ZOOM & PAN
+  function applyPanTransform() {
+    $('diagramInner').style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    $('btnZoomReset').textContent = Math.round(scale * 100) + '%';
+  }
+  function bindPanZoom() {
+    const vp = $('diagramViewport');
+    $('btnZoomIn').addEventListener('click', () => { scale = Math.min(2.4, +(scale + 0.25).toFixed(2)); applyPanTransform(); });
+    $('btnZoomOut').addEventListener('click', () => { scale = Math.max(1, +(scale - 0.25).toFixed(2)); if (scale === 1) { panX = 0; panY = 0; } applyPanTransform(); });
+    $('btnZoomReset').addEventListener('click', () => { scale = 1; panX = 0; panY = 0; applyPanTransform(); });
+    vp.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey && scale === 1) return;
+      e.preventDefault();
+      scale = Math.max(1, Math.min(2.4, +(scale + (e.deltaY < 0 ? 0.15 : -0.15)).toFixed(2)));
+      if (scale === 1) { panX = 0; panY = 0; }
+      applyPanTransform();
+    }, { passive: false });
+    vp.addEventListener('mousedown', (e) => {
+      if (scale <= 1 || e.target.closest('.hotspot-group')) return;
+      isPanning = true; startX = e.clientX - panX; startY = e.clientY - panY; vp.classList.add('grabbing');
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isPanning) return;
+      panX = Math.max(-420, Math.min(420, e.clientX - startX));
+      panY = Math.max(-280, Math.min(280, e.clientY - startY));
+      applyPanTransform();
+    });
+    window.addEventListener('mouseup', () => { isPanning = false; vp.classList.remove('grabbing'); });
+  }
+
+  // EXPLICIT PRESENTATION ATTRIBUTES (Prevents black boxes in standalone SVG/PNG/PDF exports!)
+  function renderHotspots() {
+    const layer = $('hotspotsLayer'); layer.innerHTML = '';
+    const hideLabels = (mode === 'quiz' && quizLevel === 1) || (mode === 'exam' && flashHidden);
+
+    PARTS.forEach((p) => {
+      if (activeFilter !== 'all' && p.group !== activeFilter) return;
+      const t = p[lang];
+      const isSelected = (mode === 'explore' && selectedId === p.id);
+      const isHc = p.group === 'hc';
+      const themeStroke = isHc ? '#1d4ed8' : '#dc2626';
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'hotspot-group' + (isSelected ? ' active' : ''));
+
+      const midY = Math.round((p.anchorY + p.hy) / 2);
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      line.setAttribute('class', 'leader-line');
+      line.setAttribute('fill', 'none');
+      line.setAttribute('stroke', isSelected ? themeStroke : '#475569');
+      line.setAttribute('stroke-width', isSelected ? '3' : '2');
+      line.setAttribute('stroke-linecap', 'round');
+      line.setAttribute('stroke-linejoin', 'round');
+      line.setAttribute('points', `${p.hx},${p.hy} ${p.anchorX},${midY} ${p.anchorX},${p.anchorY}`);
+      if (hideLabels) line.setAttribute('opacity', '0.35');
+      g.appendChild(line);
+
+      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      ring.setAttribute('cx', p.hx); ring.setAttribute('cy', p.hy); ring.setAttribute('r', isSelected ? '17' : '13.5');
+      ring.setAttribute('fill', isSelected ? (isHc ? 'rgba(29,78,216,0.26)' : 'rgba(220,38,38,0.26)') : (isHc ? 'rgba(29,78,216,0.14)' : 'rgba(220,38,38,0.14)'));
+      ring.setAttribute('stroke', themeStroke);
+      ring.setAttribute('stroke-width', isSelected ? '3.2' : '2.4');
+      if (isSelected) ring.setAttribute('class', 'pulse-dot');
+      g.appendChild(ring);
+
+      const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      core.setAttribute('cx', p.hx); core.setAttribute('cy', p.hy); core.setAttribute('r', '6');
+      core.setAttribute('fill', isSelected ? themeStroke : '#ffffff');
+      core.setAttribute('stroke', isSelected ? '#ffffff' : themeStroke);
+      core.setAttribute('stroke-width', '2.6');
+      g.appendChild(core);
+
+      const boxH = (showMicro && !hideLabels) ? p.bh : 44;
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', p.bx); rect.setAttribute('y', p.by);
+      rect.setAttribute('width', p.bw); rect.setAttribute('height', boxH);
+      rect.setAttribute('rx', '10'); rect.setAttribute('ry', '10');
+      rect.setAttribute('fill', isSelected ? (isHc ? '#eff6ff' : '#fef2f2') : '#ffffff');
+      rect.setAttribute('stroke', isSelected ? themeStroke : '#cbd5e1');
+      rect.setAttribute('stroke-width', isSelected ? '2.5' : '1.6');
+      g.appendChild(rect);
+
+      const bar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      bar.setAttribute('x', p.bx); bar.setAttribute('y', p.by);
+      bar.setAttribute('width', '6'); bar.setAttribute('height', boxH);
+      bar.setAttribute('rx', '3'); bar.setAttribute('fill', themeStroke);
+      g.appendChild(bar);
+
+      const titleTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      titleTxt.setAttribute('x', p.bx + 14); titleTxt.setAttribute('y', p.by + 27);
+      titleTxt.setAttribute('font-family', 'Noto Sans Gurmukhi, Inter, sans-serif');
+      titleTxt.setAttribute('font-size', '14'); titleTxt.setAttribute('font-weight', '800'); titleTxt.setAttribute('fill', '#0f172a');
+      titleTxt.textContent = hideLabels ? '❓ ???' : t.name;
+      g.appendChild(titleTxt);
+
+      if (showMicro && !hideLabels) {
+        const subTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        subTxt.setAttribute('x', p.bx + 14); subTxt.setAttribute('y', p.by + 51);
+        subTxt.setAttribute('font-family', 'Noto Sans Gurmukhi, Inter, sans-serif');
+        subTxt.setAttribute('font-size', '11.8'); subTxt.setAttribute('font-weight', '600'); subTxt.setAttribute('fill', '#475569');
+        subTxt.textContent = t.micro;
+        g.appendChild(subTxt);
+      }
+
+      g.addEventListener('click', () => {
+        if (mode === 'quiz' && quizLevel === 1) { checkQuizAnswer(p.id); return; }
+        selectedId = p.id; renderHotspots(); renderDetail();
+      });
+      layer.appendChild(g);
+    });
+  }
+
+  function renderDetail() {
+    const p = PARTS.find((x) => x.id === selectedId) || PARTS[0], t = p[lang];
+    $('dGroupBadge').textContent = t.groupLbl;
+    $('dTitle').textContent = t.name;
+    $('dFormula').textContent = `${p.formula}  •  ${p.suffix}`;
+    $('dDesc').textContent = t.desc;
+    $('dRole').textContent = t.role;
+    $('dExam').textContent = t.exam;
+    const pills = $('partPills'); pills.innerHTML = '';
+    PARTS.forEach((item) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'part-pill' + (item.id === selectedId ? ' active' : '');
+      b.textContent = item[lang].name;
+      b.addEventListener('click', () => { selectedId = item.id; renderHotspots(); renderDetail(); });
+      pills.appendChild(b);
+    });
+  }
+
+  function speakCurrent() {
+    if (!('speechSynthesis' in window)) { showToast(lang === 'pa' ? 'ਆਵਾਜ਼ ਸਪੋਰਟ ਨਹੀਂ ਹੈ' : 'Speech unsupported'); return; }
+    try {
+      window.speechSynthesis.cancel();
+      const t = (PARTS.find((x) => x.id === selectedId) || PARTS[0])[lang];
+      const u = new SpeechSynthesisUtterance(`${t.name}. ${t.desc} ${t.role}`);
+      u.lang = lang === 'pa' ? 'pa-IN' : 'en-IN'; u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  // QUIZ
+  function initQuiz() {
+    quizQueue = [...PARTS].sort(() => Math.random() - 0.5);
+    quizIndex = 0; quizScore = 0; quizStreak = 0; quizLocked = false; renderQuiz();
+  }
+  function renderQuiz() {
+    const u = UI[lang];
+    $('qScore').textContent = (lang === 'pa' ? 'ਅੰਕ: ' : 'Score: ') + quizScore;
+    $('qStreak').textContent = (lang === 'pa' ? 'ਲਗਾਤਾਰ: ' : 'Streak: ') + quizStreak + ' 🔥';
+    $('qProgress').textContent = (lang === 'pa' ? 'ਸਵਾਲ: ' : 'Q: ') + Math.min(quizIndex + 1, quizQueue.length) + ' / ' + quizQueue.length;
+    $('quizFeedback').className = 'quiz-feedback'; $('quizFeedback').textContent = '';
+    if (quizIndex >= quizQueue.length) { $('quizQuestion').textContent = u.qDone; $('quizOptions').innerHTML = ''; return; }
+    const cur = quizQueue[quizIndex], t = cur[lang];
+    if (quizLevel === 1) {
+      $('quizQuestion').textContent = u.qFindPrefix + t.name; $('quizOptions').innerHTML = '';
+    } else {
+      $('quizQuestion').textContent = (lang === 'pa' ? 'ਇਹ ਸੂਤਰ / ਪਛਾਣ ਕਿਸ ਦੀ ਹੈ? — ' : 'Which class/group matches? — ') + `${cur.formula} (${cur.suffix}) — ${t.role}`;
+      const opts = [cur, ...PARTS.filter((x) => x.id !== cur.id).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+      $('quizOptions').innerHTML = '';
+      opts.forEach((opt) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-opt'; b.textContent = opt[lang].name;
+        b.addEventListener('click', () => checkQuizAnswer(opt.id, b)); $('quizOptions').appendChild(b);
+      });
+    }
+    renderHotspots();
+  }
+  function checkQuizAnswer(pickedId, btnEl) {
+    if (quizLocked || quizIndex >= quizQueue.length) return;
+    const cur = quizQueue[quizIndex], fb = $('quizFeedback');
+    if (pickedId === cur.id) {
+      quizLocked = true; quizScore += 10; quizStreak += 1; playBeep(true);
+      if (btnEl) btnEl.classList.add('correct');
+      fb.textContent = UI[lang].qRight; fb.className = 'quiz-feedback show ok';
+      setTimeout(() => { quizIndex += 1; quizLocked = false; renderQuiz(); }, 950);
+    } else {
+      quizStreak = 0; playBeep(false);
+      if (btnEl) btnEl.classList.add('wrong');
+      fb.textContent = UI[lang].qWrong; fb.className = 'quiz-feedback show no';
+      $('qStreak').textContent = (lang === 'pa' ? 'ਲਗਾਤਾਰ: ' : 'Streak: ') + quizStreak + ' 🔥';
+    }
+  }
+
+  // DRAW STUDIO
+  function renderDrawSteps() {
+    const list = $('drawStepsList'); list.innerHTML = '';
+    DRAW_STEPS.forEach((s, idx) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'step-item' + (idx === drawStep ? ' active' : '');
+      b.textContent = s[lang];
+      b.addEventListener('click', () => { drawStep = idx; renderDrawSteps(); renderGuideSvg(); });
+      list.appendChild(b);
+    });
+    renderGuideSvg();
+  }
+  function renderGuideSvg() {
+    const svg = $('guideSvg'); svg.style.opacity = showGuide ? '0.45' : '0';
+    let html = ''; for (let i = 0; i <= drawStep; i++) html += DRAW_STEPS[i].svg;
+    svg.innerHTML = html;
+  }
+  function setupCanvas() {
+    const canvas = $('traceCanvas'), rect = $('canvasStage').getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    canvas.width = Math.round(rect.width * 2); canvas.height = Math.round(rect.height * 2);
+    const ctx = canvas.getContext('2d'); ctx.scale(2, 2); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  }
+  function bindCanvasEvents() {
+    const canvas = $('traceCanvas');
+    const getPos = (e) => { const r = canvas.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e; return { x: pt.clientX - r.left, y: pt.clientY - r.top }; };
+    const start = (e) => { isDrawing = true; const ctx = canvas.getContext('2d'), p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.strokeStyle = isEraser ? '#ffffff' : penColor; ctx.lineWidth = isEraser ? 16 : 3; };
+    const move = (e) => { if (!isDrawing) return; e.preventDefault(); const ctx = canvas.getContext('2d'), p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    const end = () => { isDrawing = false; };
+    canvas.addEventListener('mousedown', start); canvas.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+    canvas.addEventListener('touchstart', start, { passive: false }); canvas.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', end);
+  }
+
+  // EXAM TABLE
+  function renderExam() {
+    const tbody = $('examTableBody'); tbody.innerHTML = '';
+    PARTS.forEach((p) => {
+      const t = p[lang];
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><strong>${t.name}</strong></td><td>${p.formula}</td><td>${p.suffix}</td><td>${t.role}</td>`;
+      tbody.appendChild(tr);
+    });
+    const tipsWrap = $('examTips'); tipsWrap.innerHTML = '';
+    UI[lang].tips.forEach(([h, body]) => {
+      const d = document.createElement('div'); d.className = 'tip-box';
+      d.innerHTML = `<strong>${h}</strong><span>${body}</span>`;
+      tipsWrap.appendChild(d);
+    });
+  }
+
+  // STANDALONE LAYER-PRUNED SVG TO IMAGE RENDERER (Prevents black boxes & sketch bleed!)
+  function renderSvgToImage(useReal, cb) {
+    const prevFlash = flashHidden, prevFilter = activeFilter;
+    flashHidden = false; activeFilter = 'all';
+    renderHotspots();
+
+    const clone = $('mainSvg').cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+    clone.setAttribute('width', '1120');
+    clone.setAttribute('height', '760');
+
+    const realEl = clone.querySelector('#realLayer');
+    const sketchEl = clone.querySelector('#sketchLayer');
+    if (useReal) {
+      if (sketchEl) sketchEl.remove();
+      if (realEl) realEl.classList.remove('hidden');
+    } else {
+      if (realEl) realEl.remove();
+      if (sketchEl) sketchEl.classList.remove('hidden');
+    }
+    const legEl = clone.querySelector('#legendLayer');
+    if (!showLegend && legEl) legEl.remove();
+
+    const styleNode = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    styleNode.textContent = 'text { font-family: "Noto Sans Gurmukhi", "Inter", sans-serif; }';
+    clone.insertBefore(styleNode, clone.firstChild);
+
+    const svgStr = new XMLSerializer().serializeToString(clone);
+    const img = new Image();
+    img.onload = () => {
+      flashHidden = prevFlash; activeFilter = prevFilter; renderHotspots();
+      cb(img);
+    };
+    img.onerror = () => {
+      flashHidden = prevFlash; activeFilter = prevFilter; renderHotspots();
+      showToast(lang === 'pa' ? 'ਐਕਸਪੋਰਟ ਵਿੱਚ ਸਮੱਸਿਆ ਆਈ' : 'Export failed');
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+  }
+
+  // PURE JS OFFLINE CANVAS-TO-PDF BUILDER (A4 Portrait or Landscape)
+  function buildPdfFromCanvas(canvas, filename, landscape) {
+    const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+    const binStr = atob(jpegDataUrl.split(',')[1]);
+    const imgBytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+    const pageW = landscape ? 842 : 595;
+    const pageH = landscape ? 595 : 842;
+    const enc = new TextEncoder();
+    const parts = [];
+    const offsets = [0];
+    let pos = 0;
+    const push = (strOrBytes) => {
+      const b = typeof strOrBytes === 'string' ? enc.encode(strOrBytes) : strOrBytes;
+      parts.push(b); pos += b.length;
+    };
+    const obj = (n, body) => { offsets[n] = pos; push(`${n} 0 obj\n${body}\nendobj\n`); };
+
+    push('%PDF-1.4\n');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+    offsets[4] = pos;
+    push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+    push(imgBytes);
+    push('\nendstream\nendobj\n');
+    const content = `q ${pageW} 0 0 ${pageH} 0 0 cm /Im0 Do Q`;
+    obj(5, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+
+    const xrefPos = pos;
+    push(`xref\n0 6\n0000000000 65535 f \n`);
+    for (let i = 1; i <= 5; i++) push(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+    push(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+    const blob = new Blob(parts, { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function exportPoster(useReal, asPdf) {
+    renderSvgToImage(useReal, (img) => {
+      const w = 1600, h = 1130;
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = useReal ? '#1d4ed8' : '#0f172a'; ctx.fillRect(0, 0, w, 82);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px Inter, Noto Sans Gurmukhi, sans-serif';
+      ctx.fillText('AmaЯEduDesk  |  ' + UI[lang].hdrTitle, 32, 52);
+      ctx.drawImage(img, 24, 96, w - 48, 980);
+      ctx.fillStyle = '#475569'; ctx.font = '600 18px Inter, Noto Sans Gurmukhi, sans-serif';
+      ctx.fillText(UI[lang].hdrSub, 32, h - 18);
+
+      if (asPdf) {
+        buildPdfFromCanvas(c, 'AmaREduDesk_Hydrocarbons_Poster_A4.pdf', true);
+        showToast(lang === 'pa' ? 'A4 ਪੋਸਟਰ PDF ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'A4 Poster PDF downloading ✓');
+      } else {
+        const a = document.createElement('a');
+        a.download = useReal ? 'AmaREduDesk_Hydrocarbons_HD_Poster.png' : 'AmaREduDesk_Hydrocarbons_ExamSketch.png';
+        a.href = c.toDataURL('image/png'); a.click();
+        showToast(lang === 'pa' ? 'PNG ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'PNG download started ✓');
+      }
+    });
+  }
+
+  function exportA4WorksheetPdf() {
+    renderSvgToImage(false, (img) => {
+      const w = 1240, h = 1754;
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+
+      // Header Banner
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, 96);
+      ctx.fillStyle = '#93c5fd'; ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.fillText('AmaЯEduDesk', 36, 44);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 24px Noto Sans Gurmukhi, Inter, sans-serif';
+      ctx.fillText(UI[lang].hdrTitle, 230, 44);
+      ctx.font = '500 17px Noto Sans Gurmukhi, Inter, sans-serif';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText(UI[lang].hdrSub, 36, 78);
+
+      // Real HD Diagram
+      ctx.drawImage(img, 36, 114, w - 72, 790);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.strokeRect(36, 114, w - 72, 790);
+
+      // Summary Table Section
+      let y = 942;
+      ctx.fillStyle = '#1d4ed8'; ctx.font = 'bold 22px Noto Sans Gurmukhi, Inter, sans-serif';
+      ctx.fillText(lang === 'pa' ? 'ਮੁੱਖ ਸੂਤਰ, IUPAC ਪਿਛੇਤਰ ਅਤੇ ਵਿਆਖਿਆ (PSEB ਪ੍ਰੀਖਿਆ ਨੋਟਸ)' : 'Key Formulas, IUPAC Suffixes & Board Notes', 36, y);
+      y += 22;
+
+      PARTS.forEach((p, idx) => {
+        const t = p[lang];
+        const rowH = 84;
+        ctx.fillStyle = idx % 2 === 0 ? '#f8fafc' : '#ffffff';
+        ctx.fillRect(36, y, w - 72, rowH);
+        ctx.strokeStyle = '#d5dfef'; ctx.lineWidth = 1.2;
+        ctx.strokeRect(36, y, w - 72, rowH);
+
+        ctx.fillStyle = p.group === 'hc' ? '#1d4ed8' : '#dc2626';
+        ctx.fillRect(36, y, 7, rowH);
+
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 18px Noto Sans Gurmukhi, Inter, sans-serif';
+        ctx.fillText(`${t.name}   [${p.formula} | ${p.suffix}]`, 54, y + 28);
+        ctx.fillStyle = '#334155'; ctx.font = '500 15.5px Noto Sans Gurmukhi, Inter, sans-serif';
+        const line1 = t.role.length > 98 ? t.role.slice(0, 96) + '…' : t.role;
+        const line2 = t.exam.length > 98 ? t.exam.slice(0, 96) + '…' : t.exam;
+        ctx.fillText(line1, 54, y + 52);
+        ctx.fillStyle = '#0f766e';
+        ctx.fillText('★ ' + line2, 54, y + 73);
+        y += rowH;
+      });
+
+      // Footer
+      ctx.fillStyle = '#64748b'; ctx.font = '600 15px Inter, Noto Sans Gurmukhi, sans-serif';
+      ctx.fillText('AmaЯEduDesk Science Hub • Class 10 Science Print Worksheet (PSEB / NCERT)', 36, h - 24);
+
+      buildPdfFromCanvas(c, 'AmaREduDesk_Hydrocarbons_Worksheet_A4.pdf', false);
+      showToast(lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ PDF ਤਿਆਰ ✓' : 'A4 Print Worksheet PDF ready ✓');
+    });
+  }
+
+  function applyArtworkStyle() {
+    $('realLayer').classList.toggle('hidden', styleMode !== 'real');
+    $('sketchLayer').classList.toggle('hidden', styleMode === 'real');
+    $('btnStyleReal').classList.toggle('active', styleMode === 'real');
+    $('btnStyleSketch').classList.toggle('active', styleMode === 'sketch');
+    $('legendLayer').classList.toggle('hidden', !showLegend);
+  }
+
+  function updateZoomView() {
+    $('btnZoomA').classList.toggle('active', zoomView === 'A');
+    $('btnZoomB').classList.toggle('active', zoomView === 'B');
+    $('zBoxA').setAttribute('opacity', zoomView === 'A' ? '1' : '0.18');
+    $('zBoxB').setAttribute('opacity', zoomView === 'B' ? '1' : '0.18');
+    $('zoomInfoText').innerHTML = zoomView === 'A' ? UI[lang].zInfoA : UI[lang].zInfoB;
+  }
+
+  function applyLanguage() {
+    const u = UI[lang]; document.documentElement.lang = lang;
+    $('btnPa').classList.toggle('active', lang === 'pa'); $('btnEn').classList.toggle('active', lang === 'en');
+    $('hdrTitle').textContent = u.hdrTitle; $('hdrSub').textContent = u.hdrSub;
+    $('fsLabel').textContent = document.body.classList.contains('smartboard-mode') ? u.fsExit : u.fsLabel;
+    $('tabExplore').querySelector('span').textContent = u.tabs[0]; $('tabQuiz').querySelector('span').textContent = u.tabs[1];
+    $('tabDraw').querySelector('span').textContent = u.tabs[2]; $('tabExam').querySelector('span').textContent = u.tabs[3];
+    $('btnStyleReal').textContent = u.styleReal; $('btnStyleSketch').textContent = u.styleSketch;
+    $('lblMicro').textContent = showMicro ? u.microOn : u.microOff; $('lblLegend').textContent = showLegend ? u.legendOn : u.legendOff;
+    $('lblZoomBtn').textContent = u.zoomBtn;
+    $('lblFilter').textContent = u.filterLbl; $('fAll').textContent = u.fAll; $('fHc').textContent = u.fHc; $('fFg').textContent = u.fFg;
+    $('badgeRow1').textContent = u.badgeRow1; $('badgeRow2').textContent = u.badgeRow2;
+    $('legC').textContent = u.legC; $('legH').textContent = u.legH; $('legO').textContent = u.legO;
+    $('lblSpeak').textContent = u.speak; $('lblRoleHdr').textContent = u.roleHdr; $('lblExamHdr').textContent = u.examHdr;
+    $('btnQuizL1').textContent = u.qL1; $('btnQuizL2').textContent = u.qL2; $('btnQuizHint').textContent = u.qHint; $('btnQuizReset').textContent = u.qReset;
+    $('drawHeading').textContent = u.drawHeading; $('stepsHeading').textContent = u.stepsHeading;
+    $('btnToggleGuide').textContent = showGuide ? u.guideOn : u.guideOff; $('btnClearPad').textContent = u.clearPad;
+    $('lblPenColor').textContent = u.penColor; $('btnEraser').textContent = u.eraser; $('btnNextStep').textContent = u.nextStep;
+    $('lblFlash').textContent = flashHidden ? u.flashShow : u.flashHide;
+    $('lblDlExam').textContent = u.dlExam; $('lblDlPoster').textContent = u.dlPoster; $('lblDlPdfL').textContent = u.dlPdfL; $('lblDlWs').textContent = u.dlWs;
+    $('thPart').textContent = u.thPart; $('thForm').textContent = u.thForm; $('thSuf').textContent = u.thSuf; $('thEx').textContent = u.thEx;
+    $('zoomTitle').textContent = u.zoomTitle; $('btnZoomA').textContent = u.zBtnA; $('btnZoomB').textContent = u.zBtnB;
+    $('zTxtA').textContent = u.zTxtA; $('zTxtB').textContent = u.zTxtB;
+    renderHotspots(); renderDetail(); renderDrawSteps(); renderExam(); updateZoomView();
+    if (mode === 'quiz') renderQuiz();
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+    $('mainToolbar').classList.toggle('hidden', mode === 'draw');
+    $('diagramCard').classList.toggle('hidden', mode === 'draw');
+    $('explorePanel').classList.toggle('hidden', mode !== 'explore');
+    $('quizPanel').classList.toggle('hidden', mode !== 'quiz');
+    $('drawPanel').classList.toggle('hidden', mode !== 'draw');
+    $('examPanel').classList.toggle('hidden', mode !== 'exam');
+    if (mode === 'quiz') { activeFilter = 'all'; document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c.dataset.group === 'all')); initQuiz(); }
+    else if (mode === 'draw') { setTimeout(() => { setupCanvas(); renderDrawSteps(); }, 40); }
+    else { renderHotspots(); }
+  }
+
+  function toggleSmartboard() {
+    const isNow = !document.body.classList.contains('smartboard-mode');
+    document.body.classList.toggle('smartboard-mode', isNow);
+    $('fsLabel').textContent = isNow ? UI[lang].fsExit : UI[lang].fsLabel;
+    try {
+      if (isNow) {
+        if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+          const p = document.documentElement.requestFullscreen(); if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        const p = document.exitFullscreen(); if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  $('btnPa').addEventListener('click', () => { lang = 'pa'; applyLanguage(); });
+  $('btnEn').addEventListener('click', () => { lang = 'en'; applyLanguage(); });
+  $('btnFullscreen').addEventListener('click', toggleSmartboard);
+  document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('btnStyleReal').addEventListener('click', () => { styleMode = 'real'; applyArtworkStyle(); });
+  $('btnStyleSketch').addEventListener('click', () => { styleMode = 'sketch'; applyArtworkStyle(); });
+  $('btnMicro').addEventListener('click', () => { showMicro = !showMicro; $('btnMicro').classList.toggle('on', showMicro); $('lblMicro').textContent = showMicro ? UI[lang].microOn : UI[lang].microOff; renderHotspots(); });
+  $('btnLegend').addEventListener('click', () => { showLegend = !showLegend; $('btnLegend').classList.toggle('on', showLegend); $('lblLegend').textContent = showLegend ? UI[lang].legendOn : UI[lang].legendOff; applyArtworkStyle(); });
+  document.querySelectorAll('.filter-chip').forEach((chip) => chip.addEventListener('click', () => { activeFilter = chip.dataset.group; document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip)); renderHotspots(); }));
+  $('btnSpeak').addEventListener('click', speakCurrent);
+  $('btnQuizL1').addEventListener('click', () => { quizLevel = 1; $('btnQuizL1').classList.add('active'); $('btnQuizL2').classList.remove('active'); initQuiz(); });
+  $('btnQuizL2').addEventListener('click', () => { quizLevel = 2; $('btnQuizL2').classList.add('active'); $('btnQuizL1').classList.remove('active'); initQuiz(); });
+  $('btnQuizReset').addEventListener('click', initQuiz);
+  $('btnQuizHint').addEventListener('click', () => { if (quizIndex < quizQueue.length) showToast('💡 ' + quizQueue[quizIndex][lang].micro); });
+  $('btnToggleGuide').addEventListener('click', () => { showGuide = !showGuide; $('btnToggleGuide').textContent = showGuide ? UI[lang].guideOn : UI[lang].guideOff; renderGuideSvg(); });
+  $('btnClearPad').addEventListener('click', () => { const c = $('traceCanvas'); c.getContext('2d').clearRect(0, 0, c.width, c.height); });
+  $('btnNextStep').addEventListener('click', () => { drawStep = (drawStep + 1) % DRAW_STEPS.length; renderDrawSteps(); });
+  document.querySelectorAll('.color-dot').forEach((dot) => dot.addEventListener('click', () => { isEraser = false; penColor = dot.dataset.color; document.querySelectorAll('.color-dot').forEach((d) => d.classList.toggle('active', d === dot)); $('btnEraser').style.background = '#fff'; }));
+  $('btnEraser').addEventListener('click', () => { isEraser = !isEraser; $('btnEraser').style.background = isEraser ? '#dbeafe' : '#fff'; });
+  $('btnFlashcard').addEventListener('click', () => { flashHidden = !flashHidden; $('lblFlash').textContent = flashHidden ? UI[lang].flashShow : UI[lang].flashHide; renderHotspots(); });
+  $('btnDlExam').addEventListener('click', () => exportPoster(false, false));
+  $('btnDlPoster').addEventListener('click', () => exportPoster(true, false));
+  $('btnDlPdfLandscape').addEventListener('click', () => exportPoster(false, true));
+  $('btnDlWorksheet').addEventListener('click', exportA4WorksheetPdf);
+  $('btnOpenZoom').addEventListener('click', () => { $('zoomModal').classList.add('open'); updateZoomView(); });
+  $('btnCloseZoom').addEventListener('click', () => $('zoomModal').classList.remove('open'));
+  $('zoomModal').addEventListener('click', (e) => { if (e.target === $('zoomModal')) $('zoomModal').classList.remove('open'); });
+  $('btnZoomA').addEventListener('click', () => { zoomView = 'A'; updateZoomView(); });
+  $('btnZoomB').addEventListener('click', () => { zoomView = 'B'; updateZoomView(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('zoomModal').classList.remove('open'); });
+
+  bindPanZoom(); bindCanvasEvents(); applyArtworkStyle(); applyLanguage();
+})();
+</script>
+<!-- AMAREDUDESK_IOS_PINCH_START -->
+<script id="aedIosPinchScript">
+(function() {
+  if (window.__aedIosPinchInit) return;
+  window.__aedIosPinchInit = true;
+  function initPinch() {
+    var svg = document.getElementById('mainSvg');
+    if (!svg) return;
+    var vp = document.getElementById('diagramViewport') || svg.parentElement;
+    if (!vp) return;
+    var target = svg;
+    var scale = 1, tx = 0, ty = 0;
+    var startDist = 0, startScale = 1, dragging = false, sx = 0, sy = 0, stx = 0, sty = 0, lastTap = 0;
+
+    function syncLabel() {
+      var pct = document.getElementById('zoomPct') || document.getElementById('zoomVal');
+      if (pct) pct.textContent = Math.round(scale * 100) + '%';
+    }
+    function apply() {
+      if (scale <= 1.01) { scale = 1; tx = 0; ty = 0; }
+      else {
+        var r = vp.getBoundingClientRect();
+        var mx = (r.width * (scale - 1)) / 2 + 24;
+        var my = (r.height * (scale - 1)) / 2 + 24;
+        tx = Math.max(-mx, Math.min(mx, tx));
+        ty = Math.max(-my, Math.min(my, ty));
+      }
+      target.style.transformOrigin = 'center center';
+      target.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+      vp.style.touchAction = scale > 1.02 ? 'none' : 'pan-y';
+      syncLabel();
+    }
+
+    vp.addEventListener('touchstart', function(e) {
+      if (e.touches.length === 2) {
+        startDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
+        startScale = scale;
+      } else if (e.touches.length === 1) {
+        var now = Date.now();
+        if (now - lastTap < 280 && scale > 1.05) { scale = 1; tx = 0; ty = 0; apply(); lastTap = 0; return; }
+        lastTap = now;
+        if (scale > 1.02) {
+          dragging = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; stx = tx; sty = ty;
+        }
+      }
+    }, { passive: true });
+
+    vp.addEventListener('touchmove', function(e) {
+      if (e.touches.length === 2 && startDist > 0) {
+        e.preventDefault();
+        var dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        scale = Math.max(1, Math.min(3.2, startScale * (dist / startDist)));
+        apply();
+      } else if (e.touches.length === 1 && dragging && scale > 1.02) {
+        e.preventDefault();
+        tx = stx + (e.touches[0].clientX - sx);
+        ty = sty + (e.touches[0].clientY - sy);
+        apply();
+      }
+    }, { passive: false });
+
+    vp.addEventListener('touchend', function(e) {
+      if (e.touches.length < 2) startDist = 0;
+      if (e.touches.length === 0) dragging = false;
+    }, { passive: true });
+
+    var btnReset = document.getElementById('btnZoomReset');
+    if (btnReset) btnReset.addEventListener('click', function() { scale = 1; tx = 0; ty = 0; apply(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPinch);
+  else initPinch();
+})();
+</script>
+<!-- AMAREDUDESK_IOS_PINCH_END -->
+</body>
+</html>
