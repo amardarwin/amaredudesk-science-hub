@@ -483,6 +483,111 @@
     .detail-grid, .draw-grid, .zoom-facts { grid-template-columns: 1fr; }
   }
 </style>
+
+<style id="amaredu-dark-back-css">
+/* AMAREDU_DARK_BACK_V1 */
+.amaredu-back-btn, .amaredu-theme-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32);
+  color: #ffffff; padding: 6px 11px; border-radius: 10px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  white-space: nowrap; transition: background 0.18s, transform 0.15s;
+  text-decoration: none; font-family: inherit;
+}
+.amaredu-back-btn:hover, .amaredu-theme-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
+
+body.dark-mode {
+  background: #0b1120 !important;
+  color: #f1f5f9 !important;
+  --bg: #0b1120;
+  --card: #1e293b;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+}
+body.dark-mode .shell, body.dark-mode main { color: #f1f5f9; }
+body.dark-mode .stage-card,
+body.dark-mode .detail-card,
+body.dark-mode .quiz-panel,
+body.dark-mode .draw-box,
+body.dark-mode .exam-card,
+body.dark-mode .toolbar,
+body.dark-mode .card,
+body.dark-mode .panel,
+body.dark-mode .info-card,
+body.dark-mode .modal-box,
+body.dark-mode .bg-white,
+body.dark-mode .bg-white\/95 {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+body.dark-mode .filter-bar,
+body.dark-mode .mini-box,
+body.dark-mode .step-item,
+body.dark-mode .bg-slate-50,
+body.dark-mode .bg-slate-100,
+body.dark-mode .bg-sky-50,
+body.dark-mode .bg-emerald-50,
+body.dark-mode .bg-amber-50,
+body.dark-mode .bg-rose-50 {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+body.dark-mode .mode-btn:not(.active),
+body.dark-mode .btn-outline,
+body.dark-mode .filter-chip:not(.active),
+body.dark-mode .part-pill:not(.active),
+body.dark-mode .quiz-opt:not(.correct):not(.wrong),
+body.dark-mode .toggle-chip:not(.on),
+body.dark-mode .zoom-tab:not(.active) {
+  background: #0f172a !important;
+  border-color: #475569 !important;
+  color: #e2e8f0 !important;
+}
+body.dark-mode .seg-pill { background: #0f172a !important; border-color: #334155 !important; }
+body.dark-mode .seg-btn:not(.active) { color: #cbd5e1 !important; }
+body.dark-mode .seg-btn.active { background: #334155 !important; color: #ffffff !important; }
+body.dark-mode .toggle-chip.on { background: #064e3b !important; border-color: #10b981 !important; color: #d1fae5 !important; }
+body.dark-mode .toggle-chip.amber.on { background: #451a03 !important; border-color: #f59e0b !important; color: #fef3c7 !important; }
+body.dark-mode .detail-title,
+body.dark-mode .detail-body,
+body.dark-mode .quiz-q,
+body.dark-mode .text-slate-900,
+body.dark-mode .text-slate-800,
+body.dark-mode .text-slate-700,
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode strong {
+  color: #f1f5f9 !important;
+}
+body.dark-mode .detail-en,
+body.dark-mode .filter-label,
+body.dark-mode .text-slate-600,
+body.dark-mode .text-slate-500 { color: #94a3b8 !important; }
+body.dark-mode .quiz-prompt-box { background: #172554 !important; border-color: #3b82f6 !important; }
+body.dark-mode .stat-pill { background: #0f172a !important; border-color: #475569 !important; color: #7dd3fc !important; }
+body.dark-mode .tip-box { background: #29200e !important; border-color: #78350f !important; color: #fde68a !important; }
+body.dark-mode .tip-box strong { color: #fbbf24 !important; }
+body.dark-mode .zoom-info { background: #0f172a !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+body.dark-mode .speak-btn { background: #064e3b !important; border-color: #10b981 !important; color: #d1fae5 !important; }
+body.dark-mode table th { background: #0f172a !important; color: #7dd3fc !important; border-color: #334155 !important; }
+body.dark-mode table td { background: #1e293b !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+body.dark-mode table tr:nth-child(even) td { background: #162032 !important; }
+/* Keep scientific HD artwork, SVG canvas & trace pad clean white for crisp textbook readability */
+body.dark-mode .diagram-wrap,
+body.dark-mode .zoom-img-wrap,
+body.dark-mode .canvas-stage {
+  background: #ffffff !important;
+  border-color: #475569 !important;
+}
+body.dark-mode .diagram-wrap text,
+body.dark-mode .zoom-img-wrap text { color: initial; }
+@media print {
+  .amaredu-back-btn, .amaredu-theme-btn { display: none !important; }
+  body.dark-mode { background: #ffffff !important; color: #0f172a !important; }
+}
+</style>
+
 </head>
 <body>
 
@@ -2881,5 +2986,112 @@
 })();
 </script>
 <!-- AMAREDUDESK_ZOOM_PDF_END -->
+
+<script id="amaredu-dark-back-js">
+/* AMAREDU_DARK_BACK_V1 */
+(function() {
+  function getLang() {
+    var htmlLang = (document.documentElement.lang || '').toLowerCase();
+    if (htmlLang === 'en') return 'en';
+    if (htmlLang === 'pa') return 'pa';
+    try {
+      var p = new URLSearchParams(window.location.search).get('lang');
+      if (p === 'en' || p === 'pa') return p;
+      var saved = localStorage.getItem('amaredu_lang_v1');
+      if (saved === 'en' || saved === 'pa') return saved;
+    } catch (_) {}
+    return 'pa';
+  }
+
+  function isDarkStored() {
+    try {
+      var q = new URLSearchParams(window.location.search).get('theme');
+      if (q === 'dark') return true;
+      if (q === 'light') return false;
+      var v = localStorage.getItem('amaredu_theme_v1');
+      return v === 'true' || v === 'dark';
+    } catch (_) { return false; }
+  }
+
+  function applyDark(isDark, persist) {
+    document.body.classList.toggle('dark-mode', !!isDark);
+    if (persist) {
+      try { localStorage.setItem('amaredu_theme_v1', JSON.stringify(!!isDark)); } catch (_) {}
+    }
+    var tBtn = document.getElementById('amareduThemeBtn');
+    if (tBtn) {
+      var l = getLang();
+      tBtn.textContent = isDark ? (l === 'en' ? '☀️ Light' : '☀️ ਲਾਈਟ') : (l === 'en' ? '🌙 Dark' : '🌙 ਡਾਰਕ');
+      tBtn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+    }
+  }
+
+  function updateBackLabel() {
+    var b = document.getElementById('amareduBackBtn');
+    if (b) {
+      var l = getLang();
+      b.textContent = l === 'en' ? '← Back' : '← ਵਾਪਸ';
+    }
+    var tBtn = document.getElementById('amareduThemeBtn');
+    if (tBtn) {
+      var l2 = getLang();
+      var isDark = document.body.classList.contains('dark-mode');
+      tBtn.textContent = isDark ? (l2 === 'en' ? '☀️ Light' : '☀️ ਲਾਈਟ') : (l2 === 'en' ? '🌙 Dark' : '🌙 ਡਾਰਕ');
+    }
+  }
+
+  function injectHeaderControls() {
+    var header = document.querySelector('header');
+    if (!header) return;
+
+    if (!document.getElementById('amareduBackBtn')) {
+      var backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.id = 'amareduBackBtn';
+      backBtn.className = 'amaredu-back-btn';
+      backBtn.addEventListener('click', function() {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = 'index.html?lang=' + getLang();
+        }
+      });
+      var leftTarget = header.querySelector('.brand-wrap, .brand-group') || header.querySelector(':scope > div > div:first-child') || header;
+      leftTarget.insertBefore(backBtn, leftTarget.firstChild);
+    }
+
+    if (!document.getElementById('amareduThemeBtn')) {
+      var themeBtn = document.createElement('button');
+      themeBtn.type = 'button';
+      themeBtn.id = 'amareduThemeBtn';
+      themeBtn.className = 'amaredu-theme-btn';
+      themeBtn.addEventListener('click', function() {
+        applyDark(!document.body.classList.contains('dark-mode'), true);
+      });
+      var rightTarget = header.querySelector('.hdr-controls, .top-controls, .header-actions') || header.querySelector(':scope > div > div:last-child') || header;
+      rightTarget.appendChild(themeBtn);
+    }
+
+    applyDark(isDarkStored(), false);
+    updateBackLabel();
+
+    var obs = new MutationObserver(updateBackLabel);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  window.addEventListener('storage', function(e) {
+    if (e.key === 'amaredu_theme_v1') {
+      applyDark(e.newValue === 'true' || e.newValue === 'dark', false);
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectHeaderControls);
+  } else {
+    injectHeaderControls();
+  }
+})();
+</script>
+
 </body>
 </html>
