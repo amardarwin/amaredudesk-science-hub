@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AmaЯEduDesk — ਜਮਾਤ 10 ਸਾਇੰਸ ਇੰਟਰੈਕਟਿਵ ਡਾਇਗ੍ਰਾਮ ਹੱਬ (44 Diagrams)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans Gurmukhi", "Inter", system-ui, sans-serif; background: #f1f5f9; color: #0f172a; padding-bottom: 48px; }
+  header { background: linear-gradient(120deg, #0c2340, #0369a1, #0f766e); color: #fff; padding: 24px 16px; text-align: center; box-shadow: 0 4px 16px rgba(15,23,42,0.18); }
+  header h1 { font-size: 24px; margin-bottom: 6px; letter-spacing: -0.2px; }
+  header p { font-size: 14px; opacity: 0.92; }
+  .controls { max-width: 1180px; margin: 18px auto 6px; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .search-box { flex: 1 1 260px; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 14.5px; font-family: inherit; background: #fff; outline: none; }
+  .search-box:focus { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2,132,199,0.15); }
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill { border: 1.5px solid #cbd5e1; background: #fff; color: #334155; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+  .pill.active, .pill:hover { background: #0c2340; color: #fff; border-color: #0c2340; }
+  .wrap { max-width: 1180px; margin: 14px auto; padding: 0 16px; }
+  .ch-sec { margin-bottom: 26px; }
+  .ch-sec h2 { font-size: 17px; color: #0f172a; margin-bottom: 12px; border-left: 5px solid #0284c7; padding-left: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .ch-sec h2 .en { font-size: 13.5px; color: #475569; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .card { display: block; text-decoration: none; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 15px; color: inherit; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+  .card:hover { transform: translateY(-2px); border-color: #0284c7; box-shadow: 0 8px 20px rgba(2,132,199,0.12); }
+  .badge { display: inline-block; color: #fff; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-bottom: 7px; }
+  .t-pa { font-size: 15.5px; font-weight: 800; color: #0c2340; line-height: 1.35; margin-bottom: 3px; }
+  .t-en { font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 8px; }
+  .meta { font-size: 11.5px; color: #64748b; font-weight: 600; border-top: 1px solid #f1f5f9; padding-top: 7px; }
+  .hidden { display: none !important; }
+  footer { text-align: center; color: #64748b; font-size: 13px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AmaЯEduDesk — ਜਮਾਤ 10 ਸਾਇੰਸ ਇੰਟਰੈਕਟਿਵ ਡਾਇਗ੍ਰਾਮ ਹੱਬ</h1>
+  <p>Class 10 Science Interactive Diagrams (PSEB / NCERT) • ਕੁੱਲ 44 ਡਾਇਗ੍ਰਾਮ • iOS Zoom &amp; Pan • Offline A4 HD Print Worksheet</p>
+</header>
+
+<div class="controls">
+  <input type="search" id="searchInput" class="search-box" placeholder="🔍 ਡਾਇਗ੍ਰਾਮ ਜਾਂ ਅਧਿਆਇ ਖੋਜੋ (Search diagram or chapter)..." />
+  <div class="pills">
+    <button type="button" class="pill active" data-filter="all">ਸਭ (44)</button>
+    <button type="button" class="pill" data-filter="chem">🧪 ਰਸਾਇਣ ਵਿਗਿਆਨ (13)</button>
+    <button type="button" class="pill" data-filter="bio">🧬 ਜੀਵ ਵਿਗਿਆਨ (18)</button>
+    <button type="button" class="pill" data-filter="phy">⚡ ਭੌਤਿਕ ਵਿਗਿਆਨ (13)</button>
+  </div>
+</div>
+
+<main class="wrap" id="catalogWrap">
+  <section class="ch-sec" data-subj="chem">
+    <h2><span>ਅਧਿਆਇ 1: ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ</span> <span class="en">(Ch 1: Chemical Reactions & Equations)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_magnesium_burning.html" data-subj="chem" data-search="ਮੈਗਨੀਸ਼ੀਅਮ ਰਿਬਨ ਦਾ ਬਲਣਾ burning of magnesium ribbon ਅਧਿਆਇ 1: ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ ch 1: chemical reactions & equations">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਮੈਗਨੀਸ਼ੀਅਮ ਰਿਬਨ ਦਾ ਬਲਣਾ</div>
+        <div class="t-en">Burning of Magnesium Ribbon</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_chemical_reactions_5types.html" data-subj="chem" data-search="ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਦੀਆਂ 5 ਕਿਸਮਾਂ 5 types of chemical reactions ਅਧਿਆਇ 1: ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ ch 1: chemical reactions & equations">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਦੀਆਂ 5 ਕਿਸਮਾਂ</div>
+        <div class="t-en">5 Types of Chemical Reactions</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_electrolysis_water.html" data-subj="chem" data-search="ਪਾਣੀ ਦਾ ਬਿਜਲੀ ਅਪਘਟਨ electrolysis of water ਅਧਿਆਇ 1: ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ ch 1: chemical reactions & equations">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਪਾਣੀ ਦਾ ਬਿਜਲੀ ਅਪਘਟਨ</div>
+        <div class="t-en">Electrolysis of Water</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_displacement_reactions.html" data-subj="chem" data-search="ਵਿਸਥਾਪਨ ਅਤੇ ਦੋਹਰਾ-ਵਿਸਥਾਪਨ ਕਿਰਿਆ displacement & double displacement ਅਧਿਆਇ 1: ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ ch 1: chemical reactions & equations">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਵਿਸਥਾਪਨ ਅਤੇ ਦੋਹਰਾ-ਵਿਸਥਾਪਨ ਕਿਰਿਆ</div>
+        <div class="t-en">Displacement & Double Displacement</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+  <section class="ch-sec" data-subj="chem">
+    <h2><span>ਅਧਿਆਇ 2: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ</span> <span class="en">(Ch 2: Acids, Bases and Salts)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_zinc_acid_pop_test.html" data-subj="chem" data-search="ਜ਼ਿੰਕ + ਹਲਕਾ ਤੇਜ਼ਾਬ ਅਤੇ h₂ ਪੌਪ-ਟੈਸਟ zinc + dilute acid & h₂ pop test ਅਧਿਆਇ 2: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ ch 2: acids, bases and salts">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਜ਼ਿੰਕ + ਹਲਕਾ ਤੇਜ਼ਾਬ ਅਤੇ H₂ ਪੌਪ-ਟੈਸਟ</div>
+        <div class="t-en">Zinc + Dilute Acid & H₂ Pop Test</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_limewater_co2.html" data-subj="chem" data-search="ਚੂਨੇ ਦੇ ਪਾਣੀ ਵਿੱਚੋਂ co₂ ਗੁਜ਼ਾਰਨਾ passing co₂ through lime water ਅਧਿਆਇ 2: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ ch 2: acids, bases and salts">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਚੂਨੇ ਦੇ ਪਾਣੀ ਵਿੱਚੋਂ CO₂ ਗੁਜ਼ਾਰਨਾ</div>
+        <div class="t-en">Passing CO₂ through Lime Water</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_ph_scale.html" data-subj="chem" data-search="ph ਸਕੇਲ (0–14) ਅਤੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਵਿੱਚ ਮਹੱਤਤਾ ph scale (0–14) & daily life ਅਧਿਆਇ 2: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ ch 2: acids, bases and salts">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">pH ਸਕੇਲ (0–14) ਅਤੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਵਿੱਚ ਮਹੱਤਤਾ</div>
+        <div class="t-en">pH Scale (0–14) & Daily Life</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+  <section class="ch-sec" data-subj="chem">
+    <h2><span>ਅਧਿਆਇ 3: ਧਾਤਾਂ ਅਤੇ ਅਧਾਤਾਂ</span> <span class="en">(Ch 3: Metals and Non-Metals)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_reactivity_series.html" data-subj="chem" data-search="ਧਾਤਾਂ ਦੀ ਕਿਰਿਆਸ਼ੀਲਤਾ ਲੜੀ ਅਤੇ ਨਿਸ਼ਕਰਸ਼ਣ reactivity series & extraction ਅਧਿਆਇ 3: ਧਾਤਾਂ ਅਤੇ ਅਧਾਤਾਂ ch 3: metals and non-metals">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਧਾਤਾਂ ਦੀ ਕਿਰਿਆਸ਼ੀਲਤਾ ਲੜੀ ਅਤੇ ਨਿਸ਼ਕਰਸ਼ਣ</div>
+        <div class="t-en">Reactivity Series & Extraction</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_rusting_iron.html" data-subj="chem" data-search="ਲੋਹੇ ਨੂੰ ਜੰਗ ਲੱਗਣ ਦੀਆਂ ਸ਼ਰਤਾਂ (3 ਪਰਖਨਲੀਆਂ) rusting of iron (3 test tubes) ਅਧਿਆਇ 3: ਧਾਤਾਂ ਅਤੇ ਅਧਾਤਾਂ ch 3: metals and non-metals">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਲੋਹੇ ਨੂੰ ਜੰਗ ਲੱਗਣ ਦੀਆਂ ਸ਼ਰਤਾਂ (3 ਪਰਖਨਲੀਆਂ)</div>
+        <div class="t-en">Rusting of Iron (3 Test Tubes)</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+  <section class="ch-sec" data-subj="chem">
+    <h2><span>ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸਦੇ ਯੋਗਿਕ</span> <span class="en">(Ch 4: Carbon and Its Compounds)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_carbon_allotropes.html" data-subj="chem" data-search="ਕਾਰਬਨ ਦੇ ਬਹੁ-ਰੂਪ (ਹੀਰਾ, ਗ੍ਰੈਫਾਈਟ, ਫੁਲਰੀਨ) allotropes of carbon ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸਦੇ ਯੋਗਿਕ ch 4: carbon and its compounds">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਕਾਰਬਨ ਦੇ ਬਹੁ-ਰੂਪ (ਹੀਰਾ, ਗ੍ਰੈਫਾਈਟ, ਫੁਲਰੀਨ)</div>
+        <div class="t-en">Allotropes of Carbon</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_covalent_bonding.html" data-subj="chem" data-search="ਸਹਿ-ਸੰਯੋਜਕ ਬੰਧਨ (ਇਲੈਕਟ੍ਰਾਨ ਬਿੰਦੂ ਬਣਤਰ) covalent bonding & electron dot ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸਦੇ ਯੋਗਿਕ ch 4: carbon and its compounds">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਸਹਿ-ਸੰਯੋਜਕ ਬੰਧਨ (ਇਲੈਕਟ੍ਰਾਨ ਬਿੰਦੂ ਬਣਤਰ)</div>
+        <div class="t-en">Covalent Bonding & Electron Dot</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_hydrocarbons_functional_groups.html" data-subj="chem" data-search="ਹਾਈਡਰੋਕਾਰਬਨ, ਬੈਂਜੀਨ ਅਤੇ ਕ੍ਰਿਆਤਮਕ ਸਮੂਹ hydrocarbons, benzene & functional groups ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸਦੇ ਯੋਗਿਕ ch 4: carbon and its compounds">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਹਾਈਡਰੋਕਾਰਬਨ, ਬੈਂਜੀਨ ਅਤੇ ਕ੍ਰਿਆਤਮਕ ਸਮੂਹ</div>
+        <div class="t-en">Hydrocarbons, Benzene & Functional Groups</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_soap_micelle.html" data-subj="chem" data-search="ਸਾਬਣ ਦੇ ਅਣੂ, ਮਾਈਸੈੱਲ ਅਤੇ ਸਫ਼ਾਈ ਕਿਰਿਆ soap micelle & cleansing action ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸਦੇ ਯੋਗਿਕ ch 4: carbon and its compounds">
+        <span class="badge" style="background:#0d9488">ਰਸਾਇਣ</span>
+        <div class="t-pa">ਸਾਬਣ ਦੇ ਅਣੂ, ਮਾਈਸੈੱਲ ਅਤੇ ਸਫ਼ਾਈ ਕਿਰਿਆ</div>
+        <div class="t-en">Soap Micelle & Cleansing Action</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+  <section class="ch-sec" data-subj="bio">
+    <h2><span>ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ</span> <span class="en">(Ch 5: Life Processes)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_nutrition_in_amoeba.html" data-subj="bio" data-search="ਅਮੀਬਾ ਵਿੱਚ ਪੋਸ਼ਣ nutrition in amoeba ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ ch 5: life processes">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਅਮੀਬਾ ਵਿੱਚ ਪੋਸ਼ਣ</div>
+        <div class="t-en">Nutrition in Amoeba</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_stomata.html" data-subj="bio" data-search="ਖੁੱਲ੍ਹੇ ਅਤੇ ਬੰਦ ਸਟੋਮੈਟਾ open & closed stomata ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ ch 5: life processes">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਖੁੱਲ੍ਹੇ ਅਤੇ ਬੰਦ ਸਟੋਮੈਟਾ</div>
+        <div class="t-en">Open & Closed Stomata</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_digestive_system_demo.html" data-subj="bio" data-search="ਮਨੁੱਖੀ ਪਾਚਣ ਪ੍ਰਣਾਲੀ human digestive system ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ ch 5: life processes">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਮਨੁੱਖੀ ਪਾਚਣ ਪ੍ਰਣਾਲੀ</div>
+        <div class="t-en">Human Digestive System</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_respiratory_system.html" data-subj="bio" data-search="ਮਨੁੱਖੀ ਸਾਹ ਪ੍ਰਣਾਲੀ human respiratory system ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ ch 5: life processes">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਮਨੁੱਖੀ ਸਾਹ ਪ੍ਰਣਾਲੀ</div>
+        <div class="t-en">Human Respiratory System</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_human_heart.html" data-subj="bio" data-search="ਮਨੁੱਖੀ ਦਿਲ (ਅੰਦਰੂਨੀ ਬਣਤਰ) human heart (sectional view) ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ ch 5: life processes">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਮਨੁੱਖੀ ਦਿਲ (ਅੰਦਰੂਨੀ ਬਣਤਰ)</div>
+        <div class="t-en">Human Heart (Sectional View)</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_excretory_system.html" data-subj="bio" data-search="ਮਨੁੱਖੀ ਮਲ-ਤਿਆਗ ਪ੍ਰਣਾਲੀ ਅਤੇ ਨੈਫ਼ਰੋਨ human excretory system & nephron ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ ch 5: life processes">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਮਨੁੱਖੀ ਮਲ-ਤਿਆਗ ਪ੍ਰਣਾਲੀ ਅਤੇ ਨੈਫ਼ਰੋਨ</div>
+        <div class="t-en">Human Excretory System & Nephron</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+  <section class="ch-sec" data-subj="bio">
+    <h2><span>ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ</span> <span class="en">(Ch 6: Control and Coordination)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_neuron_structure.html" data-subj="bio" data-search="ਨਿਊਰਾਨ (ਨਾੜੀ ਸੈੱਲ) ਦੀ ਬਣਤਰ structure of a neuron ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ ch 6: control and coordination">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਨਿਊਰਾਨ (ਨਾੜੀ ਸੈੱਲ) ਦੀ ਬਣਤਰ</div>
+        <div class="t-en">Structure of a Neuron</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_reflex_arc.html" data-subj="bio" data-search="ਪ੍ਰਤੀਵਰਤੀ ਚਾਪ reflex arc ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ ch 6: control and coordination">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਪ੍ਰਤੀਵਰਤੀ ਚਾਪ</div>
+        <div class="t-en">Reflex Arc</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_human_brain.html" data-subj="bio" data-search="ਮਨੁੱਖੀ ਦਿਮਾਗ਼ human brain ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ ch 6: control and coordination">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਮਨੁੱਖੀ ਦਿਮਾਗ਼</div>
+        <div class="t-en">Human Brain</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_endocrine_glands.html" data-subj="bio" data-search="ਮਨੁੱਖੀ ਅੰਤਰ-ਸ੍ਰਾਵੀ ਗ੍ਰੰਥੀਆਂ human endocrine glands ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ ch 6: control and coordination">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਮਨੁੱਖੀ ਅੰਤਰ-ਸ੍ਰਾਵੀ ਗ੍ਰੰਥੀਆਂ</div>
+        <div class="t-en">Human Endocrine Glands</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_plant_tropisms.html" data-subj="bio" data-search="ਪੌਦਿਆਂ ਵਿੱਚ ਅਨੁਵਰਤੀ ਗਤੀਆਂ phototropism & geotropism ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ ch 6: control and coordination">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਪੌਦਿਆਂ ਵਿੱਚ ਅਨੁਵਰਤੀ ਗਤੀਆਂ</div>
+        <div class="t-en">Phototropism & Geotropism</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+  <section class="ch-sec" data-subj="bio">
+    <h2><span>ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ?</span> <span class="en">(Ch 7: How do Organisms Reproduce?)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_asexual_reproduction.html" data-subj="bio" data-search="ਅਮੀਬਾ ਵਿੱਚ ਦੋ-ਖੰਡਨ ਅਤੇ ਹਾਈਡ੍ਰਾ ਵਿੱਚ ਬਡਿੰਗ binary fission & budding ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? ch 7: how do organisms reproduce?">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਅਮੀਬਾ ਵਿੱਚ ਦੋ-ਖੰਡਨ ਅਤੇ ਹਾਈਡ੍ਰਾ ਵਿੱਚ ਬਡਿੰਗ</div>
+        <div class="t-en">Binary Fission & Budding</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_vegetative_propagation.html" data-subj="bio" data-search="ਕਾਇਕ ਪ੍ਰਜਨਨ (ਕੁਦਰਤੀ ਅਤੇ ਬਣਾਉਟੀ) vegetative propagation ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? ch 7: how do organisms reproduce?">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਕਾਇਕ ਪ੍ਰਜਨਨ (ਕੁਦਰਤੀ ਅਤੇ ਬਣਾਉਟੀ)</div>
+        <div class="t-en">Vegetative Propagation</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_flower_ls.html" data-subj="bio" data-search="ਫੁੱਲ ਦੀ ਲੰਬਕਾਰੀ ਕਾਟ longitudinal section of a flower ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? ch 7: how do organisms reproduce?">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਫੁੱਲ ਦੀ ਲੰਬਕਾਰੀ ਕਾਟ</div>
+        <div class="t-en">Longitudinal Section of a Flower</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_pollination.html" data-subj="bio" data-search="ਪਰਾਗਣ (ਸਵੈ-ਪਰਾਗਣ ਅਤੇ ਪਰ-ਪਰਾਗਣ) self & cross pollination ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? ch 7: how do organisms reproduce?">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਪਰਾਗਣ (ਸਵੈ-ਪਰਾਗਣ ਅਤੇ ਪਰ-ਪਰਾਗਣ)</div>
+        <div class="t-en">Self & Cross Pollination</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_fertilisation_plants.html" data-subj="bio" data-search="ਪੌਦਿਆਂ ਵਿੱਚ ਨਿਸ਼ੇਚਨ ਕਿਰਿਆ fertilisation in flowering plants ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? ch 7: how do organisms reproduce?">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਪੌਦਿਆਂ ਵਿੱਚ ਨਿਸ਼ੇਚਨ ਕਿਰਿਆ</div>
+        <div class="t-en">Fertilisation in Flowering Plants</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_seed_germination.html" data-subj="bio" data-search="ਬੀਜ ਦਾ ਅੰਕੁਰਣ seed germination ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? ch 7: how do organisms reproduce?">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਬੀਜ ਦਾ ਅੰਕੁਰਣ</div>
+        <div class="t-en">Seed Germination</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+  <section class="ch-sec" data-subj="bio">
+    <h2><span>ਅਧਿਆਇ 8 & 13: ਅਨੁਵੰਸ਼ਿਕਤਾ ਅਤੇ ਸਾਡਾ ਵਾਤਾਵਰਣ</span> <span class="en">(Ch 8 & 13: Heredity & Our Environment)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_sex_determination.html" data-subj="bio" data-search="ਮਨੁੱਖਾਂ ਵਿੱਚ ਲਿੰਗ ਨਿਰਧਾਰਨ sex determination in humans ਅਧਿਆਇ 8 & 13: ਅਨੁਵੰਸ਼ਿਕਤਾ ਅਤੇ ਸਾਡਾ ਵਾਤਾਵਰਣ ch 8 & 13: heredity & our environment">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਮਨੁੱਖਾਂ ਵਿੱਚ ਲਿੰਗ ਨਿਰਧਾਰਨ</div>
+        <div class="t-en">Sex Determination in Humans</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_our_environment.html" data-subj="bio" data-search="ਭੋਜਨ ਲੜੀ, ਪੋਸ਼ਣ ਪੱਧਰ ਅਤੇ 10% ਊਰਜਾ ਨਿਯਮ food chain, trophic levels & 10% law ਅਧਿਆਇ 8 & 13: ਅਨੁਵੰਸ਼ਿਕਤਾ ਅਤੇ ਸਾਡਾ ਵਾਤਾਵਰਣ ch 8 & 13: heredity & our environment">
+        <span class="badge" style="background:#16a34a">ਜੀਵ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਭੋਜਨ ਲੜੀ, ਪੋਸ਼ਣ ਪੱਧਰ ਅਤੇ 10% ਊਰਜਾ ਨਿਯਮ</div>
+        <div class="t-en">Food Chain, Trophic Levels & 10% Law</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+  <section class="ch-sec" data-subj="phy">
+    <h2><span>ਅਧਿਆਇ 9: ਪ੍ਰਕਾਸ਼ — ਪਰਾਵਰਤਨ ਅਤੇ ਅਪਵਰਤਨ</span> <span class="en">(Ch 9: Light — Reflection & Refraction)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_plane_mirror.html" data-subj="phy" data-search="ਸਮਤਲ ਦਰਪਣ ਦੁਆਰਾ ਪ੍ਰਤੀਬਿੰਬ image formation by plane mirror ਅਧਿਆਇ 9: ਪ੍ਰਕਾਸ਼ — ਪਰਾਵਰਤਨ ਅਤੇ ਅਪਵਰਤਨ ch 9: light — reflection & refraction">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਸਮਤਲ ਦਰਪਣ ਦੁਆਰਾ ਪ੍ਰਤੀਬਿੰਬ</div>
+        <div class="t-en">Image Formation by Plane Mirror</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_spherical_mirrors.html" data-subj="phy" data-search="ਗੋਲਾਕਾਰ ਦਰਪਣ (ਅਵਤਲ ਅਤੇ ਉੱਤਲ) ਕਿਰਨ ਚਿੱਤਰ spherical mirrors ray diagrams ਅਧਿਆਇ 9: ਪ੍ਰਕਾਸ਼ — ਪਰਾਵਰਤਨ ਅਤੇ ਅਪਵਰਤਨ ch 9: light — reflection & refraction">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਗੋਲਾਕਾਰ ਦਰਪਣ (ਅਵਤਲ ਅਤੇ ਉੱਤਲ) ਕਿਰਨ ਚਿੱਤਰ</div>
+        <div class="t-en">Spherical Mirrors Ray Diagrams</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_spherical_lenses.html" data-subj="phy" data-search="ਗੋਲਾਕਾਰ ਲੈਂਜ਼ (ਉੱਤਲ ਅਤੇ ਅਵਤਲ) ਕਿਰਨ ਚਿੱਤਰ spherical lenses ray diagrams ਅਧਿਆਇ 9: ਪ੍ਰਕਾਸ਼ — ਪਰਾਵਰਤਨ ਅਤੇ ਅਪਵਰਤਨ ch 9: light — reflection & refraction">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਗੋਲਾਕਾਰ ਲੈਂਜ਼ (ਉੱਤਲ ਅਤੇ ਅਵਤਲ) ਕਿਰਨ ਚਿੱਤਰ</div>
+        <div class="t-en">Spherical Lenses Ray Diagrams</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+  <section class="ch-sec" data-subj="phy">
+    <h2><span>ਅਧਿਆਇ 10: ਮਨੁੱਖੀ ਅੱਖ ਅਤੇ ਰੰਗ-ਬਿਰੰਗਾ ਸੰਸਾਰ</span> <span class="en">(Ch 10: The Human Eye & Colourful World)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_human_eye.html" data-subj="phy" data-search="ਮਨੁੱਖੀ ਅੱਖ ਦੀ ਬਣਤਰ structure of human eye ਅਧਿਆਇ 10: ਮਨੁੱਖੀ ਅੱਖ ਅਤੇ ਰੰਗ-ਬਿਰੰਗਾ ਸੰਸਾਰ ch 10: the human eye & colourful world">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਮਨੁੱਖੀ ਅੱਖ ਦੀ ਬਣਤਰ</div>
+        <div class="t-en">Structure of Human Eye</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_eye_defects.html" data-subj="phy" data-search="ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ ਅਤੇ ਸੁਧਾਰ (ਮਾਇਓਪੀਆ / ਹਾਈਪਰਮੈਟ੍ਰੋਪੀਆ) defects of vision & correction ਅਧਿਆਇ 10: ਮਨੁੱਖੀ ਅੱਖ ਅਤੇ ਰੰਗ-ਬਿਰੰਗਾ ਸੰਸਾਰ ch 10: the human eye & colourful world">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ ਅਤੇ ਸੁਧਾਰ (ਮਾਇਓਪੀਆ / ਹਾਈਪਰਮੈਟ੍ਰੋਪੀਆ)</div>
+        <div class="t-en">Defects of Vision & Correction</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_prism_dispersion.html" data-subj="phy" data-search="ਪ੍ਰਿਜ਼ਮ ਰਾਹੀਂ ਪ੍ਰਕਾਸ਼ ਦਾ ਵਰਨ-ਵਿਖੇਪਨ dispersion of light through a prism ਅਧਿਆਇ 10: ਮਨੁੱਖੀ ਅੱਖ ਅਤੇ ਰੰਗ-ਬਿਰੰਗਾ ਸੰਸਾਰ ch 10: the human eye & colourful world">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਪ੍ਰਿਜ਼ਮ ਰਾਹੀਂ ਪ੍ਰਕਾਸ਼ ਦਾ ਵਰਨ-ਵਿਖੇਪਨ</div>
+        <div class="t-en">Dispersion of Light through a Prism</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+  <section class="ch-sec" data-subj="phy">
+    <h2><span>ਅਧਿਆਇ 11: ਬਿਜਲੀ</span> <span class="en">(Ch 11: Electricity)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_electric_circuit.html" data-subj="phy" data-search="ਬਿਜਲੀ ਸਰਕਟ ਅਤੇ ਪ੍ਰਤੀਕ electric circuit & symbols ਅਧਿਆਇ 11: ਬਿਜਲੀ ch 11: electricity">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਬਿਜਲੀ ਸਰਕਟ ਅਤੇ ਪ੍ਰਤੀਕ</div>
+        <div class="t-en">Electric Circuit & Symbols</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_ohms_law.html" data-subj="phy" data-search="ਓਹਮ ਦਾ ਨਿਯਮ ਅਤੇ v–i ਗ੍ਰਾਫ਼ ohm's law & v–i graph ਅਧਿਆਇ 11: ਬਿਜਲੀ ch 11: electricity">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਓਹਮ ਦਾ ਨਿਯਮ ਅਤੇ V–I ਗ੍ਰਾਫ਼</div>
+        <div class="t-en">Ohm's Law & V–I Graph</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_resistors_series_parallel.html" data-subj="phy" data-search="ਪ੍ਰਤੀਰੋਧਕਾਂ ਦਾ ਲੜੀਵਾਰ ਅਤੇ ਸਮਾਂਤਰ ਜੋੜ resistors in series & parallel ਅਧਿਆਇ 11: ਬਿਜਲੀ ch 11: electricity">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਪ੍ਰਤੀਰੋਧਕਾਂ ਦਾ ਲੜੀਵਾਰ ਅਤੇ ਸਮਾਂਤਰ ਜੋੜ</div>
+        <div class="t-en">Resistors in Series & Parallel</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+  <section class="ch-sec" data-subj="phy">
+    <h2><span>ਅਧਿਆਇ 12: ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ</span> <span class="en">(Ch 12: Magnetic Effects of Electric Current)</span></h2>
+    <div class="grid">
+      <a class="card" href="amaredudesk_magnetic_field_lines.html" data-subj="phy" data-search="ਛੜ ਚੁੰਬਕ ਅਤੇ ਚੁੰਬਕੀ ਖੇਤਰ ਰੇਖਾਵਾਂ magnetic field lines ਅਧਿਆਇ 12: ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ ch 12: magnetic effects of electric current">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਛੜ ਚੁੰਬਕ ਅਤੇ ਚੁੰਬਕੀ ਖੇਤਰ ਰੇਖਾਵਾਂ</div>
+        <div class="t-en">Magnetic Field Lines</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_solenoid_electromagnet.html" data-subj="phy" data-search="ਸੋਲੇਨੋਇਡ ਅਤੇ ਬਿਜਲੀ ਚੁੰਬਕ solenoid & electromagnet ਅਧਿਆਇ 12: ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ ch 12: magnetic effects of electric current">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਸੋਲੇਨੋਇਡ ਅਤੇ ਬਿਜਲੀ ਚੁੰਬਕ</div>
+        <div class="t-en">Solenoid & Electromagnet</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+      <a class="card" href="amaredudesk_electromagnetic_induction.html" data-subj="phy" data-search="ਬਿਜਲੀ-ਚੁੰਬਕੀ ਪ੍ਰੇਰਣ electromagnetic induction ਅਧਿਆਇ 12: ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ ch 12: magnetic effects of electric current">
+        <span class="badge" style="background:#2563eb">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>
+        <div class="t-pa">ਬਿਜਲੀ-ਚੁੰਬਕੀ ਪ੍ਰੇਰਣ</div>
+        <div class="t-en">Electromagnetic Induction</div>
+        <div class="meta">🔍 Zoom • 🎨 HD/Sketch • 🖨️ A4 Worksheet PDF</div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>AmaЯEduDesk Science Hub • Class 10 Science • Ready for GitHub Pages &amp; Vercel Deployment</footer>
+
+<script>
+(function() {
+  var filter = 'all';
+  var searchEl = document.getElementById('searchInput');
+  var pills = document.querySelectorAll('.pill');
+  var secs = document.querySelectorAll('.ch-sec');
+
+  function applyFilter() {
+    var q = (searchEl.value || '').trim().toLowerCase();
+    secs.forEach(function(sec) {
+      var sMatch = (filter === 'all' || sec.getAttribute('data-subj') === filter);
+      var visibleCount = 0;
+      sec.querySelectorAll('.card').forEach(function(card) {
+        var txt = card.getAttribute('data-search') || '';
+        var show = sMatch && (!q || txt.indexOf(q) !== -1);
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+      sec.classList.toggle('hidden', visibleCount === 0);
+    });
+  }
+
+  pills.forEach(function(p) {
+    p.addEventListener('click', function() {
+      pills.forEach(function(x) { x.classList.remove('active'); });
+      p.classList.add('active');
+      filter = p.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchEl.addEventListener('input', applyFilter);
+})();
+</script>
+</body>
+</html>
