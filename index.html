@@ -242,10 +242,10 @@
           <i data-lucide="sigma" class="w-4 h-4"></i>
           <span data-i18n="navFormulas">ਸੂਤਰ</span>
         </button>
-        <a id="headerDiagramsLink" href="diagrams/index.html?lang=pa" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold flex items-center gap-1 bg-amber-500 hover:bg-amber-600 text-white shadow-xs">
+        <button type="button" id="headerDiagramsLink" data-gview="diagrams" class="gnav-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 text-slate-600 hover:bg-slate-100">
           <i data-lucide="image" class="w-4 h-4"></i>
           <span data-i18n="navDiagrams">ਚਿੱਤਰ (44)</span>
-        </a>
+        </button>
         <button type="button" data-gview="papers" class="gnav-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 text-slate-600 hover:bg-slate-100">
           <i data-lucide="file-text" class="w-4 h-4"></i>
           <span data-i18n="navPapers">ਪੇਪਰ</span>
@@ -395,10 +395,10 @@
             <i data-lucide="gamepad-2" class="w-5 h-5 text-emerald-700"></i>
             <span class="text-xs font-extrabold text-emerald-700" id="qaQuizLbl">ਕੁਇਜ਼ (1,244)</span>
           </a>
-          <a id="qaDiagramsLink" href="diagrams/index.html?lang=pa" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-amber-200 bg-amber-50/50 hover:border-amber-400 transition">
+          <button type="button" id="qaDiagramsLink" onclick="switchGlobalView(\'diagrams\')" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-amber-200 bg-amber-50/50 hover:border-amber-400 transition">
             <i data-lucide="image" class="w-5 h-5 text-amber-700"></i>
             <span class="text-xs font-extrabold text-amber-800" id="qaDiagramsLbl">ਚਿੱਤਰ (44)</span>
-          </a>
+          </button>
           <button type="button" data-qa-view="papers" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-slate-400 transition">
             <i data-lucide="file-text" class="w-5 h-5 text-[#0f3d5e]"></i>
             <span class="text-xs font-extrabold text-[#0f3d5e]" id="qaPapersLbl">ਪੇਪਰ</span>
@@ -846,10 +846,6 @@ function loadCachedCms() {
       });
       document.getElementById('langToggleBtn').textContent = lang === 'pa' ? 'English' : 'ਪੰਜਾਬੀ';
       document.getElementById('headerQuizLink').href = `quiz.html?lang=${lang}&from=hub`;
-      const hdrDiag = document.getElementById('headerDiagramsLink');
-      if (hdrDiag) hdrDiag.href = `diagrams/index.html?lang=${lang}`;
-      const qaDiag = document.getElementById('qaDiagramsLink');
-      if (qaDiag) qaDiag.href = `diagrams/index.html?lang=${lang}`;
       // Update Class 6-10 pill buttons, Month dropdown, Search placeholder & Modal close label
       document.querySelectorAll('#classTabs .cls-pill').forEach(btn => {
         const c = btn.getAttribute('data-cls');
@@ -1261,7 +1257,7 @@ function loadCachedCms() {
             <div class="text-sm font-extrabold text-amber-900">🎨 ${lang === 'pa' ? 'ਇੰਟਰੈਕਟਿਵ HD ਡਾਇਗ੍ਰਾਮ (' + interItems.length + ') — ਟੈਪ, ਕੁਇਜ਼, ਸਕੈੱਚ ਤੇ A4 ਪ੍ਰਿੰਟ' : 'Interactive HD Diagrams (' + interItems.length + ') — Tap, Quiz, Sketch & A4 Print'}</div>
             <div class="text-xs text-amber-800 mt-0.5">${lang === 'pa' ? 'ਕਿਸੇ ਵੀ ਡਾਇਗ੍ਰਾਮ ’ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਸਿੱਧਾ ਖੋਲ੍ਹੋ:' : 'Tap any diagram below to launch it directly:'}</div>
           </div>
-          <a href="diagrams/index.html?lang=${lang}" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold whitespace-nowrap">${lang === 'pa' ? 'ਸਾਰੇ 44 ਡਾਇਗ੍ਰਾਮ ↗' : 'All 44 Diagrams ↗'}</a>
+          <button type="button" onclick="switchGlobalView('diagrams')" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold whitespace-nowrap">${lang === 'pa' ? 'ਸਾਰੇ 44 ਡਾਇਗ੍ਰਾਮ →' : 'All 44 Diagrams →'}</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
           ${interItems.map((item, idx) => `
@@ -1354,16 +1350,61 @@ function loadCachedCms() {
         </div>`;
       }).join('') : emptyStateHtml(lang === 'pa' ? 'ਇਸ ਜਮਾਤ ਲਈ ਸੂਤਰ ਜਲਦੀ ਹੀ ਜੋੜੇ ਜਾਣਗੇ।' : 'No formulas for this class yet.');
     }
+    const INTERACTIVE_44_DIAGRAMS = [{"file": "amaredudesk_magnesium_burning.html", "subj": "chem", "ch": "ਅਧਿਆਇ 1: ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ (Ch 1: Chemical Reactions & Equations)", "pa": "ਮੈਗਨੀਸ਼ੀਅਮ ਰਿਬਨ ਦਾ ਬਲਣਾ", "en": "Burning of Magnesium Ribbon"}, {"file": "amaredudesk_chemical_reactions_5types.html", "subj": "chem", "ch": "ਅਧਿਆਇ 1: ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ (Ch 1: Chemical Reactions & Equations)", "pa": "ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਦੀਆਂ 5 ਕਿਸਮਾਂ", "en": "5 Types of Chemical Reactions"}, {"file": "amaredudesk_electrolysis_water.html", "subj": "chem", "ch": "ਅਧਿਆਇ 1: ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ (Ch 1: Chemical Reactions & Equations)", "pa": "ਪਾਣੀ ਦਾ ਬਿਜਲੀ ਅਪਘਟਨ", "en": "Electrolysis of Water"}, {"file": "amaredudesk_displacement_reactions.html", "subj": "chem", "ch": "ਅਧਿਆਇ 1: ਰਸਾਇਣਕ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਮੀਕਰਣਾਂ (Ch 1: Chemical Reactions & Equations)", "pa": "ਵਿਸਥਾਪਨ ਅਤੇ ਦੋਹਰਾ-ਵਿਸਥਾਪਨ ਕਿਰਿਆ", "en": "Displacement & Double Displacement"}, {"file": "amaredudesk_zinc_acid_pop_test.html", "subj": "chem", "ch": "ਅਧਿਆਇ 2: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ (Ch 2: Acids, Bases and Salts)", "pa": "ਜ਼ਿੰਕ + ਹਲਕਾ ਤੇਜ਼ਾਬ ਅਤੇ H₂ ਪੌਪ-ਟੈਸਟ", "en": "Zinc + Dilute Acid & H₂ Pop Test"}, {"file": "amaredudesk_limewater_co2.html", "subj": "chem", "ch": "ਅਧਿਆਇ 2: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ (Ch 2: Acids, Bases and Salts)", "pa": "ਚੂਨੇ ਦੇ ਪਾਣੀ ਵਿੱਚੋਂ CO₂ ਗੁਜ਼ਾਰਨਾ", "en": "Passing CO₂ through Lime Water"}, {"file": "amaredudesk_ph_scale.html", "subj": "chem", "ch": "ਅਧਿਆਇ 2: ਤੇਜ਼ਾਬ, ਖਾਰ ਅਤੇ ਲੂਣ (Ch 2: Acids, Bases and Salts)", "pa": "pH ਸਕੇਲ (0–14) ਅਤੇ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਵਿੱਚ ਮਹੱਤਤਾ", "en": "pH Scale (0–14) & Daily Life"}, {"file": "amaredudesk_reactivity_series.html", "subj": "chem", "ch": "ਅਧਿਆਇ 3: ਧਾਤਾਂ ਅਤੇ ਅਧਾਤਾਂ (Ch 3: Metals and Non-Metals)", "pa": "ਧਾਤਾਂ ਦੀ ਕਿਰਿਆਸ਼ੀਲਤਾ ਲੜੀ ਅਤੇ ਨਿਸ਼ਕਰਸ਼ਣ", "en": "Reactivity Series & Extraction"}, {"file": "amaredudesk_rusting_iron.html", "subj": "chem", "ch": "ਅਧਿਆਇ 3: ਧਾਤਾਂ ਅਤੇ ਅਧਾਤਾਂ (Ch 3: Metals and Non-Metals)", "pa": "ਲੋਹੇ ਨੂੰ ਜੰਗ ਲੱਗਣ ਦੀਆਂ ਸ਼ਰਤਾਂ (3 ਪਰਖਨਲੀਆਂ)", "en": "Rusting of Iron (3 Test Tubes)"}, {"file": "amaredudesk_carbon_allotropes.html", "subj": "chem", "ch": "ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸਦੇ ਯੋਗਿਕ (Ch 4: Carbon and Its Compounds)", "pa": "ਕਾਰਬਨ ਦੇ ਬਹੁ-ਰੂਪ (ਹੀਰਾ, ਗ੍ਰੈਫਾਈਟ, ਫੁਲਰੀਨ)", "en": "Allotropes of Carbon"}, {"file": "amaredudesk_covalent_bonding.html", "subj": "chem", "ch": "ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸਦੇ ਯੋਗਿਕ (Ch 4: Carbon and Its Compounds)", "pa": "ਸਹਿ-ਸੰਯੋਜਕ ਬੰਧਨ (ਇਲੈਕਟ੍ਰਾਨ ਬਿੰਦੂ ਬਣਤਰ)", "en": "Covalent Bonding & Electron Dot"}, {"file": "amaredudesk_hydrocarbons_functional_groups.html", "subj": "chem", "ch": "ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸਦੇ ਯੋਗਿਕ (Ch 4: Carbon and Its Compounds)", "pa": "ਹਾਈਡਰੋਕਾਰਬਨ, ਬੈਂਜੀਨ ਅਤੇ ਕ੍ਰਿਆਤਮਕ ਸਮੂਹ", "en": "Hydrocarbons, Benzene & Functional Groups"}, {"file": "amaredudesk_soap_micelle.html", "subj": "chem", "ch": "ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਇਸਦੇ ਯੋਗਿਕ (Ch 4: Carbon and Its Compounds)", "pa": "ਸਾਬਣ ਦੇ ਅਣੂ, ਮਾਈਸੈੱਲ ਅਤੇ ਸਫ਼ਾਈ ਕਿਰਿਆ", "en": "Soap Micelle & Cleansing Action"}, {"file": "amaredudesk_nutrition_in_amoeba.html", "subj": "bio", "ch": "ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ (Ch 5: Life Processes)", "pa": "ਅਮੀਬਾ ਵਿੱਚ ਪੋਸ਼ਣ", "en": "Nutrition in Amoeba"}, {"file": "amaredudesk_stomata.html", "subj": "bio", "ch": "ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ (Ch 5: Life Processes)", "pa": "ਖੁੱਲ੍ਹੇ ਅਤੇ ਬੰਦ ਸਟੋਮੈਟਾ", "en": "Open & Closed Stomata"}, {"file": "amaredudesk_digestive_system_demo.html", "subj": "bio", "ch": "ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ (Ch 5: Life Processes)", "pa": "ਮਨੁੱਖੀ ਪਾਚਣ ਪ੍ਰਣਾਲੀ", "en": "Human Digestive System"}, {"file": "amaredudesk_respiratory_system.html", "subj": "bio", "ch": "ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ (Ch 5: Life Processes)", "pa": "ਮਨੁੱਖੀ ਸਾਹ ਪ੍ਰਣਾਲੀ", "en": "Human Respiratory System"}, {"file": "amaredudesk_human_heart.html", "subj": "bio", "ch": "ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ (Ch 5: Life Processes)", "pa": "ਮਨੁੱਖੀ ਦਿਲ (ਅੰਦਰੂਨੀ ਬਣਤਰ)", "en": "Human Heart (Sectional View)"}, {"file": "amaredudesk_excretory_system.html", "subj": "bio", "ch": "ਅਧਿਆਇ 5: ਜੈਵਿਕ ਪ੍ਰਕਿਰਿਆਵਾਂ (Ch 5: Life Processes)", "pa": "ਮਨੁੱਖੀ ਮਲ-ਤਿਆਗ ਪ੍ਰਣਾਲੀ ਅਤੇ ਨੈਫ਼ਰੋਨ", "en": "Human Excretory System & Nephron"}, {"file": "amaredudesk_neuron_structure.html", "subj": "bio", "ch": "ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ (Ch 6: Control and Coordination)", "pa": "ਨਿਊਰਾਨ (ਨਾੜੀ ਸੈੱਲ) ਦੀ ਬਣਤਰ", "en": "Structure of a Neuron"}, {"file": "amaredudesk_reflex_arc.html", "subj": "bio", "ch": "ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ (Ch 6: Control and Coordination)", "pa": "ਪ੍ਰਤੀਵਰਤੀ ਚਾਪ", "en": "Reflex Arc"}, {"file": "amaredudesk_human_brain.html", "subj": "bio", "ch": "ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ (Ch 6: Control and Coordination)", "pa": "ਮਨੁੱਖੀ ਦਿਮਾਗ਼", "en": "Human Brain"}, {"file": "amaredudesk_endocrine_glands.html", "subj": "bio", "ch": "ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ (Ch 6: Control and Coordination)", "pa": "ਮਨੁੱਖੀ ਅੰਤਰ-ਸ੍ਰਾਵੀ ਗ੍ਰੰਥੀਆਂ", "en": "Human Endocrine Glands"}, {"file": "amaredudesk_plant_tropisms.html", "subj": "bio", "ch": "ਅਧਿਆਇ 6: ਕਾਬੂ ਅਤੇ ਤਾਲਮੇਲ (Ch 6: Control and Coordination)", "pa": "ਪੌਦਿਆਂ ਵਿੱਚ ਅਨੁਵਰਤੀ ਗਤੀਆਂ", "en": "Phototropism & Geotropism"}, {"file": "amaredudesk_asexual_reproduction.html", "subj": "bio", "ch": "ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? (Ch 7: How do Organisms Reproduce?)", "pa": "ਅਮੀਬਾ ਵਿੱਚ ਦੋ-ਖੰਡਨ ਅਤੇ ਹਾਈਡ੍ਰਾ ਵਿੱਚ ਬਡਿੰਗ", "en": "Binary Fission & Budding"}, {"file": "amaredudesk_vegetative_propagation.html", "subj": "bio", "ch": "ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? (Ch 7: How do Organisms Reproduce?)", "pa": "ਕਾਇਕ ਪ੍ਰਜਨਨ (ਕੁਦਰਤੀ ਅਤੇ ਬਣਾਉਟੀ)", "en": "Vegetative Propagation"}, {"file": "amaredudesk_flower_ls.html", "subj": "bio", "ch": "ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? (Ch 7: How do Organisms Reproduce?)", "pa": "ਫੁੱਲ ਦੀ ਲੰਬਕਾਰੀ ਕਾਟ", "en": "Longitudinal Section of a Flower"}, {"file": "amaredudesk_pollination.html", "subj": "bio", "ch": "ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? (Ch 7: How do Organisms Reproduce?)", "pa": "ਪਰਾਗਣ (ਸਵੈ-ਪਰਾਗਣ ਅਤੇ ਪਰ-ਪਰਾਗਣ)", "en": "Self & Cross Pollination"}, {"file": "amaredudesk_fertilisation_plants.html", "subj": "bio", "ch": "ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? (Ch 7: How do Organisms Reproduce?)", "pa": "ਪੌਦਿਆਂ ਵਿੱਚ ਨਿਸ਼ੇਚਨ ਕਿਰਿਆ", "en": "Fertilisation in Flowering Plants"}, {"file": "amaredudesk_seed_germination.html", "subj": "bio", "ch": "ਅਧਿਆਇ 7: ਜੀਵ ਪ੍ਰਜਨਨ ਕਿਵੇਂ ਕਰਦੇ ਹਨ? (Ch 7: How do Organisms Reproduce?)", "pa": "ਬੀਜ ਦਾ ਅੰਕੁਰਣ", "en": "Seed Germination"}, {"file": "amaredudesk_sex_determination.html", "subj": "bio", "ch": "ਅਧਿਆਇ 8 & 13: ਅਨੁਵੰਸ਼ਿਕਤਾ ਅਤੇ ਸਾਡਾ ਵਾਤਾਵਰਣ (Ch 8 & 13: Heredity & Our Environment)", "pa": "ਮਨੁੱਖਾਂ ਵਿੱਚ ਲਿੰਗ ਨਿਰਧਾਰਨ", "en": "Sex Determination in Humans"}, {"file": "amaredudesk_our_environment.html", "subj": "bio", "ch": "ਅਧਿਆਇ 8 & 13: ਅਨੁਵੰਸ਼ਿਕਤਾ ਅਤੇ ਸਾਡਾ ਵਾਤਾਵਰਣ (Ch 8 & 13: Heredity & Our Environment)", "pa": "ਭੋਜਨ ਲੜੀ, ਪੋਸ਼ਣ ਪੱਧਰ ਅਤੇ 10% ਊਰਜਾ ਨਿਯਮ", "en": "Food Chain, Trophic Levels & 10% Law"}, {"file": "amaredudesk_plane_mirror.html", "subj": "phy", "ch": "ਅਧਿਆਇ 9: ਪ੍ਰਕਾਸ਼ — ਪਰਾਵਰਤਨ ਅਤੇ ਅਪਵਰਤਨ (Ch 9: Light — Reflection & Refraction)", "pa": "ਸਮਤਲ ਦਰਪਣ ਦੁਆਰਾ ਪ੍ਰਤੀਬਿੰਬ", "en": "Image Formation by Plane Mirror"}, {"file": "amaredudesk_spherical_mirrors.html", "subj": "phy", "ch": "ਅਧਿਆਇ 9: ਪ੍ਰਕਾਸ਼ — ਪਰਾਵਰਤਨ ਅਤੇ ਅਪਵਰਤਨ (Ch 9: Light — Reflection & Refraction)", "pa": "ਗੋਲਾਕਾਰ ਦਰਪਣ (ਅਵਤਲ ਅਤੇ ਉੱਤਲ) ਕਿਰਨ ਚਿੱਤਰ", "en": "Spherical Mirrors Ray Diagrams"}, {"file": "amaredudesk_spherical_lenses.html", "subj": "phy", "ch": "ਅਧਿਆਇ 9: ਪ੍ਰਕਾਸ਼ — ਪਰਾਵਰਤਨ ਅਤੇ ਅਪਵਰਤਨ (Ch 9: Light — Reflection & Refraction)", "pa": "ਗੋਲਾਕਾਰ ਲੈਂਜ਼ (ਉੱਤਲ ਅਤੇ ਅਵਤਲ) ਕਿਰਨ ਚਿੱਤਰ", "en": "Spherical Lenses Ray Diagrams"}, {"file": "amaredudesk_human_eye.html", "subj": "phy", "ch": "ਅਧਿਆਇ 10: ਮਨੁੱਖੀ ਅੱਖ ਅਤੇ ਰੰਗ-ਬਿਰੰਗਾ ਸੰਸਾਰ (Ch 10: The Human Eye & Colourful World)", "pa": "ਮਨੁੱਖੀ ਅੱਖ ਦੀ ਬਣਤਰ", "en": "Structure of Human Eye"}, {"file": "amaredudesk_eye_defects.html", "subj": "phy", "ch": "ਅਧਿਆਇ 10: ਮਨੁੱਖੀ ਅੱਖ ਅਤੇ ਰੰਗ-ਬਿਰੰਗਾ ਸੰਸਾਰ (Ch 10: The Human Eye & Colourful World)", "pa": "ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ ਅਤੇ ਸੁਧਾਰ (ਮਾਇਓਪੀਆ / ਹਾਈਪਰਮੈਟ੍ਰੋਪੀਆ)", "en": "Defects of Vision & Correction"}, {"file": "amaredudesk_prism_dispersion.html", "subj": "phy", "ch": "ਅਧਿਆਇ 10: ਮਨੁੱਖੀ ਅੱਖ ਅਤੇ ਰੰਗ-ਬਿਰੰਗਾ ਸੰਸਾਰ (Ch 10: The Human Eye & Colourful World)", "pa": "ਪ੍ਰਿਜ਼ਮ ਰਾਹੀਂ ਪ੍ਰਕਾਸ਼ ਦਾ ਵਰਨ-ਵਿਖੇਪਨ", "en": "Dispersion of Light through a Prism"}, {"file": "amaredudesk_electric_circuit.html", "subj": "phy", "ch": "ਅਧਿਆਇ 11: ਬਿਜਲੀ (Ch 11: Electricity)", "pa": "ਬਿਜਲੀ ਸਰਕਟ ਅਤੇ ਪ੍ਰਤੀਕ", "en": "Electric Circuit & Symbols"}, {"file": "amaredudesk_ohms_law.html", "subj": "phy", "ch": "ਅਧਿਆਇ 11: ਬਿਜਲੀ (Ch 11: Electricity)", "pa": "ਓਹਮ ਦਾ ਨਿਯਮ ਅਤੇ V–I ਗ੍ਰਾਫ਼", "en": "Ohm's Law & V–I Graph"}, {"file": "amaredudesk_resistors_series_parallel.html", "subj": "phy", "ch": "ਅਧਿਆਇ 11: ਬਿਜਲੀ (Ch 11: Electricity)", "pa": "ਪ੍ਰਤੀਰੋਧਕਾਂ ਦਾ ਲੜੀਵਾਰ ਅਤੇ ਸਮਾਂਤਰ ਜੋੜ", "en": "Resistors in Series & Parallel"}, {"file": "amaredudesk_magnetic_field_lines.html", "subj": "phy", "ch": "ਅਧਿਆਇ 12: ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ (Ch 12: Magnetic Effects of Electric Current)", "pa": "ਛੜ ਚੁੰਬਕ ਅਤੇ ਚੁੰਬਕੀ ਖੇਤਰ ਰੇਖਾਵਾਂ", "en": "Magnetic Field Lines"}, {"file": "amaredudesk_solenoid_electromagnet.html", "subj": "phy", "ch": "ਅਧਿਆਇ 12: ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ (Ch 12: Magnetic Effects of Electric Current)", "pa": "ਸੋਲੇਨੋਇਡ ਅਤੇ ਬਿਜਲੀ ਚੁੰਬਕ", "en": "Solenoid & Electromagnet"}, {"file": "amaredudesk_electromagnetic_induction.html", "subj": "phy", "ch": "ਅਧਿਆਇ 12: ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ (Ch 12: Magnetic Effects of Electric Current)", "pa": "ਬਿਜਲੀ-ਚੁੰਬਕੀ ਪ੍ਰੇਰਣ", "en": "Electromagnetic Induction"}];
+    let diagSubjFilter = 'all';
+    let diagSearchQuery = '';
+    function setDiagSubjFilter(f) { diagSubjFilter = f; renderDiagramsBank(); }
+    function setDiagSearch(val) { diagSearchQuery = (val || '').trim().toLowerCase(); renderDiagramsBank(); }
     function renderDiagramsBank() {
-      const banner = `<div class="col-span-full p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div class="text-sm sm:text-base font-extrabold text-amber-900">🎨 ${lang === 'pa' ? 'ਜਮਾਤ 10 ਸਾਇੰਸ — ਸਾਰੇ 44 ਇੰਟਰੈਕਟਿਵ HD ਡਾਇਗ੍ਰਾਮ ਪੋਰਟਲ' : 'Class 10 Science — All 44 Interactive HD Diagrams Portal'}</div>
-          <div class="text-xs text-amber-800 mt-0.5">${lang === 'pa' ? 'ਰੀਅਲ HD + ਸਕੈੱਚ, ਕੁਇਜ਼, ਡਰਾਅ ਸਟੂਡੀਓ ਅਤੇ A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ ਸਮੇਤ' : 'Real HD + Sketch, Quiz, Draw Studio & A4 Print Worksheets'}</div>
+      const isPa = lang === 'pa';
+      const subjLabels = [
+        ['all', isPa ? 'ਸਭ (44)' : 'All (44)'],
+        ['chem', isPa ? '🧪 ਰਸਾਇਣ ਵਿਗਿਆਨ' : '🧪 Chemistry'],
+        ['bio', isPa ? '🧬 ਜੀਵ ਵਿਗਿਆਨ' : '🧬 Biology'],
+        ['phys', isPa ? '⚡ ਭੌਤਿਕ ਵਿਗਿਆਨ' : '⚡ Physics'],
+      ];
+      const pillsHtml = subjLabels.map(([k, lbl]) => `
+        <button type="button" onclick="setDiagSubjFilter('${k}')" class="px-3 py-1.5 rounded-full text-xs font-extrabold border transition ${diagSubjFilter === k ? 'bg-[#0f3d5e] text-white border-[#0f3d5e]' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">${lbl}</button>
+      `).join('');
+
+      const controls = `<div class="col-span-full space-y-3 mb-1">
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm sm:text-base font-extrabold text-amber-900">🎨 ${isPa ? 'ਜਮਾਤ 10 ਸਾਇੰਸ — ਸਾਰੇ 44 ਇੰਟਰੈਕਟਿਵ HD ਡਾਇਗ੍ਰਾਮ' : 'Class 10 Science — All 44 Interactive HD Diagrams'}</div>
+            <div class="text-xs text-amber-800 mt-0.5">${isPa ? 'ਰੀਅਲ HD + ਸਕੈੱਚ, ਕੁਇਜ਼, ਡਰਾਅ ਸਟੂਡੀਓ ਅਤੇ A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ ਸਮੇਤ' : 'Real HD + Sketch, Quiz, Draw Studio & A4 Print Worksheets'}</div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold">44 HD Diagrams</span>
         </div>
-        <a href="diagrams/index.html?lang=${lang}" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-extrabold">${lang === 'pa' ? 'ਡਾਇਗ੍ਰਾਮ ਹੱਬ ਖੋਲ੍ਹੋ ↗' : 'Open Diagrams Hub ↗'}</a>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">${pillsHtml}</div>
+          <input type="search" value="${diagSearchQuery.replace(/"/g, '&quot;')}" oninput="setDiagSearch(this.value)" placeholder="${isPa ? 'ਡਾਇਗ੍ਰਾਮ ਖੋਜੋ...' : 'Search diagrams...'}" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold w-full sm:w-64" />
+        </div>
       </div>`;
-      const items = (cmsData.diagrams || []).filter(d => d.cls === selectedClass);
-      document.getElementById('diagramsList').innerHTML = banner + (items.length ? items.map(renderDiagramCardHtml).join('') : '');
+
+      const filtered = INTERACTIVE_44_DIAGRAMS.filter(d => {
+        const sm = diagSubjFilter === 'all' || d.subj === diagSubjFilter;
+        const qm = !diagSearchQuery || `${d.pa} ${d.en} ${d.ch}`.toLowerCase().includes(diagSearchQuery);
+        return sm && qm;
+      });
+
+      const subjBadge = (s) => s === 'chem'
+        ? (isPa ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">ਰਸਾਇਣ</span>' : '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">Chemistry</span>')
+        : s === 'bio'
+          ? (isPa ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">ਜੀਵ ਵਿਗਿਆਨ</span>' : '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Biology</span>')
+          : (isPa ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">ਭੌਤਿਕ ਵਿਗਿਆਨ</span>' : '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Physics</span>');
+
+      const cardsHtml = filtered.map(d => `
+        <a href="diagrams/${d.file}?lang=${lang}" class="group block p-4 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 hover:shadow-md transition">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            ${subjBadge(d.subj)}
+            <span class="text-[11px] font-bold text-amber-600 group-hover:translate-x-0.5 transition">${isPa ? 'ਖੋਲ੍ਹੋ →' : 'Open →'}</span>
+          </div>
+          <div class="font-extrabold text-sm text-[#0f3d5e] leading-snug">${isPa ? d.pa : (d.en || d.pa)}</div>
+          <div class="text-xs text-slate-500 mt-0.5">${isPa ? d.en : d.pa}</div>
+        </a>
+      `).join('');
+
+      document.getElementById('diagramsList').innerHTML = controls + (cardsHtml || `<div class="col-span-full text-center py-8 text-sm text-slate-500">${isPa ? 'ਕੋਈ ਡਾਇਗ੍ਰਾਮ ਨਹੀਂ ਮਿਲਿਆ।' : 'No diagrams found.'}</div>`);
     }
     function renderPapersBank() {
       const items = (cmsData.papers || []).filter(p => p.cls === selectedClass);
