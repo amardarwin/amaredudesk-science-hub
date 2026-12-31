@@ -242,10 +242,10 @@
           <i data-lucide="sigma" class="w-4 h-4"></i>
           <span data-i18n="navFormulas">ਸੂਤਰ</span>
         </button>
-        <button type="button" data-gview="diagrams" class="gnav-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 text-slate-600 hover:bg-slate-100">
+        <a id="headerDiagramsLink" href="diagrams/index.html?lang=pa" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold flex items-center gap-1 bg-amber-500 hover:bg-amber-600 text-white shadow-xs">
           <i data-lucide="image" class="w-4 h-4"></i>
-          <span data-i18n="navDiagrams">ਚਿੱਤਰ</span>
-        </button>
+          <span data-i18n="navDiagrams">ਚਿੱਤਰ (44)</span>
+        </a>
         <button type="button" data-gview="papers" class="gnav-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 text-slate-600 hover:bg-slate-100">
           <i data-lucide="file-text" class="w-4 h-4"></i>
           <span data-i18n="navPapers">ਪੇਪਰ</span>
@@ -395,10 +395,10 @@
             <i data-lucide="gamepad-2" class="w-5 h-5 text-emerald-700"></i>
             <span class="text-xs font-extrabold text-emerald-700" id="qaQuizLbl">ਕੁਇਜ਼ (1,244)</span>
           </a>
-          <button type="button" data-qa-view="diagrams" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-amber-200 bg-amber-50/50 hover:border-amber-400 transition">
+          <a id="qaDiagramsLink" href="diagrams/index.html?lang=pa" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-amber-200 bg-amber-50/50 hover:border-amber-400 transition">
             <i data-lucide="image" class="w-5 h-5 text-amber-700"></i>
-            <span class="text-xs font-extrabold text-amber-800" id="qaDiagramsLbl">ਚਿੱਤਰ</span>
-          </button>
+            <span class="text-xs font-extrabold text-amber-800" id="qaDiagramsLbl">ਚਿੱਤਰ (44)</span>
+          </a>
           <button type="button" data-qa-view="papers" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-slate-400 transition">
             <i data-lucide="file-text" class="w-5 h-5 text-[#0f3d5e]"></i>
             <span class="text-xs font-extrabold text-[#0f3d5e]" id="qaPapersLbl">ਪੇਪਰ</span>
@@ -534,9 +534,82 @@
       { id: 'quiz', group: 'Practice', pa: '11. MCQ ਕੁਇਜ਼', en: '11. Quiz (Live)', icon: 'gamepad-2' }
     ];
 
+    const INTERACTIVE_DIAGRAMS = {
+      c10_ch1: [
+        { file: 'amaredudesk_magnesium_burning.html', pa: 'ਮੈਗਨੀਸ਼ੀਅਮ ਰਿਬਨ ਦਾ ਜਲਣਾ', en: 'Burning of Magnesium Ribbon' },
+        { file: 'amaredudesk_chemical_reactions_5types.html', pa: 'ਰਸਾਇਣਿਕ ਕਿਰਿਆਵਾਂ ਦੀਆਂ 5 ਕਿਸਮਾਂ', en: '5 Types of Chemical Reactions' },
+        { file: 'amaredudesk_electrolysis_water.html', pa: 'ਪਾਣੀ ਦਾ ਬਿਜਲੀ ਅਪਘਟਨ', en: 'Electrolysis of Water' },
+        { file: 'amaredudesk_displacement_reactions.html', pa: 'ਵਿਸਥਾਪਨ ਅਤੇ ਦੂਹਰਾ ਵਿਸਥਾਪਨ', en: 'Displacement & Double Displacement' }
+      ],
+      c10_ch2: [
+        { file: 'amaredudesk_zinc_acid_pop_test.html', pa: 'ਜ਼ਿੰਕ + ਤੇਜ਼ਾਬ (H₂ ਪੌਪ ਟੈਸਟ)', en: 'Zinc + Acid & H₂ Pop Test' },
+        { file: 'amaredudesk_limewater_co2.html', pa: 'ਚੂਨੇ ਦੇ ਪਾਣੀ ਵਿੱਚੋਂ CO₂ ਲੰਘਾਉਣਾ', en: 'Passing CO₂ through Lime Water' },
+        { file: 'amaredudesk_ph_scale.html', pa: 'pH ਸਕੇਲ (0–14)', en: 'pH Scale (0–14)' }
+      ],
+      c10_ch3: [
+        { file: 'amaredudesk_reactivity_series.html', pa: 'ਕਿਰਿਆਸ਼ੀਲਤਾ ਲੜੀ ਅਤੇ ਧਾਤਾਂ ਦਾ ਨਿਸ਼ਕਰਸ਼ਣ', en: 'Reactivity Series & Extraction' },
+        { file: 'amaredudesk_rusting_iron.html', pa: 'ਲੋਹੇ ਨੂੰ ਜੰਗ ਲੱਗਣ ਦੀਆਂ ਸ਼ਰਤਾਂ (3 ਪਰਖ-ਨਲੀਆਂ)', en: 'Rusting of Iron (3 Test Tubes)' }
+      ],
+      c10_ch4: [
+        { file: 'amaredudesk_carbon_allotropes.html', pa: 'ਕਾਰਬਨ ਦੇ ਅਪਰੂਪ (ਹੀਰਾ, ਗ੍ਰੇਫਾਈਟ, ਫੁਲੇਰੀਨ)', en: 'Allotropes of Carbon' },
+        { file: 'amaredudesk_covalent_bonding.html', pa: 'ਸਹਿ-ਸੰਯੋਜਕ ਬੰਧਨ (H₂, O₂, N₂, CH₄)', en: 'Covalent Bonding' },
+        { file: 'amaredudesk_hydrocarbons_functional_groups.html', pa: 'ਹਾਈਡ੍ਰੋਕਾਰਬਨ, ਬੈਂਜ਼ੀਨ ਅਤੇ ਕਿਰਿਆਤਮਕ ਸਮੂਹ', en: 'Hydrocarbons & Functional Groups' },
+        { file: 'amaredudesk_soap_micelle.html', pa: 'ਸਾਬਣ ਦਾ ਮਾਈਸੈੱਲ ਅਤੇ ਸਫ਼ਾਈ ਕਿਰਿਆ', en: 'Soap Micelle & Cleansing Action' }
+      ],
+      c10_ch5: [
+        { file: 'amaredudesk_nutrition_in_amoeba.html', pa: 'ਅਮੀਬਾ ਵਿੱਚ ਪੋਸ਼ਣ', en: 'Nutrition in Amoeba' },
+        { file: 'amaredudesk_stomata.html', pa: 'ਸਟੋਮੈਟਾ (ਖੁੱਲ੍ਹਣਾ ਅਤੇ ਬੰਦ ਹੋਣਾ)', en: 'Stomata (Open & Closed)' },
+        { file: 'amaredudesk_digestive_system_demo.html', pa: 'ਮਨੁੱਖੀ ਪਾਚਨ ਪ੍ਰਣਾਲੀ', en: 'Human Digestive System' },
+        { file: 'amaredudesk_respiratory_system.html', pa: 'ਮਨੁੱਖੀ ਸਾਹ ਪ੍ਰਣਾਲੀ', en: 'Human Respiratory System' },
+        { file: 'amaredudesk_human_heart.html', pa: 'ਮਨੁੱਖੀ ਦਿਲ ਅਤੇ ਦੂਹਰਾ ਗੇੜ', en: 'Human Heart & Double Circulation' },
+        { file: 'amaredudesk_excretory_system.html', pa: 'ਮਨੁੱਖੀ ਮਲ-ਤਿਆਗ ਪ੍ਰਣਾਲੀ ਅਤੇ ਨੈਫ਼ਰਾਨ', en: 'Human Excretory System & Nephron' }
+      ],
+      c10_ch6: [
+        { file: 'amaredudesk_neuron_structure.html', pa: 'ਨਿਊਰਾਨ ਦੀ ਬਣਤਰ', en: 'Structure of a Neuron' },
+        { file: 'amaredudesk_reflex_arc.html', pa: 'ਪ੍ਰਤੀਵਰਤੀ ਚਾਪ (Reflex Arc)', en: 'Reflex Arc' },
+        { file: 'amaredudesk_human_brain.html', pa: 'ਮਨੁੱਖੀ ਦਿਮਾਗ਼', en: 'Human Brain' },
+        { file: 'amaredudesk_endocrine_glands.html', pa: 'ਮਨੁੱਖੀ ਅੰਤਰ-ਸ੍ਰਾਵੀ ਗ੍ਰੰਥੀਆਂ', en: 'Human Endocrine Glands' },
+        { file: 'amaredudesk_plant_tropisms.html', pa: 'ਪੌਦਿਆਂ ਵਿੱਚ ਅਨੁਵਰਤੀ ਗਤੀਆਂ', en: 'Phototropism & Geotropism' }
+      ],
+      c10_ch7: [
+        { file: 'amaredudesk_asexual_reproduction.html', pa: 'ਅਮੀਬਾ ਵਿੱਚ ਦੋ-ਖੰਡਨ ਅਤੇ ਹਾਈਡ੍ਰਾ ਵਿੱਚ ਬਡਿੰਗ', en: 'Binary Fission & Budding' },
+        { file: 'amaredudesk_vegetative_propagation.html', pa: 'ਕਾਇਕ ਪ੍ਰਜਨਨ (ਕੁਦਰਤੀ ਅਤੇ ਬਣਾਉਟੀ)', en: 'Vegetative Propagation' },
+        { file: 'amaredudesk_flower_ls.html', pa: 'ਫੁੱਲ ਦੀ ਲੰਬਕਾਰੀ ਕਾਟ', en: 'Longitudinal Section of a Flower' },
+        { file: 'amaredudesk_pollination.html', pa: 'ਪਰਾਗਣ: ਸਵੈ-ਪਰਾਗਣ ਅਤੇ ਪਰ-ਪਰਾਗਣ', en: 'Self & Cross-Pollination' },
+        { file: 'amaredudesk_fertilisation_plants.html', pa: 'ਪੌਦਿਆਂ ਵਿੱਚ ਨਿਸ਼ੇਚਨ ਕਿਰਿਆ', en: 'Fertilisation in Plants' },
+        { file: 'amaredudesk_seed_germination.html', pa: 'ਬੀਜ ਦਾ ਅੰਕੁਰਣ', en: 'Seed Germination' }
+      ],
+      c10_ch8: [
+        { file: 'amaredudesk_sex_determination.html', pa: 'ਮਨੁੱਖਾਂ ਵਿੱਚ ਲਿੰਗ ਨਿਰਧਾਰਣ', en: 'Sex Determination in Humans' }
+      ],
+      c10_ch9: [
+        { file: 'amaredudesk_plane_mirror.html', pa: 'ਸਮਤਲ ਦਰਪਣ ਅਤੇ ਪਰਾਵਰਤਨ ਦੇ ਨਿਯਮ', en: 'Plane Mirror & Laws of Reflection' },
+        { file: 'amaredudesk_spherical_mirrors.html', pa: 'ਗੋਲਾਕਾਰ ਦਰਪਣ (ਅਵਤਲ ਅਤੇ ਉੱਤਲ)', en: 'Spherical Mirrors (Concave & Convex)' },
+        { file: 'amaredudesk_spherical_lenses.html', pa: 'ਗੋਲਾਕਾਰ ਲੈਂਜ਼ (ਉੱਤਲ ਅਤੇ ਅਵਤਲ)', en: 'Spherical Lenses (Convex & Concave)' }
+      ],
+      c10_ch10: [
+        { file: 'amaredudesk_human_eye.html', pa: 'ਮਨੁੱਖੀ ਅੱਖ ਦੀ ਬਣਤਰ', en: 'Structure of Human Eye' },
+        { file: 'amaredudesk_eye_defects.html', pa: 'ਮਨੁੱਖੀ ਅੱਖ ਦੇ ਦ੍ਰਿਸ਼ਟੀ-ਦੋਸ਼', en: 'Human Eye Defects & Correction' },
+        { file: 'amaredudesk_prism_dispersion.html', pa: 'ਪ੍ਰਿਜ਼ਮ ਰਾਹੀਂ ਪ੍ਰਕਾਸ਼ ਦਾ ਵਰਣ-ਵਿਕਸ਼ੇਪਣ', en: 'Dispersion of Light by a Prism' }
+      ],
+      c10_ch11: [
+        { file: 'amaredudesk_electric_circuit.html', pa: 'ਬਿਜਲਈ ਸਰਕਟ ਅਤੇ ਚਿੰਨ੍ਹ', en: 'Electric Circuit & Symbols' },
+        { file: 'amaredudesk_ohms_law.html', pa: 'ਓਹਮ ਦਾ ਨਿਯਮ (V-I ਗ੍ਰਾਫ਼)', en: 'Ohm’s Law & V-I Graph' },
+        { file: 'amaredudesk_resistors_series_parallel.html', pa: 'ਪ੍ਰਤੀਰੋਧਕਾਂ ਦਾ ਲੜੀਵਾਰ ਅਤੇ ਸਮਾਂਤਰ ਜੋੜ', en: 'Resistors in Series & Parallel' }
+      ],
+      c10_ch12: [
+        { file: 'amaredudesk_magnetic_field_lines.html', pa: 'ਛੜ ਚੁੰਬਕ ਦੀਆਂ ਚੁੰਬਕੀ ਖੇਤਰ ਰੇਖਾਵਾਂ', en: 'Magnetic Field Lines' },
+        { file: 'amaredudesk_solenoid_electromagnet.html', pa: 'ਸੋਲੇਨਾਈਡ ਅਤੇ ਬਿਜਲਈ ਚੁੰਬਕ', en: 'Solenoid & Electromagnet' },
+        { file: 'amaredudesk_electromagnetic_induction.html', pa: 'ਬਿਜਲਈ-ਚੁੰਬਕੀ ਪ੍ਰੇਰਣ', en: 'Electromagnetic Induction' }
+      ],
+      c10_ch13: [
+        { file: 'amaredudesk_our_environment.html', pa: 'ਭੋਜਨ ਲੜੀ, ਪੋਸ਼ਣ ਪੱਧਰ ਅਤੇ 10% ਨਿਯਮ', en: 'Food Chain, Trophic Levels & 10% Law' }
+      ]
+    };
+
     const I18N = {
       pa: {
-        navChapters: 'ਅਧਿਆਇ', navFormulas: 'ਸੂਤਰ', navDiagrams: 'ਚਿੱਤਰ', navPapers: 'ਪੇਪਰ', navQuiz: 'ਕੁਇਜ਼ (1,244)',
+        navChapters: 'ਅਧਿਆਇ', navFormulas: 'ਸੂਤਰ', navDiagrams: 'ਚਿੱਤਰ (44)', navPapers: 'ਪੇਪਰ', navQuiz: 'ਕੁਇਜ਼ (1,244)',
         heroPill: 'PSEB + NCERT • ਜਮਾਤ 6ਵੀਂ ਤੋਂ 10ਵੀਂ • ਪੰਜਾਬੀ + English',
         heroTitle: 'AmaЯEduDesk Science Hub',
         heroSub: 'ਹੱਲ, ਰਿਵੀਜ਼ਨ ਨੋਟਸ, ਕਿਰਿਆਵਾਂ, ਵੀਡੀਓ, ਫਲੈਸ਼-ਕਾਰਡ ਅਤੇ 1,244 ਦੋ ਭਾਸ਼ੀ MCQ ਕੁਇਜ਼ — ਸਭ ਇੱਕੋ ਥਾਂ!',
@@ -547,7 +620,7 @@
         bmTitle: '★ ਸੇਵ ਕੀਤੇ ਮਹੱਤਵਪੂਰਨ ਪ੍ਰਸ਼ਨ (Bookmarks)'
       },
       en: {
-        navChapters: 'Chapters', navFormulas: 'Formulas', navDiagrams: 'Diagrams', navPapers: 'Papers', navQuiz: 'Quiz (1,244)',
+        navChapters: 'Chapters', navFormulas: 'Formulas', navDiagrams: 'Diagrams (44)', navPapers: 'Papers', navQuiz: 'Quiz (1,244)',
         heroPill: 'PSEB + NCERT • Class 6 to 10 • Punjabi + English',
         heroTitle: 'AmaЯEduDesk Science Hub',
         heroSub: 'Solutions, Revision Notes, NCERT Activities, Videos, Flashcards & 1,244 Bilingual MCQs — all in one place!',
@@ -773,6 +846,10 @@ function loadCachedCms() {
       });
       document.getElementById('langToggleBtn').textContent = lang === 'pa' ? 'English' : 'ਪੰਜਾਬੀ';
       document.getElementById('headerQuizLink').href = `quiz.html?lang=${lang}&from=hub`;
+      const hdrDiag = document.getElementById('headerDiagramsLink');
+      if (hdrDiag) hdrDiag.href = `diagrams/index.html?lang=${lang}`;
+      const qaDiag = document.getElementById('qaDiagramsLink');
+      if (qaDiag) qaDiag.href = `diagrams/index.html?lang=${lang}`;
       // Update Class 6-10 pill buttons, Month dropdown, Search placeholder & Modal close label
       document.querySelectorAll('#classTabs .cls-pill').forEach(btn => {
         const c = btn.getAttribute('data-cls');
@@ -1171,10 +1248,34 @@ function loadCachedCms() {
         return;
       }
 
-      // Diagrams or Mind Map
+      // Diagrams (Interactive HD HTML5 + Google Drive CMS)
+      const interItems = INTERACTIVE_DIAGRAMS[ch.id] || [];
       const dItems = (cmsData.diagrams || []).filter(d => d.ch === ch.id);
-      if (!dItems.length) { box.innerHTML = emptyStateHtml(lang === 'pa' ? 'ਇਸ ਅਧਿਆਇ ਦੇ ਚਿੱਤਰ / ਮਾਈਂਡ ਮੈਪ Google Drive ਲਿੰਕ ਜੋੜਨ ’ਤੇ ਇੱਥੇ ਦਿਖਣਗੇ।' : 'Diagrams / Mind Maps will appear here once Drive links are added.'); return; }
-      box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${dItems.map(d => renderDiagramCardHtml(d)).join('')}</div>`;
+      if (!interItems.length && !dItems.length) {
+        box.innerHTML = emptyStateHtml(lang === 'pa' ? 'ਇਸ ਅਧਿਆਇ ਦੇ ਚਿੱਤਰ ਜਲਦੀ ਹੀ ਜੋੜੇ ਜਾਣਗੇ।' : 'Diagrams for this chapter will appear here soon.');
+        return;
+      }
+      const interHtml = interItems.length ? `
+        <div class="mb-4 p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold text-amber-900">🎨 ${lang === 'pa' ? 'ਇੰਟਰੈਕਟਿਵ HD ਡਾਇਗ੍ਰਾਮ (' + interItems.length + ') — ਟੈਪ, ਕੁਇਜ਼, ਸਕੈੱਚ ਤੇ A4 ਪ੍ਰਿੰਟ' : 'Interactive HD Diagrams (' + interItems.length + ') — Tap, Quiz, Sketch & A4 Print'}</div>
+            <div class="text-xs text-amber-800 mt-0.5">${lang === 'pa' ? 'ਕਿਸੇ ਵੀ ਡਾਇਗ੍ਰਾਮ ’ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਸਿੱਧਾ ਖੋਲ੍ਹੋ:' : 'Tap any diagram below to launch it directly:'}</div>
+          </div>
+          <a href="diagrams/index.html?lang=${lang}" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold whitespace-nowrap">${lang === 'pa' ? 'ਸਾਰੇ 44 ਡਾਇਗ੍ਰਾਮ ↗' : 'All 44 Diagrams ↗'}</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          ${interItems.map((item, idx) => `
+            <a href="diagrams/${item.file}?lang=${lang}" class="p-4 rounded-xl border-2 border-sky-200 bg-sky-50/50 hover:border-sky-400 hover:bg-sky-50 transition flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-extrabold text-amber-700">HD Interactive #${idx + 1}</div>
+                <div class="text-sm font-extrabold text-[#0f3d5e] mt-0.5">${lang === 'pa' ? item.pa : item.en}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${lang === 'pa' ? item.en : item.pa}</div>
+              </div>
+              <span class="shrink-0 px-3 py-1.5 rounded-lg bg-[#0f3d5e] text-white text-xs font-extrabold">${lang === 'pa' ? 'ਖੋਲ੍ਹੋ ▶' : 'Open ▶'}</span>
+            </a>`).join('')}
+        </div>` : '';
+      const driveHtml = dItems.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${dItems.map(d => renderDiagramCardHtml(d)).join('')}</div>` : '';
+      box.innerHTML = interHtml + driveHtml;
     }
 
     function emptyStateHtml(msg) {
@@ -1254,8 +1355,15 @@ function loadCachedCms() {
       }).join('') : emptyStateHtml(lang === 'pa' ? 'ਇਸ ਜਮਾਤ ਲਈ ਸੂਤਰ ਜਲਦੀ ਹੀ ਜੋੜੇ ਜਾਣਗੇ।' : 'No formulas for this class yet.');
     }
     function renderDiagramsBank() {
+      const banner = `<div class="col-span-full p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-sm sm:text-base font-extrabold text-amber-900">🎨 ${lang === 'pa' ? 'ਜਮਾਤ 10 ਸਾਇੰਸ — ਸਾਰੇ 44 ਇੰਟਰੈਕਟਿਵ HD ਡਾਇਗ੍ਰਾਮ ਪੋਰਟਲ' : 'Class 10 Science — All 44 Interactive HD Diagrams Portal'}</div>
+          <div class="text-xs text-amber-800 mt-0.5">${lang === 'pa' ? 'ਰੀਅਲ HD + ਸਕੈੱਚ, ਕੁਇਜ਼, ਡਰਾਅ ਸਟੂਡੀਓ ਅਤੇ A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ ਸਮੇਤ' : 'Real HD + Sketch, Quiz, Draw Studio & A4 Print Worksheets'}</div>
+        </div>
+        <a href="diagrams/index.html?lang=${lang}" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-extrabold">${lang === 'pa' ? 'ਡਾਇਗ੍ਰਾਮ ਹੱਬ ਖੋਲ੍ਹੋ ↗' : 'Open Diagrams Hub ↗'}</a>
+      </div>`;
       const items = (cmsData.diagrams || []).filter(d => d.cls === selectedClass);
-      document.getElementById('diagramsList').innerHTML = items.length ? items.map(renderDiagramCardHtml).join('') : emptyStateHtml('Diagrams for Class ' + selectedClass + ' will appear here.');
+      document.getElementById('diagramsList').innerHTML = banner + (items.length ? items.map(renderDiagramCardHtml).join('') : '');
     }
     function renderPapersBank() {
       const items = (cmsData.papers || []).filter(p => p.cls === selectedClass);
@@ -1348,7 +1456,7 @@ function loadCachedCms() {
       setT('qaHeading', '⚡ ਤੁਰੰਤ ਪਹੁੰਚ (Quick Learning)', '⚡ Quick Learning Access');
       setT('qaFormulasLbl', 'ਸੂਤਰ', 'Formulas');
       setT('qaQuizLbl', 'ਕੁਇਜ਼ (1,244)', 'Quiz (1,244)');
-      setT('qaDiagramsLbl', 'ਚਿੱਤਰ', 'Diagrams');
+      setT('qaDiagramsLbl', 'ਚਿੱਤਰ (44)', 'Diagrams (44)');
       setT('qaPapersLbl', 'ਪੇਪਰ', 'Papers');
       setT('qaSavedLbl', 'ਸੇਵ ਕੀਤੇ', 'Saved');
       const pct = CHAPTERS.length ? Math.round((doneChapters.size / CHAPTERS.length) * 100) : 0;
