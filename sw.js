@@ -1,9 +1,9 @@
-/* AmaЯEduDesk Science Hub — Ultra-Fast Offline-First Service Worker (v9) */
-const CACHE_SHELL = 'amaredu-shell-v9';
+/* AmaЯEduDesk Science Hub — Ultra-Fast Offline-First Service Worker (v10) */
+const CACHE_SHELL = 'amaredu-shell-v10';
 const CACHE_DIAGRAMS = 'amaredu-diagrams-v3';
 const CACHE_CDN = 'amaredu-cdn-v3';
 const CACHE_BANKS = 'amaredu-banks-v1';
-const CACHE_LABS = 'amaredu-labs-v2';
+const CACHE_LABS = 'amaredu-labs-v3';
 
 // Keep initial install ultra-light (daily-bank.json is lazy-cached on first Daily Challenge open)
 const CORE_ASSETS = [
