@@ -94,6 +94,55 @@
       color: #fff;
       border-color: #38bdf8;
     }
+    .syl-box {
+      padding: 12px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--soft);
+      margin-bottom: 14px;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .preset-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #fff;
+      border-color: #818cf8;
+    }
+    .ch-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ch-chip {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .ch-chip.on {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff;
+      border-color: #34d399;
+    }
     .setup-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -317,6 +366,50 @@
     var teamBName = lang === 'pa' ? '🟠 ਟੀਮ B (ਆਈਨਸਟਾਈਨ)' : '🟠 Team B (Einstein)';
     var fullBank = null;
     var bankStatus = 'loading';
+    var selectedChs = null; // null = all chapters of selectedCls
+    var initChsParam = (qp.get('chs') || '').trim();
+
+    function getChNum(id) {
+      var m = String(id || '').match(/^c\d+_ch(\d+)_/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function getClassChapters(cls) {
+      if (!fullBank || !fullBank[cls]) return [];
+      var set = {};
+      fullBank[cls].forEach(function(q) {
+        var c = getChNum(q.id);
+        if (c > 0) set[c] = true;
+      });
+      return Object.keys(set).map(function(k) { return parseInt(k, 10); }).sort(function(a, b) { return a - b; });
+    }
+
+    function ensureSelectedChs() {
+      var all = getClassChapters(selectedCls);
+      if (!all.length) return [];
+      if (selectedChs === null) {
+        if (initChsParam) {
+          var parsed = initChsParam.split(',').map(function(x) { return parseInt(x, 10); }).filter(function(n) { return all.indexOf(n) !== -1; });
+          initChsParam = '';
+          selectedChs = parsed.length ? parsed : all.slice();
+        } else {
+          selectedChs = all.slice();
+        }
+      }
+      return selectedChs;
+    }
+
+    function getFilteredPool() {
+      if (!fullBank || !fullBank[selectedCls]) return [];
+      var chs = ensureSelectedChs();
+      if (!chs.length) return [];
+      var chMap = {};
+      chs.forEach(function(n) { chMap[n] = true; });
+      return fullBank[selectedCls].filter(function(q) {
+        var n = getChNum(q.id);
+        return n === 0 || !!chMap[n];
+      });
+    }
 
     var state = null;
     var timerId = null;
@@ -407,14 +500,31 @@
       state = null;
       var root = document.getElementById('appRoot');
       var classes = ['6','7','8','9','10'];
-      var bankCount = (fullBank && fullBank[selectedCls]) ? fullBank[selectedCls].length : 0;
+      var allChs = getClassChapters(selectedCls);
+      var pickedChs = ensureSelectedChs();
+      var filteredPool = getFilteredPool();
+      var bankCount = filteredPool.length;
+      var halfIdx = Math.ceil(allChs.length / 2);
+      var bm1Arr = allChs.slice(0, 3);
+      var t1Arr = allChs.slice(0, halfIdx);
+      var t2Arr = allChs.slice(halfIdx);
+      function sameSet(a, b) {
+        if (a.length !== b.length) return false;
+        return a.every(function(x, i) { return x === b[i]; });
+      }
+      var isAll = sameSet(pickedChs, allChs);
+      var isBm1 = sameSet(pickedChs, bm1Arr);
+      var isT1 = sameSet(pickedChs, t1Arr);
+      var isT2 = sameSet(pickedChs, t2Arr);
 
       root.innerHTML =
         '<div>' +
           '<h2 style="font-size:20px;font-weight:900;text-align:center;margin-bottom:4px;">🏆 ' + (lang === 'pa' ? 'ਮੁਕਾਬਲਾ ਸੈੱਟਅੱਪ ਕਰੋ' : 'Setup Classroom Battle') + '</h2>' +
           '<p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:14px;">' +
             (bankStatus === 'ready'
-              ? (lang === 'pa' ? ('📚 ਜਮਾਤ ' + selectedCls + 'ਵੀਂ ਦੇ ' + bankCount + ' ਸਵਾਲ ਤਿਆਰ ਹਨ!') : ('📚 ' + bankCount + ' Class ' + selectedCls + ' MCQs ready!'))
+              ? (bankCount > 0
+                  ? (lang === 'pa' ? ('📚 ਜਮਾਤ ' + selectedCls + 'ਵੀਂ • ਚੁਣੇ ਪਾਠ: ' + pickedChs.length + '/' + allChs.length + ' • ' + bankCount + ' ਸਵਾਲ ਤਿਆਰ!') : ('📚 Class ' + selectedCls + ' • Selected Chapters: ' + pickedChs.length + '/' + allChs.length + ' • ' + bankCount + ' MCQs ready!'))
+                  : (lang === 'pa' ? '⚠️ ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 1 ਪਾਠ ਚੁਣੋ!' : '⚠️ Please select at least 1 chapter!'))
               : (bankStatus === 'loading' ? (lang === 'pa' ? '⏳ 1,244 MCQs ਬੈਂਕ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...' : '⏳ Loading 1,244-MCQ bank...') : (lang === 'pa' ? '⚠️ ਇੰਟਰਨੈੱਟ/ਫਾਈਲ ਚੈੱਕ ਕਰੋ (daily-bank.json)' : '⚠️ Could not load daily-bank.json'))) +
           '</p>' +
           '<div style="font-size:13px;font-weight:800;">1. ' + (lang === 'pa' ? 'ਜਮਾਤ ਚੁਣੋ:' : 'Choose Class:') + '</div>' +
@@ -423,6 +533,24 @@
               return '<button type="button" class="pill' + (c === selectedCls ? ' active' : '') + '" data-c="' + c + '">' + (lang === 'pa' ? (c + 'ਵੀਂ') : ('Class ' + c)) + '</button>';
             }).join('') +
           '</div>' +
+          (allChs.length ? (
+            '<div class="syl-box">' +
+              '<div style="font-size:13px;font-weight:800;">2. ' + (lang === 'pa' ? 'ਸਿਲੇਬਸ / 1-ਟੈਪ ਪਾਠ ਚੋਣ (ਜਿੰਨੇ ਮਰਜ਼ੀ ਪਾਠ ਚੁਣੋ):' : 'Syllabus / 1-Tap Chapter Picker (Multi-Select):') + '</div>' +
+              '<div class="preset-row" id="presetRow">' +
+                '<button type="button" class="preset-btn' + (isAll ? ' active' : '') + '" data-pr="all">' + (lang === 'pa' ? '📚 ਸਾਰਾ ਸਿਲੇਬਸ' : '📚 Full Syllabus') + '</button>' +
+                '<button type="button" class="preset-btn' + (isBm1 ? ' active' : '') + '" data-pr="bm1">' + (lang === 'pa' ? '🗓️ ਬਾਈ-ਮੰਥਲੀ-1 (1–3)' : '🗓️ Bi-Monthly 1 (1–3)') + '</button>' +
+                '<button type="button" class="preset-btn' + (isT1 ? ' active' : '') + '" data-pr="t1">' + (lang === 'pa' ? ('📘 ਟਰਮ-1 (1–' + t1Arr[t1Arr.length - 1] + ')') : ('📘 Term-1 (1–' + t1Arr[t1Arr.length - 1] + ')')) + '</button>' +
+                '<button type="button" class="preset-btn' + (isT2 ? ' active' : '') + '" data-pr="t2">' + (lang === 'pa' ? ('📙 ਟਰਮ-2 (' + t2Arr[0] + '–' + t2Arr[t2Arr.length - 1] + ')') : ('📙 Term-2 (' + t2Arr[0] + '–' + t2Arr[t2Arr.length - 1] + ')')) + '</button>' +
+                '<button type="button" class="preset-btn" data-pr="none">' + (lang === 'pa' ? '🧹 ਸਾਫ਼ ਕਰੋ' : '🧹 Clear') + '</button>' +
+              '</div>' +
+              '<div class="ch-chip-grid" id="chChipGrid">' +
+                allChs.map(function(ch) {
+                  var on = pickedChs.indexOf(ch) !== -1;
+                  return '<button type="button" class="ch-chip' + (on ? ' on' : '') + '" data-ch="' + ch + '">' + (on ? '✓ ' : '') + (lang === 'pa' ? ('ਪਾਠ ' + ch) : ('Ch ' + ch)) + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          ) : '') +
           '<div class="setup-grid">' +
             '<div class="team-box a">' +
               '<div style="font-size:12.5px;font-weight:900;color:#0284c7;">' + (lang === 'pa' ? 'ਟੀਮ A ਦਾ ਨਾਮ' : 'Team A Name') + '</div>' +
@@ -452,13 +580,33 @@
               '</div>' +
             '</div>' +
           '</div>' +
-          '<button type="button" id="startBattleBtn" class="big-btn" ' + (bankStatus !== 'ready' ? 'disabled style="opacity:0.6"' : '') + '>⚔️ ' + (lang === 'pa' ? ('ਜਮਾਤ ' + selectedCls + 'ਵੀਂ ਕੁਇਜ਼ ਬੈਟਲ ਸ਼ੁਰੂ ਕਰੋ!') : ('Start Class ' + selectedCls + ' Quiz Battle!')) + '</button>' +
+          '<button type="button" id="startBattleBtn" class="big-btn" ' + ((bankStatus !== 'ready' || bankCount === 0) ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : '') + '>⚔️ ' + (lang === 'pa' ? ('ਜਮਾਤ ' + selectedCls + 'ਵੀਂ ਕੁਇਜ਼ ਬੈਟਲ ਸ਼ੁਰੂ ਕਰੋ! (' + pickedChs.length + ' ਪਾਠ)') : ('Start Class ' + selectedCls + ' Quiz Battle! (' + pickedChs.length + ' Chs)')) + '</button>' +
         '</div>';
 
       document.getElementById('inpTeamA').addEventListener('input', function(e) { teamAName = e.target.value; });
       document.getElementById('inpTeamB').addEventListener('input', function(e) { teamBName = e.target.value; });
       document.querySelectorAll('#clsGrid .pill').forEach(function(b) {
-        b.addEventListener('click', function() { selectedCls = b.getAttribute('data-c'); renderSetup(); });
+        b.addEventListener('click', function() { selectedCls = b.getAttribute('data-c'); selectedChs = null; renderSetup(); });
+      });
+      document.querySelectorAll('#presetRow .preset-btn').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var pr = b.getAttribute('data-pr');
+          if (pr === 'all') selectedChs = allChs.slice();
+          else if (pr === 'bm1') selectedChs = bm1Arr.slice();
+          else if (pr === 't1') selectedChs = t1Arr.slice();
+          else if (pr === 't2') selectedChs = t2Arr.slice();
+          else if (pr === 'none') selectedChs = [];
+          renderSetup();
+        });
+      });
+      document.querySelectorAll('#chChipGrid .ch-chip').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var ch = parseInt(b.getAttribute('data-ch'), 10);
+          var idx = selectedChs.indexOf(ch);
+          if (idx === -1) { selectedChs.push(ch); selectedChs.sort(function(a, b) { return a - b; }); }
+          else selectedChs.splice(idx, 1);
+          renderSetup();
+        });
       });
       document.querySelectorAll('#qCountRow .pill').forEach(function(b) {
         b.addEventListener('click', function() { totalQs = parseInt(b.getAttribute('data-n'), 10); renderSetup(); });
@@ -470,8 +618,9 @@
     }
 
     function startBattle() {
-      if (!fullBank || !fullBank[selectedCls]) return;
-      var pool = shuffle(fullBank[selectedCls]).slice(0, totalQs);
+      var filtered = getFilteredPool();
+      if (!filtered.length) return;
+      var pool = shuffle(filtered).slice(0, Math.min(totalQs, filtered.length));
       state = {
         cls: selectedCls,
         qs: pool,
@@ -513,6 +662,7 @@
             (secPerQ > 0 ? '<span id="battleTimerTxt">⏱️ ' + state.left + 's</span>' : '<span>♾️</span>') +
           '</div>' +
           (secPerQ > 0 ? '<div class="timer-track"><div class="timer-fill" id="battleTimerBar" style="width:100%;"></div></div>' : '') +
+          (getChNum(q.id) ? ('<div style="margin-bottom:6px;"><span style="display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(2,132,199,0.14);color:#0284c7;font-size:11.5px;font-weight:800;">📖 ' + (lang === 'pa' ? ('ਪਾਠ ' + getChNum(q.id)) : ('Chapter ' + getChNum(q.id))) + '</span></div>') : '') +
           '<div class="q-text">' + (state.idx + 1) + '. ' + qTxt + '</div>' +
           '<div class="opts-grid" id="battleOpts">' +
             opts.map(function(o, i) {
