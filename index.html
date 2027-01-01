@@ -638,6 +638,10 @@
             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
             <span id="markChDoneLbl">ਪੂਰਾ ਕੀਤਾ</span>
           </button>
+          <button type="button" id="aedReadChapterBtn" class="px-3 py-1.5 rounded-xl border border-violet-300 bg-violet-50 hover:bg-violet-100 text-violet-800 text-xs font-extrabold flex items-center gap-1">
+            <span>🔊</span>
+            <span id="aedReadChapterLbl">ਸੁਣੋ</span>
+          </button>
           <button type="button" id="shareChLinkBtn" class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-extrabold flex items-center gap-1">
             <i data-lucide="share-2" class="w-4 h-4"></i>
             <span id="shareChLinkLbl">ਪਾਠ ਸ਼ੇਅਰ ਕਰੋ</span>
@@ -661,7 +665,12 @@
     <!-- VIEW 3: FORMULAS & CHEMICAL EQUATIONS BANK -->
     <section id="view-formulas" class="gview-section hidden space-y-3">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-        <h2 class="text-lg font-extrabold text-[#0f3d5e] mb-3" data-i18n="formulasTitle">ਸੂਤਰ, ਇਕਾਈਆਂ ਅਤੇ ਰਸਾਇਣਕ ਸਮੀਕਰਨਾਂ (Formulas Bank)</h2>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-lg font-extrabold text-[#0f3d5e] m-0" data-i18n="formulasTitle">ਸੂਤਰ, ਇਕਾਈਆਂ ਅਤੇ ਰਸਾਇਣਕ ਸਮੀਕਰਨਾਂ (Formulas Bank)</h2>
+          <button type="button" id="aedOpenFlashFromBankBtn" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-extrabold shadow-sm hover:opacity-95 flex items-center gap-1.5">
+            <span>🃏</span><span id="aedOpenFlashFromBankLbl">ਫਲੈਸ਼-ਟੈਸਟ ਸ਼ੁਰੂ ਕਰੋ</span>
+          </button>
+        </div>
         <div id="formulasList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
     </section>
@@ -1879,7 +1888,7 @@ function loadCachedCms() {
       });
 
       // Expose read-only chapter catalog for Progress Report V4
-      window.__amareduHubMeta = { chapters: CHAPTERS };
+      window.__amareduHubMeta = { chapters: CHAPTERS, getFormulas: () => (cmsData && cmsData.formulas) ? cmsData.formulas : [] };
 
       // Direct Chapter Share Link button (?cls=10&ch=6&tab=...)
       const shareChBtn = document.getElementById('shareChLinkBtn');
@@ -3803,6 +3812,478 @@ function loadCachedCms() {
 })();
 </script>
 <!-- AMAREDU_VIRTUAL_LAB_V5_END -->
+
+
+<!-- AMAREDU_FLASHTEST_VOICE_V6_START -->
+<style id="amareduFlashV6Style">
+  .aed-flash-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.34);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .aed-flash-launch-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.48);
+  }
+  #aedFlashModal {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.80);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 12px;
+  }
+  #aedFlashModal.open { display: flex; }
+  .aed-fl-card {
+    width: 100%;
+    max-width: 540px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 24px;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    padding: 18px 20px;
+    font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, sans-serif;
+  }
+  body.dark-mode .aed-fl-card {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.3);
+  }
+  .aed-fl-cls-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .aed-fl-cls-btn {
+    padding: 7px 4px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  body.dark-mode .aed-fl-cls-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+  .aed-fl-cls-btn.is-active {
+    background: linear-gradient(135deg, #6d28d9, #4f46e5) !important;
+    color: #ffffff !important;
+    border-color: #a78bfa !important;
+  }
+  .aed-fl-stage {
+    min-height: 210px;
+    border-radius: 20px;
+    padding: 20px 18px;
+    background: linear-gradient(145deg, #f5f3ff, #eff6ff);
+    border: 2px solid #c4b5fd;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+    user-select: none;
+  }
+  .aed-fl-stage:hover { transform: translateY(-2px); border-color: #7c3aed; }
+  body.dark-mode .aed-fl-stage {
+    background: linear-gradient(145deg, #1e1b4b, #0f172a);
+    border-color: rgba(167, 139, 250, 0.55);
+    color: #f8fafc;
+  }
+  .aed-fl-stage.is-revealed {
+    background: linear-gradient(145deg, #ecfdf5, #f0f9ff);
+    border-color: #10b981;
+  }
+  body.dark-mode .aed-fl-stage.is-revealed {
+    background: linear-gradient(145deg, #064e3b, #0f172a);
+    border-color: #34d399;
+  }
+  .aed-fl-ans-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1.5px solid #10b981;
+    width: 100%;
+  }
+  body.dark-mode .aed-fl-ans-box {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #34d399;
+  }
+  .aed-fl-btn {
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  body.dark-mode #aedReadChapterBtn {
+    background: rgba(124, 58, 237, 0.22) !important;
+    border-color: rgba(167, 139, 250, 0.5) !important;
+    color: #e9d5ff !important;
+  }
+</style>
+
+<div id="aedFlashModal" role="dialog" aria-modal="true" aria-labelledby="aedFlTitle">
+  <div class="aed-fl-card" id="aedFlCardInner"></div>
+</div>
+
+<script id="amareduFlashV6Script">
+(function() {
+  if (window.__amareduFlashV6Init) return;
+  window.__amareduFlashV6Init = true;
+
+  // 50 High-Yield PSEB/NCERT Bilingual Formula & Definition Flashcards (10 per Class 6–10)
+  var FLASH_BANK = {
+    '6': [
+      { qPa: 'ਲੰਬਾਈ ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', qEn: 'What is the SI unit of Length?', aPa: 'ਮੀਟਰ (m) — 1 km = 1000 m, 1 m = 100 cm', aEn: 'Metre (m) — 1 km = 1000 m, 1 m = 100 cm' },
+      { qPa: 'ਸਟਾਰਚ (Starch) ਦੀ ਜਾਂਚ ਕਿਵੇਂ ਕੀਤੀ ਜਾਂਦੀ ਹੈ?', qEn: 'How do we test for Starch in food?', aPa: 'ਆਇਓਡੀਨ ਘੋਲ ਦੀਆਂ ਬੂੰਦਾਂ ਪਾਉਣ ’ਤੇ ਨੀਲਾ-ਕਾਲਾ ਰੰਗ ਆਉਂਦਾ ਹੈ।', aEn: 'Adding Iodine solution turns starch blue-black.' },
+      { qPa: 'ਪ੍ਰਕਾਸ਼-ਸੰਸ਼ਲੇਸ਼ਣ (Photosynthesis) ਕੀ ਹੈ?', qEn: 'What is Photosynthesis?', aPa: 'ਹਰੇ ਪੌਦਿਆਂ ਦੁਆਰਾ ਸੂਰਜੀ ਪ੍ਰਕਾਸ਼, CO₂ ਅਤੇ ਪਾਣੀ ਨਾਲ ਭੋਜਨ ਬਣਾਉਣ ਦੀ ਪ੍ਰਕਿਰਿਆ।', aEn: 'Process by which green plants make food using sunlight, CO₂ and water.' },
+      { qPa: 'ਪਾਰਦਰਸ਼ੀ, ਅਰਧ-ਪਾਰਦਰਸ਼ੀ ਅਤੇ ਅਪਾਰਦਰਸ਼ੀ ਵਸਤੂਆਂ?', qEn: 'Transparent, Translucent & Opaque objects?', aPa: 'ਪਾਰਦਰਸ਼ੀ: ਸਾਫ਼ ਕੱਚ | ਅਰਧ-ਪਾਰਦਰਸ਼ੀ: ਤੇਲ ਵਾਲਾ ਕਾਗਜ਼ | ਅਪਾਰਦਰਸ਼ੀ: ਲੱਕੜ।', aEn: 'Transparent: Clear glass | Translucent: Oiled paper | Opaque: Wood.' },
+      { qPa: 'ਚੁੰਬਕ ਦਾ ਬੁਨਿਆਦੀ ਨਿਯਮ ਕੀ ਹੈ?', qEn: 'What is the fundamental law of magnets?', aPa: 'ਸਮਾਨ ਧਰੁਵ (N-N, S-S) ਧੱਕਦੇ ਹਨ, ਵਿਪਰੀਤ ਧਰੁਵ (N-S) ਖਿੱਚਦੇ ਹਨ।', aEn: 'Like poles (N-N, S-S) repel; unlike poles (N-S) attract.' },
+      { qPa: 'ਬਿਜਲੀ ਸੁਚਾਲਕ (Conductor) ਅਤੇ ਕੁਚਾਲਕ (Insulator)?', qEn: 'Electric Conductor vs Insulator?', aPa: 'ਸੁਚਾਲਕ: ਤਾਂਬਾ, ਲੋਹਾ (ਧਾਰਾ ਲੰਘੇ) | ਕੁਚਾਲਕ: ਰਬੜ, ਪਲਾਸਟਿਕ (ਧਾਰਾ ਨਾ ਲੰਘੇ)।', aEn: 'Conductors allow current (Copper, Iron); Insulators block it (Rubber, Plastic).' },
+      { qPa: 'ਵਾਸ਼ਪੀਕਰਨ (Evaporation) ਕੀ ਹੈ?', qEn: 'What is Evaporation?', aPa: 'ਪਾਣੀ ਦਾ ਗਰਮ ਹੋ ਕੇ ਭਾਫ਼ (ਗੈਸ) ਵਿੱਚ ਬਦਲਣਾ ਵਾਸ਼ਪੀਕਰਨ ਕਹਾਉਂਦਾ ਹੈ।', aEn: 'Conversion of liquid water into water vapour on heating.' },
+      { qPa: 'ਸੰਘਣਨ (Condensation) ਕੀ ਹੈ?', qEn: 'What is Condensation?', aPa: 'ਪਾਣੀ ਦੀ ਭਾਫ਼ ਦਾ ਠੰਢਾ ਹੋ ਕੇ ਦੁਬਾਰਾ ਦ੍ਰਵ (ਬੂੰਦਾਂ) ਵਿੱਚ ਬਦਲਣਾ।', aEn: 'Conversion of water vapour back into liquid water on cooling.' },
+      { qPa: 'ਹਵਾ ਦਾ ਮੁੱਖ ਸੰਗਠਨ ਕੀ ਹੈ?', qEn: 'What is the main composition of Air?', aPa: 'ਨਾਈਟ੍ਰੋਜਨ 78%, ਆਕਸੀਜਨ 21%, CO₂ ਅਤੇ ਹੋਰ ਗੈਸਾਂ 1%।', aEn: 'Nitrogen 78%, Oxygen 21%, Carbon dioxide & other gases 1%.' },
+      { qPa: 'ਮਨੁੱਖੀ ਪਿੰਜਰ (Skeleton) ਦਾ ਮੁੱਖ ਕੰਮ?', qEn: 'Main function of the Human Skeleton?', aPa: 'ਸਰੀਰ ਨੂੰ ਆਕਾਰ, ਸਹਾਰਾ ਦੇਣਾ ਅਤੇ ਅੰਦਰੂਨੀ ਅੰਗਾਂ ਦੀ ਰੱਖਿਆ ਕਰਨਾ।', aEn: 'Gives shape, support, movement, and protects internal organs.' }
+    ],
+    '7': [
+      { qPa: 'ਚਾਲ (Speed) ਦਾ ਸੂਤਰ ਅਤੇ SI ਇਕਾਈ?', qEn: 'Formula and SI unit of Speed?', aPa: 'ਚਾਲ = ਦੂਰੀ / ਸਮਾਂ (v = d / t) • SI ਇਕਾਈ: m/s', aEn: 'Speed = Distance / Time (v = d / t) • SI unit: m/s' },
+      { qPa: 'ਮਨੁੱਖੀ ਸਰੀਰ ਦਾ ਸਧਾਰਨ ਤਾਪਮਾਨ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', qEn: 'Normal human body temperature?', aPa: '37°C ਜਾਂ 98.6°F (ਕਲੀਨੀਕਲ ਥਰਮਾਮੀਟਰ ਰੇਂਜ: 35°C – 42°C)', aEn: '37°C or 98.6°F (Clinical thermometer range: 35°C – 42°C)' },
+      { qPa: 'ਉਦਾਸੀਨੀਕਰਨ (Neutralisation) ਕਿਰਿਆ ਕੀ ਹੈ?', qEn: 'What is Neutralisation reaction?', aPa: 'ਤੇਜ਼ਾਬ + ਖਾਰ → ਲੂਣ + ਪਾਣੀ + ਤਾਪ (Acid + Base → Salt + Water + Heat)', aEn: 'Acid + Base → Salt + Water + Heat' },
+      { qPa: 'ਤਾਪ ਸੰਚਾਰ ਦੀਆਂ 3 ਵਿਧੀਆਂ ਕਿਹੜੀਆਂ ਹਨ?', qEn: 'Name the 3 modes of Heat Transfer.', aPa: '1. ਚਾਲਣ (ਠੋਸ) • 2. ਸੰਵਹਿਣ (ਦ੍ਰਵ/ਗੈਸ) • 3. ਵਿਕਿਰਣ (ਬਿਨਾਂ ਮਾਧਿਅਮ)', aEn: '1. Conduction (Solids) • 2. Convection (Fluids) • 3. Radiation (No medium)' },
+      { qPa: 'ਭੌਤਿਕ ਬਨਾਮ ਰਸਾਇਣਕ ਪਰਿਵਰਤਨ?', qEn: 'Physical vs Chemical Change?', aPa: 'ਭੌਤਿਕ: ਕੋਈ ਨਵਾਂ ਪਦਾਰਥ ਨਹੀਂ (ਬਰਫ਼ ਪਿਘਲਣਾ) | ਰਸਾਇਣਕ: ਨਵਾਂ ਪਦਾਰਥ ਬਣੇ (ਜੰਗਾਲ ਲੱਗਣਾ)।', aEn: 'Physical: No new substance (Melting ice) | Chemical: New substance formed (Rusting).' },
+      { qPa: 'ਸਧਾਰਨ ਪੈਂਡੂਲਮ ਦਾ ਆਵਰਤ-ਕਾਲ (Time Period)?', qEn: 'Time Period of a Simple Pendulum?', aPa: 'T = ਕੁੱਲ ਸਮਾਂ / ਡੋਲਣਾਂ ਦੀ ਗਿਣਤੀ (1 ਪੂਰਾ ਡੋਲਣ ਪੂਰਾ ਕਰਨ ਦਾ ਸਮਾਂ)', aEn: 'T = Total time taken / Number of oscillations (SI unit: second)' },
+      { qPa: 'ਆਕਸੀ (Aerobic) ਅਤੇ ਅਣਆਕਸੀ (Anaerobic) ਸਾਹ ਕਿਰਿਆ?', qEn: 'Aerobic vs Anaerobic Respiration?', aPa: 'ਆਕਸੀ: O₂ ਦੀ ਮੌਜੂਦਗੀ ਵਿੱਚ (CO₂ + ਪਾਣੀ + ਊਰਜਾ) | ਅਣਆਕਸੀ: O₂ ਤੋਂ ਬਿਨਾਂ (ਅਲਕੋਹਲ/ਲੈਕਟਿਕ ਐਸਿਡ)।', aEn: 'Aerobic: With O₂ (CO₂ + H₂O + Energy) | Anaerobic: Without O₂ (Alcohol/Lactic acid).' },
+      { qPa: 'ਲਹੂ ਦੇ 4 ਮੁੱਖ ਭਾਗ ਕਿਹੜੇ ਹਨ?', qEn: '4 main components of Human Blood?', aPa: 'ਪਲਾਜ਼ਮਾ, ਲਾਲ ਲਹੂ ਸੈੱਲ (RBC), ਚਿੱਟੇ ਲਹੂ ਸੈੱਲ (WBC), ਅਤੇ ਪਲੇਟਲੈਟਸ।', aEn: 'Plasma, Red Blood Cells (RBC), White Blood Cells (WBC), and Platelets.' },
+      { qPa: 'ਸਮਤਲ ਦਰਪਣ ਦੇ ਪ੍ਰਤੀਬਿੰਬ ਦੇ ਗੁਣ?', qEn: 'Properties of Plane Mirror image?', aPa: 'ਸਿੱਧਾ, ਆਭਾਸੀ, ਬਰਾਬਰ ਆਕਾਰ ਦਾ ਅਤੇ ਪਾਸਵੀਂ ਉਲਟ (Laterally Inverted)।', aEn: 'Erect, virtual, same size, and laterally inverted.' },
+      { qPa: 'ਬਿਜਲੀ ਫ਼ਿਊਜ਼ (Electric Fuse) ਦਾ ਸਿਧਾਂਤ?', qEn: 'Principle of an Electric Fuse?', aPa: 'ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਤਾਪ ਪ੍ਰਭਾਵ ’ਤੇ ਆਧਾਰਿਤ — ਵੱਧ ਕਰੰਟ ਆਉਣ ’ਤੇ ਪਿਘਲ ਕੇ ਸਰਕਟ ਬਚਾਉਂਦਾ ਹੈ।', aEn: 'Based on heating effect of current — melts during overload to protect appliances.' }
+    ],
+    '8': [
+      { qPa: 'ਦਬਾਅ (Pressure) ਦਾ ਸੂਤਰ ਅਤੇ SI ਇਕਾਈ?', qEn: 'Formula and SI unit of Pressure?', aPa: 'ਦਬਾਅ (P) = ਬਲ (F) / ਖੇਤਰਫਲ (A) • SI ਇਕਾਈ: ਪਾਸਕਲ (Pa = N/m²)', aEn: 'Pressure (P) = Force (F) / Area (A) • SI unit: Pascal (Pa = N/m²)' },
+      { qPa: 'ਪ੍ਰਕਾਸ਼ ਦੇ ਪਰਾਵਰਤਨ (Reflection) ਦੇ 2 ਨਿਯਮ?', qEn: 'State the 2 Laws of Reflection.', aPa: '1. ਆਪਤਨ ਕੋਣ = ਪਰਾਵਰਤਨ ਕੋਣ (∠i = ∠r) | 2. ਆਪਾਤੀ ਕਿਰਨ, ਪਰਾਵਰਤਿਤ ਕਿਰਨ ਅਤੇ ਅਭਿਲੰਬ ਇੱਕੋ ਤਲ ਵਿੱਚ।', aEn: '1. Angle of incidence = Angle of reflection (∠i = ∠r) | 2. Incident ray, reflected ray & normal lie in the same plane.' },
+      { qPa: 'ਆਵ੍ਰਿਤੀ (Frequency) ਅਤੇ ਆਵਰਤ-ਕਾਲ (T) ਦਾ ਸਬੰਧ?', qEn: 'Relation between Frequency (f) & Time Period (T)?', aPa: 'f = 1 / T • SI ਇਕਾਈ: ਹਰਟਜ਼ (Hz) • ਮਨੁੱਖੀ ਸੁਣਨ ਸੀਮਾ: 20 Hz – 20,000 Hz', aEn: 'f = 1 / T • SI unit: Hertz (Hz) • Human audible range: 20 Hz – 20,000 Hz' },
+      { qPa: 'ਰਗੜ (Friction) ਦੀਆਂ 3 ਕਿਸਮਾਂ (ਵੱਧ ਤੋਂ ਘੱਟ)?', qEn: 'Order of 3 types of Friction (High to Low)?', aPa: 'ਸਥਿਤਿਕ ਰਗੜ (Static) > ਸਰਕਣਸ਼ੀਲ ਰਗੜ (Sliding) > ਵੇਲਣੀ ਰਗੜ (Rolling)', aEn: 'Static Friction > Sliding Friction > Rolling Friction' },
+      { qPa: 'ਬਲਣ (Combustion) ਲਈ ਜ਼ਰੂਰੀ 3 ਸ਼ਰਤਾਂ?', qEn: '3 essential conditions for Combustion?', aPa: '1. ਬਲਣਸ਼ੀਲ ਪਦਾਰਥ (Fuel) • 2. ਆਕਸੀਜਨ (O₂) • 3. ਜਲਣ ਤਾਪਮਾਨ (Ignition Temp.)', aEn: '1. Combustible fuel • 2. Oxygen (Air) • 3. Ignition Temperature' },
+      { qPa: 'ਖਮੀਰਨ (Fermentation) ਕੀ ਹੈ?', qEn: 'What is Fermentation?', aPa: 'ਖਮੀਰ (Yeast) ਦੁਆਰਾ ਖੰਡ ਨੂੰ ਅਲਕੋਹਲ ਵਿੱਚ ਬਦਲਣ ਦੀ ਪ੍ਰਕਿਰਿਆ (ਖੋਜ: ਲੂਈ ਪਾਸਚਰ)।', aEn: 'Conversion of sugar into alcohol by yeast (discovered by Louis Pasteur).' },
+      { qPa: 'ਬਿਜਲੀ ਮੁਲੰਮਾਕਰਨ (Electroplating) ਕੀ ਹੈ?', qEn: 'What is Electroplating?', aPa: 'ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਰਸਾਇਣਕ ਪ੍ਰਭਾਵ ਨਾਲ ਇੱਕ ਧਾਤ ’ਤੇ ਦੂਜੀ ਧਾਤ ਦੀ ਪਰਤ ਚੜ੍ਹਾਉਣਾ।', aEn: 'Depositing a thin layer of desired metal on another using electric current.' },
+      { qPa: 'ਨਾਈਟ੍ਰੋਜਨ ਸਥਿਰੀਕਰਨ (Nitrogen Fixation) ਕੌਣ ਕਰਦਾ ਹੈ?', qEn: 'Which bacteria fixes atmospheric Nitrogen?', aPa: 'ਰਾਈਜ਼ੋਬੀਅਮ (Rhizobium) ਬੈਕਟੀਰੀਆ — ਫ਼ਲੀਦਾਰ ਪੌਦਿਆਂ ਦੀਆਂ ਜੜ੍ਹਾਂ ਦੀਆਂ ਗੰਢਾਂ ਵਿੱਚ।', aEn: 'Rhizobium bacteria living in root nodules of leguminous plants.' },
+      { qPa: 'ਪ੍ਰਜਣਨ ਦੀਆਂ 2 ਕਿਸਮਾਂ (ਅਲਿੰਗੀ vs ਲਿੰਗੀ)?', qEn: 'Asexual vs Sexual Reproduction?', aPa: 'ਅਲਿੰਗੀ: 1 ਮਾਪਾ (ਅਮੀਬਾ-ਦੋ ਖੰਡਨ, ਹਾਈਡ੍ਰਾ-ਕਲੀਆਂ) | ਲਿੰਗੀ: ਨਰ + ਮਾਦਾ ਯੁਗਮਕ ਦਾ ਨਿਸ਼ੇਚਣ।', aEn: 'Asexual: Single parent (Amoeba, Hydra) | Sexual: Fusion of male & female gametes.' },
+      { qPa: 'ਕੈਲੋਰੀ ਮੁੱਲ (Calorific Value) ਦੀ ਇਕਾਈ?', qEn: 'Unit of Calorific Value of a fuel?', aPa: 'ਕਿਲੋਜੂਲ ਪ੍ਰਤੀ ਕਿਲੋਗ੍ਰਾਮ (kJ/kg) — 1 kg ਈਂਧਣ ਦੇ ਪੂਰਨ ਬਲਣ ਤੋਂ ਮਿਲੀ ਤਾਪ ਊਰਜਾ।', aEn: 'Kilojoule per kilogram (kJ/kg) — heat produced by burning 1 kg of fuel.' }
+    ],
+    '9': [
+      { qPa: 'ਗਤੀ ਦੇ 3 ਸਮੀਕਰਨ (Equations of Motion)?', qEn: 'State the 3 Equations of Motion.', aPa: '1. v = u + at  |  2. s = ut + ½at²  |  3. v² − u² = 2as', aEn: '1. v = u + at  |  2. s = ut + ½at²  |  3. v² − u² = 2as' },
+      { qPa: 'ਨਿਊਟਨ ਦਾ ਦੂਜਾ ਨਿਯਮ (ਬਲ ਦਾ ਸੂਤਰ)?', qEn: 'Newton’s Second Law of Motion?', aPa: 'F = m × a (ਬਲ = ਪੁੰਜ × ਪ੍ਰਵੇਗ) • SI ਇਕਾਈ: ਨਿਊਟਨ (N)', aEn: 'F = m × a (Force = Mass × Acceleration) • SI unit: Newton (N)' },
+      { qPa: 'ਸੰਵੇਗ (Momentum) ਦਾ ਸੂਤਰ ਅਤੇ SI ਇਕਾਈ?', qEn: 'Formula and SI unit of Momentum?', aPa: 'p = m × v • SI ਇਕਾਈ: kg·m/s', aEn: 'p = m × v • SI unit: kg·m/s' },
+      { qPa: 'ਗੁਰੂਤਾ-ਆਕਰਸ਼ਣ ਦਾ ਸਰਵ-ਵਿਆਪਕ ਨਿਯਮ?', qEn: 'Universal Law of Gravitation?', aPa: 'F = G(M×m)/d² • G = 6.67 × 10⁻¹¹ N·m²/kg² • ਚੰਦਰਮਾ ’ਤੇ ਭਾਰ = 1/6 × ਧਰਤੀ ’ਤੇ ਭਾਰ', aEn: 'F = G(M×m)/d² • G = 6.67 × 10⁻¹¹ N·m²/kg² • Moon weight = 1/6th of Earth' },
+      { qPa: 'ਗਤਿਜ ਊਰਜਾ (KE) ਅਤੇ ਸਥਿਤਿਜ ਊਰਜਾ (PE)?', qEn: 'Formulas for Kinetic & Potential Energy?', aPa: 'KE = ½mv²  |  PE = mgh  • SI ਇਕਾਈ: ਜੂਲ (J)', aEn: 'KE = ½mv²  |  PE = mgh  • SI unit: Joule (J)' },
+      { qPa: 'ਕਾਰਜ (Work) ਅਤੇ ਸ਼ਕਤੀ (Power) ਦੇ ਸੂਤਰ?', qEn: 'Formulas for Work & Power?', aPa: 'ਕਾਰਜ W = F × s (J)  |  ਸ਼ਕਤੀ P = W / t (ਵਾਟ W)  |  1 kWh = 3.6 × 10⁶ J', aEn: 'Work W = F × s (J)  |  Power P = W / t (Watt)  |  1 kWh = 3.6 × 10⁶ J' },
+      { qPa: 'ਧੁਨੀ ਤਰੰਗ ਦੀ ਚਾਲ ਦਾ ਸੂਤਰ?', qEn: 'Wave Speed Equation for Sound?', aPa: 'v = λ × ν (ਚਾਲ = ਤਰੰਗ-ਲੰਬਾਈ × ਆਵ੍ਰਿਤੀ) • ਗੂੰਜ ਲਈ ਘੱਟੋ-ਘੱਟ ਦੂਰੀ = 17.2 m', aEn: 'v = λ × ν (Speed = Wavelength × Frequency) • Min distance for echo = 17.2 m' },
+      { qPa: 'ਮਾਈਟੋਕਾਂਡਰੀਆ ਅਤੇ ਲਾਈਸੋਸੋਮ ਦੇ ਉਪਨਾਮ?', qEn: 'Nicknames of Mitochondria & Lysosome?', aPa: 'ਮਾਈਟੋਕਾਂਡਰੀਆ = ਸੈੱਲ ਦਾ ਬਿਜਲੀ ਘਰ (ATP) | ਲਾਈਸੋਸੋਮ = ਆਤਮ-ਘਾਤੀ ਥੈਲੀ।', aEn: 'Mitochondria = Powerhouse (ATP) | Lysosome = Suicide Bag of the cell.' },
+      { qPa: 'ਜ਼ਾਈਲਮ (Xylem) ਬਨਾਮ ਫਲੋਇਮ (Phloem)?', qEn: 'Xylem vs Phloem in plants?', aPa: 'ਜ਼ਾਈਲਮ: ਪਾਣੀ ਤੇ ਖਣਿਜ (ਜੜ੍ਹਾਂ → ਪੱਤੇ) | ਫਲੋਇਮ: ਤਿਆਰ ਭੋਜਨ (ਪੱਤੇ → ਸਾਰੇ ਭਾਗ)।', aEn: 'Xylem transports water & minerals; Phloem transports prepared food.' },
+      { qPa: 'ਬੋਹਰ ਮਾਡਲ ਅਨੁਸਾਰ ਸ਼ੈੱਲਾਂ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਇਲੈਕਟ੍ਰਾਨ?', qEn: 'Max electrons in a shell (Bohr-Bury rule)?', aPa: '2n² ਨਿਯਮ — K(n=1): 2, L(n=2): 8, M(n=3): 18, N(n=4): 32', aEn: '2n² rule — K: 2, L: 8, M: 18, N: 32 (outermost max 8)' }
+    ],
+    '10': [
+      { qPa: 'ਓਹਮ ਦਾ ਨਿਯਮ (Ohm’s Law) ਅਤੇ ਪ੍ਰਤੀਰੋਧ?', qEn: 'Ohm’s Law & Resistance formula?', aPa: 'V = I × R  |  R = ρ(l/A)  • ਇਕਾਈ: ਓਹਮ (Ω), ਧਾਰਾ: ਐਂਪੀਅਰ (A)', aEn: 'V = I × R  |  R = ρ(l/A)  • Unit: Ohm (Ω), Current: Ampere (A)' },
+      { qPa: 'ਲੜੀ-ਕ੍ਰਮ (Series) ਅਤੇ ਸਮਾਂਤਰ-ਕ੍ਰਮ (Parallel) ਪ੍ਰਤੀਰੋਧ?', qEn: 'Series vs Parallel Resistance formulas?', aPa: 'Series: Rs = R₁ + R₂ + R₃  |  Parallel: 1/Rp = 1/R₁ + 1/R₂ + 1/R₃', aEn: 'Series: Rs = R₁ + R₂ + R₃  |  Parallel: 1/Rp = 1/R₁ + 1/R₂ + 1/R₃' },
+      { qPa: 'ਬਿਜਲੀ ਸ਼ਕਤੀ (Power) ਅਤੇ ਜੂਲ ਦਾ ਤਾਪ ਨਿਯਮ?', qEn: 'Electric Power & Joule’s Law of Heating?', aPa: 'P = V×I = I²R = V²/R  |  H = I²Rt (ਜੂਲ)', aEn: 'P = V×I = I²R = V²/R  |  Heat H = I²Rt (Joule)' },
+      { qPa: 'ਦਰਪਣ ਸੂਤਰ (Mirror Formula) ਅਤੇ ਵੱਡਦਰਸ਼ਨ?', qEn: 'Mirror Formula & Magnification?', aPa: '1/f = 1/v + 1/u  |  m = h′/h = −v/u', aEn: '1/f = 1/v + 1/u  |  m = h′/h = −v/u' },
+      { qPa: 'ਲੈਂਜ਼ ਸੂਤਰ (Lens Formula) ਅਤੇ ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ?', qEn: 'Lens Formula & Power of a Lens?', aPa: '1/f = 1/v − 1/u  |  m = v/u  |  P = 1/f (ਮੀਟਰ ਵਿੱਚ) • ਇਕਾਈ: ਡਾਇਓਪਟਰ (D)', aEn: '1/f = 1/v − 1/u  |  m = v/u  |  P = 1/f (in m) • Unit: Dioptre (D)' },
+      { qPa: 'ਮਹੱਤਵਪੂਰਨ ਰਸਾਇਣਕ ਸੂਤਰ (ਸੋਡੇ ਅਤੇ POP)?', qEn: 'Key Chemical Formulas (Sodas & POP)?', aPa: 'ਬੇਕਿੰਗ ਸੋਡਾ: NaHCO₃ | ਧੋਣ ਵਾਲਾ ਸੋਡਾ: Na₂CO₃·10H₂O | ਬਲੀਚਿੰਗ: CaOCl₂ | POP: CaSO₄·½H₂O', aEn: 'Baking Soda: NaHCO₃ | Washing Soda: Na₂CO₃·10H₂O | Bleaching: CaOCl₂ | POP: CaSO₄·½H₂O' },
+      { qPa: 'ਅਲਕੇਨ, ਅਲਕੀਨ, ਅਲਕਾਈਨ ਦੇ ਸਧਾਰਨ ਸੂਤਰ?', qEn: 'General Formulas of Alkane, Alkene, Alkyne?', aPa: 'Alkane: CₙH₂ₙ₊₂ | Alkene: CₙH₂ₙ | Alkyne: CₙH₂ₙ₋₂', aEn: 'Alkane: CₙH₂ₙ₊₂ | Alkene: CₙH₂ₙ | Alkyne: CₙH₂ₙ₋₂' },
+      { qPa: 'ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ (Myopia) ਅਤੇ ਦੂਰ-ਦ੍ਰਿਸ਼ਟੀ (Hypermetropia)?', qEn: 'Correction of Myopia & Hypermetropia?', aPa: 'Myopia: ਅਵਤਲ ਲੈਂਜ਼ (Concave) | Hypermetropia: ਉੱਤਲ ਲੈਂਜ਼ (Convex) | ਸਪੱਸ਼ਟ ਦ੍ਰਿਸ਼ਟੀ: 25 cm', aEn: 'Myopia: Concave Lens | Hypermetropia: Convex Lens | Near point: 25 cm' },
+      { qPa: 'ਪ੍ਰਕਾਸ਼-ਸੰਸ਼ਲੇਸ਼ਣ ਦਾ ਸੰਤੁਲਿਤ ਸਮੀਕਰਨ?', qEn: 'Balanced Equation of Photosynthesis?', aPa: '6CO₂ + 12H₂O —(ਸੂਰਜ/ਕਲੋਰੋਫਿਲ)→ C₆H₁₂O₆ + 6O₂ + 6H₂O', aEn: '6CO₂ + 12H₂O —(Sunlight/Chlorophyll)→ C₆H₁₂O₆ + 6O₂ + 6H₂O' },
+      { qPa: 'ਮੈਂਡਲ ਦਾ F₂ ਅਨੁਪਾਤ (ਇੱਕ-ਸੰਕਰ ਕਰਾਸ)?', qEn: 'Mendel’s F₂ Monohybrid Cross Ratio?', aPa: 'ਫੀਨੋਟਾਈਪ: 3:1 (ਲੰਬੇ : ਬੌਣੇ)  |  ਜੀਨੋਟਾਈਪ: 1:2:1 (TT : Tt : tt)', aEn: 'Phenotype: 3:1 (Tall : Dwarf)  |  Genotype: 1:2:1 (TT : Tt : tt)' }
+    ]
+  };
+
+  function getLang() {
+    try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
+    catch (_) { return 'pa'; }
+  }
+
+  function getActiveCls() {
+    try {
+      var c = localStorage.getItem('amaredu_hub_cls_v1');
+      if (c && FLASH_BANK[c]) return c;
+    } catch (_) {}
+    return '10';
+  }
+
+  // ===== VOICE READ-ALOUD ENGINE (Web Speech API — 0 KB External!) =====
+  var isSpeaking = false;
+  function stopSpeech() {
+    isSpeaking = false;
+    try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    } catch (_) {}
+    syncChapterVoiceBtn();
+  }
+
+  function speakText(text, onDone) {
+    if (!window.speechSynthesis) {
+      alert(getLang() === 'pa' ? 'ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ Voice Read-Aloud ਸਪੋਰਟ ਨਹੀਂ ਹੈ।' : 'Voice Read-Aloud is not supported in this browser.');
+      return;
+    }
+    stopSpeech();
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+    // Cap length to keep voice responsive on mobile
+    if (clean.length > 1800) clean = clean.slice(0, 1800);
+
+    var l = getLang();
+    var utt = new SpeechSynthesisUtterance(clean);
+    utt.lang = l === 'pa' ? 'pa-IN' : 'en-IN';
+    utt.rate = 0.94;
+    try {
+      var voices = window.speechSynthesis.getVoices() || [];
+      var pref = voices.find(function(v) { return l === 'pa' ? /^pa/i.test(v.lang) : /en-IN/i.test(v.lang); })
+        || voices.find(function(v) { return l === 'pa' ? /^hi/i.test(v.lang) : /^en/i.test(v.lang); });
+      if (pref) utt.voice = pref;
+    } catch (_) {}
+
+    isSpeaking = true;
+    utt.onend = function() { isSpeaking = false; syncChapterVoiceBtn(); if (onDone) onDone(); };
+    utt.onerror = function() { isSpeaking = false; syncChapterVoiceBtn(); if (onDone) onDone(); };
+    try { window.speechSynthesis.speak(utt); } catch (_) { isSpeaking = false; }
+  }
+
+  function syncChapterVoiceBtn() {
+    var lbl = document.getElementById('aedReadChapterLbl');
+    if (!lbl) return;
+    var l = getLang();
+    lbl.textContent = isSpeaking
+      ? (l === 'pa' ? 'ਬੰਦ ਕਰੋ' : 'Stop')
+      : (l === 'pa' ? 'ਸੁਣੋ' : 'Listen');
+  }
+
+  // Bind Chapter Read-Aloud button
+  var chReadBtn = document.getElementById('aedReadChapterBtn');
+  if (chReadBtn) {
+    chReadBtn.addEventListener('click', function() {
+      if (isSpeaking) { stopSpeech(); return; }
+      var titleEl = document.getElementById('chDetailTitle');
+      var bodyEl = document.getElementById('moduleContentBox');
+      var txt = (titleEl ? titleEl.textContent + '. ' : '') + (bodyEl ? (bodyEl.innerText || bodyEl.textContent || '') : '');
+      speakText(txt);
+      syncChapterVoiceBtn();
+    });
+  }
+
+  // Stop speech when navigating away from chapter
+  var backBtn = document.getElementById('backToChaptersBtn');
+  if (backBtn) backBtn.addEventListener('click', stopSpeech);
+
+  // ===== TAP-TO-REVEAL FORMULA FLASH-TEST MODAL =====
+  var modal = document.getElementById('aedFlashModal');
+  var inner = document.getElementById('aedFlCardInner');
+
+  function getDeckForClass(cls) {
+    var base = (FLASH_BANK[cls] || FLASH_BANK['10']).slice();
+    // Merge any live Google Sheet CMS formulas for this class too!
+    try {
+      if (window.__amareduHubMeta && typeof window.__amareduHubMeta.getFormulas === 'function') {
+        var cmsF = window.__amareduHubMeta.getFormulas().filter(function(f) { return String(f.cls || '10') === String(cls); });
+        cmsF.forEach(function(f) {
+          if (f.formula && (f.pa || f.en)) {
+            base.push({
+              qPa: f.pa || f.en,
+              qEn: f.en || f.pa,
+              aPa: f.formula,
+              aEn: f.formula
+            });
+          }
+        });
+      }
+    } catch (_) {}
+    return base;
+  }
+
+  function closeFlashModal() {
+    stopSpeech();
+    if (modal) modal.classList.remove('open');
+  }
+
+  function openFlashTest(startCls) {
+    stopSpeech();
+    if (!modal || !inner) return;
+    var l = getLang();
+    var cls = (startCls && FLASH_BANK[startCls]) ? String(startCls) : getActiveCls();
+    var deck = getDeckForClass(cls);
+    var idx = 0;
+    var revealed = false;
+    var mastered = 0;
+    modal.classList.add('open');
+
+    function loadClassDeck(newCls) {
+      stopSpeech();
+      cls = newCls;
+      deck = getDeckForClass(cls);
+      idx = 0;
+      revealed = false;
+      mastered = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      var classes = ['6', '7', '8', '9', '10'];
+      var done = idx >= deck.length;
+
+      if (done) {
+        inner.innerHTML =
+          '<div style="text-align:center;">' +
+            '<div style="display:flex;justify-content:flex-end;">' +
+              '<button type="button" id="aedFlCloseBtn" style="background:transparent;border:none;font-size:24px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
+            '</div>' +
+            '<div style="font-size:44px;margin-bottom:6px;">🎉</div>' +
+            '<h3 id="aedFlTitle" style="font-size:20px;font-weight:800;margin:0 0 6px;">' + (l === 'pa' ? ('ਜਮਾਤ ' + cls + 'ਵੀਂ ਫਲੈਸ਼-ਟੈਸਟ ਪੂਰਾ!') : ('Class ' + cls + ' Flash-Test Complete!')) + '</h3>' +
+            '<p style="font-size:24px;font-weight:900;color:#059669;margin:6px 0 14px;">✅ ' + mastered + ' / ' + deck.length + (l === 'pa' ? ' ਯਾਦ ਹੋਏ' : ' Mastered') + '</p>' +
+            '<button type="button" id="aedFlRestartBtn" class="aed-fl-btn" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;width:100%;padding:12px;">↻ ' + (l === 'pa' ? 'ਦੁਬਾਰਾ ਅਭਿਆਸ ਕਰੋ' : 'Practice Again') + '</button>' +
+          '</div>';
+        document.getElementById('aedFlCloseBtn').addEventListener('click', closeFlashModal);
+        document.getElementById('aedFlRestartBtn').addEventListener('click', function() { loadClassDeck(cls); });
+        return;
+      }
+
+      var card = deck[idx];
+      var qTxt = l === 'pa' ? card.qPa : card.qEn;
+      var aTxt = l === 'pa' ? card.aPa : card.aEn;
+
+      inner.innerHTML =
+        '<div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+            '<h3 id="aedFlTitle" style="font-size:17.5px;font-weight:800;margin:0;">🃏 ' + (l === 'pa' ? 'ਫਾਰਮੂਲਾ ਫਲੈਸ਼-ਟੈਸਟ' : 'Formula Flash-Test') + '</h3>' +
+            '<button type="button" id="aedFlCloseBtn" style="background:transparent;border:none;font-size:24px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
+          '</div>' +
+          '<div class="aed-fl-cls-row" id="aedFlClsRow">' +
+            classes.map(function(c) {
+              return '<button type="button" class="aed-fl-cls-btn' + (c === cls ? ' is-active' : '') + '" data-fl-cls="' + c + '">' + (l === 'pa' ? (c + 'ਵੀਂ') : ('Cls ' + c)) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:8px;opacity:0.85;">' +
+            '<span>' + (l === 'pa' ? ('ਕਾਰਡ ' + (idx + 1) + ' / ' + deck.length) : ('Card ' + (idx + 1) + ' / ' + deck.length)) + '</span>' +
+            '<span style="color:#059669;">✅ ' + mastered + (l === 'pa' ? ' ਯਾਦ ਹੋਏ' : ' Mastered') + '</span>' +
+          '</div>' +
+          '<div id="aedFlStage" class="aed-fl-stage' + (revealed ? ' is-revealed' : '') + '">' +
+            '<span style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(124,58,237,0.16);color:#7c3aed;margin-bottom:10px;">' +
+              (l === 'pa' ? ('ਜਮਾਤ ' + cls + 'ਵੀਂ ਸਾਇੰਸ') : ('Class ' + cls + ' Science')) +
+            '</span>' +
+            '<div style="font-size:17px;font-weight:800;line-height:1.45;">' + qTxt + '</div>' +
+            (revealed
+              ? ('<div class="aed-fl-ans-box"><div style="font-size:11.5px;font-weight:800;color:#059669;margin-bottom:4px;">💡 ' + (l === 'pa' ? 'ਸਹੀ ਸੂਤਰ / ਉੱਤਰ:' : 'Formula / Answer:') + '</div><div style="font-size:15.5px;font-weight:900;line-height:1.5;">' + aTxt + '</div></div>')
+              : ('<div style="margin-top:16px;font-size:12.5px;font-weight:800;opacity:0.75;">👆 ' + (l === 'pa' ? 'ਉੱਤਰ ਦੇਖਣ ਲਈ ਕਾਰਡ ’ਤੇ ਟੈਪ ਕਰੋ' : 'Tap card to reveal answer') + '</div>')) +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;">' +
+            '<button type="button" id="aedFlSpeakBtn" class="aed-fl-btn" style="background:#0ea5e9;color:#fff;">🔊 ' + (l === 'pa' ? 'ਸੁਣੋ' : 'Read Aloud') + '</button>' +
+            (revealed
+              ? ('<div style="display:flex;gap:8px;">' +
+                  '<button type="button" id="aedFlAgainBtn" class="aed-fl-btn" style="background:#f59e0b;color:#0f172a;">🔁 ' + (l === 'pa' ? 'ਦੁਬਾਰਾ' : 'Review') + '</button>' +
+                  '<button type="button" id="aedFlGotBtn" class="aed-fl-btn" style="background:#059669;color:#fff;">✅ ' + (l === 'pa' ? 'ਯਾਦ ਹੋ ਗਿਆ' : 'Got It') + '</button>' +
+                '</div>')
+              : ('<button type="button" id="aedFlRevealBtn" class="aed-fl-btn" style="background:#7c3aed;color:#fff;">👁️ ' + (l === 'pa' ? 'ਉੱਤਰ ਦੇਖੋ' : 'Reveal Answer') + '</button>')) +
+          '</div>' +
+        '</div>';
+
+      document.getElementById('aedFlCloseBtn').addEventListener('click', closeFlashModal);
+      document.querySelectorAll('#aedFlClsRow .aed-fl-cls-btn').forEach(function(b) {
+        b.addEventListener('click', function() { loadClassDeck(b.getAttribute('data-fl-cls')); });
+      });
+      document.getElementById('aedFlStage').addEventListener('click', function() {
+        revealed = !revealed;
+        renderCard();
+      });
+      document.getElementById('aedFlSpeakBtn').addEventListener('click', function() {
+        speakText(revealed ? (qTxt + '. ' + aTxt) : qTxt);
+      });
+      var revBtn = document.getElementById('aedFlRevealBtn');
+      if (revBtn) revBtn.addEventListener('click', function() { revealed = true; renderCard(); });
+      var gotBtn = document.getElementById('aedFlGotBtn');
+      if (gotBtn) gotBtn.addEventListener('click', function() { stopSpeech(); mastered++; idx++; revealed = false; renderCard(); });
+      var agBtn = document.getElementById('aedFlAgainBtn');
+      if (agBtn) agBtn.addEventListener('click', function() { stopSpeech(); idx++; revealed = false; renderCard(); });
+    }
+
+    renderCard();
+  }
+
+  function injectFlashTriggers() {
+    var meta = document.getElementById('aedHeroMeta') || document.querySelector('#hubHero > div:first-child');
+    if (meta && !document.getElementById('aedFlashLaunchBtn')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'aedFlashLaunchBtn';
+      btn.className = 'aed-flash-launch-btn';
+      btn.addEventListener('click', function() { openFlashTest(); });
+      var labBtn = document.getElementById('aedVirtualLabBtn');
+      if (labBtn && labBtn.nextSibling) meta.insertBefore(btn, labBtn.nextSibling);
+      else meta.appendChild(btn);
+    }
+    var bankBtn = document.getElementById('aedOpenFlashFromBankBtn');
+    if (bankBtn && !bankBtn.__aedFlBound) {
+      bankBtn.__aedFlBound = true;
+      bankBtn.addEventListener('click', function() { openFlashTest(); });
+    }
+    syncFlashLabels();
+  }
+
+  function syncFlashLabels() {
+    var l = getLang();
+    var b1 = document.getElementById('aedFlashLaunchBtn');
+    if (b1) b1.textContent = l === 'pa' ? '🃏 ਫਲੈਸ਼-ਟੈਸਟ' : '🃏 Flash-Test';
+    var b2 = document.getElementById('aedOpenFlashFromBankLbl');
+    if (b2) b2.textContent = l === 'pa' ? 'ਫਲੈਸ਼-ਟੈਸਟ ਸ਼ੁਰੂ ਕਰੋ' : 'Start Flash-Test';
+    syncChapterVoiceBtn();
+  }
+
+  if (modal) {
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeFlashModal();
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('#langToggleBtn')) {
+      stopSpeech();
+      setTimeout(syncFlashLabels, 80);
+    }
+  }, true);
+
+  if (document.readyState === 'complete') {
+    setTimeout(injectFlashTriggers, 220);
+  } else {
+    window.addEventListener('load', function() { setTimeout(injectFlashTriggers, 220); });
+  }
+})();
+</script>
+<!-- AMAREDU_FLASHTEST_VOICE_V6_END -->
 
 </body>
 </html>
