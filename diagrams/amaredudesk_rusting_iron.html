@@ -1847,15 +1847,71 @@ body.dark-mode .diagram-wrap * {
 </script>
 
 
-<!-- AMAREDU_EXPORT_V4_START -->
-<style id="amareduExportV4Style">
-  /* Hide duplicate top-bar PDF/A4 buttons and Exam Sketch download buttons cleanly */
-  #aedBtnQuickPdf, #aedBtnQuickWs, #btnQuickPdf,
-  .aed-pdf-mini, .aed-ws-mini, .quick-pdf-btn, .zf-btn.pdf,
-  #btnDlExam, #btnDownloadExam, #btnDlExamPng, #btnDlSymbolOnly {
-    display: none !important;
+
+<!-- AMAREDUDESK_ZOOM_PDF_START -->
+<style id="aedZoomPdfStyleV5">
+  .aed-zoom-viewport {
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+    background: #ffffff;
+    border-radius: 12px;
   }
-  .aed-v4-png-btn {
+  .aed-zoom-viewport.is-zoomed { touch-action: none; cursor: grab; }
+  .aed-zoom-viewport.is-zoomed.is-dragging { cursor: grabbing; }
+  .aed-zoom-inner {
+    transform-origin: center center;
+    transition: transform 0.14s ease-out;
+    will-change: transform;
+  }
+  .aed-zoom-viewport.is-dragging .aed-zoom-inner { transition: none; }
+  .aed-zoom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 6px 10px;
+  }
+  .aed-zoom-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #0f172a;
+    padding: 3px 6px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+  }
+  .aed-z-btn {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    font-family: 'Inter', 'Noto Sans Gurmukhi', sans-serif;
+    transition: background 0.15s, transform 0.12s;
+  }
+  .aed-z-btn:hover { background: rgba(255, 255, 255, 0.28); }
+  .aed-z-btn:active { transform: scale(0.95); }
+  .aed-z-pct {
+    color: #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 800;
+    min-width: 40px;
+    text-align: center;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+  }
+  .aed-z-pct:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+  .aed-v5-png-btn {
     background: linear-gradient(135deg, #059669, #047857) !important;
     color: #ffffff !important;
     border: none !important;
@@ -1869,11 +1925,51 @@ body.dark-mode .diagram-wrap * {
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
   }
+  .aed-pdf-btn {
+    background: linear-gradient(135deg, #dc2626, #991b1b) !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.24);
+  }
+  .aed-print-btn {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+    border: none !important;
+    color: #ffffff !important;
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+  }
+  .aed-float-pdf-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 4px;
+  }
+  /* Always hide duplicate top-bar PDF/A4 buttons and Exam Sketch download buttons */
+  #aedBtnQuickPdf, #aedBtnQuickWs, #btnQuickPdf,
+  .aed-pdf-mini, .aed-ws-mini, .quick-pdf-btn, .zf-btn.pdf,
+  #btnDlExam, #btnDownloadExam, #btnDlExamPng, #btnDlSymbolOnly {
+    display: none !important;
+  }
 </style>
-<script id="amareduExportV4Script">
+<script id="aedZoomPdfScriptV5">
 (function() {
-  if (window.__amareduExportV4Init) return;
-  window.__amareduExportV4Init = true;
+  if (window.__aedZoomPdfV5Init) return;
+  window.__aedZoomPdfV5Init = true;
 
   function getLang() {
     var l = (document.documentElement.lang || '').toLowerCase();
@@ -1889,13 +1985,13 @@ body.dark-mode .diagram-wrap * {
     return document.querySelector('svg.diagram-svg') || document.querySelector('main svg');
   }
 
-  function showV4Toast(msg) {
+  function showAedToast(msg) {
     var t = document.querySelector('[id="toast"]');
     if (t) {
       t.textContent = msg;
       t.classList.add('show');
-      clearTimeout(t._v4Timer);
-      t._v4Timer = setTimeout(function() { t.classList.remove('show'); }, 2600);
+      clearTimeout(t._aedTimer);
+      t._aedTimer = setTimeout(function() { t.classList.remove('show'); }, 2600);
       return;
     }
     var el = document.getElementById('aedMiniToast');
@@ -1925,41 +2021,11 @@ body.dark-mode .diagram-wrap * {
     return { title: title, subtitle: subtitle };
   }
 
-  function collectSvgCss() {
-    var rules = [
-      'text { font-family: "Noto Sans Gurmukhi", "Inter", system-ui, sans-serif; }',
-      '.label-card, .lbl-box, .label-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.6; }',
-      '.leader-line, .leader { fill: none; stroke: #475569; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }',
-      '.hotspot-ring { fill: #ffffff; stroke: #2563eb; stroke-width: 3; }',
-      '.hotspot-core { fill: #2563eb; }',
-      '.label-text, .label-title { fill: #0f172a; font-weight: 700; }',
-      '.label-sub { fill: #475569; }',
-      '.hidden { display: none !important; }'
-    ];
-    try {
-      for (var i = 0; i < document.styleSheets.length; i++) {
-        var sheet = document.styleSheets[i];
-        var cssRules;
-        try { cssRules = sheet.cssRules || sheet.rules; } catch (e) { continue; }
-        if (!cssRules) continue;
-        for (var j = 0; j < cssRules.length; j++) {
-          var r = cssRules[j];
-          if (r.type === 1 && r.selectorText) {
-            var s = r.selectorText;
-            if (/(svg|label|leader|hotspot|badge|flow|sketch|real|organ|part|step|pulse|ray|mirror|lens|arrow|hidden|node|pill|chip)/i.test(s)) {
-              rules.push(r.cssText);
-            }
-          }
-        }
-      }
-    } catch (e) {}
-    return rules.join('\n');
-  }
-
-  // V4 BULLETPROOF REAL HD RENDERER:
-  // 1. ALWAYS forces Real HD layer visible & removes Sketch layers.
-  // 2. Extracts embedded raster <image> data URIs and draws them directly onto Canvas (100% WebP/iOS safe).
-  // 3. STRIPS opaque full-canvas background <rect> from SVG clone so the vector overlay NEVER paints white over the Real HD image!
+  // V5 ULTRA-RELIABLE REAL HD RENDERER:
+  // 1. Temporarily forces Real HD visible & Sketch hidden on live SVG so getComputedStyle() is exact.
+  // 2. Clones SVG and copies computed styles onto EVERY vector node, removing ALL invisible hit-zones (ZERO black silhouettes!).
+  // 3. Extracts embedded raster <image> data URIs and draws them natively onto Canvas (100% WebP/iOS/Android safe).
+  // 4. Strips full-canvas opaque background <rect> from SVG clone when raster images exist (ZERO blank-white cover-ups!).
   function renderRealHdSvgToCanvas(svgEl, targetW, callback) {
     if (!svgEl) { callback(null); return; }
     var vb = (svgEl.getAttribute('viewBox') || '0 0 1120 760').trim().split(/[\s,]+/).map(Number);
@@ -1967,38 +2033,121 @@ body.dark-mode .diagram-wrap * {
     var outW = targetW || 1600;
     var outH = Math.round(outW * (vbH / vbW));
 
+    var realSel = '#realLayer, #realisticLayer, #layerRealistic, #realArtworkLayer, #layerHd, #asexualHdImg, #brainHdImg, #endocrineHdImg, #flowerHdImg, #hdMainImg, #hdNeuronImg, #realImg, #realisticImg, #tropismHdImg';
+    var sketchSel = '#sketchLayer, #layerSketch, #sketchArtworkLayer, #sketchMicelleRays';
+
+    // Temporarily ensure Real HD is visible on live DOM while we snapshot computed styles
+    var savedStates = [];
+    function tempSet(el, displayVal, opacityVal, removeHidden) {
+      savedStates.push({
+        el: el,
+        display: el.style.display,
+        opacity: el.style.opacity,
+        hadHidden: el.classList.contains('hidden')
+      });
+      if (removeHidden) el.classList.remove('hidden');
+      if (displayVal !== null) el.style.display = displayVal;
+      if (opacityVal !== null) el.style.opacity = opacityVal;
+    }
+
+    svgEl.querySelectorAll(realSel).forEach(function(el) { tempSet(el, 'inline', '1', true); });
+    svgEl.querySelectorAll(sketchSel).forEach(function(el) { tempSet(el, 'none', null, false); });
+
     var clone = svgEl.cloneNode(true);
     clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
     clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
     clone.setAttribute('width', String(vbW));
     clone.setAttribute('height', String(vbH));
 
-    // Remove ALL sketch layers
-    var sketchSelectors = '#sketchLayer, #layerSketch, #sketchArtworkLayer, #sketchMicelleRays';
-    clone.querySelectorAll(sketchSelectors).forEach(function(el) { el.remove(); });
+    // Walk live DOM and clone in lockstep to inline computed styles & tag elements to drop
+    var origList = svgEl.querySelectorAll('*');
+    var cloneList = clone.querySelectorAll('*');
+    var toRemove = [];
+    var shapeTags = { PATH: 1, RECT: 1, CIRCLE: 1, ELLIPSE: 1, POLYGON: 1, POLYLINE: 1, LINE: 1 };
 
-    // Force ALL Real HD layers & image elements visible
-    var realSelectors = '#realLayer, #realisticLayer, #layerRealistic, #realArtworkLayer, #layerHd, #asexualHdImg, #brainHdImg, #endocrineHdImg, #flowerHdImg, #hdMainImg, #hdNeuronImg, #realImg, #realisticImg, #tropismHdImg';
-    clone.querySelectorAll(realSelectors).forEach(function(el) {
-      el.classList.remove('hidden');
-      el.style.display = 'inline';
-      el.style.visibility = 'visible';
-      el.style.opacity = '1';
-      el.removeAttribute('opacity');
-    });
+    for (var i = 0; i < origList.length && i < cloneList.length; i++) {
+      var orig = origList[i];
+      var cl = cloneList[i];
+      var tag = orig.tagName ? orig.tagName.toUpperCase() : '';
+      var idStr = (orig.id || '').toLowerCase();
+      var clsStr = (typeof orig.className === 'string' ? orig.className : (orig.className && orig.className.baseVal) || '').toLowerCase();
 
-    // Extract all raster <image> elements BEFORE stripping hidden nodes
+      // Drop sketch layers, hit-zone layers/shapes, and zoom-badge pulse buttons
+      if (
+        orig.matches(sketchSel) ||
+        /hitzone|hit-zone|hit_zone|hit-area|click-zone|organ-hit|part-hit|zoom-badge|zoombadge/.test(idStr + ' ' + clsStr)
+      ) {
+        toRemove.push(cl);
+        continue;
+      }
+
+      if (tag === 'IMAGE' || tag === 'DEFS' || tag === 'STYLE' || tag === 'LINEARGRADIENT' || tag === 'RADIALGRADIENT' || tag === 'STOP' || tag === 'FILTER' || tag === 'CLIPPATH' || tag === 'MARKER') {
+        continue;
+      }
+
+      var cs = window.getComputedStyle(orig);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) {
+        // Keep ancestor <g> if it holds an <image> inside realLayer
+        if (!orig.querySelector('image')) {
+          toRemove.push(cl);
+        }
+        continue;
+      }
+
+      var isFillTrans = (!cs.fill || cs.fill === 'none' || cs.fill === 'rgba(0, 0, 0, 0)' || cs.fill === 'transparent');
+      var isStrokeTrans = (!cs.stroke || cs.stroke === 'none' || cs.stroke === 'rgba(0, 0, 0, 0)' || cs.stroke === 'transparent' || parseFloat(cs.strokeWidth) === 0);
+
+      // Drop completely transparent interactive shapes (prevents black kidney/organ silhouettes!)
+      if (shapeTags[tag] && isFillTrans && isStrokeTrans) {
+        toRemove.push(cl);
+        continue;
+      }
+
+      // Stamp exact computed visual styles onto clone so standalone SVG matches screen 100%
+      if (shapeTags[tag]) {
+        if (isFillTrans) {
+          cl.setAttribute('fill', 'none');
+        } else if (!cl.getAttribute('fill') || cl.getAttribute('fill') === 'currentColor' || cs.fill.indexOf('url(') === -1) {
+          var attrFill = cl.getAttribute('fill') || '';
+          if (attrFill.indexOf('url(') !== 0) cl.setAttribute('fill', cs.fill);
+        }
+        if (isStrokeTrans) {
+          cl.setAttribute('stroke', 'none');
+        } else {
+          var attrStroke = cl.getAttribute('stroke') || '';
+          if (attrStroke.indexOf('url(') !== 0) cl.setAttribute('stroke', cs.stroke);
+          if (cs.strokeWidth) cl.setAttribute('stroke-width', cs.strokeWidth);
+          if (cs.strokeDasharray && cs.strokeDasharray !== 'none') cl.setAttribute('stroke-dasharray', cs.strokeDasharray);
+          if (cs.strokeLinecap) cl.setAttribute('stroke-linecap', cs.strokeLinecap);
+          if (cs.strokeLinejoin) cl.setAttribute('stroke-linejoin', cs.strokeLinejoin);
+        }
+        if (cs.opacity && cs.opacity !== '1') cl.setAttribute('opacity', cs.opacity);
+      } else if (tag === 'TEXT' || tag === 'TSPAN') {
+        if (cs.fill && cs.fill !== 'none') cl.setAttribute('fill', cs.fill);
+        if (cs.fontSize) cl.setAttribute('font-size', cs.fontSize);
+        if (cs.fontWeight) cl.setAttribute('font-weight', cs.fontWeight);
+        cl.setAttribute('font-family', '"Noto Sans Gurmukhi", "Inter", system-ui, sans-serif');
+        if (cs.textAnchor) cl.setAttribute('text-anchor', cs.textAnchor);
+        if (cs.opacity && cs.opacity !== '1') cl.setAttribute('opacity', cs.opacity);
+      }
+    }
+
+    // Restore live DOM immediately
+    for (var s = savedStates.length - 1; s >= 0; s--) {
+      var st = savedStates[s];
+      st.el.style.display = st.display;
+      st.el.style.opacity = st.opacity;
+      if (st.hadHidden) st.el.classList.add('hidden');
+    }
+
+    // Remove tagged elements from clone
+    toRemove.forEach(function(el) { if (el.parentNode) el.parentNode.removeChild(el); });
+
+    // Extract ALL Real HD raster <image> elements from clone
     var rasterItems = [];
     clone.querySelectorAll('image').forEach(function(imgEl) {
       var href = imgEl.getAttribute('href') || imgEl.getAttribute('xlink:href') || imgEl.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
       if (href && href.indexOf('data:image/') === 0) {
-        var par = imgEl.parentElement;
-        while (par && par !== clone) {
-          par.classList.remove('hidden');
-          par.style.display = 'inline';
-          par.style.opacity = '1';
-          par = par.parentElement;
-        }
         rasterItems.push({
           href: href,
           x: parseFloat(imgEl.getAttribute('x') || '0'),
@@ -2011,13 +2160,8 @@ body.dark-mode .diagram-wrap * {
       }
     });
 
-    // Remove hidden non-real elements
-    clone.querySelectorAll('.hidden, [style*="display: none"], [style*="display:none"]').forEach(function(el) {
-      if (!el.matches(realSelectors)) el.remove();
-    });
-
-    // CRITICAL FIX: Remove full-canvas opaque background <rect> when raster image(s) exist
-    // so the serialized SVG overlay NEVER paints solid white on top of the Real HD image!
+    // CRITICAL: When raster Real HD images exist, strip any full-canvas opaque background <rect>
+    // so the serialized vector SVG overlay NEVER paints solid white on top of the Real HD image!
     if (rasterItems.length > 0) {
       clone.querySelectorAll('rect').forEach(function(r) {
         var fill = (r.getAttribute('fill') || '').trim().toLowerCase();
@@ -2031,37 +2175,6 @@ body.dark-mode .diagram-wrap * {
         }
       });
     }
-
-    // Stamp explicit attributes on labels, leaders, and hotspots
-    clone.querySelectorAll('.label-card, .lbl-box, .label-box').forEach(function(el) {
-      if (!el.getAttribute('fill') || el.getAttribute('fill') === 'currentColor') el.setAttribute('fill', '#ffffff');
-      if (!el.getAttribute('stroke')) el.setAttribute('stroke', '#94a3b8');
-      if (!el.getAttribute('stroke-width')) el.setAttribute('stroke-width', '1.6');
-      if (!el.getAttribute('rx')) el.setAttribute('rx', '10');
-    });
-    clone.querySelectorAll('.leader-line, .leader').forEach(function(el) {
-      el.setAttribute('fill', 'none');
-      if (!el.getAttribute('stroke')) el.setAttribute('stroke', '#475569');
-      if (!el.getAttribute('stroke-width')) el.setAttribute('stroke-width', '2.2');
-    });
-    clone.querySelectorAll('.hotspot-ring').forEach(function(el) {
-      if (!el.getAttribute('fill')) el.setAttribute('fill', '#ffffff');
-      if (!el.getAttribute('stroke')) el.setAttribute('stroke', '#2563eb');
-      if (!el.getAttribute('stroke-width')) el.setAttribute('stroke-width', '3');
-    });
-    clone.querySelectorAll('.hotspot-core').forEach(function(el) {
-      if (!el.getAttribute('fill')) el.setAttribute('fill', '#2563eb');
-    });
-    clone.querySelectorAll('polyline, line, path').forEach(function(el) {
-      var cls = el.getAttribute('class') || '';
-      if (/leader|flow|arrow|ray/i.test(cls) && !el.getAttribute('fill')) {
-        el.setAttribute('fill', 'none');
-      }
-    });
-
-    var styleNode = document.createElementNS('http://www.w3.org/2000/svg', 'style');
-    styleNode.textContent = collectSvgCss();
-    clone.insertBefore(styleNode, clone.firstChild);
 
     var canvas = document.createElement('canvas');
     canvas.width = outW;
@@ -2207,9 +2320,10 @@ body.dark-mode .diagram-wrap * {
     return { headers: headers, rows: bestRows, tips: tips.slice(0, 4) };
   }
 
-  function exportRealHdPng(svgEl) {
+  function exportRealHdPng(svgEl, resetZoomFn) {
+    if (typeof resetZoomFn === 'function') resetZoomFn();
     var lang = getLang();
-    showV4Toast(lang === 'pa' ? 'ਰੀਅਲ HD PNG ਚਿੱਤਰ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...' : 'Generating Real HD PNG...');
+    showAedToast(lang === 'pa' ? 'ਰੀਅਲ HD PNG ਚਿੱਤਰ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...' : 'Generating Real HD PNG...');
     renderRealHdSvgToCanvas(svgEl, 1600, function(diagCanvas) {
       if (!diagCanvas) return;
       var meta = getTitleAndSubtitle();
@@ -2228,14 +2342,15 @@ body.dark-mode .diagram-wrap * {
       c.toBlob(function(blob) {
         if (!blob) return;
         triggerDownload(blob, getSafeSlug() + '_RealHD.png');
-        showV4Toast(lang === 'pa' ? 'ਰੀਅਲ HD PNG ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'Real HD PNG download started ✓');
+        showAedToast(lang === 'pa' ? 'ਰੀਅਲ HD PNG ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'Real HD PNG download started ✓');
       }, 'image/png');
     });
   }
 
-  function exportRealHdPosterPdf(svgEl) {
+  function exportRealHdPosterPdf(svgEl, resetZoomFn) {
+    if (typeof resetZoomFn === 'function') resetZoomFn();
     var lang = getLang();
-    showV4Toast(lang === 'pa' ? 'A4 ਪੋਸਟਰ PDF (HD) ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...' : 'Building A4 Poster PDF (HD)...');
+    showAedToast(lang === 'pa' ? 'A4 ਪੋਸਟਰ PDF (HD) ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...' : 'Building A4 Poster PDF (HD)...');
     renderRealHdSvgToCanvas(svgEl, 1600, function(diagCanvas) {
       if (!diagCanvas) return;
       var meta = getTitleAndSubtitle();
@@ -2255,13 +2370,14 @@ body.dark-mode .diagram-wrap * {
       ctx.fillText(meta.subtitle + '  •  AmaЯEduDesk Science Hub', 44, H - 36);
       var blob = buildMultiPagePdf([c], true);
       triggerDownload(blob, getSafeSlug() + '_A4_Poster.pdf');
-      showV4Toast(lang === 'pa' ? 'A4 ਪੋਸਟਰ PDF ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'A4 Poster PDF ready ✓');
+      showAedToast(lang === 'pa' ? 'A4 ਪੋਸਟਰ PDF ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'A4 Poster PDF ready ✓');
     });
   }
 
-  function exportRealHdWorksheetPdf(svgEl) {
+  function exportRealHdWorksheetPdf(svgEl, resetZoomFn) {
+    if (typeof resetZoomFn === 'function') resetZoomFn();
     var lang = getLang();
-    showV4Toast(lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ (ਰੀਅਲ HD + ਵਿਆਖਿਆ) ਬਣ ਰਹੀ ਹੈ...' : 'Building A4 Worksheet PDF (Real HD + Explanation)...');
+    showAedToast(lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ (ਰੀਅਲ HD + ਵਿਆਖਿਆ) ਬਣ ਰਹੀ ਹੈ...' : 'Building A4 Worksheet PDF (Real HD + Explanation)...');
     renderRealHdSvgToCanvas(svgEl, 1500, function(diagCanvas) {
       if (!diagCanvas) return;
       var meta = getTitleAndSubtitle();
@@ -2335,9 +2451,7 @@ body.dark-mode .diagram-wrap * {
           if (lines.length > maxLines) maxLines = lines.length;
         }
         var rowH = maxLines * lineH + 16;
-        if (pg.y + rowH > H - 72) {
-          pg = newPage(false); ctx = pg.ctx; drawTableHeader();
-        }
+        if (pg.y + rowH > H - 72) { pg = newPage(false); ctx = pg.ctx; drawTableHeader(); }
         ctx.fillStyle = (r % 2 === 0) ? '#f8fafc' : '#ffffff';
         ctx.fillRect(tableX, pg.y, tableW, rowH);
         ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.strokeRect(tableX, pg.y, tableW, rowH);
@@ -2369,103 +2483,240 @@ body.dark-mode .diagram-wrap * {
       }
       var blob = buildMultiPagePdf(pages, false);
       triggerDownload(blob, getSafeSlug() + '_Worksheet_A4.pdf');
-      showV4Toast(lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ PDF ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'A4 Worksheet PDF ready ✓');
+      showAedToast(lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ PDF ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'A4 Worksheet PDF ready ✓');
     });
   }
 
-  function applyV4Fixes() {
+  function replaceWithCleanButton(btn, handler) {
+    if (!btn || !btn.parentNode) return btn;
+    var fresh = btn.cloneNode(true);
+    btn.parentNode.replaceChild(fresh, btn);
+    fresh.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      handler();
+    });
+    return fresh;
+  }
+
+  function init() {
     var svgEl = findMainSvg();
     if (!svgEl) return;
 
-    // 1. Remove duplicate top zoom-bar PDF & A4 buttons and Exam Sketch download buttons
+    var resetForExport = function() {};
+
+    // 1. Add Zoom & Pan viewport ONLY if the file doesn't already have its own built-in zoom bar
+    var hasNativeZoom = !!document.querySelector('#diagramViewport, .zoom-float, .zoom-controls, .aed-zoom-viewport');
+    if (!hasNativeZoom) {
+      var parent = svgEl.parentElement;
+      var viewport = document.createElement('div');
+      viewport.className = 'aed-zoom-viewport';
+      var inner = document.createElement('div');
+      inner.className = 'aed-zoom-inner';
+
+      var zoomBar = document.createElement('div');
+      zoomBar.className = 'aed-zoom-bar';
+      zoomBar.innerHTML =
+        '<div class="aed-zoom-pill">' +
+          '<button type="button" class="aed-z-btn" id="aedZoomOut" title="Zoom Out">−</button>' +
+          '<span class="aed-z-pct" id="aedZoomPct" title="Reset Zoom">100%</span>' +
+          '<button type="button" class="aed-z-btn" id="aedZoomIn" title="Zoom In">+</button>' +
+          '<button type="button" class="aed-z-btn" id="aedZoomReset" title="Reset">↺</button>' +
+        '</div>';
+
+      parent.insertBefore(zoomBar, svgEl);
+      parent.insertBefore(viewport, svgEl);
+      viewport.appendChild(inner);
+      inner.appendChild(svgEl);
+
+      var scale = 1, tx = 0, ty = 0, MIN_S = 1, MAX_S = 3.2;
+      function clampPan() {
+        if (scale <= 1.01) { tx = 0; ty = 0; return; }
+        var rect = viewport.getBoundingClientRect();
+        var maxX = (rect.width * (scale - 1)) / 2 + 24;
+        var maxY = (rect.height * (scale - 1)) / 2 + 24;
+        tx = Math.max(-maxX, Math.min(maxX, tx));
+        ty = Math.max(-maxY, Math.min(maxY, ty));
+      }
+      function applyTransform() {
+        clampPan();
+        inner.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+        var pct = document.getElementById('aedZoomPct');
+        if (pct) pct.textContent = Math.round(scale * 100) + '%';
+        viewport.classList.toggle('is-zoomed', scale > 1.02);
+      }
+      function setZoom(next) {
+        scale = Math.max(MIN_S, Math.min(MAX_S, next));
+        if (scale <= 1.01) { scale = 1; tx = 0; ty = 0; }
+        applyTransform();
+      }
+      resetForExport = function() { setZoom(1); };
+      document.getElementById('aedZoomIn').addEventListener('click', function() { setZoom(scale + 0.35); });
+      document.getElementById('aedZoomOut').addEventListener('click', function() { setZoom(scale - 0.35); });
+      document.getElementById('aedZoomReset').addEventListener('click', function() { setZoom(1); });
+      document.getElementById('aedZoomPct').addEventListener('click', function() { setZoom(1); });
+
+      viewport.addEventListener('wheel', function(e) {
+        if (!e.ctrlKey && scale <= 1.01) return;
+        e.preventDefault();
+        setZoom(scale + (e.deltaY < 0 ? 0.2 : -0.2));
+      }, { passive: false });
+
+      var dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
+      viewport.addEventListener('mousedown', function(e) {
+        if (scale <= 1.02) return;
+        dragging = true; sx = e.clientX; sy = e.clientY; stx = tx; sty = ty;
+        viewport.classList.add('is-dragging');
+      });
+      window.addEventListener('mousemove', function(e) {
+        if (!dragging) return;
+        tx = stx + (e.clientX - sx); ty = sty + (e.clientY - sy);
+        applyTransform();
+      });
+      window.addEventListener('mouseup', function() {
+        if (!dragging) return;
+        dragging = false; viewport.classList.remove('is-dragging');
+      });
+
+      var pinchStartDist = 0, pinchStartScale = 1, lastTap = 0;
+      viewport.addEventListener('touchstart', function(e) {
+        if (e.touches.length === 2) {
+          pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
+          pinchStartScale = scale;
+          viewport.classList.add('is-dragging');
+        } else if (e.touches.length === 1) {
+          var now = Date.now();
+          if (now - lastTap < 280 && scale > 1.05) { setZoom(1); lastTap = 0; return; }
+          lastTap = now;
+          if (scale > 1.02) {
+            dragging = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; stx = tx; sty = ty;
+            viewport.classList.add('is-dragging');
+          }
+        }
+      }, { passive: true });
+      viewport.addEventListener('touchmove', function(e) {
+        if (e.touches.length === 2 && pinchStartDist > 0) {
+          e.preventDefault();
+          setZoom(pinchStartScale * (Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) / pinchStartDist));
+        } else if (e.touches.length === 1 && dragging && scale > 1.02) {
+          e.preventDefault();
+          tx = stx + (e.touches[0].clientX - sx); ty = sty + (e.touches[0].clientY - sy);
+          applyTransform();
+        }
+      }, { passive: false });
+      viewport.addEventListener('touchend', function(e) {
+        if (e.touches.length < 2) pinchStartDist = 0;
+        if (e.touches.length === 0) { dragging = false; viewport.classList.remove('is-dragging'); }
+      }, { passive: true });
+    }
+
+    // 2. Clean out duplicate top PDF/A4 buttons and ALL Exam Sketch download buttons
     ['aedBtnQuickPdf', 'aedBtnQuickWs', 'btnQuickPdf', 'btnDlExam', 'btnDownloadExam', 'btnDlExamPng', 'btnDlSymbolOnly'].forEach(function(id) {
       var el = document.getElementById(id);
       if (el) el.remove();
     });
     document.querySelectorAll('.aed-pdf-mini, .aed-ws-mini, .quick-pdf-btn, .zf-btn.pdf').forEach(function(el) { el.remove(); });
-
-    // Also remove any button inside exam/download area whose text mentions Exam Sketch
     document.querySelectorAll('.exam-actions button, .download-grid button, .dl-actions button, .export-actions button, #examPanel button').forEach(function(btn) {
       var txt = (btn.textContent || '').trim();
-      if (/exam\s*sketch|ਪ੍ਰੀਖਿਆ\s*ਸਕੈ[ਚੱ]/i.test(txt)) {
-        btn.remove();
-      }
+      if (/exam\s*sketch|ਪ੍ਰੀਖਿਆ\s*ਸਕੈ[ਚੱ]/i.test(txt)) btn.remove();
     });
 
-    // 2. Intercept ALL Real HD PNG buttons in capture phase
+    // 3. Wire ALL Real HD PNG buttons cleanly (cloning strips any legacy listeners!)
     var pngIds = ['btnDlPoster', 'btnDlRevision', 'btnDownloadRev', 'btnDownloadPoster', 'btnDlRevPng', 'btnExportDl'];
-    var hasPngBtn = false;
+    var pngBtnRef = null;
     pngIds.forEach(function(id) {
       var b = document.getElementById(id);
       if (b) {
-        hasPngBtn = true;
-        b.addEventListener('click', function(e) {
-          e.preventDefault(); e.stopImmediatePropagation();
-          exportRealHdPng(svgEl);
-        }, true);
+        if (pngBtnRef) { b.remove(); return; }
+        pngBtnRef = replaceWithCleanButton(b, function() { exportRealHdPng(svgEl, resetForExport); });
       }
     });
 
-    // 3. Intercept ALL A4 Poster PDF buttons in capture phase
+    // 4. Wire or create A4 Poster PDF & A4 Print Worksheet (With Explanation) buttons cleanly
     var pdfIds = ['aedBtnExamPdf', 'btnDlPdf', 'btnDlPdfLand', 'btnDlPdfLandscape', 'btnDlPdfPoster', 'btnPdfLand', 'btnPdfLandscape'];
-    var pdfFound = [];
+    var wsIds = ['aedBtnExamPrint', 'btnPrintSheet', 'btnDlPdfWork', 'btnDlPdfSheet', 'btnDlWorksheet', 'btnPdfWork', 'btnPdfWorksheet'];
+    var pdfBtnRef = null, wsBtnRef = null;
+
     pdfIds.forEach(function(id) {
       var b = document.getElementById(id);
-      if (b) pdfFound.push(b);
+      if (b) {
+        if (pdfBtnRef) { b.remove(); return; }
+        pdfBtnRef = replaceWithCleanButton(b, function() { exportRealHdPosterPdf(svgEl, resetForExport); });
+      }
     });
-    // Keep only the first PDF button if duplicates exist, remove extras
-    pdfFound.forEach(function(b, idx) {
-      if (idx > 0) { b.remove(); return; }
-      b.addEventListener('click', function(e) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        exportRealHdPosterPdf(svgEl);
-      }, true);
-    });
-
-    // 4. Intercept ALL A4 Print Worksheet (With Explanation) buttons in capture phase
-    var wsIds = ['aedBtnExamPrint', 'btnPrintSheet', 'btnDlPdfWork', 'btnDlPdfSheet', 'btnDlWorksheet', 'btnPdfWork', 'btnPdfWorksheet'];
-    var wsFound = [];
     wsIds.forEach(function(id) {
       var b = document.getElementById(id);
-      if (b) wsFound.push(b);
-    });
-    wsFound.forEach(function(b, idx) {
-      if (idx > 0) { b.remove(); return; }
-      b.addEventListener('click', function(e) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        exportRealHdWorksheetPdf(svgEl);
-      }, true);
+      if (b) {
+        if (wsBtnRef) { b.remove(); return; }
+        wsBtnRef = replaceWithCleanButton(b, function() { exportRealHdWorksheetPdf(svgEl, resetForExport); });
+      }
     });
 
-    // 5. If a file had no PNG button in exam panel, add a clean Real HD PNG button right before PDF button
-    if (!hasPngBtn) {
-      var container = (pdfFound[0] && pdfFound[0].parentElement) || document.querySelector('.exam-actions, .download-grid, .dl-actions, .export-actions, .aed-float-pdf-bar');
-      if (container && !document.getElementById('aedBtnExamPngV4')) {
-        var pngBtn = document.createElement('button');
-        pngBtn.type = 'button';
-        pngBtn.id = 'aedBtnExamPngV4';
-        pngBtn.className = 'aed-v4-png-btn';
-        pngBtn.textContent = getLang() === 'pa' ? '🖼️ PNG ਡਾਇਗ੍ਰਾਮ (Real HD)' : '🖼️ PNG Diagram (Real HD)';
-        pngBtn.addEventListener('click', function(e) {
-          e.preventDefault(); e.stopImmediatePropagation();
-          exportRealHdPng(svgEl);
-        }, true);
-        container.insertBefore(pngBtn, container.firstChild);
+    var examActions = document.querySelector('.exam-actions, .download-grid, .dl-actions, .export-actions, #examPanel .btn-row');
+    if (!examActions) {
+      var examPanel = document.getElementById('examPanel') || document.querySelector('main');
+      if (examPanel) {
+        examActions = document.createElement('div');
+        examActions.className = 'aed-float-pdf-bar';
+        examPanel.insertBefore(examActions, examPanel.firstChild);
       }
     }
 
-    // Expose globally for diagnostic verification
-    window.__amareduV4RenderRealHd = renderRealHdSvgToCanvas;
+    if (examActions) {
+      if (!pngBtnRef) {
+        pngBtnRef = document.createElement('button');
+        pngBtnRef.type = 'button';
+        pngBtnRef.id = 'aedBtnExamPngV5';
+        pngBtnRef.className = 'aed-v5-png-btn';
+        pngBtnRef.addEventListener('click', function() { exportRealHdPng(svgEl, resetForExport); });
+        examActions.appendChild(pngBtnRef);
+      }
+      if (!pdfBtnRef) {
+        pdfBtnRef = document.createElement('button');
+        pdfBtnRef.type = 'button';
+        pdfBtnRef.id = 'aedBtnExamPdf';
+        pdfBtnRef.className = 'aed-pdf-btn';
+        pdfBtnRef.addEventListener('click', function() { exportRealHdPosterPdf(svgEl, resetForExport); });
+        examActions.appendChild(pdfBtnRef);
+      }
+      if (!wsBtnRef) {
+        wsBtnRef = document.createElement('button');
+        wsBtnRef.type = 'button';
+        wsBtnRef.id = 'aedBtnExamPrint';
+        wsBtnRef.className = 'aed-print-btn';
+        wsBtnRef.addEventListener('click', function() { exportRealHdWorksheetPdf(svgEl, resetForExport); });
+        examActions.appendChild(wsBtnRef);
+      }
+    }
+
+    function updateLabels() {
+      var l = getLang();
+      if (pngBtnRef && pngBtnRef.id === 'aedBtnExamPngV5') {
+        pngBtnRef.textContent = l === 'pa' ? '🖼️ PNG ਡਾਇਗ੍ਰਾਮ (Real HD)' : '🖼️ PNG Diagram (Real HD)';
+      }
+      if (pdfBtnRef && pdfBtnRef.id === 'aedBtnExamPdf') {
+        pdfBtnRef.textContent = l === 'pa' ? '📄 A4 ਪੋਸਟਰ PDF (HD)' : '📄 A4 Poster PDF (HD)';
+      }
+      if (wsBtnRef && wsBtnRef.id === 'aedBtnExamPrint') {
+        wsBtnRef.textContent = l === 'pa' ? '🖨️ A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ (ਵਿਆਖਿਆ ਸਮੇਤ)' : '🖨️ Print A4 Worksheet (With Explanation)';
+      }
+    }
+    updateLabels();
+
+    document.addEventListener('click', function(e) {
+      if (e.target && (e.target.id === 'btnPa' || e.target.id === 'btnEn' || (e.target.classList && e.target.classList.contains('lang-btn')))) {
+        setTimeout(updateLabels, 30);
+      }
+    });
   }
 
-  // Run after other DOMContentLoaded handlers so dynamically injected zoom/exam buttons are also cleaned & bound
   if (document.readyState === 'complete') {
-    setTimeout(applyV4Fixes, 60);
+    setTimeout(init, 20);
   } else {
-    window.addEventListener('load', function() { setTimeout(applyV4Fixes, 40); });
+    window.addEventListener('load', function() { setTimeout(init, 20); });
   }
 })();
 </script>
-<!-- AMAREDU_EXPORT_V4_END -->
+<!-- AMAREDUDESK_ZOOM_PDF_END -->
 </body>
 </html>
