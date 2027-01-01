@@ -4772,5 +4772,387 @@ function loadCachedCms() {
 </script>
 <!-- AMAREDU_FLASHTEST_VOICE_V6_END -->
 
+
+<!-- AMAREDU_GOAL_COUNTDOWN_V11_START -->
+<style id="amareduGoalV11Style">
+  #aedGoalBar {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    #aedGoalBar { grid-template-columns: 1fr; }
+  }
+  .aed-gc-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+    text-align: left;
+  }
+  .aed-gc-card:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.19);
+  }
+  .aed-gc-ring-wrap {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .aed-gc-ring-pct {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #ffffff;
+  }
+  .aed-gc-days {
+    min-width: 52px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #ffffff;
+    text-align: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+  }
+  #aedGoalModal {
+    position: fixed;
+    inset: 0;
+    z-index: 10020;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 14px;
+  }
+  #aedGoalModal.open { display: flex; }
+  .aed-gm-card {
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 22px;
+    padding: 18px;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, sans-serif;
+  }
+  body.dark-mode .aed-gm-card {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: #334155;
+  }
+  .aed-gm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(148, 163, 184, 0.35);
+    background: rgba(15, 61, 94, 0.05);
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  body.dark-mode .aed-gm-row { background: #1e293b; border-color: #334155; }
+  .aed-gm-row.done {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: #10b981;
+  }
+  .aed-gm-inp {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  body.dark-mode .aed-gm-inp {
+    background: #1e293b;
+    color: #f8fafc;
+    border-color: #475569;
+  }
+</style>
+
+<div id="aedGoalModal" role="dialog" aria-modal="true">
+  <div class="aed-gm-card" id="aedGoalModalInner"></div>
+</div>
+
+<script id="amareduGoalV11Script">
+(function() {
+  if (window.__amareduGoalV11Init) return;
+  window.__amareduGoalV11Init = true;
+
+  var GOAL_KEY = 'amaredu_daily_goal_v1';
+  var EXAM_KEY = 'amaredu_exam_countdown_v1';
+
+  function getLang() {
+    try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
+    catch (_) { return 'pa'; }
+  }
+
+  function todayStr() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function loadGoal() {
+    var today = todayStr();
+    try {
+      var g = JSON.parse(localStorage.getItem(GOAL_KEY) || 'null');
+      if (g && g.date === today) return g;
+    } catch (_) {}
+    return { date: today, study: false, quiz: false, lab: false };
+  }
+
+  function saveGoal(g) {
+    try { localStorage.setItem(GOAL_KEY, JSON.stringify(g)); } catch (_) {}
+  }
+
+  function markGoalStep(step) {
+    var g = loadGoal();
+    if (!g[step]) {
+      g[step] = true;
+      saveGoal(g);
+      renderBar();
+    }
+  }
+
+  function defaultExamDate() {
+    var now = new Date();
+    var yr = now.getFullYear();
+    var target = new Date(yr, 2, 1); // March 1
+    if (target.getTime() < now.getTime() - 86400000) {
+      target = new Date(yr + 1, 2, 1);
+    }
+    var m = String(target.getMonth() + 1).padStart(2, '0');
+    var d = String(target.getDate()).padStart(2, '0');
+    return target.getFullYear() + '-' + m + '-' + d;
+  }
+
+  function loadExam() {
+    try {
+      var e = JSON.parse(localStorage.getItem(EXAM_KEY) || 'null');
+      if (e && e.date) return e;
+    } catch (_) {}
+    return {
+      pa: 'PSEB ਸਾਲਾਨਾ ਪ੍ਰੀਖਿਆ',
+      en: 'PSEB Annual Exam',
+      date: defaultExamDate()
+    };
+  }
+
+  function saveExam(e) {
+    try { localStorage.setItem(EXAM_KEY, JSON.stringify(e)); } catch (_) {}
+  }
+
+  function calcDaysLeft(dateStr) {
+    var parts = String(dateStr || '').split('-');
+    if (parts.length !== 3) return 0;
+    var target = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    var now = new Date();
+    var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.ceil((target.getTime() - todayMid.getTime()) / 86400000);
+  }
+
+  function renderBar() {
+    var hero = document.getElementById('hubHero');
+    if (!hero) return;
+    var bar = document.getElementById('aedGoalBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'aedGoalBar';
+      hero.appendChild(bar);
+    }
+    var l = getLang();
+    var g = loadGoal();
+    var doneCnt = (g.study ? 1 : 0) + (g.quiz ? 1 : 0) + (g.lab ? 1 : 0);
+    var pct = Math.round((doneCnt / 3) * 100);
+    var r = 18, circ = 2 * Math.PI * r;
+    var dashOff = (circ * (1 - pct / 100)).toFixed(1);
+    var ringCol = doneCnt === 3 ? '#fbbf24' : '#34d399';
+
+    var ex = loadExam();
+    var days = calcDaysLeft(ex.date);
+    var exTitle = ex.customName || (l === 'pa' ? (ex.pa || 'PSEB ਪ੍ਰੀਖਿਆ') : (ex.en || 'PSEB Exam'));
+    var daysTxt = days > 0
+      ? (l === 'pa' ? (days + ' ਦਿਨ') : (days + 'd'))
+      : (days === 0 ? (l === 'pa' ? 'ਅੱਜ!' : 'Today!') : (l === 'pa' ? 'ਸੈੱਟ ਕਰੋ' : 'Set'));
+
+    bar.innerHTML =
+      '<button type="button" id="aedGoalRingCard" class="aed-gc-card">' +
+        '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
+          '<div class="aed-gc-ring-wrap">' +
+            '<svg viewBox="0 0 44 44" width="44" height="44" style="transform:rotate(-90deg);">' +
+              '<circle cx="22" cy="22" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="4.5" />' +
+              '<circle cx="22" cy="22" r="' + r + '" fill="none" stroke="' + ringCol + '" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + dashOff + '" style="transition:stroke-dashoffset 0.35s ease;" />' +
+            '</svg>' +
+            '<div class="aed-gc-ring-pct">' + doneCnt + '/3</div>' +
+          '</div>' +
+          '<div style="min-width:0;">' +
+            '<div style="font-size:12.5px;font-weight:900;color:#fde68a;">' + (doneCnt === 3 ? (l === 'pa' ? '🏆 ਅੱਜ ਦਾ ਟੀਚਾ ਪੂਰਾ!' : '🏆 Daily Goal Done!') : (l === 'pa' ? '🎯 ਰੋਜ਼ਾਨਾ ਅਭਿਆਸ ਟੀਚਾ' : '🎯 Daily Study Goal')) + '</div>' +
+            '<div style="font-size:11px;opacity:0.9;">' + (l === 'pa' ? 'ਪਾਠ • ਕੁਇਜ਼ • ਲੈਬ (ਵੇਰਵੇ ਲਈ ਟੈਪ ਕਰੋ)' : 'Chapter • Quiz • Lab (Tap details)') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<span style="font-size:12px;font-weight:900;opacity:0.85;">›</span>' +
+      '</button>' +
+      '<button type="button" id="aedExamCountCard" class="aed-gc-card">' +
+        '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
+          '<div class="aed-gc-days">' +
+            '<div style="font-size:15px;font-weight:900;line-height:1.1;">' + daysTxt + '</div>' +
+            '<div style="font-size:9px;font-weight:800;opacity:0.95;">' + (days > 0 ? (l === 'pa' ? 'ਬਾਕੀ' : 'LEFT') : '📅') + '</div>' +
+          '</div>' +
+          '<div style="min-width:0;">' +
+            '<div style="font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">⏳ ' + exTitle + '</div>' +
+            '<div style="font-size:11px;opacity:0.9;">' + (l === 'pa' ? ('ਤਾਰੀਖ਼: ' + ex.date + ' • ✏️ ਬਦਲੋ') : ('Date: ' + ex.date + ' • ✏️ Edit')) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<span style="font-size:12px;font-weight:900;opacity:0.85;">›</span>' +
+      '</button>';
+
+    document.getElementById('aedGoalRingCard').addEventListener('click', function() { openModal('goal'); });
+    document.getElementById('aedExamCountCard').addEventListener('click', function() { openModal('exam'); });
+  }
+
+  function openModal(tab) {
+    var modal = document.getElementById('aedGoalModal');
+    var inner = document.getElementById('aedGoalModalInner');
+    if (!modal || !inner) return;
+    var l = getLang();
+    var g = loadGoal();
+    var ex = loadExam();
+    var doneCnt = (g.study ? 1 : 0) + (g.quiz ? 1 : 0) + (g.lab ? 1 : 0);
+    var days = calcDaysLeft(ex.date);
+
+    inner.innerHTML =
+      '<div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+          '<h3 style="font-size:17.5px;font-weight:900;margin:0;">' + (tab === 'exam' ? (l === 'pa' ? '⏳ ਪ੍ਰੀਖਿਆ ਕਾਊਂਟਡਾਊਨ ਸੈੱਟ ਕਰੋ' : '⏳ Set Exam Countdown') : (l === 'pa' ? '🎯 ਅੱਜ ਦਾ ਰੋਜ਼ਾਨਾ ਟੀਚਾ (' + doneCnt + '/3)' : '🎯 Today’s Study Goal (' + doneCnt + '/3)')) + '</h3>' +
+          '<button type="button" id="aedGmClose" style="background:transparent;border:none;font-size:24px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;margin-bottom:12px;">' +
+          '<button type="button" id="aedGmTabGoal" style="flex:1;padding:7px;border-radius:10px;border:none;font-size:12.5px;font-weight:800;cursor:pointer;background:' + (tab === 'goal' ? '#059669;color:#fff;' : 'rgba(148,163,184,0.2);color:inherit;') + '">🎯 ' + (l === 'pa' ? 'ਰੋਜ਼ਾਨਾ ਟੀਚਾ' : 'Daily Goal') + '</button>' +
+          '<button type="button" id="aedGmTabExam" style="flex:1;padding:7px;border-radius:10px;border:none;font-size:12.5px;font-weight:800;cursor:pointer;background:' + (tab === 'exam' ? '#d97706;color:#fff;' : 'rgba(148,163,184,0.2);color:inherit;') + '">⏳ ' + (l === 'pa' ? 'ਪ੍ਰੀਖਿਆ ਕਾਊਂਟਡਾਊਨ' : 'Exam Countdown') + '</button>' +
+        '</div>' +
+        (tab === 'goal' ? (
+          '<p style="font-size:12.5px;opacity:0.82;margin:0 0 10px;">' + (l === 'pa' ? 'ਹਰ ਰੋਜ਼ ਇਹ 3 ਛੋਟੇ ਕਦਮ ਪੂਰੇ ਕਰੋ — ਇਹ ਆਪਣੇ-ਆਪ ਟਿੱਕ ਹੋ ਜਾਂਦੇ ਹਨ (ਜਾਂ ਟੈਪ ਕਰਕੇ ਵੀ ਟਿੱਕ ਕਰ ਸਕਦੇ ਹੋ):' : 'Complete these 3 quick steps daily — they auto-check as you study (or tap to toggle):') + '</p>' +
+          '<div class="aed-gm-row' + (g.study ? ' done' : '') + '" data-step="study" style="cursor:pointer;"><span>📖 ' + (l === 'pa' ? '1. ਕੋਈ 1 ਪਾਠ ਪੜ੍ਹੋ / ਰਿਵਾਈਜ਼ ਕਰੋ' : '1. Read / Revise 1 Chapter') + '</span><span>' + (g.study ? '✅' : '⬜') + '</span></div>' +
+          '<div class="aed-gm-row' + (g.quiz ? ' done' : '') + '" data-step="quiz" style="cursor:pointer;"><span>🎯 ' + (l === 'pa' ? '2. 5-ਮਿੰਟ ਚੈਲੇਂਜ / ਫਲੈਸ਼-ਟੈਸਟ / ਬੈਟਲ' : '2. Daily Challenge / Flash-Test / Battle') + '</span><span>' + (g.quiz ? '✅' : '⬜') + '</span></div>' +
+          '<div class="aed-gm-row' + (g.lab ? ' done' : '') + '" data-step="lab" style="cursor:pointer;"><span>🧪 ' + (l === 'pa' ? '3. ਵਰਚੁਅਲ ਲੈਬ / ਪੀਰੀਆਡਿਕ ਟੇਬਲ / ਨਿਊਮੈਰੀਕਲ' : '3. Virtual Lab / Periodic Table / Numerical') + '</span><span>' + (g.lab ? '✅' : '⬜') + '</span></div>' +
+          '<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid #10b981;font-size:12.5px;font-weight:800;text-align:center;">' +
+            (doneCnt === 3
+              ? (l === 'pa' ? '🏆 ਸ਼ਾਬਾਸ਼! ਅੱਜ ਦਾ 100% ਟੀਚਾ ਪੂਰਾ ਹੋ ਗਿਆ! ਕੱਲ੍ਹ ਫਿਰ ਜਾਰੀ ਰੱਖਣਾ!' : '🏆 Awesome! 100% Daily Goal Achieved! Keep the streak alive!')
+              : (l === 'pa' ? '💪 ਰੋਜ਼ ਸਿਰਫ਼ 15 ਮਿੰਟ ਦਾ ਅਭਿਆਸ ਤੁਹਾਨੂੰ 95%+ ਅੰਕਾਂ ਤੱਕ ਲੈ ਜਾਵੇਗਾ!' : '💪 Just 15 minutes of daily practice leads straight to 95%+ marks!')) +
+          '</div>'
+        ) : (
+          '<div style="margin-bottom:10px;">' +
+            '<div style="font-size:12px;font-weight:800;opacity:0.8;margin-bottom:6px;">' + (l === 'pa' ? 'ਤੁਰੰਤ PSEB ਪ੍ਰੀਖਿਆ ਚੁਣੋ:' : 'Quick PSEB Exam Presets:') + '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;" id="aedExPresets">' +
+              '<button type="button" class="aed-ch-preset-btn" data-name-pa="PSEB ਬਾਈ-ਮੰਥਲੀ ਟੈਸਟ" data-name-en="PSEB Bi-Monthly Test">🗓️ ' + (l === 'pa' ? 'ਬਾਈ-ਮੰਥਲੀ' : 'Bi-Monthly') + '</button>' +
+              '<button type="button" class="aed-ch-preset-btn" data-name-pa="PSEB ਟਰਮ-1 ਪ੍ਰੀਖਿਆ" data-name-en="PSEB Term-1 Exam">📘 ' + (l === 'pa' ? 'ਟਰਮ-1' : 'Term-1') + '</button>' +
+              '<button type="button" class="aed-ch-preset-btn" data-name-pa="PSEB ਪ੍ਰੀ-ਬੋਰਡ ਪ੍ਰੀਖਿਆ" data-name-en="PSEB Pre-Board Exam">📙 ' + (l === 'pa' ? 'ਪ੍ਰੀ-ਬੋਰਡ' : 'Pre-Board') + '</button>' +
+              '<button type="button" class="aed-ch-preset-btn" data-name-pa="PSEB ਸਾਲਾਨਾ ਬੋਰਡ ਪ੍ਰੀਖਿਆ" data-name-en="PSEB Annual Board Exam">🏆 ' + (l === 'pa' ? 'ਸਾਲਾਨਾ ਬੋਰਡ' : 'Annual Board') + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="margin-bottom:10px;">' +
+            '<label style="font-size:12px;font-weight:800;">' + (l === 'pa' ? 'ਪ੍ਰੀਖਿਆ ਦਾ ਨਾਮ:' : 'Exam Name:') + '</label>' +
+            '<input type="text" id="aedExNameInp" class="aed-gm-inp" value="' + (ex.customName || (l === 'pa' ? ex.pa : ex.en)).replace(/"/g, '&quot;') + '" />' +
+          '</div>' +
+          '<div style="margin-bottom:12px;">' +
+            '<label style="font-size:12px;font-weight:800;">' + (l === 'pa' ? 'ਪ੍ਰੀਖਿਆ ਦੀ ਤਾਰੀਖ਼:' : 'Exam Date:') + '</label>' +
+            '<input type="date" id="aedExDateInp" class="aed-gm-inp" value="' + ex.date + '" />' +
+          '</div>' +
+          '<button type="button" id="aedExSaveBtn" style="width:100%;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#059669,#047857);color:#fff;font-size:14px;font-weight:900;cursor:pointer;">💾 ' + (l === 'pa' ? 'ਕਾਊਂਟਡਾਊਨ ਸੇਵ ਕਰੋ' : 'Save Exam Countdown') + '</button>' +
+          (days > 0 ? ('<div style="margin-top:10px;font-size:12.5px;font-weight:800;text-align:center;color:#d97706;">⏳ ' + (l === 'pa' ? ('ਹੁਣ ' + days + ' ਦਿਨ ਬਾਕੀ ਹਨ — ਅੱਜ ਤੋਂ ਹੀ ਤਿਆਰੀ ਪੱਕੀ ਕਰੋ!') : (days + ' days remaining — stay consistent every day!')) + '</div>') : '')
+        )) +
+      '</div>';
+
+    modal.classList.add('open');
+    document.getElementById('aedGmClose').addEventListener('click', function() { modal.classList.remove('open'); });
+    document.getElementById('aedGmTabGoal').addEventListener('click', function() { openModal('goal'); });
+    document.getElementById('aedGmTabExam').addEventListener('click', function() { openModal('exam'); });
+
+    inner.querySelectorAll('.aed-gm-row[data-step]').forEach(function(row) {
+      row.addEventListener('click', function() {
+        var step = row.getAttribute('data-step');
+        var cur = loadGoal();
+        cur[step] = !cur[step];
+        saveGoal(cur);
+        renderBar();
+        openModal('goal');
+      });
+    });
+
+    inner.querySelectorAll('#aedExPresets button').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var inp = document.getElementById('aedExNameInp');
+        if (inp) inp.value = l === 'pa' ? b.getAttribute('data-name-pa') : b.getAttribute('data-name-en');
+      });
+    });
+
+    var saveBtn = document.getElementById('aedExSaveBtn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function() {
+        var nm = (document.getElementById('aedExNameInp').value || '').trim();
+        var dt = (document.getElementById('aedExDateInp').value || '').trim();
+        if (!dt) return;
+        saveExam({ customName: nm, pa: nm || 'PSEB ਪ੍ਰੀਖਿਆ', en: nm || 'PSEB Exam', date: dt });
+        renderBar();
+        modal.classList.remove('open');
+      });
+    }
+  }
+
+  var modalEl = document.getElementById('aedGoalModal');
+  if (modalEl) {
+    modalEl.addEventListener('click', function(e) {
+      if (e.target === modalEl) modalEl.classList.remove('open');
+    });
+  }
+
+  // Auto-track study/quiz/lab clicks passively (0ms overhead!)
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#langToggleBtn')) { setTimeout(renderBar, 80); return; }
+    if (t.closest('#aedDailyChallengeBtn, #aedFlashTestBtn, #aedQuizBattleBtn')) { markGoalStep('quiz'); return; }
+    if (t.closest('#aedVirtualLabBtn, #aedPeriodicBtn, #aedNumericalBtn')) { markGoalStep('lab'); return; }
+    if (t.closest('.chapter-card, [data-ch-id], #chapterGrid button, #chapterGrid .card')) { markGoalStep('study'); return; }
+  }, true);
+
+  if (document.readyState === 'complete') {
+    setTimeout(renderBar, 240);
+  } else {
+    window.addEventListener('load', function() { setTimeout(renderBar, 240); });
+  }
+})();
+</script>
+<!-- AMAREDU_GOAL_COUNTDOWN_V11_END -->
+
 </body>
 </html>
