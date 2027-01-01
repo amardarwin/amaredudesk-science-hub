@@ -4003,6 +4003,25 @@ function loadCachedCms() {
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(79, 70, 229, 0.5);
   }
+  .aed-pt-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.36);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .aed-pt-launch-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.48);
+  }
   #aedLabModal {
     position: fixed;
     inset: 0;
@@ -4136,6 +4155,25 @@ function loadCachedCms() {
   }
   window.__amareduOpenQuizBattle = openQuizBattle;
 
+  function openPeriodicTable() {
+    if (!modal || !frame) return;
+    var l = getLang();
+    var theme = isDarkMode() ? 'dark' : 'light';
+    var url = './labs/periodic-table.html?lang=' + l + '&theme=' + theme;
+    document.getElementById('aedLabModalTitle').textContent = l === 'pa'
+      ? '⚛️ AmaЯEduDesk ਇੰਟਰਐਕਟਿਵ ਪੀਰੀਆਡਿਕ ਟੇਬਲ (118 ਤੱਤ • ਬੋਹਰ ਮਾਡਲ)'
+      : '⚛️ AmaЯEduDesk Interactive Periodic Table (118 Elements • Bohr Model)';
+    document.getElementById('aedLabNewTab').textContent = l === 'pa' ? '↗ ਪੂਰੀ ਸਕ੍ਰੀਨ' : '↗ Full Screen';
+    document.getElementById('aedLabNewTab').href = url;
+    document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
+    if (frame.getAttribute('data-loaded-url') !== url) {
+      frame.src = url;
+      frame.setAttribute('data-loaded-url', url);
+    }
+    modal.classList.add('open');
+  }
+  window.__amareduOpenPeriodicTable = openPeriodicTable;
+
   function closeVirtualLab() {
     if (modal) modal.classList.remove('open');
   }
@@ -4162,6 +4200,16 @@ function loadCachedCms() {
       if (labBtn && labBtn.nextSibling) meta.insertBefore(bBtn, labBtn.nextSibling);
       else meta.appendChild(bBtn);
     }
+    if (meta && !document.getElementById('aedPeriodicBtn')) {
+      var pBtn = document.createElement('button');
+      pBtn.type = 'button';
+      pBtn.id = 'aedPeriodicBtn';
+      pBtn.className = 'aed-pt-launch-btn';
+      pBtn.addEventListener('click', openPeriodicTable);
+      var qbBtn = document.getElementById('aedQuizBattleBtn');
+      if (qbBtn && qbBtn.nextSibling) meta.insertBefore(pBtn, qbBtn.nextSibling);
+      else meta.appendChild(pBtn);
+    }
     syncLabBtnLabel();
   }
 
@@ -4171,6 +4219,8 @@ function loadCachedCms() {
     if (btn) btn.textContent = l === 'pa' ? '🧪 ਵਰਚੁਅਲ ਲੈਬ' : '🧪 Virtual Lab';
     var bBtn = document.getElementById('aedQuizBattleBtn');
     if (bBtn) bBtn.textContent = l === 'pa' ? '⚔️ 2-ਟੀਮ ਬੈਟਲ' : '⚔️ 2-Team Battle';
+    var pBtn = document.getElementById('aedPeriodicBtn');
+    if (pBtn) pBtn.textContent = l === 'pa' ? '⚛️ ਪੀਰੀਆਡਿਕ ਟੇਬਲ' : '⚛️ Periodic Table';
   }
 
   if (modal) {
