@@ -3487,5 +3487,626 @@ body.dark-mode .diagram-wrap * {
 })();
 </script>
 
+
+<!-- AMAREDU_EXPORT_V4_START -->
+<style id="amareduExportV4Style">
+  /* Hide duplicate top-bar PDF/A4 buttons and Exam Sketch download buttons cleanly */
+  #aedBtnQuickPdf, #aedBtnQuickWs, #btnQuickPdf,
+  .aed-pdf-mini, .aed-ws-mini, .quick-pdf-btn, .zf-btn.pdf,
+  #btnDlExam, #btnDownloadExam, #btnDlExamPng, #btnDlSymbolOnly {
+    display: none !important;
+  }
+  .aed-v4-png-btn {
+    background: linear-gradient(135deg, #059669, #047857) !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
+  }
+</style>
+<script id="amareduExportV4Script">
+(function() {
+  if (window.__amareduExportV4Init) return;
+  window.__amareduExportV4Init = true;
+
+  function getLang() {
+    var l = (document.documentElement.lang || '').toLowerCase();
+    return l.indexOf('en') === 0 ? 'en' : 'pa';
+  }
+
+  function findMainSvg() {
+    var ids = ['mainSvg', 'diagramSvg', 'digestiveSvg', 'neuronSvg', 'raySvg'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.querySelector('svg[id="' + ids[i] + '"]');
+      if (el) return el;
+    }
+    return document.querySelector('svg.diagram-svg') || document.querySelector('main svg');
+  }
+
+  function showV4Toast(msg) {
+    var t = document.querySelector('[id="toast"]');
+    if (t) {
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._v4Timer);
+      t._v4Timer = setTimeout(function() { t.classList.remove('show'); }, 2600);
+      return;
+    }
+    var el = document.getElementById('aedMiniToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'aedMiniToast';
+      el.style.cssText = 'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:700;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.3);';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(el._timer);
+    el._timer = setTimeout(function() { el.style.display = 'none'; }, 2600);
+  }
+
+  function getSafeSlug() {
+    var raw = (document.title || 'AmaREduDesk_Diagram').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    return raw.slice(0, 48) || 'AmaREduDesk_Diagram';
+  }
+
+  function getTitleAndSubtitle() {
+    var h1 = document.querySelector('header h1, .topbar h1, #hdrTitle, #headerTitle, .brand-title');
+    var sub = document.querySelector('header p, .topbar p, #hdrSub, #headerSub, .brand-sub');
+    var title = (h1 && h1.textContent.trim()) ? h1.textContent.trim() : (document.title || 'AmaЯEduDesk Class 10 Science');
+    title = title.replace(/^AmaЯEduDesk\s*[—\-|:]\s*/i, '').trim();
+    var subtitle = (sub && sub.textContent.trim()) ? sub.textContent.trim() : (getLang() === 'pa' ? 'ਜਮਾਤ 10 ਸਾਇੰਸ • PSEB / NCERT' : 'Class 10 Science • PSEB / NCERT');
+    return { title: title, subtitle: subtitle };
+  }
+
+  function collectSvgCss() {
+    var rules = [
+      'text { font-family: "Noto Sans Gurmukhi", "Inter", system-ui, sans-serif; }',
+      '.label-card, .lbl-box, .label-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.6; }',
+      '.leader-line, .leader { fill: none; stroke: #475569; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }',
+      '.hotspot-ring { fill: #ffffff; stroke: #2563eb; stroke-width: 3; }',
+      '.hotspot-core { fill: #2563eb; }',
+      '.label-text, .label-title { fill: #0f172a; font-weight: 700; }',
+      '.label-sub { fill: #475569; }',
+      '.hidden { display: none !important; }'
+    ];
+    try {
+      for (var i = 0; i < document.styleSheets.length; i++) {
+        var sheet = document.styleSheets[i];
+        var cssRules;
+        try { cssRules = sheet.cssRules || sheet.rules; } catch (e) { continue; }
+        if (!cssRules) continue;
+        for (var j = 0; j < cssRules.length; j++) {
+          var r = cssRules[j];
+          if (r.type === 1 && r.selectorText) {
+            var s = r.selectorText;
+            if (/(svg|label|leader|hotspot|badge|flow|sketch|real|organ|part|step|pulse|ray|mirror|lens|arrow|hidden|node|pill|chip)/i.test(s)) {
+              rules.push(r.cssText);
+            }
+          }
+        }
+      }
+    } catch (e) {}
+    return rules.join('\n');
+  }
+
+  // V4 BULLETPROOF REAL HD RENDERER:
+  // 1. ALWAYS forces Real HD layer visible & removes Sketch layers.
+  // 2. Extracts embedded raster <image> data URIs and draws them directly onto Canvas (100% WebP/iOS safe).
+  // 3. STRIPS opaque full-canvas background <rect> from SVG clone so the vector overlay NEVER paints white over the Real HD image!
+  function renderRealHdSvgToCanvas(svgEl, targetW, callback) {
+    if (!svgEl) { callback(null); return; }
+    var vb = (svgEl.getAttribute('viewBox') || '0 0 1120 760').trim().split(/[\s,]+/).map(Number);
+    var vbX = vb[0] || 0, vbY = vb[1] || 0, vbW = vb[2] || 1120, vbH = vb[3] || 760;
+    var outW = targetW || 1600;
+    var outH = Math.round(outW * (vbH / vbW));
+
+    var clone = svgEl.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+    clone.setAttribute('width', String(vbW));
+    clone.setAttribute('height', String(vbH));
+
+    // Remove ALL sketch layers
+    var sketchSelectors = '#sketchLayer, #layerSketch, #sketchArtworkLayer, #sketchMicelleRays';
+    clone.querySelectorAll(sketchSelectors).forEach(function(el) { el.remove(); });
+
+    // Force ALL Real HD layers & image elements visible
+    var realSelectors = '#realLayer, #realisticLayer, #layerRealistic, #realArtworkLayer, #layerHd, #asexualHdImg, #brainHdImg, #endocrineHdImg, #flowerHdImg, #hdMainImg, #hdNeuronImg, #realImg, #realisticImg, #tropismHdImg';
+    clone.querySelectorAll(realSelectors).forEach(function(el) {
+      el.classList.remove('hidden');
+      el.style.display = 'inline';
+      el.style.visibility = 'visible';
+      el.style.opacity = '1';
+      el.removeAttribute('opacity');
+    });
+
+    // Extract all raster <image> elements BEFORE stripping hidden nodes
+    var rasterItems = [];
+    clone.querySelectorAll('image').forEach(function(imgEl) {
+      var href = imgEl.getAttribute('href') || imgEl.getAttribute('xlink:href') || imgEl.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
+      if (href && href.indexOf('data:image/') === 0) {
+        var par = imgEl.parentElement;
+        while (par && par !== clone) {
+          par.classList.remove('hidden');
+          par.style.display = 'inline';
+          par.style.opacity = '1';
+          par = par.parentElement;
+        }
+        rasterItems.push({
+          href: href,
+          x: parseFloat(imgEl.getAttribute('x') || '0'),
+          y: parseFloat(imgEl.getAttribute('y') || '0'),
+          w: parseFloat(imgEl.getAttribute('width') || String(vbW)),
+          h: parseFloat(imgEl.getAttribute('height') || String(vbH)),
+          opacity: parseFloat(imgEl.getAttribute('opacity') || '1')
+        });
+        imgEl.remove();
+      }
+    });
+
+    // Remove hidden non-real elements
+    clone.querySelectorAll('.hidden, [style*="display: none"], [style*="display:none"]').forEach(function(el) {
+      if (!el.matches(realSelectors)) el.remove();
+    });
+
+    // CRITICAL FIX: Remove full-canvas opaque background <rect> when raster image(s) exist
+    // so the serialized SVG overlay NEVER paints solid white on top of the Real HD image!
+    if (rasterItems.length > 0) {
+      clone.querySelectorAll('rect').forEach(function(r) {
+        var fill = (r.getAttribute('fill') || '').trim().toLowerCase();
+        if (fill === 'none' || fill === 'transparent') return;
+        var rwStr = (r.getAttribute('width') || '').trim();
+        var rhStr = (r.getAttribute('height') || '').trim();
+        var rw = rwStr.endsWith('%') ? (parseFloat(rwStr) / 100) * vbW : parseFloat(rwStr);
+        var rh = rhStr.endsWith('%') ? (parseFloat(rhStr) / 100) * vbH : parseFloat(rhStr);
+        if (!isNaN(rw) && !isNaN(rh) && rw >= vbW * 0.85 && rh >= vbH * 0.85) {
+          r.remove();
+        }
+      });
+    }
+
+    // Stamp explicit attributes on labels, leaders, and hotspots
+    clone.querySelectorAll('.label-card, .lbl-box, .label-box').forEach(function(el) {
+      if (!el.getAttribute('fill') || el.getAttribute('fill') === 'currentColor') el.setAttribute('fill', '#ffffff');
+      if (!el.getAttribute('stroke')) el.setAttribute('stroke', '#94a3b8');
+      if (!el.getAttribute('stroke-width')) el.setAttribute('stroke-width', '1.6');
+      if (!el.getAttribute('rx')) el.setAttribute('rx', '10');
+    });
+    clone.querySelectorAll('.leader-line, .leader').forEach(function(el) {
+      el.setAttribute('fill', 'none');
+      if (!el.getAttribute('stroke')) el.setAttribute('stroke', '#475569');
+      if (!el.getAttribute('stroke-width')) el.setAttribute('stroke-width', '2.2');
+    });
+    clone.querySelectorAll('.hotspot-ring').forEach(function(el) {
+      if (!el.getAttribute('fill')) el.setAttribute('fill', '#ffffff');
+      if (!el.getAttribute('stroke')) el.setAttribute('stroke', '#2563eb');
+      if (!el.getAttribute('stroke-width')) el.setAttribute('stroke-width', '3');
+    });
+    clone.querySelectorAll('.hotspot-core').forEach(function(el) {
+      if (!el.getAttribute('fill')) el.setAttribute('fill', '#2563eb');
+    });
+    clone.querySelectorAll('polyline, line, path').forEach(function(el) {
+      var cls = el.getAttribute('class') || '';
+      if (/leader|flow|arrow|ray/i.test(cls) && !el.getAttribute('fill')) {
+        el.setAttribute('fill', 'none');
+      }
+    });
+
+    var styleNode = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    styleNode.textContent = collectSvgCss();
+    clone.insertBefore(styleNode, clone.firstChild);
+
+    var canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, outW, outH);
+
+    var scaleX = outW / vbW;
+    var scaleY = outH / vbH;
+
+    function drawVectorOverlay() {
+      var svgStr = new XMLSerializer().serializeToString(clone);
+      var overlayImg = new Image();
+      overlayImg.onload = function() {
+        ctx.drawImage(overlayImg, 0, 0, outW, outH);
+        callback(canvas);
+      };
+      overlayImg.onerror = function() { callback(canvas); };
+      overlayImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+    }
+
+    if (rasterItems.length === 0) {
+      drawVectorOverlay();
+      return;
+    }
+
+    var idx = 0;
+    function drawNextRaster() {
+      if (idx >= rasterItems.length) {
+        drawVectorOverlay();
+        return;
+      }
+      var item = rasterItems[idx++];
+      var rImg = new Image();
+      rImg.onload = function() {
+        ctx.save();
+        ctx.globalAlpha = isNaN(item.opacity) ? 1 : item.opacity;
+        var boxX = (item.x - vbX) * scaleX;
+        var boxY = (item.y - vbY) * scaleY;
+        var boxW = item.w * scaleX;
+        var boxH = item.h * scaleY;
+        var ir = rImg.naturalWidth / (rImg.naturalHeight || 1);
+        var br = boxW / (boxH || 1);
+        var dw = boxW, dh = boxH, dx = boxX, dy = boxY;
+        if (ir > br) {
+          dh = boxW / ir;
+          dy = boxY + (boxH - dh) / 2;
+        } else {
+          dw = boxH * ir;
+          dx = boxX + (boxW - dw) / 2;
+        }
+        ctx.drawImage(rImg, dx, dy, dw, dh);
+        ctx.restore();
+        drawNextRaster();
+      };
+      rImg.onerror = function() { drawNextRaster(); };
+      rImg.src = item.href;
+    }
+    drawNextRaster();
+  }
+
+  function buildMultiPagePdf(canvases, landscape) {
+    var pageW = landscape ? 841.89 : 595.28;
+    var pageH = landscape ? 595.28 : 841.89;
+    var enc = new TextEncoder();
+    var parts = [], offsets = [0], pos = 0, nextObj = 3;
+    function pushStr(s) { var b = enc.encode(s); parts.push(b); pos += b.length; }
+    function pushBytes(b) { parts.push(b); pos += b.length; }
+    function beginObj(num) { offsets[num] = pos; pushStr(num + ' 0 obj\n'); }
+    var pageObjs = [];
+    for (var p = 0; p < canvases.length; p++) {
+      var c = canvases[p];
+      var jpegUrl = c.toDataURL('image/jpeg', 0.92);
+      var bin = atob(jpegUrl.split(',')[1]);
+      var bytes = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+      pageObjs.push({ pageNum: nextObj++, imgNum: nextObj++, contentNum: nextObj++, w: c.width, h: c.height, bytes: bytes });
+    }
+    pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+    beginObj(1); pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    beginObj(2);
+    pushStr('<< /Type /Pages /Kids [' + pageObjs.map(function(po){ return po.pageNum + ' 0 R'; }).join(' ') + '] /Count ' + pageObjs.length + ' >>\nendobj\n');
+    pageObjs.forEach(function(po) {
+      beginObj(po.pageNum);
+      pushStr('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageW + ' ' + pageH + '] /Resources << /XObject << /Im0 ' + po.imgNum + ' 0 R >> >> /Contents ' + po.contentNum + ' 0 R >>\nendobj\n');
+      beginObj(po.imgNum);
+      pushStr('<< /Type /XObject /Subtype /Image /Width ' + po.w + ' /Height ' + po.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + po.bytes.length + ' >>\nstream\n');
+      pushBytes(po.bytes);
+      pushStr('\nendstream\nendobj\n');
+      var stream = 'q\n' + pageW + ' 0 0 ' + pageH + ' 0 0 cm\n/Im0 Do\nQ\n';
+      beginObj(po.contentNum);
+      pushStr('<< /Length ' + stream.length + ' >>\nstream\n' + stream + 'endstream\nendobj\n');
+    });
+    var xrefPos = pos;
+    pushStr('xref\n0 ' + nextObj + '\n0000000000 65535 f \n');
+    for (var n = 1; n < nextObj; n++) pushStr(String(offsets[n]).padStart(10, '0') + ' 00000 n \n');
+    pushStr('trailer\n<< /Size ' + nextObj + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  function triggerDownload(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    var words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+    var lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? (cur + ' ' + words[i]) : words[i];
+      if (ctx.measureText(test).width > maxW && cur) {
+        lines.push(cur); cur = words[i];
+      } else { cur = test; }
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
+
+  function extractPageExplanations() {
+    var tables = document.querySelectorAll('table');
+    var bestRows = [], headers = [];
+    tables.forEach(function(tbl) {
+      var ths = Array.prototype.slice.call(tbl.querySelectorAll('thead th')).map(function(th) { return th.textContent.trim(); });
+      var trs = tbl.querySelectorAll('tbody tr');
+      if (trs.length > 0) {
+        var rows = [];
+        trs.forEach(function(tr) {
+          var tds = Array.prototype.slice.call(tr.querySelectorAll('td')).map(function(td) { return td.textContent.replace(/\s+/g, ' ').trim(); });
+          if (tds.length > 0 && tds.join('').length > 0) rows.push(tds);
+        });
+        if (rows.length > bestRows.length) { bestRows = rows; headers = ths; }
+      }
+    });
+    var tips = [];
+    document.querySelectorAll('.tip-card, .tips-grid > div, .exam-tip').forEach(function(el) {
+      var txt = el.textContent.replace(/\s+/g, ' ').trim();
+      if (txt && txt.length > 6) tips.push(txt);
+    });
+    return { headers: headers, rows: bestRows, tips: tips.slice(0, 4) };
+  }
+
+  function exportRealHdPng(svgEl) {
+    var lang = getLang();
+    showV4Toast(lang === 'pa' ? 'ਰੀਅਲ HD PNG ਚਿੱਤਰ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...' : 'Generating Real HD PNG...');
+    renderRealHdSvgToCanvas(svgEl, 1600, function(diagCanvas) {
+      if (!diagCanvas) return;
+      var meta = getTitleAndSubtitle();
+      var pad = 28, hdrH = 82, ftrH = 44;
+      var c = document.createElement('canvas');
+      c.width = diagCanvas.width + pad * 2;
+      c.height = diagCanvas.height + hdrH + ftrH + pad;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#0c2340'; ctx.fillRect(0, 0, c.width, hdrH);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Inter", "Noto Sans Gurmukhi", sans-serif';
+      ctx.fillText('AmaЯEduDesk  |  ' + meta.title, 30, 52);
+      ctx.drawImage(diagCanvas, pad, hdrH + 14);
+      ctx.fillStyle = '#475569'; ctx.font = '600 18px "Inter", "Noto Sans Gurmukhi", sans-serif';
+      ctx.fillText(meta.subtitle + '  •  ' + (lang === 'pa' ? 'ਰੀਅਲ HD ਡਾਇਗ੍ਰਾਮ' : 'Real HD Diagram'), 30, c.height - 16);
+      c.toBlob(function(blob) {
+        if (!blob) return;
+        triggerDownload(blob, getSafeSlug() + '_RealHD.png');
+        showV4Toast(lang === 'pa' ? 'ਰੀਅਲ HD PNG ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'Real HD PNG download started ✓');
+      }, 'image/png');
+    });
+  }
+
+  function exportRealHdPosterPdf(svgEl) {
+    var lang = getLang();
+    showV4Toast(lang === 'pa' ? 'A4 ਪੋਸਟਰ PDF (HD) ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...' : 'Building A4 Poster PDF (HD)...');
+    renderRealHdSvgToCanvas(svgEl, 1600, function(diagCanvas) {
+      if (!diagCanvas) return;
+      var meta = getTitleAndSubtitle();
+      var W = 1684, H = 1190;
+      var c = document.createElement('canvas'); c.width = W; c.height = H;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.strokeRect(20, 20, W - 40, H - 40);
+      ctx.fillStyle = '#0c2340'; ctx.fillRect(20, 20, W - 40, 88);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px "Inter", "Noto Sans Gurmukhi", sans-serif';
+      ctx.fillText('AmaЯEduDesk  |  ' + meta.title, 44, 74);
+      var maxW = W - 80, maxH = H - 190;
+      var sc = Math.min(maxW / diagCanvas.width, maxH / diagCanvas.height);
+      var dw = diagCanvas.width * sc, dh = diagCanvas.height * sc;
+      ctx.drawImage(diagCanvas, (W - dw) / 2, 122 + (maxH - dh) / 2, dw, dh);
+      ctx.fillStyle = '#475569'; ctx.font = '600 18px "Inter", "Noto Sans Gurmukhi", sans-serif';
+      ctx.fillText(meta.subtitle + '  •  AmaЯEduDesk Science Hub', 44, H - 36);
+      var blob = buildMultiPagePdf([c], true);
+      triggerDownload(blob, getSafeSlug() + '_A4_Poster.pdf');
+      showV4Toast(lang === 'pa' ? 'A4 ਪੋਸਟਰ PDF ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'A4 Poster PDF ready ✓');
+    });
+  }
+
+  function exportRealHdWorksheetPdf(svgEl) {
+    var lang = getLang();
+    showV4Toast(lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ (ਰੀਅਲ HD + ਵਿਆਖਿਆ) ਬਣ ਰਹੀ ਹੈ...' : 'Building A4 Worksheet PDF (Real HD + Explanation)...');
+    renderRealHdSvgToCanvas(svgEl, 1500, function(diagCanvas) {
+      if (!diagCanvas) return;
+      var meta = getTitleAndSubtitle();
+      var data = extractPageExplanations();
+      var W = 1240, H = 1754;
+      var pages = [];
+      function newPage(isFirst) {
+        var c = document.createElement('canvas'); c.width = W; c.height = H;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.strokeRect(24, 24, W - 48, H - 48);
+        ctx.fillStyle = '#0c2340'; ctx.fillRect(24, 24, W - 48, isFirst ? 86 : 58);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold ' + (isFirst ? 26 : 21) + 'px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        ctx.fillText('AmaЯEduDesk  —  ' + meta.title, 44, isFirst ? 64 : 60);
+        if (isFirst) {
+          ctx.fillStyle = '#bae6fd'; ctx.font = '600 16px "Inter", "Noto Sans Gurmukhi", sans-serif';
+          ctx.fillText(meta.subtitle + '  •  ' + (lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ (ਵਿਆਖਿਆ ਸਮੇਤ)' : 'A4 Printable Worksheet (With Explanation)'), 44, 94);
+        }
+        ctx.fillStyle = '#64748b'; ctx.font = '600 15px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        ctx.fillText('AmaЯEduDesk Science Hub  •  ' + (lang === 'pa' ? 'ਜਮਾਤ 10 ਸਾਇੰਸ (PSEB / NCERT)' : 'Class 10 Science (PSEB / NCERT)'), 44, H - 36);
+        pages.push(c);
+        return { c: c, ctx: ctx, y: isFirst ? 126 : 100 };
+      }
+      var pg = newPage(true);
+      var ctx = pg.ctx;
+      var boxX = 42, boxY = pg.y, boxW = W - 84, boxH = 660;
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; ctx.strokeRect(boxX, boxY, boxW, boxH);
+      var sc = Math.min((boxW - 20) / diagCanvas.width, (boxH - 20) / diagCanvas.height);
+      var dw = diagCanvas.width * sc, dh = diagCanvas.height * sc;
+      ctx.drawImage(diagCanvas, boxX + (boxW - dw) / 2, boxY + (boxH - dh) / 2, dw, dh);
+      pg.y = boxY + boxH + 26;
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 22px "Inter", "Noto Sans Gurmukhi", sans-serif';
+      ctx.fillText(lang === 'pa' ? 'ਮੁੱਖ ਭਾਗ ਅਤੇ ਵਿਸਤ੍ਰਿਤ ਵਿਆਖਿਆ (Key Parts & Explanation)' : 'Key Parts & Detailed Explanation', 44, pg.y);
+      pg.y += 14;
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(44, pg.y, W - 88, 3);
+      pg.y += 16;
+
+      var rows = data.rows || [], headers = data.headers || [];
+      var colCount = rows.length > 0 ? rows[0].length : (headers.length || 2);
+      var tableX = 44, tableW = W - 88, colWidths = [];
+      if (colCount === 2) colWidths = [Math.round(tableW * 0.28), Math.round(tableW * 0.72)];
+      else if (colCount === 3) colWidths = [Math.round(tableW * 0.24), Math.round(tableW * 0.22), Math.round(tableW * 0.54)];
+      else {
+        var eq = Math.floor(tableW / Math.max(1, colCount));
+        for (var ci = 0; ci < colCount; ci++) colWidths.push(eq);
+      }
+      function drawTableHeader() {
+        if (!headers.length) return;
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(tableX, pg.y, tableW, 38);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 16px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        var cx = tableX;
+        for (var i = 0; i < Math.min(headers.length, colWidths.length); i++) {
+          ctx.fillText(headers[i].slice(0, 42), cx + 10, pg.y + 25);
+          cx += colWidths[i];
+        }
+        pg.y += 38;
+      }
+      drawTableHeader();
+      var fontSize = rows.length > 9 ? 15 : 16.5;
+      var lineH = rows.length > 9 ? 21 : 23;
+      for (var r = 0; r < rows.length; r++) {
+        var row = rows[r];
+        ctx.font = '600 ' + fontSize + 'px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        var cellLines = [], maxLines = 1;
+        for (var ci = 0; ci < colWidths.length; ci++) {
+          var lines = wrapLines(ctx, row[ci] || '', colWidths[ci] - 20);
+          cellLines.push(lines);
+          if (lines.length > maxLines) maxLines = lines.length;
+        }
+        var rowH = maxLines * lineH + 16;
+        if (pg.y + rowH > H - 72) {
+          pg = newPage(false); ctx = pg.ctx; drawTableHeader();
+        }
+        ctx.fillStyle = (r % 2 === 0) ? '#f8fafc' : '#ffffff';
+        ctx.fillRect(tableX, pg.y, tableW, rowH);
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.strokeRect(tableX, pg.y, tableW, rowH);
+        var cx = tableX;
+        for (var ci = 0; ci < colWidths.length; ci++) {
+          if (ci > 0) { ctx.beginPath(); ctx.moveTo(cx, pg.y); ctx.lineTo(cx, pg.y + rowH); ctx.stroke(); }
+          ctx.fillStyle = (ci === 0) ? '#0c2340' : '#1e293b';
+          ctx.font = (ci === 0 ? 'bold ' : '500 ') + fontSize + 'px "Inter", "Noto Sans Gurmukhi", sans-serif';
+          var lines = cellLines[ci];
+          for (var li = 0; li < lines.length; li++) ctx.fillText(lines[li], cx + 10, pg.y + 22 + li * lineH);
+          cx += colWidths[ci];
+        }
+        pg.y += rowH;
+      }
+      if (data.tips && data.tips.length > 0) {
+        pg.y += 18;
+        if (pg.y + 110 > H - 72) { pg = newPage(false); ctx = pg.ctx; }
+        ctx.fillStyle = '#fef3c7'; ctx.fillRect(tableX, pg.y, tableW, 34);
+        ctx.fillStyle = '#92400e'; ctx.font = 'bold 16px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        ctx.fillText(lang === 'pa' ? '💡 ਪ੍ਰੀਖਿਆ ਲਈ ਜ਼ਰੂਰੀ ਨੁਕਤੇ (Board Exam Tips)' : '💡 Important Board Exam Tips', tableX + 12, pg.y + 23);
+        pg.y += 40;
+        ctx.fillStyle = '#1e293b'; ctx.font = '500 15px "Inter", "Noto Sans Gurmukhi", sans-serif';
+        data.tips.forEach(function(tip) {
+          var tLines = wrapLines(ctx, '• ' + tip, tableW - 24);
+          if (pg.y + tLines.length * 20 > H - 68) return;
+          tLines.forEach(function(tl) { ctx.fillText(tl, tableX + 10, pg.y + 14); pg.y += 20; });
+          pg.y += 4;
+        });
+      }
+      var blob = buildMultiPagePdf(pages, false);
+      triggerDownload(blob, getSafeSlug() + '_Worksheet_A4.pdf');
+      showV4Toast(lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ PDF ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'A4 Worksheet PDF ready ✓');
+    });
+  }
+
+  function applyV4Fixes() {
+    var svgEl = findMainSvg();
+    if (!svgEl) return;
+
+    // 1. Remove duplicate top zoom-bar PDF & A4 buttons and Exam Sketch download buttons
+    ['aedBtnQuickPdf', 'aedBtnQuickWs', 'btnQuickPdf', 'btnDlExam', 'btnDownloadExam', 'btnDlExamPng', 'btnDlSymbolOnly'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.remove();
+    });
+    document.querySelectorAll('.aed-pdf-mini, .aed-ws-mini, .quick-pdf-btn, .zf-btn.pdf').forEach(function(el) { el.remove(); });
+
+    // Also remove any button inside exam/download area whose text mentions Exam Sketch
+    document.querySelectorAll('.exam-actions button, .download-grid button, .dl-actions button, .export-actions button, #examPanel button').forEach(function(btn) {
+      var txt = (btn.textContent || '').trim();
+      if (/exam\s*sketch|ਪ੍ਰੀਖਿਆ\s*ਸਕੈ[ਚੱ]/i.test(txt)) {
+        btn.remove();
+      }
+    });
+
+    // 2. Intercept ALL Real HD PNG buttons in capture phase
+    var pngIds = ['btnDlPoster', 'btnDlRevision', 'btnDownloadRev', 'btnDownloadPoster', 'btnDlRevPng', 'btnExportDl'];
+    var hasPngBtn = false;
+    pngIds.forEach(function(id) {
+      var b = document.getElementById(id);
+      if (b) {
+        hasPngBtn = true;
+        b.addEventListener('click', function(e) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          exportRealHdPng(svgEl);
+        }, true);
+      }
+    });
+
+    // 3. Intercept ALL A4 Poster PDF buttons in capture phase
+    var pdfIds = ['aedBtnExamPdf', 'btnDlPdf', 'btnDlPdfLand', 'btnDlPdfLandscape', 'btnDlPdfPoster', 'btnPdfLand', 'btnPdfLandscape'];
+    var pdfFound = [];
+    pdfIds.forEach(function(id) {
+      var b = document.getElementById(id);
+      if (b) pdfFound.push(b);
+    });
+    // Keep only the first PDF button if duplicates exist, remove extras
+    pdfFound.forEach(function(b, idx) {
+      if (idx > 0) { b.remove(); return; }
+      b.addEventListener('click', function(e) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        exportRealHdPosterPdf(svgEl);
+      }, true);
+    });
+
+    // 4. Intercept ALL A4 Print Worksheet (With Explanation) buttons in capture phase
+    var wsIds = ['aedBtnExamPrint', 'btnPrintSheet', 'btnDlPdfWork', 'btnDlPdfSheet', 'btnDlWorksheet', 'btnPdfWork', 'btnPdfWorksheet'];
+    var wsFound = [];
+    wsIds.forEach(function(id) {
+      var b = document.getElementById(id);
+      if (b) wsFound.push(b);
+    });
+    wsFound.forEach(function(b, idx) {
+      if (idx > 0) { b.remove(); return; }
+      b.addEventListener('click', function(e) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        exportRealHdWorksheetPdf(svgEl);
+      }, true);
+    });
+
+    // 5. If a file had no PNG button in exam panel, add a clean Real HD PNG button right before PDF button
+    if (!hasPngBtn) {
+      var container = (pdfFound[0] && pdfFound[0].parentElement) || document.querySelector('.exam-actions, .download-grid, .dl-actions, .export-actions, .aed-float-pdf-bar');
+      if (container && !document.getElementById('aedBtnExamPngV4')) {
+        var pngBtn = document.createElement('button');
+        pngBtn.type = 'button';
+        pngBtn.id = 'aedBtnExamPngV4';
+        pngBtn.className = 'aed-v4-png-btn';
+        pngBtn.textContent = getLang() === 'pa' ? '🖼️ PNG ਡਾਇਗ੍ਰਾਮ (Real HD)' : '🖼️ PNG Diagram (Real HD)';
+        pngBtn.addEventListener('click', function(e) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          exportRealHdPng(svgEl);
+        }, true);
+        container.insertBefore(pngBtn, container.firstChild);
+      }
+    }
+
+    // Expose globally for diagnostic verification
+    window.__amareduV4RenderRealHd = renderRealHdSvgToCanvas;
+  }
+
+  // Run after other DOMContentLoaded handlers so dynamically injected zoom/exam buttons are also cleaned & bound
+  if (document.readyState === 'complete') {
+    setTimeout(applyV4Fixes, 60);
+  } else {
+    window.addEventListener('load', function() { setTimeout(applyV4Fixes, 40); });
+  }
+})();
+</script>
+<!-- AMAREDU_EXPORT_V4_END -->
 </body>
 </html>
