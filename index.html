@@ -2227,5 +2227,469 @@ function loadCachedCms() {
 })();
 </script>
 <!-- AMAREDU_DASHBOARD_V2_END -->
+
+<!-- AMAREDU_DAILY_CHALLENGE_V1_START -->
+<style id="amareduChallengeStyle">
+  .aed-challenge-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .aed-challenge-launch-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.48);
+  }
+  #aedChallengeModal {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 12px;
+  }
+  #aedChallengeModal.open { display: flex; }
+  .aed-ch-card {
+    width: 100%;
+    max-width: 560px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 24px;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    padding: 18px 20px;
+    font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, sans-serif;
+  }
+  body.dark-mode .aed-ch-card {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.28);
+  }
+  .aed-ch-opt {
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  body.dark-mode .aed-ch-opt {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+  .aed-ch-opt:hover:not(:disabled) {
+    border-color: #0284c7;
+    background: #e0f2fe;
+  }
+  body.dark-mode .aed-ch-opt:hover:not(:disabled) {
+    border-color: #38bdf8;
+    background: #0c4a6e;
+  }
+  .aed-ch-opt.is-correct {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+  }
+  .aed-ch-opt.is-wrong {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+  }
+  .aed-ch-btn {
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.14s ease;
+  }
+  .aed-ch-btn:hover { transform: translateY(-1px); }
+</style>
+
+<div id="aedChallengeModal" role="dialog" aria-modal="true" aria-labelledby="aedChTitle">
+  <div class="aed-ch-card" id="aedChCardInner"></div>
+</div>
+
+<script id="amareduChallengeScript">
+(function() {
+  if (window.__amareduChallengeV1Init) return;
+  window.__amareduChallengeV1Init = true;
+
+  // Curated High-Yield PSEB/NCERT Bilingual Question Pool (Class 6-10)
+  var BANK = [
+    // Class 10
+    { cls: '10', pa: 'ਕਿਹੜੀ ਧਾਤ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ’ਤੇ ਤਰਲ ਅਵਸਥਾ ਵਿੱਚ ਹੁੰਦੀ ਹੈ?', en: 'Which metal is liquid at room temperature?', optsPa: ['ਸੋਡੀਅਮ', 'ਪਾਰਾ (Mercury)', 'ਲੋਹਾ', 'ਤਾਂਬਾ'], optsEn: ['Sodium', 'Mercury', 'Iron', 'Copper'], ans: 1, expPa: 'ਪਾਰਾ (Hg) ਇੱਕੋ-ਇੱਕ ਧਾਤ ਹੈ ਜੋ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ’ਤੇ ਤਰਲ ਹੁੰਦੀ ਹੈ।', expEn: 'Mercury (Hg) is the only metal that is liquid at room temperature.' },
+    { cls: '10', pa: 'ਸ਼ੁੱਧ ਪਾਣੀ ਦਾ pH ਮੁੱਲ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'What is the pH value of pure neutral water?', optsPa: ['0', '5', '7', '14'], optsEn: ['0', '5', '7', '14'], ans: 2, expPa: 'ਸ਼ੁੱਧ ਪਾਣੀ ਉਦਾਸੀਨ (Neutral) ਹੁੰਦਾ ਹੈ, ਇਸ ਦਾ pH = 7 ਹੁੰਦਾ ਹੈ।', expEn: 'Pure water is neutral and has a pH value of 7.' },
+    { cls: '10', pa: 'ਬਿਜਲੀ ਧਾਰਾ (Electric Current) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', en: 'What is the SI unit of electric current?', optsPa: ['ਵੋਲਟ (V)', 'ਓਹਮ (Ω)', 'ਐਂਪੀਅਰ (A)', 'ਵਾਟ (W)'], optsEn: ['Volt (V)', 'Ohm (Ω)', 'Ampere (A)', 'Watt (W)'], ans: 2, expPa: 'ਬਿਜਲੀ ਧਾਰਾ ਦੀ SI ਇਕਾਈ ਐਂਪੀਅਰ (A) ਹੈ।', expEn: 'The SI unit of electric current is Ampere (A).' },
+    { cls: '10', pa: 'ਮਨੁੱਖੀ ਗੁਰਦੇ ਦੀ ਪ੍ਰਮੁੱਖ ਕਿਰਿਆਤਮਕ ਇਕਾਈ ਕਿਹੜੀ ਹੈ?', en: 'What is the structural and functional unit of the human kidney?', optsPa: ['ਨਿਊਰੋਨ', 'ਨੈਫਰਾਨ (Nephron)', 'ਐਲਵੀਓਲੀ', 'ਪਲੇਟਲੈਟ'], optsEn: ['Neuron', 'Nephron', 'Alveoli', 'Platelet'], ans: 1, expPa: 'ਨੈਫਰਾਨ (Nephron) ਗੁਰਦੇ ਵਿੱਚ ਲਹੂ ਨੂੰ ਛਾਣ ਕੇ ਮੂਤਰ ਬਣਾਉਂਦਾ ਹੈ।', expEn: 'Nephron filters blood and forms urine in the kidney.' },
+    { cls: '10', pa: 'ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ (Myopia) ਨੂੰ ਠੀਕ ਕਰਨ ਲਈ ਕਿਹੜਾ ਲੈਂਜ਼ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ?', en: 'Which lens is used to correct Myopia (near-sightedness)?', optsPa: ['ਉੱਤਲ ਲੈਂਜ਼', 'ਅਵਤਲ ਲੈਂਜ਼ (Concave)', 'ਬੇਲਣਾਕਾਰ ਲੈਂਜ਼', 'ਸਮਤਲ ਸ਼ੀਸ਼ਾ'], optsEn: ['Convex lens', 'Concave lens', 'Cylindrical lens', 'Plane mirror'], ans: 1, expPa: 'ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ ਲਈ ਅਵਤਲ ਲੈਂਜ਼ (Concave Lens) ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।', expEn: 'A concave (diverging) lens corrects Myopia.' },
+    { cls: '10', pa: 'ਸਧਾਰਨ ਮਨੁੱਖੀ ਅੱਖ ਦਾ ਨੇੜੇ ਦਾ ਬਿੰਦੂ (Near Point) ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'What is the near point of a normal human eye?', optsPa: ['10 cm', '25 cm', '50 cm', 'ਅਨੰਤ (Infinity)'], optsEn: ['10 cm', '25 cm', '50 cm', 'Infinity'], ans: 1, expPa: 'ਸਧਾਰਨ ਅੱਖ ਲਈ ਸਪੱਸ਼ਟ ਦ੍ਰਿਸ਼ਟੀ ਦੀ ਘੱਟੋ-ਘੱਟ ਦੂਰੀ 25 cm ਹੁੰਦੀ ਹੈ।', expEn: 'The least distance of distinct vision for a normal eye is 25 cm.' },
+    { cls: '10', pa: 'ਮਨੁੱਖੀ ਸੈੱਲ ਵਿੱਚ ਗੁਣਸੂਤਰਾਂ (Chromosomes) ਦੇ ਕਿੰਨੇ ਜੋੜੇ ਹੁੰਦੇ ਹਨ?', en: 'How many pairs of chromosomes are present in a human cell?', optsPa: ['22 ਜੋੜੇ', '23 ਜੋੜੇ (46)', '24 ਜੋੜੇ', '46 ਜੋੜੇ'], optsEn: ['22 pairs', '23 pairs (46)', '24 pairs', '46 pairs'], ans: 1, expPa: 'ਮਨੁੱਖੀ ਸੈੱਲ ਵਿੱਚ ਕੁੱਲ 46 ਗੁਣਸੂਤਰ (23 ਜੋੜੇ) ਹੁੰਦੇ ਹਨ।', expEn: 'Humans have 23 pairs (46 total) of chromosomes.' },
+    { cls: '10', pa: 'ਪ੍ਰਕਾਸ਼-ਸੰਸ਼ਲੇਸ਼ਣ (Photosynthesis) ਦੌਰਾਨ ਕਿਹੜੀ ਗੈਸ ਬਾਹਰ ਨਿਕਲਦੀ ਹੈ?', en: 'Which gas is released during photosynthesis?', optsPa: ['ਕਾਰਬਨ ਡਾਈਆਕਸਾਈਡ', 'ਆਕਸੀਜਨ (O₂)', 'ਨਾਈਟ੍ਰੋਜਨ', 'ਹਾਈਡ੍ਰੋਜਨ'], optsEn: ['Carbon dioxide', 'Oxygen (O₂)', 'Nitrogen', 'Hydrogen'], ans: 1, expPa: 'ਪੌਦੇ ਪ੍ਰਕਾਸ਼-ਸੰਸ਼ਲੇਸ਼ਣ ਵਿੱਚ ਪਾਣੀ ਦੇ ਟੁੱਟਣ ਨਾਲ ਆਕਸੀਜਨ (O₂) ਛੱਡਦੇ ਹਨ।', expEn: 'Plants release Oxygen (O₂) during photosynthesis.' },
+    { cls: '10', pa: 'ਬੇਕਿੰਗ ਸੋਡਾ (Baking Soda) ਦਾ ਰਸਾਇਣਕ ਸੂਤਰ ਕੀ ਹੈ?', en: 'What is the chemical formula of Baking Soda?', optsPa: ['Na₂CO₃', 'NaHCO₃', 'NaOH', 'CaOCl₂'], optsEn: ['Na₂CO₃', 'NaHCO₃', 'NaOH', 'CaOCl₂'], ans: 1, expPa: 'ਬੇਕਿੰਗ ਸੋਡਾ ਸੋਡੀਅਮ ਹਾਈਡ੍ਰੋਜਨਕਾਰਬੋਨੇਟ (NaHCO₃) ਹੁੰਦਾ ਹੈ।', expEn: 'Baking soda is sodium hydrogencarbonate (NaHCO₃).' },
+    { cls: '10', pa: 'ਦੋ ਨਿਊਰੋਨਾਂ ਦੇ ਵਿਚਕਾਰਲੀ ਖਾਲੀ ਥਾਂ ਨੂੰ ਕੀ ਕਹਿੰਦੇ ਹਨ?', en: 'What is the gap between two neurons called?', optsPa: ['ਡੈਂਡਰਾਈਟ', 'ਸਾਈਨੈਪਸ (Synapse)', 'ਐਗਜ਼ਾਨ', 'ਕੇਂਦਰਕ'], optsEn: ['Dendrite', 'Synapse', 'Axon', 'Nucleus'], ans: 1, expPa: 'ਦੋ ਨਿਊਰੋਨਾਂ ਵਿਚਕਾਰਲੇ ਜੋੜ/ਖਾਲੀ ਥਾਂ ਨੂੰ ਸਾਈਨੈਪਸ (Synapse) ਕਹਿੰਦੇ ਹਨ।', expEn: 'The functional junction between two neurons is called a Synapse.' },
+    { cls: '10', pa: 'ਓਹਮ ਦੇ ਨਿਯਮ (Ohm’s Law) ਅਨੁਸਾਰ ਸਹੀ ਸੂਤਰ ਕਿਹੜਾ ਹੈ?', en: 'Which equation correctly represents Ohm’s Law?', optsPa: ['V = I × R', 'V = I / R', 'R = V × I', 'I = V × R'], optsEn: ['V = I × R', 'V = I / R', 'R = V × I', 'I = V × R'], ans: 0, expPa: 'ਸਥਿਰ ਤਾਪਮਾਨ ’ਤੇ V = I × R ਹੁੰਦਾ ਹੈ।', expEn: 'At constant temperature, potential difference V = I × R.' },
+    { cls: '10', pa: 'ਕਾਰਬਨ ਦੇ ਕਿਹੜੇ ਅਪਰੂਪ (Allotrope) ਵਿੱਚ ਬਿਜਲੀ ਦਾ ਚਾਲਣ ਹੁੰਦਾ ਹੈ?', en: 'Which allotrope of carbon conducts electricity?', optsPa: ['ਹੀਰਾ (Diamond)', 'ਗ੍ਰੇਫਾਈਟ (Graphite)', 'ਕੋਲਾ', 'ਫੁੱਲਰੀਨ'], optsEn: ['Diamond', 'Graphite', 'Coal', 'Fullerene'], ans: 1, expPa: 'ਗ੍ਰੇਫਾਈਟ ਵਿੱਚ ਮੁਕਤ ਇਲੈਕਟ੍ਰਾਨ ਹੋਣ ਕਰਕੇ ਇਹ ਬਿਜਲੀ ਦਾ ਚੰਗਾ ਚਾਲਕ ਹੈ।', expEn: 'Graphite conducts electricity due to free delocalised electrons.' },
+    // Class 9 & General Science
+    { cls: '9', pa: 'ਸੈੱਲ ਦਾ “ਬਿਜਲੀ ਘਰ” (Powerhouse of the Cell) ਕਿਸ ਨੂੰ ਕਹਿੰਦੇ ਹਨ?', en: 'Which organelle is known as the Powerhouse of the Cell?', optsPa: ['ਰਾਈਬੋਸੋਮ', 'ਮਾਈਟੋਕਾਂਡਰੀਆ', 'ਗਾਲਜੀ ਕਾਇਆ', 'ਲਾਈਸੋਸੋਮ'], optsEn: ['Ribosome', 'Mitochondria', 'Golgi Apparatus', 'Lysosome'], ans: 1, expPa: 'ਮਾਈਟੋਕਾਂਡਰੀਆ ATP ਦੇ ਰੂਪ ਵਿੱਚ ਊਰਜਾ ਪੈਦਾ ਕਰਦੇ ਹਨ।', expEn: 'Mitochondria generate energy in the form of ATP.' },
+    { cls: '9', pa: 'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', en: 'What is the SI unit of Force?', optsPa: ['ਜੂਲ (J)', 'ਨਿਊਟਨ (N)', 'ਪਾਸਕਲ (Pa)', 'ਵਾਟ (W)'], optsEn: ['Joule (J)', 'Newton (N)', 'Pascal (Pa)', 'Watt (W)'], ans: 1, expPa: 'ਬਲ (F = m × a) ਦੀ SI ਇਕਾਈ ਨਿਊਟਨ (N) ਹੈ।', expEn: 'The SI unit of Force (F = m × a) is Newton (N).' },
+    { cls: '9', pa: 'ਕਿਸੇ ਵਸਤੂ ਦਾ ਭਾਰ ਚੰਦਰਮਾ ’ਤੇ ਧਰਤੀ ਦੇ ਭਾਰ ਦਾ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'Weight of an object on the Moon is what fraction of its weight on Earth?', optsPa: ['1/2', '1/4', '1/6', '6 ਗੁਣਾ'], optsEn: ['1/2', '1/4', '1/6', '6 times'], ans: 2, expPa: 'ਚੰਦਰਮਾ ’ਤੇ ਗੁਰੂਤਾ-ਆਕਰਸ਼ਣ ਧਰਤੀ ਦਾ 1/6ਵਾਂ ਹਿੱਸਾ ਹੁੰਦਾ ਹੈ।', expEn: 'Moon’s gravity is 1/6th of Earth’s gravity.' },
+    { cls: '9', pa: 'ਪੌਦਿਆਂ ਵਿੱਚ ਪਾਣੀ ਅਤੇ ਖਣਿਜਾਂ ਦਾ ਸੰਚਾਰ ਕਿਹੜਾ ਟਿਸ਼ੂ ਕਰਦਾ ਹੈ?', en: 'Which plant tissue transports water and minerals?', optsPa: ['ਫਲੋਇਮ', 'ਜ਼ਾਈਲਮ (Xylem)', 'ਪੈਰੇਨਕਾਈਮਾ', 'ਕੋਲੇਨਕਾਈਮਾ'], optsEn: ['Phloem', 'Xylem', 'Parenchyma', 'Collenchyma'], ans: 1, expPa: 'ਜ਼ਾਈਲਮ ਜੜ੍ਹਾਂ ਤੋਂ ਪੱਤਿਆਂ ਤੱਕ ਪਾਣੀ ਅਤੇ ਖਣਿਜ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।', expEn: 'Xylem transports water and minerals from roots to leaves.' },
+    { cls: '8', pa: 'ਸੂਖਮਜੀਵਾਂ ਦੁਆਰਾ ਖੰਡ ਨੂੰ ਅਲਕੋਹਲ ਵਿੱਚ ਬਦਲਣ ਦੀ ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਕੀ ਕਹਿੰਦੇ ਹਨ?', en: 'The conversion of sugar into alcohol by yeast is called:', optsPa: ['ਪਾਸਚੁਰਾਈਜ਼ੇਸ਼ਨ', 'ਖਮੀਰਨ (Fermentation)', 'ਵਾਸ਼ਪੀਕਰਨ', 'ਸੰਘਣਨ'], optsEn: ['Pasteurisation', 'Fermentation', 'Evaporation', 'Condensation'], ans: 1, expPa: 'ਲੂਈ ਪਾਸਚਰ ਨੇ ਖਮੀਰਨ (Fermentation) ਦੀ ਖੋਜ ਕੀਤੀ ਸੀ।', expEn: 'Yeast converts sugar into alcohol by Fermentation.' },
+    { cls: '8', pa: 'ਧੁਨੀ (Sound) ਕਿਸ ਮਾਧਿਅਮ ਵਿੱਚੋਂ ਨਹੀਂ ਲੰਘ ਸਕਦੀ?', en: 'Sound cannot travel through which medium?', optsPa: ['ਠੋਸ', 'ਦ੍ਰਵ', 'ਹਵਾ', 'ਨਿਰਵਾਤ (Vacuum)'], optsEn: ['Solid', 'Liquid', 'Air', 'Vacuum'], ans: 3, expPa: 'ਧੁਨੀ ਨੂੰ ਸੰਚਾਰ ਲਈ ਮਾਧਿਅਮ ਚਾਹੀਦਾ ਹੈ; ਇਹ ਨਿਰਵਾਤ (Vacuum) ਵਿੱਚ ਨਹੀਂ ਚੱਲ ਸਕਦੀ।', expEn: 'Sound needs a material medium and cannot travel through vacuum.' },
+    { cls: '7', pa: 'ਮਨੁੱਖੀ ਸਰੀਰ ਦਾ ਸਧਾਰਨ ਤਾਪਮਾਨ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'What is the normal temperature of the human body?', optsPa: ['35°C', '37°C', '40°C', '98.6°C'], optsEn: ['35°C', '37°C', '40°C', '98.6°C'], ans: 1, expPa: 'ਸਧਾਰਨ ਮਨੁੱਖੀ ਸਰੀਰ ਦਾ ਤਾਪਮਾਨ 37°C (98.6°F) ਹੁੰਦਾ ਹੈ।', expEn: 'Normal human body temperature is 37°C (98.6°F).' },
+    { cls: '6', pa: 'ਵਿਟਾਮਿਨ C ਦੀ ਘਾਟ ਨਾਲ ਕਿਹੜਾ ਰੋਗ ਹੁੰਦਾ ਹੈ?', en: 'Deficiency of Vitamin C causes which disease?', optsPa: ['ਰਿਕਟਸ', 'ਸਕਰਵੀ (Scurvy)', 'ਬੇਰੀ-ਬੇਰੀ', 'ਗਿੱਲੜ'], optsEn: ['Rickets', 'Scurvy', 'Beri-Beri', 'Goitre'], ans: 1, expPa: 'ਵਿਟਾਮਿਨ C ਦੀ ਘਾਟ ਨਾਲ ਮਸੂੜਿਆਂ ਵਿੱਚੋਂ ਖੂਨ ਆਉਣਾ (ਸਕਰਵੀ) ਹੁੰਦਾ ਹੈ।', expEn: 'Vitamin C deficiency causes Scurvy (bleeding gums).' }
+  ];
+
+  function getLang() {
+    try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
+    catch (_) { return 'pa'; }
+  }
+
+  function getSelectedClass() {
+    var active = document.querySelector('#classTabs .cls-pill.bg-\\[\\#0f3d5e\\], #classTabs .cls-pill.active');
+    return (active && active.getAttribute('data-cls')) || '10';
+  }
+
+  function loadStats() {
+    try { return JSON.parse(localStorage.getItem('amaredu_challenge_stats_v1') || '{"best":0,"xp":0,"played":0}'); }
+    catch (_) { return { best: 0, xp: 0, played: 0 }; }
+  }
+  function saveStats(st) {
+    try { localStorage.setItem('amaredu_challenge_stats_v1', JSON.stringify(st)); } catch (_) {}
+  }
+
+  var modal = document.getElementById('aedChallengeModal');
+  var inner = document.getElementById('aedChCardInner');
+  var timerId = null;
+  var chState = null;
+
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  function pickQuestions(cls) {
+    var primary = BANK.filter(function(q) { return q.cls === cls; });
+    var rest = BANK.filter(function(q) { return q.cls !== cls; });
+    function shuffle(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+    var combined = shuffle(primary).concat(shuffle(rest));
+    return combined.slice(0, 10);
+  }
+
+  function formatTime(sec) {
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  function getRank(score, lang) {
+    if (score >= 9) return lang === 'pa' ? '🏆 ਵਿਗਿਆਨ ਚੈਂਪੀਅਨ' : '🏆 Science Champion';
+    if (score >= 7) return lang === 'pa' ? '🌟 ਸਾਇੰਸ ਸਟਾਰ' : '🌟 Science Star';
+    if (score >= 5) return lang === 'pa' ? '🚀 ਉੱਭਰਦਾ ਵਿਗਿਆਨੀ' : '🚀 Rising Explorer';
+    return lang === 'pa' ? '💡 ਅਭਿਆਸ ਜਾਰੀ ਰੱਖੋ' : '💡 Keep Practicing';
+  }
+
+  function openChallenge() {
+    stopTimer();
+    var cls = getSelectedClass();
+    chState = {
+      cls: cls,
+      questions: pickQuestions(cls),
+      idx: 0,
+      score: 0,
+      answered: false,
+      timeLeft: 300,
+      studentName: ''
+    };
+    modal.classList.add('open');
+    renderQuestion();
+    timerId = setInterval(function() {
+      if (!chState) { stopTimer(); return; }
+      chState.timeLeft--;
+      var tEl = document.getElementById('aedChTimer');
+      if (tEl) tEl.textContent = '⏱️ ' + formatTime(Math.max(0, chState.timeLeft));
+      if (chState.timeLeft <= 0) {
+        stopTimer();
+        renderResult();
+      }
+    }, 1000);
+  }
+
+  function closeChallenge() {
+    stopTimer();
+    modal.classList.remove('open');
+  }
+
+  function renderQuestion() {
+    var l = getLang();
+    var q = chState.questions[chState.idx];
+    var pct = Math.round(((chState.idx) / chState.questions.length) * 100);
+    var opts = l === 'pa' ? q.optsPa : q.optsEn;
+    var letters = ['A', 'B', 'C', 'D'];
+
+    inner.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
+        '<span style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fef3c7;color:#92400e;">🎯 ' + (l === 'pa' ? '5-ਮਿੰਟ ਡੇਲੀ ਚੈਲੇਂਜ' : '5-Min Daily Challenge') + ' • ' + (chState.idx + 1) + '/' + chState.questions.length + '</span>' +
+        '<div style="display:flex;align-items:center;gap:8px;">' +
+          '<span id="aedChTimer" style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#0f172a;color:#fde047;">⏱️ ' + formatTime(chState.timeLeft) + '</span>' +
+          '<button type="button" id="aedChCloseBtn" style="background:transparent;border:none;font-size:22px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
+        '</div>' +
+      '</div>' +
+      '<div style="width:100%;height:7px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-bottom:14px;">' +
+        '<div style="width:' + pct + '%;height:100%;background:linear-gradient(90deg,#f59e0b,#10b981);transition:width 0.25s;"></div>' +
+      '</div>' +
+      '<h3 id="aedChTitle" style="font-size:16px;font-weight:800;line-height:1.45;margin:0 0 14px;">' + (l === 'pa' ? q.pa : q.en) + '</h3>' +
+      '<div id="aedChOpts" style="display:flex;flex-direction:column;gap:9px;">' +
+        opts.map(function(o, i) {
+          return '<button type="button" class="aed-ch-opt" data-opt-idx="' + i + '">' +
+            '<span style="width:26px;height:26px;border-radius:8px;background:#0f3d5e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">' + letters[i] + '</span>' +
+            '<span>' + o + '</span>' +
+          '</button>';
+        }).join('') +
+      '</div>' +
+      '<div id="aedChExp" style="display:none;margin-top:12px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;line-height:1.45;"></div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.25);">' +
+        '<span style="font-size:12.5px;font-weight:800;color:#059669;">⭐ ' + (l === 'pa' ? 'ਸਕੋਰ' : 'Score') + ': ' + chState.score + '/' + chState.questions.length + '</span>' +
+        '<button type="button" id="aedChNextBtn" class="aed-ch-btn" style="display:none;background:#0f3d5e;color:#fff;">' +
+          (chState.idx === chState.questions.length - 1 ? (l === 'pa' ? 'ਨਤੀਜਾ ਦੇਖੋ 🏆' : 'See Result 🏆') : (l === 'pa' ? 'ਅਗਲਾ ਸਵਾਲ →' : 'Next Question →')) +
+        '</button>' +
+      '</div>';
+
+    document.getElementById('aedChCloseBtn').addEventListener('click', closeChallenge);
+    document.querySelectorAll('#aedChOpts .aed-ch-opt').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        if (chState.answered) return;
+        chState.answered = true;
+        var chosen = parseInt(btn.getAttribute('data-opt-idx'), 10);
+        var isRight = chosen === q.ans;
+        if (isRight) chState.score++;
+        document.querySelectorAll('#aedChOpts .aed-ch-opt').forEach(function(b) {
+          b.disabled = true;
+          var bi = parseInt(b.getAttribute('data-opt-idx'), 10);
+          if (bi === q.ans) b.classList.add('is-correct');
+          else if (bi === chosen && !isRight) b.classList.add('is-wrong');
+        });
+        var exp = document.getElementById('aedChExp');
+        exp.style.display = 'block';
+        exp.style.background = isRight ? 'rgba(22,163,74,0.14)' : 'rgba(220,38,38,0.12)';
+        exp.style.border = isRight ? '1px solid #16a34a' : '1px solid #dc2626';
+        exp.textContent = (isRight ? (l === 'pa' ? '✅ ਸ਼ਾਬਾਸ਼! ' : '✅ Correct! ') : (l === 'pa' ? '💡 ਸਹੀ ਉੱਤਰ: ' : '💡 Explanation: ')) + (l === 'pa' ? q.expPa : q.expEn);
+        document.getElementById('aedChNextBtn').style.display = 'inline-flex';
+      });
+    });
+
+    document.getElementById('aedChNextBtn').addEventListener('click', function() {
+      chState.idx++;
+      chState.answered = false;
+      if (chState.idx >= chState.questions.length) {
+        stopTimer();
+        renderResult();
+      } else {
+        renderQuestion();
+      }
+    });
+  }
+
+  function buildScoreCardPngDataUrl(name, score, total, xp, rankTxt) {
+    var c = document.createElement('canvas');
+    c.width = 1080; c.height = 1080;
+    var ctx = c.getContext('2d');
+    var bg = ctx.createLinearGradient(0, 0, 1080, 1080);
+    bg.addColorStop(0, '#07172e');
+    bg.addColorStop(0.55, '#0f3d5e');
+    bg.addColorStop(1, '#064e3b');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1080);
+
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 6;
+    ctx.strokeRect(36, 36, 1008, 1008);
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 2;
+    ctx.strokeRect(54, 54, 972, 972);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fde047';
+    ctx.font = '800 34px Inter, sans-serif';
+    ctx.fillText('AmaЯEduDesk Science Hub', 540, 130);
+
+    ctx.fillStyle = '#bae6fd';
+    ctx.font = '700 26px "Noto Sans Gurmukhi", Inter, sans-serif';
+    ctx.fillText('5-MINUTE DAILY SCIENCE CHALLENGE', 540, 178);
+
+    // Big Score Circle
+    ctx.beginPath(); ctx.arc(540, 415, 165, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.72)'; ctx.fill();
+    ctx.lineWidth = 10; ctx.strokeStyle = '#34d399'; ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 112px Inter, sans-serif';
+    ctx.fillText(score + '/' + total, 540, 442);
+
+    ctx.fillStyle = '#fde047';
+    ctx.font = '700 30px Inter, sans-serif';
+    ctx.fillText(Math.round((score / total) * 100) + '%  •  +' + xp + ' XP', 540, 502);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 44px "Noto Sans Gurmukhi", Inter, sans-serif';
+    ctx.fillText(rankTxt, 540, 668);
+
+    if (name && name.trim()) {
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '700 34px "Noto Sans Gurmukhi", Inter, sans-serif';
+      ctx.fillText('Student: ' + name.trim(), 540, 742);
+    }
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '600 26px "Noto Sans Gurmukhi", Inter, sans-serif';
+    ctx.fillText('PSEB + NCERT • Class 6–10 Bilingual Science', 540, 845);
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '700 24px "Noto Sans Gurmukhi", Inter, sans-serif';
+    ctx.fillText('ਸਿੱਖਿਆ • ਪ੍ਰੇਰਣਾ • ਕਾਮਯਾਬੀ  |  ' + new Date().toLocaleDateString(), 540, 965);
+    return c.toDataURL('image/png');
+  }
+
+  function renderResult() {
+    var l = getLang();
+    var total = chState.questions.length;
+    var score = chState.score;
+    var xp = score * 10 + (score >= 8 ? 20 : 0);
+    var rankTxt = getRank(score, l);
+
+    var st = loadStats();
+    st.played = (st.played || 0) + 1;
+    st.xp = (st.xp || 0) + xp;
+    if (score > (st.best || 0)) st.best = score;
+    saveStats(st);
+
+    inner.innerHTML =
+      '<div style="text-align:center;">' +
+        '<div style="display:flex;justify-content:flex-end;">' +
+          '<button type="button" id="aedChResClose" style="background:transparent;border:none;font-size:22px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
+        '</div>' +
+        '<div style="font-size:44px;margin-bottom:4px;">' + (score >= 7 ? '🏆' : '🎯') + '</div>' +
+        '<h3 id="aedChTitle" style="font-size:22px;font-weight:800;margin:0 0 6px;">' + rankTxt + '</h3>' +
+        '<p style="font-size:34px;font-weight:900;color:#059669;margin:4px 0;">' + score + ' / ' + total + '</p>' +
+        '<p style="font-size:13px;font-weight:700;opacity:0.8;margin:0 0 14px;">+' + xp + ' XP • ' + (l === 'pa' ? ('ਕੁੱਲ XP: ' + st.xp + ' • ਸਰਵੋਤਮ: ' + st.best + '/10') : ('Total XP: ' + st.xp + ' • Best: ' + st.best + '/10')) + '</p>' +
+        '<div style="margin:0 auto 14px;max-width:320px;">' +
+          '<input type="text" id="aedChStudentName" maxlength="30" placeholder="' + (l === 'pa' ? 'ਆਪਣਾ ਨਾਮ ਲਿਖੋ (ਸਕੋਰ ਕਾਰਡ ਲਈ)' : 'Your Name (optional for Score Card)') + '" style="width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid #94a3b8;font-size:13px;background:transparent;color:inherit;" />' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px;">' +
+          '<button type="button" id="aedChShareTextBtn" class="aed-ch-btn" style="background:#16a34a;color:#fff;">📤 ' + (l === 'pa' ? 'WhatsApp ਸ਼ੇਅਰ' : 'Share Score') + '</button>' +
+          '<button type="button" id="aedChSaveCardBtn" class="aed-ch-btn" style="background:#f59e0b;color:#0f172a;">🖼️ ' + (l === 'pa' ? 'ਸਕੋਰ ਕਾਰਡ PNG' : 'Score Card PNG') + '</button>' +
+          '<button type="button" id="aedChRetryBtn" class="aed-ch-btn" style="background:#0f3d5e;color:#fff;">↻ ' + (l === 'pa' ? 'ਦੁਬਾਰਾ ਖੇਡੋ' : 'Play Again') + '</button>' +
+        '</div>' +
+        '<div id="aedChCardPreviewWrap" style="display:none;margin-top:10px;">' +
+          '<img id="aedChCardPreviewImg" src="" alt="Score Card" style="width:100%;max-width:300px;border-radius:16px;border:2px solid #fbbf24;margin:0 auto 8px;display:block;" />' +
+          '<p style="font-size:12px;opacity:0.85;">' + (l === 'pa' ? '📱 ਮੋਬਾਈਲ ’ਤੇ ਸੇਵ ਕਰਨ ਲਈ ਤਸਵੀਰ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ (Long-press → Save Image)' : '📱 Long-press image on mobile to Save to Gallery') + '</p>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById('aedChResClose').addEventListener('click', closeChallenge);
+    document.getElementById('aedChRetryBtn').addEventListener('click', openChallenge);
+
+    document.getElementById('aedChShareTextBtn').addEventListener('click', function() {
+      var nm = (document.getElementById('aedChStudentName').value || '').trim();
+      var url = window.location.origin + window.location.pathname;
+      var msg = l === 'pa'
+        ? ('🏆 ' + (nm ? nm + ' ਨੇ ' : 'ਮੈਂ ') + 'AmaЯEduDesk Science Hub ਦੇ 5-ਮਿੰਟ ਡੇਲੀ ਚੈਲੇਂਜ ਵਿੱਚ ' + score + '/' + total + ' (' + rankTxt + ') ਸਕੋਰ ਕੀਤਾ! ਤੁਸੀਂ ਵੀ ਟਰਾਈ ਕਰੋ 👉 ' + url)
+        : ('🏆 ' + (nm ? nm + ' scored ' : 'I scored ') + score + '/' + total + ' (' + rankTxt + ') in the AmaЯEduDesk 5-Min Daily Science Challenge! Try it here 👉 ' + url);
+      if (navigator.share) {
+        navigator.share({ title: 'AmaЯEduDesk Daily Challenge', text: msg }).catch(function() {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(function() {
+          document.getElementById('aedChShareTextBtn').textContent = '✓ Copied!';
+        }).catch(function() {});
+      }
+    });
+
+    document.getElementById('aedChSaveCardBtn').addEventListener('click', function() {
+      var nm = (document.getElementById('aedChStudentName').value || '').trim();
+      var dataUrl = buildScoreCardPngDataUrl(nm, score, total, xp, rankTxt);
+      var wrap = document.getElementById('aedChCardPreviewWrap');
+      var img = document.getElementById('aedChCardPreviewImg');
+      img.src = dataUrl;
+      wrap.style.display = 'block';
+      try {
+        var a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = 'AmaREduDesk_Daily_Challenge_Score.png';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      } catch (_) {}
+    });
+  }
+
+  function injectLaunchButton() {
+    var meta = document.getElementById('aedHeroMeta') || document.querySelector('#hubHero > div:first-child');
+    if (meta && !document.getElementById('aedDailyChallengeBtn')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'aedDailyChallengeBtn';
+      btn.className = 'aed-challenge-launch-btn';
+      btn.addEventListener('click', openChallenge);
+      meta.insertBefore(btn, meta.firstChild);
+    }
+    syncChallengeBtnLabel();
+  }
+
+  function syncChallengeBtnLabel() {
+    var btn = document.getElementById('aedDailyChallengeBtn');
+    if (!btn) return;
+    var l = getLang();
+    btn.textContent = l === 'pa' ? '🎯 5-ਮਿੰਟ ਡੇਲੀ ਚੈਲੇਂਜ' : '🎯 5-Min Daily Challenge';
+  }
+
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) closeChallenge();
+  });
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('#langToggleBtn')) {
+      setTimeout(syncChallengeBtnLabel, 50);
+    }
+  }, true);
+
+  if (document.readyState === 'complete') {
+    setTimeout(injectLaunchButton, 90);
+  } else {
+    window.addEventListener('load', function() { setTimeout(injectLaunchButton, 90); });
+  }
+})();
+</script>
+<!-- AMAREDU_DAILY_CHALLENGE_V1_END -->
 </body>
 </html>
