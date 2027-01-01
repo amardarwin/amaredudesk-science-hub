@@ -2622,6 +2622,58 @@ function loadCachedCms() {
     }
   }
 
+  var MISTAKE_STORAGE_KEY = 'amaredu_mistakes_v1';
+
+  function loadMistakesMap() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(MISTAKE_STORAGE_KEY) || '{}');
+      return (raw && typeof raw === 'object') ? raw : {};
+    } catch (_) { return {}; }
+  }
+
+  function saveMistakesMap(map) {
+    try { localStorage.setItem(MISTAKE_STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
+  }
+
+  function getClassMistakes(cls) {
+    var map = loadMistakesMap();
+    return Array.isArray(map[cls]) ? map[cls] : [];
+  }
+
+  function recordMistake(cls, q) {
+    if (!q || !q.id) return;
+    var map = loadMistakesMap();
+    var arr = Array.isArray(map[cls]) ? map[cls] : [];
+    if (!arr.some(function(x) { return x && x.id === q.id; })) {
+      arr.unshift({
+        id: q.id,
+        pa: q.pa || '',
+        en: q.en || q.pa || '',
+        optsPa: Array.isArray(q.optsPa) ? q.optsPa : [],
+        optsEn: Array.isArray(q.optsEn) ? q.optsEn : [],
+        ans: typeof q.ans === 'number' ? q.ans : 0,
+        expPa: q.expPa || '',
+        expEn: q.expEn || ''
+      });
+      if (arr.length > 100) arr = arr.slice(0, 100);
+      map[cls] = arr;
+      saveMistakesMap(map);
+    }
+  }
+
+  function clearMistake(cls, qid) {
+    if (!qid) return false;
+    var map = loadMistakesMap();
+    var arr = Array.isArray(map[cls]) ? map[cls] : [];
+    var next = arr.filter(function(x) { return x && x.id !== qid; });
+    if (next.length !== arr.length) {
+      map[cls] = next;
+      saveMistakesMap(map);
+      return true;
+    }
+    return false;
+  }
+
   function getClassProgress(cls) {
     var pool = getActivePool(cls);
     var map = loadSeenMap();
@@ -2773,6 +2825,15 @@ function loadCachedCms() {
           '<button type="button" id="aedChStartNowBtn" class="aed-ch-btn" style="width:100%;background:linear-gradient(135deg,#059669,#047857);color:#fff;font-size:15px;padding:12px;">' +
             (l === 'pa' ? ('🚀 ਜਮਾਤ ' + pickedCls + 'ਵੀਂ ਚੈਲੇਂਜ ਸ਼ੁਰੂ ਕਰੋ') : ('🚀 Start Class ' + pickedCls + ' Challenge')) +
           '</button>' +
+          (function() {
+            var mCnt = getClassMistakes(pickedCls).length;
+            if (mCnt > 0) {
+              return '<button type="button" id="aedChMistakesBtn" class="aed-ch-btn" style="width:100%;margin-top:8px;background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;font-size:13.5px;padding:10px;">' +
+                (l === 'pa' ? ('❌ ਗ਼ਲਤੀਆਂ ਦੀ ਡਾਇਰੀ (' + mCnt + ' ਸਵਾਲ) — ਸੁਧਾਰੋ') : ('❌ Mistake Notebook (' + mCnt + ' Qs) — Fix Now')) +
+              '</button>';
+            }
+            return '';
+          })() +
           (st.played > 0 ? ('<p style="font-size:12px;opacity:0.75;margin:10px 0 0;">' + (l === 'pa' ? ('ਤੁਹਾਡਾ ਕੁੱਲ XP: ' + st.xp + ' • ਸਰਵੋਤਮ ਸਕੋਰ: ' + st.best + '/10') : ('Your Total XP: ' + st.xp + ' • Best Score: ' + st.best + '/10')) + '</p>') : '') +
         '</div>';
 
@@ -2786,6 +2847,13 @@ function loadCachedCms() {
           renderPicker();
         });
       });
+      var mBtn = document.getElementById('aedChMistakesBtn');
+      if (mBtn) {
+        mBtn.addEventListener('click', function() {
+          pickerActive = false;
+          openMistakeNotebook(pickedCls);
+        });
+      }
       document.getElementById('aedChStartNowBtn').addEventListener('click', function() {
         pickerActive = false;
         if (fullBankStatus === 'loading' && window._aedFullDailyBankPromise) {
@@ -2812,6 +2880,77 @@ function loadCachedCms() {
     });
     renderPicker();
   }
+
+  function openMistakeNotebook(cls) {
+    stopTimer();
+    var l = getLang();
+    var list = getClassMistakes(cls);
+    modal.classList.add('open');
+
+    if (!list.length) {
+      inner.innerHTML =
+        '<div style="text-align:center;">' +
+          '<div style="display:flex;justify-content:flex-end;">' +
+            '<button type="button" id="aedMbClose" style="background:transparent;border:none;font-size:22px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
+          '</div>' +
+          '<div style="font-size:44px;margin-bottom:6px;">🎉</div>' +
+          '<h3 id="aedChTitle" style="font-size:19px;font-weight:800;margin:0 0 6px;">' + (l === 'pa' ? ('ਜਮਾਤ ' + cls + 'ਵੀਂ — ਕੋਈ ਗ਼ਲਤੀ ਬਾਕੀ ਨਹੀਂ!') : ('Class ' + cls + ' — Zero Mistakes Left!')) + '</h3>' +
+          '<p style="font-size:13px;opacity:0.82;margin:0 0 14px;">' + (l === 'pa' ? 'ਸ਼ਾਬਾਸ਼! ਤੁਹਾਡੀ ਗ਼ਲਤੀਆਂ ਦੀ ਡਾਇਰੀ ਬਿਲਕੁਲ ਸਾਫ਼ ਹੈ। ਨਵਾਂ ਚੈਲੇਂਜ ਖੇਡੋ!' : 'Awesome! Your Mistake Notebook is completely clean. Play a fresh challenge!') + '</p>' +
+          '<button type="button" id="aedMbBack" class="aed-ch-btn" style="background:#059669;color:#fff;width:100%;">🚀 ' + (l === 'pa' ? 'ਡੇਲੀ ਚੈਲੇਂਜ ’ਤੇ ਜਾਓ' : 'Go to Daily Challenge') + '</button>' +
+        '</div>';
+      document.getElementById('aedMbClose').addEventListener('click', closeChallenge);
+      document.getElementById('aedMbBack').addEventListener('click', openClassPicker);
+      return;
+    }
+
+    inner.innerHTML =
+      '<div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+          '<h3 id="aedChTitle" style="font-size:17.5px;font-weight:800;margin:0;">❌ ' + (l === 'pa' ? ('ਗ਼ਲਤੀਆਂ ਦੀ ਡਾਇਰੀ • ਜਮਾਤ ' + cls + 'ਵੀਂ (' + list.length + ')') : ('Mistake Notebook • Class ' + cls + ' (' + list.length + ')')) + '</h3>' +
+          '<button type="button" id="aedMbClose" style="background:transparent;border:none;font-size:24px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
+        '</div>' +
+        '<p style="font-size:12.5px;opacity:0.82;margin:0 0 10px;">' + (l === 'pa' ? 'ਜਦੋਂ ਤੁਸੀਂ ਇਹਨਾਂ ਸਵਾਲਾਂ ਦਾ ਸਹੀ ਉੱਤਰ ਦੇਵੋਗੇ, ਇਹ ਆਪਣੇ-ਆਪ ਡਾਇਰੀ ਵਿੱਚੋਂ ਹਟ ਜਾਣਗੇ!' : 'Answer these correctly in Re-Test mode to automatically clear them from your notebook!') + '</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+          '<button type="button" id="aedMbRetestBtn" class="aed-ch-btn" style="flex:1;background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;">🔁 ' + (l === 'pa' ? ('ਹੁਣੇ ਦੁਬਾਰਾ ਟੈਸਟ ਦਿਓ (' + Math.min(10, list.length) + ')') : ('Re-Test Mistakes Now (' + Math.min(10, list.length) + ')')) + '</button>' +
+          '<button type="button" id="aedMbBackBtn" class="aed-ch-btn" style="background:#0f3d5e;color:#fff;">← ' + (l === 'pa' ? 'ਵਾਪਸ' : 'Back') + '</button>' +
+        '</div>' +
+        '<div style="max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px;">' +
+          list.map(function(m, i) {
+            var qTxt = l === 'pa' ? m.pa : (m.en || m.pa);
+            var opts = l === 'pa' ? m.optsPa : (m.optsEn && m.optsEn.length ? m.optsEn : m.optsPa);
+            var ansTxt = opts[m.ans] || '';
+            return '<div style="padding:10px 12px;border-radius:14px;border:1px solid rgba(225,29,72,0.35);background:rgba(225,29,72,0.06);font-size:13px;">' +
+              '<div style="font-weight:800;margin-bottom:4px;">' + (i + 1) + '. ' + qTxt + '</div>' +
+              '<div style="font-weight:700;color:#059669;">✅ ' + (l === 'pa' ? 'ਸਹੀ ਉੱਤਰ: ' : 'Correct: ') + ansTxt + '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+
+    document.getElementById('aedMbClose').addEventListener('click', closeChallenge);
+    document.getElementById('aedMbBackBtn').addEventListener('click', openClassPicker);
+    document.getElementById('aedMbRetestBtn').addEventListener('click', function() {
+      startMistakeReview(cls);
+    });
+  }
+
+  function startMistakeReview(cls) {
+    stopTimer();
+    var list = getClassMistakes(cls);
+    if (!list.length) { openMistakeNotebook(cls); return; }
+    chState = {
+      cls: cls,
+      questions: shuffle(list).slice(0, 10),
+      idx: 0,
+      score: 0,
+      answered: false,
+      timeLeft: 0,
+      isMistakeMode: true
+    };
+    renderQuestion();
+  }
+
+  window.__amareduOpenMistakes = openMistakeNotebook;
 
   function startChallengeForClass(cls) {
     stopTimer();
@@ -2847,9 +2986,11 @@ function loadCachedCms() {
 
     inner.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
-        '<span style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fef3c7;color:#92400e;">🎯 ' + clsTag + ' • ' + (chState.idx + 1) + '/' + chState.questions.length + '</span>' +
+        '<span style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:' + (chState.isMistakeMode ? '#ffe4e6;color:#9f1239' : '#fef3c7;color:#92400e') + ';">' + (chState.isMistakeMode ? (l === 'pa' ? '❌ ਗ਼ਲਤੀ ਸੁਧਾਰ • ' : '❌ Mistake Fix • ') : '🎯 ') + clsTag + ' • ' + (chState.idx + 1) + '/' + chState.questions.length + '</span>' +
         '<div style="display:flex;align-items:center;gap:8px;">' +
-          '<span id="aedChTimer" style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#0f172a;color:#fde047;">⏱️ ' + formatTime(chState.timeLeft) + '</span>' +
+          (chState.isMistakeMode
+            ? '<span style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#064e3b;color:#6ee7b7;">' + (l === 'pa' ? '🧠 ਬਿਨਾਂ ਟਾਈਮਰ' : '🧠 Practice') + '</span>'
+            : '<span id="aedChTimer" style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#0f172a;color:#fde047;">⏱️ ' + formatTime(chState.timeLeft) + '</span>') +
           '<button type="button" id="aedChCloseBtn" style="background:transparent;border:none;font-size:22px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
         '</div>' +
       '</div>' +
@@ -2883,7 +3024,13 @@ function loadCachedCms() {
 
         var chosen = parseInt(btn.getAttribute('data-opt-idx'), 10);
         var isRight = chosen === q.ans;
-        if (isRight) chState.score++;
+        var clearedMistake = false;
+        if (isRight) {
+          chState.score++;
+          clearedMistake = clearMistake(chState.cls, q.id);
+        } else {
+          recordMistake(chState.cls, q);
+        }
         document.querySelectorAll('#aedChOpts .aed-ch-opt').forEach(function(b) {
           b.disabled = true;
           var bi = parseInt(b.getAttribute('data-opt-idx'), 10);
@@ -2902,6 +3049,11 @@ function loadCachedCms() {
           exp.textContent = isRight
             ? (l === 'pa' ? ('✅ ਸ਼ਾਬਾਸ਼! ਬਿਲਕੁਲ ਸਹੀ ਉੱਤਰ: ' + rightOpt) : ('✅ Correct! Answer: ' + rightOpt))
             : (l === 'pa' ? ('💡 ਸਹੀ ਉੱਤਰ: ' + rightOpt) : ('💡 Correct Answer: ' + rightOpt));
+        }
+        if (clearedMistake) {
+          exp.textContent += (l === 'pa' ? '  🎉 (ਗ਼ਲਤੀਆਂ ਦੀ ਡਾਇਰੀ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤਾ!)' : '  🎉 (Cleared from Mistake Notebook!)');
+        } else if (!isRight) {
+          exp.textContent += (l === 'pa' ? '  📌 (ਗ਼ਲਤੀਆਂ ਦੀ ਡਾਇਰੀ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ)' : '  📌 (Saved to Mistake Notebook)');
         }
         document.getElementById('aedChNextBtn').style.display = 'inline-flex';
       });
@@ -3008,6 +3160,7 @@ function loadCachedCms() {
           '<button type="button" id="aedChShareTextBtn" class="aed-ch-btn" style="background:#16a34a;color:#fff;">📤 ' + (l === 'pa' ? 'WhatsApp ਸ਼ੇਅਰ' : 'Share Score') + '</button>' +
           '<button type="button" id="aedChSaveCardBtn" class="aed-ch-btn" style="background:#f59e0b;color:#0f172a;">🖼️ ' + (l === 'pa' ? 'ਸਕੋਰ ਕਾਰਡ PNG' : 'Score Card PNG') + '</button>' +
           '<button type="button" id="aedChRetryBtn" class="aed-ch-btn" style="background:#0f3d5e;color:#fff;">↻ ' + (l === 'pa' ? 'ਅਗਲੇ 10 ਨਵੇਂ ਸਵਾਲ' : 'Next 10 Fresh Qs') + '</button>' +
+          (getClassMistakes(cls).length > 0 ? ('<button type="button" id="aedChResMistakesBtn" class="aed-ch-btn" style="background:#e11d48;color:#fff;">❌ ' + (l === 'pa' ? ('ਗ਼ਲਤੀਆਂ ਠੀਕ ਕਰੋ (' + getClassMistakes(cls).length + ')') : ('Fix Mistakes (' + getClassMistakes(cls).length + ')')) + '</button>') : '') +
         '</div>' +
         '<div id="aedChCardPreviewWrap" style="display:none;margin-top:10px;">' +
           '<img id="aedChCardPreviewImg" src="" alt="Score Card" style="width:100%;max-width:300px;border-radius:16px;border:2px solid #fbbf24;margin:0 auto 8px;display:block;" />' +
@@ -3017,6 +3170,8 @@ function loadCachedCms() {
 
     document.getElementById('aedChResClose').addEventListener('click', closeChallenge);
     document.getElementById('aedChRetryBtn').addEventListener('click', openClassPicker);
+    var rmBtn = document.getElementById('aedChResMistakesBtn');
+    if (rmBtn) rmBtn.addEventListener('click', function() { openMistakeNotebook(cls); });
 
     document.getElementById('aedChShareTextBtn').addEventListener('click', function() {
       var nm = (document.getElementById('aedChStudentName').value || '').trim();
@@ -3536,6 +3691,11 @@ function loadCachedCms() {
           '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">' +
             '<button type="button" id="aedPrShareBtn" class="aed-pr-btn" style="background:#16a34a;color:#fff;">📤 ' + (l === 'pa' ? 'WhatsApp ਸ਼ੇਅਰ' : 'Share Report') + '</button>' +
             '<button type="button" id="aedPrPngBtn" class="aed-pr-btn" style="background:#f59e0b;color:#0f172a;">🖼️ ' + (l === 'pa' ? 'ਪ੍ਰਗਤੀ ਕਾਰਡ PNG' : 'Progress Card PNG') + '</button>' +
+            (function() {
+              var mm = safeJson('amaredu_mistakes_v1', {});
+              var mc = Array.isArray(mm[d.cls]) ? mm[d.cls].length : 0;
+              return mc > 0 ? ('<button type="button" id="aedPrMistakeBtn" class="aed-pr-btn" style="background:#e11d48;color:#fff;">❌ ' + (l === 'pa' ? ('ਗ਼ਲਤੀਆਂ (' + mc + ')') : ('Mistakes (' + mc + ')')) + '</button>') : '';
+            })() +
           '</div>' +
           '<div id="aedPrPreviewWrap" style="display:none;margin-top:12px;text-align:center;">' +
             '<img id="aedPrPreviewImg" src="" alt="Progress Card" style="width:100%;max-width:300px;border-radius:16px;border:2px solid #38bdf8;margin:0 auto 6px;display:block;" />' +
@@ -3544,6 +3704,13 @@ function loadCachedCms() {
         '</div>';
 
       document.getElementById('aedPrCloseBtn').addEventListener('click', closeProgressModal);
+      var prMBtn = document.getElementById('aedPrMistakeBtn');
+      if (prMBtn) {
+        prMBtn.addEventListener('click', function() {
+          closeProgressModal();
+          if (typeof window.__amareduOpenMistakes === 'function') window.__amareduOpenMistakes(d.cls);
+        });
+      }
 
       var nameInp = document.getElementById('aedPrStudentName');
       nameInp.addEventListener('input', function() { savedName = nameInp.value; });
