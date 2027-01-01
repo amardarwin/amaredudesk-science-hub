@@ -2365,6 +2365,58 @@ function loadCachedCms() {
     color: #f8fafc;
     border-color: rgba(148, 163, 184, 0.28);
   }
+  .aed-ch-syl-wrap {
+    margin: 0 0 10px;
+    padding: 9px 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(148,163,184,0.32);
+    background: rgba(15,61,94,0.05);
+    text-align: left;
+  }
+  body.dark-mode .aed-ch-syl-wrap {
+    background: rgba(30,41,59,0.72);
+    border-color: #334155;
+  }
+  .aed-ch-preset-btn {
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(148,163,184,0.45);
+    background: #fff;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  body.dark-mode .aed-ch-preset-btn {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #475569;
+  }
+  .aed-ch-preset-btn.active {
+    background: linear-gradient(135deg, #4f46e5, #0284c7) !important;
+    color: #fff !important;
+    border-color: #818cf8 !important;
+  }
+  .aed-ch-chip {
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(148,163,184,0.45);
+    background: #fff;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  body.dark-mode .aed-ch-chip {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #475569;
+  }
+  .aed-ch-chip.on {
+    background: linear-gradient(135deg, #059669, #047857) !important;
+    color: #fff !important;
+    border-color: #34d399 !important;
+  }
   .aed-ch-bank-badge {
     display: inline-flex;
     align-items: center;
@@ -2674,8 +2726,34 @@ function loadCachedCms() {
     return false;
   }
 
-  function getClassProgress(cls) {
+  function getChNumFromId(id) {
+    var m = String(id || '').match(/^c\d+_ch(\d+)_/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  function getChaptersForClass(cls) {
     var pool = getActivePool(cls);
+    var set = {};
+    for (var i = 0; i < pool.length; i++) {
+      var n = getChNumFromId(pool[i].id);
+      if (n > 0) set[n] = true;
+    }
+    return Object.keys(set).map(function(k) { return parseInt(k, 10); }).sort(function(a, b) { return a - b; });
+  }
+
+  function filterPoolByChapters(pool, selectedChs) {
+    if (!Array.isArray(selectedChs)) return pool;
+    if (selectedChs.length === 0) return [];
+    var chMap = {};
+    selectedChs.forEach(function(n) { chMap[n] = true; });
+    return pool.filter(function(q) {
+      var n = getChNumFromId(q.id);
+      return n === 0 || !!chMap[n];
+    });
+  }
+
+  function getClassProgress(cls, selectedChs) {
+    var pool = filterPoolByChapters(getActivePool(cls), selectedChs);
     var map = loadSeenMap();
     var seenSet = {};
     (Array.isArray(map[cls]) ? map[cls] : []).forEach(function(id) { seenSet[id] = true; });
@@ -2686,8 +2764,8 @@ function loadCachedCms() {
     return { total: pool.length, unseen: unseenCount, seen: pool.length - unseenCount };
   }
 
-  function pickNonRepeatingQuestions(cls, count) {
-    var pool = getActivePool(cls);
+  function pickNonRepeatingQuestions(cls, count, selectedChs) {
+    var pool = filterPoolByChapters(getActivePool(cls), selectedChs);
     var target = Math.min(count || 10, pool.length);
     var map = loadSeenMap();
     var seenArr = Array.isArray(map[cls]) ? map[cls] : [];
@@ -2783,21 +2861,33 @@ function loadCachedCms() {
     stopTimer();
     var l = getLang();
     var pickedCls = getHubSelectedClass();
+    var pickedChs = null; // null = all chapters
     var st = loadStats();
     var pickerActive = true;
     modal.classList.add('open');
 
+    function ensurePickedChs() {
+      var all = getChaptersForClass(pickedCls);
+      if (!all.length) return null;
+      if (pickedChs === null) pickedChs = all.slice();
+      return pickedChs;
+    }
+
     function getBankBadgeHtml() {
-      var prog = getClassProgress(pickedCls);
+      var chs = ensurePickedChs();
+      var prog = getClassProgress(pickedCls, chs);
       if (fullBankStatus === 'loading') {
         return l === 'pa'
           ? '⏳ 1,244 ਪ੍ਰਸ਼ਨਾਂ ਦਾ ਨਾਨ-ਰਿਪੀਟਿੰਗ ਬੈਂਕ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...'
           : '⏳ Loading 1,244-MCQ Non-Repeating Bank...';
       }
+      if (Array.isArray(chs) && chs.length === 0) {
+        return l === 'pa' ? '⚠️ ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 1 ਪਾਠ ਚੁਣੋ!' : '⚠️ Please select at least 1 chapter!';
+      }
       if (fullBankStatus === 'ready') {
         return l === 'pa'
-          ? ('📚 ਜਮਾਤ ' + pickedCls + 'ਵੀਂ ਬੈਂਕ: ' + prog.total + ' ਪ੍ਰਸ਼ਨ • ' + prog.unseen + ' ਨਵੇਂ ਬਾਕੀ (ਕੋਈ ਰਿਪੀਟ ਨਹੀਂ!)')
-          : ('📚 Class ' + pickedCls + ' Bank: ' + prog.total + ' MCQs • ' + prog.unseen + ' Fresh Left (Non-Repeating!)');
+          ? ('📚 ਜਮਾਤ ' + pickedCls + 'ਵੀਂ (' + (chs ? chs.length + ' ਪਾਠ' : 'ਸਾਰੇ ਪਾਠ') + '): ' + prog.total + ' ਪ੍ਰਸ਼ਨ • ' + prog.unseen + ' ਨਵੇਂ ਬਾਕੀ')
+          : ('📚 Class ' + pickedCls + ' (' + (chs ? chs.length + ' Chs' : 'All Chs') + '): ' + prog.total + ' MCQs • ' + prog.unseen + ' Fresh Left');
       }
       return l === 'pa'
         ? ('⚡ ਆਫ਼ਲਾਈਨ ਬੈਕਅੱਪ: ' + prog.total + ' ਪ੍ਰਸ਼ਨ ਤਿਆਰ (' + prog.unseen + ' ਨਵੇਂ)')
@@ -2807,22 +2897,52 @@ function loadCachedCms() {
     function renderPicker() {
       if (!pickerActive) return;
       var classes = ['6', '7', '8', '9', '10'];
+      var allChs = getChaptersForClass(pickedCls);
+      var chs = ensurePickedChs();
+      var halfIdx = Math.ceil(allChs.length / 2);
+      var bm1Arr = allChs.slice(0, 3);
+      var t1Arr = allChs.slice(0, halfIdx);
+      var t2Arr = allChs.slice(halfIdx);
+      function sameChSet(a, b) {
+        if (!Array.isArray(a) || a.length !== b.length) return false;
+        return a.every(function(x, i) { return x === b[i]; });
+      }
+      var noChSelected = Array.isArray(chs) && chs.length === 0;
+
       inner.innerHTML =
         '<div style="text-align:center;">' +
           '<div style="display:flex;justify-content:flex-end;">' +
             '<button type="button" id="aedChPickClose" style="background:transparent;border:none;font-size:22px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
           '</div>' +
-          '<div style="font-size:38px;margin-bottom:4px;">🎯</div>' +
-          '<h3 id="aedChTitle" style="font-size:20px;font-weight:800;margin:0 0 4px;">' + (l === 'pa' ? '5-ਮਿੰਟ ਡੇਲੀ ਸਾਇੰਸ ਚੈਲੇਂਜ' : '5-Minute Daily Science Challenge') + '</h3>' +
-          '<p style="font-size:13px;opacity:0.8;margin:0 0 12px;">' + (l === 'pa' ? 'ਪਹਿਲਾਂ ਆਪਣੀ ਜਮਾਤ ਚੁਣੋ (ਹਰ ਰੋਜ਼ 10 ਬਿਲਕੁਲ ਨਵੇਂ ਸਵਾਲ • 5 ਮਿੰਟ)' : 'Choose your Class first (10 Fresh Questions Daily • 5 Mins)') + '</p>' +
-          '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px;" id="aedChClsGrid">' +
+          '<div style="font-size:32px;margin-bottom:2px;">🎯</div>' +
+          '<h3 id="aedChTitle" style="font-size:19px;font-weight:800;margin:0 0 4px;">' + (l === 'pa' ? '5-ਮਿੰਟ ਡੇਲੀ ਸਾਇੰਸ ਚੈਲੇਂਜ' : '5-Minute Daily Science Challenge') + '</h3>' +
+          '<p style="font-size:12.5px;opacity:0.8;margin:0 0 10px;">' + (l === 'pa' ? 'ਜਮਾਤ ਤੇ ਪਾਠ ਚੁਣੋ (10 ਨਵੇਂ ਸਵਾਲ • 5 ਮਿੰਟ)' : 'Choose Class & Chapters (10 Fresh MCQs • 5 Mins)') + '</p>' +
+          '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:10px;" id="aedChClsGrid">' +
             classes.map(function(c) {
               var lbl = l === 'pa' ? (c + 'ਵੀਂ') : ('Class ' + c);
               return '<button type="button" class="aed-ch-cls-btn' + (c === pickedCls ? ' is-picked' : '') + '" data-pick-cls="' + c + '">' + lbl + '</button>';
             }).join('') +
           '</div>' +
+          (allChs.length ? (
+            '<div class="aed-ch-syl-wrap">' +
+              '<div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">📖 ' + (l === 'pa' ? 'ਸਿਲੇਬਸ / 1-ਟੈਪ ਪਾਠ ਚੋਣ:' : 'Syllabus / 1-Tap Chapter Picker:') + '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;" id="aedChPresetRow">' +
+                '<button type="button" class="aed-ch-preset-btn' + (sameChSet(chs, allChs) ? ' active' : '') + '" data-pr="all">' + (l === 'pa' ? 'ਸਾਰਾ ਸਿਲੇਬਸ' : 'Full') + '</button>' +
+                '<button type="button" class="aed-ch-preset-btn' + (sameChSet(chs, bm1Arr) ? ' active' : '') + '" data-pr="bm1">' + (l === 'pa' ? 'ਬਾਈ-ਮੰਥਲੀ-1' : 'Bi-Monthly 1') + '</button>' +
+                '<button type="button" class="aed-ch-preset-btn' + (sameChSet(chs, t1Arr) ? ' active' : '') + '" data-pr="t1">' + (l === 'pa' ? 'ਟਰਮ-1' : 'Term-1') + '</button>' +
+                '<button type="button" class="aed-ch-preset-btn' + (sameChSet(chs, t2Arr) ? ' active' : '') + '" data-pr="t2">' + (l === 'pa' ? 'ਟਰਮ-2' : 'Term-2') + '</button>' +
+                '<button type="button" class="aed-ch-preset-btn" data-pr="none">' + (l === 'pa' ? 'ਸਾਫ਼ ਕਰੋ' : 'Clear') + '</button>' +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:5px;max-height:92px;overflow-y:auto;" id="aedChChipGrid">' +
+                allChs.map(function(ch) {
+                  var on = chs.indexOf(ch) !== -1;
+                  return '<button type="button" class="aed-ch-chip' + (on ? ' on' : '') + '" data-ch="' + ch + '">' + (on ? '✓ ' : '') + (l === 'pa' ? ('ਪਾਠ ' + ch) : ('Ch ' + ch)) + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          ) : '') +
           '<div class="aed-ch-bank-badge" id="aedChBankBadge">' + getBankBadgeHtml() + '</div>' +
-          '<button type="button" id="aedChStartNowBtn" class="aed-ch-btn" style="width:100%;background:linear-gradient(135deg,#059669,#047857);color:#fff;font-size:15px;padding:12px;">' +
+          '<button type="button" id="aedChStartNowBtn" class="aed-ch-btn" ' + (noChSelected ? 'disabled ' : '') + 'style="width:100%;background:linear-gradient(135deg,#059669,#047857);color:#fff;font-size:15px;padding:11px;' + (noChSelected ? 'opacity:0.5;cursor:not-allowed;' : '') + '">' +
             (l === 'pa' ? ('🚀 ਜਮਾਤ ' + pickedCls + 'ਵੀਂ ਚੈਲੇਂਜ ਸ਼ੁਰੂ ਕਰੋ') : ('🚀 Start Class ' + pickedCls + ' Challenge')) +
           '</button>' +
           (function() {
@@ -2847,6 +2967,27 @@ function loadCachedCms() {
       document.querySelectorAll('#aedChClsGrid .aed-ch-cls-btn').forEach(function(b) {
         b.addEventListener('click', function() {
           pickedCls = b.getAttribute('data-pick-cls');
+          pickedChs = null;
+          renderPicker();
+        });
+      });
+      document.querySelectorAll('#aedChPresetRow .aed-ch-preset-btn').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var pr = b.getAttribute('data-pr');
+          if (pr === 'all') pickedChs = allChs.slice();
+          else if (pr === 'bm1') pickedChs = bm1Arr.slice();
+          else if (pr === 't1') pickedChs = t1Arr.slice();
+          else if (pr === 't2') pickedChs = t2Arr.slice();
+          else if (pr === 'none') pickedChs = [];
+          renderPicker();
+        });
+      });
+      document.querySelectorAll('#aedChChipGrid .aed-ch-chip').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var ch = parseInt(b.getAttribute('data-ch'), 10);
+          var idx = pickedChs.indexOf(ch);
+          if (idx === -1) { pickedChs.push(ch); pickedChs.sort(function(a, b) { return a - b; }); }
+          else pickedChs.splice(idx, 1);
           renderPicker();
         });
       });
@@ -2863,12 +3004,14 @@ function loadCachedCms() {
           pickerActive = false;
           closeChallenge();
           if (typeof window.__amareduOpenQuizBattle === 'function') {
-            window.__amareduOpenQuizBattle(pickedCls);
+            window.__amareduOpenQuizBattle(pickedCls, pickedChs);
           }
         });
       }
       document.getElementById('aedChStartNowBtn').addEventListener('click', function() {
+        if (Array.isArray(pickedChs) && pickedChs.length === 0) return;
         pickerActive = false;
+        var chosenChapters = Array.isArray(pickedChs) ? pickedChs.slice() : null;
         if (fullBankStatus === 'loading' && window._aedFullDailyBankPromise) {
           var startBtn = document.getElementById('aedChStartNowBtn');
           if (startBtn) {
@@ -2876,10 +3019,10 @@ function loadCachedCms() {
             startBtn.textContent = l === 'pa' ? '⏳ ਪ੍ਰਸ਼ਨ ਤਿਆਰ ਹੋ ਰਹੇ ਹਨ...' : '⏳ Preparing fresh questions...';
           }
           window._aedFullDailyBankPromise.then(function() {
-            startChallengeForClass(pickedCls);
+            startChallengeForClass(pickedCls, chosenChapters);
           });
         } else {
-          startChallengeForClass(pickedCls);
+          startChallengeForClass(pickedCls, chosenChapters);
         }
       });
     }
@@ -2887,8 +3030,8 @@ function loadCachedCms() {
     // Trigger lazy-load ONLY now (when modal opens)
     loadFullDailyBank().then(function() {
       if (pickerActive && modal.classList.contains('open')) {
-        var badge = document.getElementById('aedChBankBadge');
-        if (badge) badge.textContent = getBankBadgeHtml();
+        pickedChs = null;
+        renderPicker();
       }
     });
     renderPicker();
@@ -2965,9 +3108,9 @@ function loadCachedCms() {
 
   window.__amareduOpenMistakes = openMistakeNotebook;
 
-  function startChallengeForClass(cls) {
+  function startChallengeForClass(cls, selectedChs) {
     stopTimer();
-    var pickedQs = pickNonRepeatingQuestions(cls, 10);
+    var pickedQs = pickNonRepeatingQuestions(cls, 10, selectedChs);
     chState = {
       cls: cls,
       questions: pickedQs,
@@ -3964,7 +4107,7 @@ function loadCachedCms() {
     modal.classList.add('open');
   }
 
-  function openQuizBattle(customCls) {
+  function openQuizBattle(customCls, customChs) {
     if (!modal || !frame) return;
     var l = getLang();
     var theme = isDarkMode() ? 'dark' : 'light';
@@ -3977,7 +4120,8 @@ function loadCachedCms() {
         if (sv && ['6','7','8','9','10'].indexOf(sv) !== -1) cls = sv;
       } catch (_) {}
     }
-    var url = './labs/quiz-battle.html?lang=' + l + '&theme=' + theme + '&cls=' + cls;
+    var chParam = (Array.isArray(customChs) && customChs.length) ? ('&chs=' + customChs.join(',')) : '';
+    var url = './labs/quiz-battle.html?lang=' + l + '&theme=' + theme + '&cls=' + cls + chParam;
     document.getElementById('aedLabModalTitle').textContent = l === 'pa'
       ? '🏆 AmaЯEduDesk 2-ਟੀਮ ਕੁਇਜ਼ ਬੈਟਲ (ਸਮਾਰਟਬੋਰਡ • ਜਮਾਤ ' + cls + 'ਵੀਂ)'
       : '🏆 AmaЯEduDesk 2-Team Quiz Battle (Smartboard • Class ' + cls + ')';
