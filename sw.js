@@ -1,8 +1,10 @@
-/* AmaЯEduDesk Science Hub — Ultra-Fast Offline-First Service Worker (v3) */
-const CACHE_SHELL = 'amaredu-shell-v3';
+/* AmaЯEduDesk Science Hub — Ultra-Fast Offline-First Service Worker (v4) */
+const CACHE_SHELL = 'amaredu-shell-v4';
 const CACHE_DIAGRAMS = 'amaredu-diagrams-v3';
 const CACHE_CDN = 'amaredu-cdn-v3';
+const CACHE_BANKS = 'amaredu-banks-v1';
 
+// Keep initial install ultra-light (daily-bank.json is lazy-cached on first Daily Challenge open)
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -18,7 +20,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const keep = new Set([CACHE_SHELL, CACHE_DIAGRAMS, CACHE_CDN]);
+  const keep = new Set([CACHE_SHELL, CACHE_DIAGRAMS, CACHE_CDN, CACHE_BANKS]);
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
@@ -72,7 +74,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Same-origin Diagrams (/diagrams/*.html): Stale-While-Revalidate (Ignore ?lang= query so 1 cache entry serves both pa & en instantly!)
+  // 3. Lazy-loaded Daily Challenge MCQ Bank (daily-bank.json): On-Demand Stale-While-Revalidate
+  if (url.origin === self.location.origin && url.pathname.endsWith('/daily-bank.json')) {
+    event.respondWith(
+      caches.open(CACHE_BANKS).then((cache) =>
+        cache.match(req, { ignoreSearch: true }).then((cached) => {
+          const netFetch = fetch(req).then((res) => {
+            if (res && res.ok) {
+              cache.put(req, res.clone()).catch(() => {});
+            }
+            return res;
+          }).catch(() => cached);
+          return cached || netFetch;
+        })
+      )
+    );
+    return;
+  }
+
+  // 4. Same-origin Diagrams (/diagrams/*.html): Stale-While-Revalidate (Ignore ?lang= query so 1 cache entry serves both pa & en instantly!)
   if (url.origin === self.location.origin && url.pathname.indexOf('/diagrams/') !== -1) {
     const cleanKey = new Request(url.origin + url.pathname);
     event.respondWith(
@@ -91,7 +111,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 4. Same-origin App Shell (index.html, quiz.html, assets): Stale-While-Revalidate
+  // 5. Same-origin App Shell (index.html, quiz.html, assets): Stale-While-Revalidate
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.open(CACHE_SHELL).then((cache) =>

@@ -2280,6 +2280,48 @@ function loadCachedCms() {
     color: #f8fafc;
     border-color: rgba(148, 163, 184, 0.28);
   }
+  .aed-ch-bank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin: 0 auto 14px;
+    line-height: 1.35;
+  }
+  body.dark-mode .aed-ch-bank-badge {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(52, 211, 153, 0.35);
+    color: #6ee7b7;
+  }
+  .aed-ch-cls-btn {
+    padding: 10px 8px;
+    border-radius: 14px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  body.dark-mode .aed-ch-cls-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+  .aed-ch-cls-btn.is-picked {
+    background: linear-gradient(135deg, #0f3d5e, #0284c7) !important;
+    color: #ffffff !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.32);
+  }
   .aed-ch-opt {
     width: 100%;
     text-align: left;
@@ -2320,9 +2362,9 @@ function loadCachedCms() {
     color: #7f1d1d !important;
   }
   .aed-ch-btn {
-    padding: 9px 15px;
+    padding: 10px 16px;
     border-radius: 12px;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 800;
     border: none;
     cursor: pointer;
@@ -2344,40 +2386,208 @@ function loadCachedCms() {
   if (window.__amareduChallengeV1Init) return;
   window.__amareduChallengeV1Init = true;
 
-  // Curated High-Yield PSEB/NCERT Bilingual Question Pool (Class 6-10)
-  var BANK = [
-    // Class 10
-    { cls: '10', pa: 'ਕਿਹੜੀ ਧਾਤ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ’ਤੇ ਤਰਲ ਅਵਸਥਾ ਵਿੱਚ ਹੁੰਦੀ ਹੈ?', en: 'Which metal is liquid at room temperature?', optsPa: ['ਸੋਡੀਅਮ', 'ਪਾਰਾ (Mercury)', 'ਲੋਹਾ', 'ਤਾਂਬਾ'], optsEn: ['Sodium', 'Mercury', 'Iron', 'Copper'], ans: 1, expPa: 'ਪਾਰਾ (Hg) ਇੱਕੋ-ਇੱਕ ਧਾਤ ਹੈ ਜੋ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ’ਤੇ ਤਰਲ ਹੁੰਦੀ ਹੈ।', expEn: 'Mercury (Hg) is the only metal that is liquid at room temperature.' },
-    { cls: '10', pa: 'ਸ਼ੁੱਧ ਪਾਣੀ ਦਾ pH ਮੁੱਲ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'What is the pH value of pure neutral water?', optsPa: ['0', '5', '7', '14'], optsEn: ['0', '5', '7', '14'], ans: 2, expPa: 'ਸ਼ੁੱਧ ਪਾਣੀ ਉਦਾਸੀਨ (Neutral) ਹੁੰਦਾ ਹੈ, ਇਸ ਦਾ pH = 7 ਹੁੰਦਾ ਹੈ।', expEn: 'Pure water is neutral and has a pH value of 7.' },
-    { cls: '10', pa: 'ਬਿਜਲੀ ਧਾਰਾ (Electric Current) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', en: 'What is the SI unit of electric current?', optsPa: ['ਵੋਲਟ (V)', 'ਓਹਮ (Ω)', 'ਐਂਪੀਅਰ (A)', 'ਵਾਟ (W)'], optsEn: ['Volt (V)', 'Ohm (Ω)', 'Ampere (A)', 'Watt (W)'], ans: 2, expPa: 'ਬਿਜਲੀ ਧਾਰਾ ਦੀ SI ਇਕਾਈ ਐਂਪੀਅਰ (A) ਹੈ।', expEn: 'The SI unit of electric current is Ampere (A).' },
-    { cls: '10', pa: 'ਮਨੁੱਖੀ ਗੁਰਦੇ ਦੀ ਪ੍ਰਮੁੱਖ ਕਿਰਿਆਤਮਕ ਇਕਾਈ ਕਿਹੜੀ ਹੈ?', en: 'What is the structural and functional unit of the human kidney?', optsPa: ['ਨਿਊਰੋਨ', 'ਨੈਫਰਾਨ (Nephron)', 'ਐਲਵੀਓਲੀ', 'ਪਲੇਟਲੈਟ'], optsEn: ['Neuron', 'Nephron', 'Alveoli', 'Platelet'], ans: 1, expPa: 'ਨੈਫਰਾਨ (Nephron) ਗੁਰਦੇ ਵਿੱਚ ਲਹੂ ਨੂੰ ਛਾਣ ਕੇ ਮੂਤਰ ਬਣਾਉਂਦਾ ਹੈ।', expEn: 'Nephron filters blood and forms urine in the kidney.' },
-    { cls: '10', pa: 'ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ (Myopia) ਨੂੰ ਠੀਕ ਕਰਨ ਲਈ ਕਿਹੜਾ ਲੈਂਜ਼ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ?', en: 'Which lens is used to correct Myopia (near-sightedness)?', optsPa: ['ਉੱਤਲ ਲੈਂਜ਼', 'ਅਵਤਲ ਲੈਂਜ਼ (Concave)', 'ਬੇਲਣਾਕਾਰ ਲੈਂਜ਼', 'ਸਮਤਲ ਸ਼ੀਸ਼ਾ'], optsEn: ['Convex lens', 'Concave lens', 'Cylindrical lens', 'Plane mirror'], ans: 1, expPa: 'ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ ਲਈ ਅਵਤਲ ਲੈਂਜ਼ (Concave Lens) ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।', expEn: 'A concave (diverging) lens corrects Myopia.' },
-    { cls: '10', pa: 'ਸਧਾਰਨ ਮਨੁੱਖੀ ਅੱਖ ਦਾ ਨੇੜੇ ਦਾ ਬਿੰਦੂ (Near Point) ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'What is the near point of a normal human eye?', optsPa: ['10 cm', '25 cm', '50 cm', 'ਅਨੰਤ (Infinity)'], optsEn: ['10 cm', '25 cm', '50 cm', 'Infinity'], ans: 1, expPa: 'ਸਧਾਰਨ ਅੱਖ ਲਈ ਸਪੱਸ਼ਟ ਦ੍ਰਿਸ਼ਟੀ ਦੀ ਘੱਟੋ-ਘੱਟ ਦੂਰੀ 25 cm ਹੁੰਦੀ ਹੈ।', expEn: 'The least distance of distinct vision for a normal eye is 25 cm.' },
-    { cls: '10', pa: 'ਮਨੁੱਖੀ ਸੈੱਲ ਵਿੱਚ ਗੁਣਸੂਤਰਾਂ (Chromosomes) ਦੇ ਕਿੰਨੇ ਜੋੜੇ ਹੁੰਦੇ ਹਨ?', en: 'How many pairs of chromosomes are present in a human cell?', optsPa: ['22 ਜੋੜੇ', '23 ਜੋੜੇ (46)', '24 ਜੋੜੇ', '46 ਜੋੜੇ'], optsEn: ['22 pairs', '23 pairs (46)', '24 pairs', '46 pairs'], ans: 1, expPa: 'ਮਨੁੱਖੀ ਸੈੱਲ ਵਿੱਚ ਕੁੱਲ 46 ਗੁਣਸੂਤਰ (23 ਜੋੜੇ) ਹੁੰਦੇ ਹਨ।', expEn: 'Humans have 23 pairs (46 total) of chromosomes.' },
-    { cls: '10', pa: 'ਪ੍ਰਕਾਸ਼-ਸੰਸ਼ਲੇਸ਼ਣ (Photosynthesis) ਦੌਰਾਨ ਕਿਹੜੀ ਗੈਸ ਬਾਹਰ ਨਿਕਲਦੀ ਹੈ?', en: 'Which gas is released during photosynthesis?', optsPa: ['ਕਾਰਬਨ ਡਾਈਆਕਸਾਈਡ', 'ਆਕਸੀਜਨ (O₂)', 'ਨਾਈਟ੍ਰੋਜਨ', 'ਹਾਈਡ੍ਰੋਜਨ'], optsEn: ['Carbon dioxide', 'Oxygen (O₂)', 'Nitrogen', 'Hydrogen'], ans: 1, expPa: 'ਪੌਦੇ ਪ੍ਰਕਾਸ਼-ਸੰਸ਼ਲੇਸ਼ਣ ਵਿੱਚ ਪਾਣੀ ਦੇ ਟੁੱਟਣ ਨਾਲ ਆਕਸੀਜਨ (O₂) ਛੱਡਦੇ ਹਨ।', expEn: 'Plants release Oxygen (O₂) during photosynthesis.' },
-    { cls: '10', pa: 'ਬੇਕਿੰਗ ਸੋਡਾ (Baking Soda) ਦਾ ਰਸਾਇਣਕ ਸੂਤਰ ਕੀ ਹੈ?', en: 'What is the chemical formula of Baking Soda?', optsPa: ['Na₂CO₃', 'NaHCO₃', 'NaOH', 'CaOCl₂'], optsEn: ['Na₂CO₃', 'NaHCO₃', 'NaOH', 'CaOCl₂'], ans: 1, expPa: 'ਬੇਕਿੰਗ ਸੋਡਾ ਸੋਡੀਅਮ ਹਾਈਡ੍ਰੋਜਨਕਾਰਬੋਨੇਟ (NaHCO₃) ਹੁੰਦਾ ਹੈ।', expEn: 'Baking soda is sodium hydrogencarbonate (NaHCO₃).' },
-    { cls: '10', pa: 'ਦੋ ਨਿਊਰੋਨਾਂ ਦੇ ਵਿਚਕਾਰਲੀ ਖਾਲੀ ਥਾਂ ਨੂੰ ਕੀ ਕਹਿੰਦੇ ਹਨ?', en: 'What is the gap between two neurons called?', optsPa: ['ਡੈਂਡਰਾਈਟ', 'ਸਾਈਨੈਪਸ (Synapse)', 'ਐਗਜ਼ਾਨ', 'ਕੇਂਦਰਕ'], optsEn: ['Dendrite', 'Synapse', 'Axon', 'Nucleus'], ans: 1, expPa: 'ਦੋ ਨਿਊਰੋਨਾਂ ਵਿਚਕਾਰਲੇ ਜੋੜ/ਖਾਲੀ ਥਾਂ ਨੂੰ ਸਾਈਨੈਪਸ (Synapse) ਕਹਿੰਦੇ ਹਨ।', expEn: 'The functional junction between two neurons is called a Synapse.' },
-    { cls: '10', pa: 'ਓਹਮ ਦੇ ਨਿਯਮ (Ohm’s Law) ਅਨੁਸਾਰ ਸਹੀ ਸੂਤਰ ਕਿਹੜਾ ਹੈ?', en: 'Which equation correctly represents Ohm’s Law?', optsPa: ['V = I × R', 'V = I / R', 'R = V × I', 'I = V × R'], optsEn: ['V = I × R', 'V = I / R', 'R = V × I', 'I = V × R'], ans: 0, expPa: 'ਸਥਿਰ ਤਾਪਮਾਨ ’ਤੇ V = I × R ਹੁੰਦਾ ਹੈ।', expEn: 'At constant temperature, potential difference V = I × R.' },
-    { cls: '10', pa: 'ਕਾਰਬਨ ਦੇ ਕਿਹੜੇ ਅਪਰੂਪ (Allotrope) ਵਿੱਚ ਬਿਜਲੀ ਦਾ ਚਾਲਣ ਹੁੰਦਾ ਹੈ?', en: 'Which allotrope of carbon conducts electricity?', optsPa: ['ਹੀਰਾ (Diamond)', 'ਗ੍ਰੇਫਾਈਟ (Graphite)', 'ਕੋਲਾ', 'ਫੁੱਲਰੀਨ'], optsEn: ['Diamond', 'Graphite', 'Coal', 'Fullerene'], ans: 1, expPa: 'ਗ੍ਰੇਫਾਈਟ ਵਿੱਚ ਮੁਕਤ ਇਲੈਕਟ੍ਰਾਨ ਹੋਣ ਕਰਕੇ ਇਹ ਬਿਜਲੀ ਦਾ ਚੰਗਾ ਚਾਲਕ ਹੈ।', expEn: 'Graphite conducts electricity due to free delocalised electrons.' },
-    // Class 9 & General Science
-    { cls: '9', pa: 'ਸੈੱਲ ਦਾ “ਬਿਜਲੀ ਘਰ” (Powerhouse of the Cell) ਕਿਸ ਨੂੰ ਕਹਿੰਦੇ ਹਨ?', en: 'Which organelle is known as the Powerhouse of the Cell?', optsPa: ['ਰਾਈਬੋਸੋਮ', 'ਮਾਈਟੋਕਾਂਡਰੀਆ', 'ਗਾਲਜੀ ਕਾਇਆ', 'ਲਾਈਸੋਸੋਮ'], optsEn: ['Ribosome', 'Mitochondria', 'Golgi Apparatus', 'Lysosome'], ans: 1, expPa: 'ਮਾਈਟੋਕਾਂਡਰੀਆ ATP ਦੇ ਰੂਪ ਵਿੱਚ ਊਰਜਾ ਪੈਦਾ ਕਰਦੇ ਹਨ।', expEn: 'Mitochondria generate energy in the form of ATP.' },
-    { cls: '9', pa: 'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', en: 'What is the SI unit of Force?', optsPa: ['ਜੂਲ (J)', 'ਨਿਊਟਨ (N)', 'ਪਾਸਕਲ (Pa)', 'ਵਾਟ (W)'], optsEn: ['Joule (J)', 'Newton (N)', 'Pascal (Pa)', 'Watt (W)'], ans: 1, expPa: 'ਬਲ (F = m × a) ਦੀ SI ਇਕਾਈ ਨਿਊਟਨ (N) ਹੈ।', expEn: 'The SI unit of Force (F = m × a) is Newton (N).' },
-    { cls: '9', pa: 'ਕਿਸੇ ਵਸਤੂ ਦਾ ਭਾਰ ਚੰਦਰਮਾ ’ਤੇ ਧਰਤੀ ਦੇ ਭਾਰ ਦਾ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'Weight of an object on the Moon is what fraction of its weight on Earth?', optsPa: ['1/2', '1/4', '1/6', '6 ਗੁਣਾ'], optsEn: ['1/2', '1/4', '1/6', '6 times'], ans: 2, expPa: 'ਚੰਦਰਮਾ ’ਤੇ ਗੁਰੂਤਾ-ਆਕਰਸ਼ਣ ਧਰਤੀ ਦਾ 1/6ਵਾਂ ਹਿੱਸਾ ਹੁੰਦਾ ਹੈ।', expEn: 'Moon’s gravity is 1/6th of Earth’s gravity.' },
-    { cls: '9', pa: 'ਪੌਦਿਆਂ ਵਿੱਚ ਪਾਣੀ ਅਤੇ ਖਣਿਜਾਂ ਦਾ ਸੰਚਾਰ ਕਿਹੜਾ ਟਿਸ਼ੂ ਕਰਦਾ ਹੈ?', en: 'Which plant tissue transports water and minerals?', optsPa: ['ਫਲੋਇਮ', 'ਜ਼ਾਈਲਮ (Xylem)', 'ਪੈਰੇਨਕਾਈਮਾ', 'ਕੋਲੇਨਕਾਈਮਾ'], optsEn: ['Phloem', 'Xylem', 'Parenchyma', 'Collenchyma'], ans: 1, expPa: 'ਜ਼ਾਈਲਮ ਜੜ੍ਹਾਂ ਤੋਂ ਪੱਤਿਆਂ ਤੱਕ ਪਾਣੀ ਅਤੇ ਖਣਿਜ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।', expEn: 'Xylem transports water and minerals from roots to leaves.' },
-    { cls: '8', pa: 'ਸੂਖਮਜੀਵਾਂ ਦੁਆਰਾ ਖੰਡ ਨੂੰ ਅਲਕੋਹਲ ਵਿੱਚ ਬਦਲਣ ਦੀ ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਕੀ ਕਹਿੰਦੇ ਹਨ?', en: 'The conversion of sugar into alcohol by yeast is called:', optsPa: ['ਪਾਸਚੁਰਾਈਜ਼ੇਸ਼ਨ', 'ਖਮੀਰਨ (Fermentation)', 'ਵਾਸ਼ਪੀਕਰਨ', 'ਸੰਘਣਨ'], optsEn: ['Pasteurisation', 'Fermentation', 'Evaporation', 'Condensation'], ans: 1, expPa: 'ਲੂਈ ਪਾਸਚਰ ਨੇ ਖਮੀਰਨ (Fermentation) ਦੀ ਖੋਜ ਕੀਤੀ ਸੀ।', expEn: 'Yeast converts sugar into alcohol by Fermentation.' },
-    { cls: '8', pa: 'ਧੁਨੀ (Sound) ਕਿਸ ਮਾਧਿਅਮ ਵਿੱਚੋਂ ਨਹੀਂ ਲੰਘ ਸਕਦੀ?', en: 'Sound cannot travel through which medium?', optsPa: ['ਠੋਸ', 'ਦ੍ਰਵ', 'ਹਵਾ', 'ਨਿਰਵਾਤ (Vacuum)'], optsEn: ['Solid', 'Liquid', 'Air', 'Vacuum'], ans: 3, expPa: 'ਧੁਨੀ ਨੂੰ ਸੰਚਾਰ ਲਈ ਮਾਧਿਅਮ ਚਾਹੀਦਾ ਹੈ; ਇਹ ਨਿਰਵਾਤ (Vacuum) ਵਿੱਚ ਨਹੀਂ ਚੱਲ ਸਕਦੀ।', expEn: 'Sound needs a material medium and cannot travel through vacuum.' },
-    { cls: '7', pa: 'ਮਨੁੱਖੀ ਸਰੀਰ ਦਾ ਸਧਾਰਨ ਤਾਪਮਾਨ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'What is the normal temperature of the human body?', optsPa: ['35°C', '37°C', '40°C', '98.6°C'], optsEn: ['35°C', '37°C', '40°C', '98.6°C'], ans: 1, expPa: 'ਸਧਾਰਨ ਮਨੁੱਖੀ ਸਰੀਰ ਦਾ ਤਾਪਮਾਨ 37°C (98.6°F) ਹੁੰਦਾ ਹੈ।', expEn: 'Normal human body temperature is 37°C (98.6°F).' },
-    { cls: '6', pa: 'ਵਿਟਾਮਿਨ C ਦੀ ਘਾਟ ਨਾਲ ਕਿਹੜਾ ਰੋਗ ਹੁੰਦਾ ਹੈ?', en: 'Deficiency of Vitamin C causes which disease?', optsPa: ['ਰਿਕਟਸ', 'ਸਕਰਵੀ (Scurvy)', 'ਬੇਰੀ-ਬੇਰੀ', 'ਗਿੱਲੜ'], optsEn: ['Rickets', 'Scurvy', 'Beri-Beri', 'Goitre'], ans: 1, expPa: 'ਵਿਟਾਮਿਨ C ਦੀ ਘਾਟ ਨਾਲ ਮਸੂੜਿਆਂ ਵਿੱਚੋਂ ਖੂਨ ਆਉਣਾ (ਸਕਰਵੀ) ਹੁੰਦਾ ਹੈ।', expEn: 'Vitamin C deficiency causes Scurvy (bleeding gums).' }
-  ];
+  // 50 Instant Offline-Fallback Bilingual Questions (10 per Class: 6th–10th)
+  var BANK = {
+    '6': [
+      { pa: 'ਵਿਟਾਮਿਨ C ਦੀ ਘਾਟ ਨਾਲ ਕਿਹੜਾ ਰੋਗ ਹੁੰਦਾ ਹੈ?', en: 'Deficiency of Vitamin C causes which disease?', optsPa: ['ਰਿਕਟਸ', 'ਸਕਰਵੀ (Scurvy)', 'ਬੇਰੀ-ਬੇਰੀ', 'ਗਿੱਲੜ'], optsEn: ['Rickets', 'Scurvy', 'Beri-Beri', 'Goitre'], ans: 1, expPa: 'ਵਿਟਾਮਿਨ C ਦੀ ਘਾਟ ਨਾਲ ਮਸੂੜਿਆਂ ਵਿੱਚੋਂ ਖੂਨ ਆਉਣਾ (ਸਕਰਵੀ) ਹੁੰਦਾ ਹੈ।', expEn: 'Vitamin C deficiency causes Scurvy (bleeding gums).' },
+      { pa: 'ਭੋਜਨ ਵਿੱਚ ਸਟਾਰਚ (Starch) ਦੀ ਜਾਂਚ ਲਈ ਕਿਹੜਾ ਘੋਲ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ?', en: 'Which solution is used to test the presence of starch in food?', optsPa: ['ਆਇਓਡੀਨ ਘੋਲ', 'ਕਾਪਰ ਸਲਫੇਟ', 'ਨਿੰਬੂ ਦਾ ਰਸ', 'ਚੂਨੇ ਦਾ ਪਾਣੀ'], optsEn: ['Iodine solution', 'Copper sulphate', 'Lemon juice', 'Lime water'], ans: 0, expPa: 'ਆਇਓਡੀਨ ਘੋਲ ਸਟਾਰਚ ਨਾਲ ਨੀਲਾ-ਕਾਲਾ ਰੰਗ ਦਿੰਦਾ ਹੈ।', expEn: 'Iodine solution turns starch blue-black.' },
+      { pa: 'ਕਿਹੜਾ ਪਦਾਰਥ ਪਾਣੀ ਵਿੱਚ ਪੂਰੀ ਤਰ੍ਹਾਂ ਘੁਲਣਸ਼ੀਲ (Soluble) ਹੈ?', en: 'Which substance is completely soluble in water?', optsPa: ['ਰੇਤ', 'ਚਾਕ ਪਾਊਡਰ', 'ਖੰਡ (Sugar)', 'ਲੱਕੜ ਦਾ ਬੂਰਾ'], optsEn: ['Sand', 'Chalk powder', 'Sugar', 'Sawdust'], ans: 2, expPa: 'ਖੰਡ ਪਾਣੀ ਵਿੱਚ ਪੂਰੀ ਤਰ੍ਹਾਂ ਘੁਲ ਕੇ ਸਾਫ਼ ਘੋਲ ਬਣਾਉਂਦੀ ਹੈ।', expEn: 'Sugar dissolves completely in water.' },
+      { pa: 'ਪੌਦੇ ਦਾ ਕਿਹੜਾ ਭਾਗ ਭੋਜਨ ਤਿਆਰ ਕਰਦਾ ਹੈ?', en: 'Which part of a plant prepares food?', optsPa: ['ਜੜ੍ਹ', 'ਤਣਾ', 'ਪੱਤਾ (Leaf)', 'ਬੀਜ'], optsEn: ['Root', 'Stem', 'Leaf', 'Seed'], ans: 2, expPa: 'ਹਰੇ ਪੱਤੇ ਪ੍ਰਕਾਸ਼-ਸੰਸ਼ਲੇਸ਼ਣ ਰਾਹੀਂ ਪੌਦੇ ਲਈ ਭੋਜਨ ਬਣਾਉਂਦੇ ਹਨ।', expEn: 'Green leaves make food via photosynthesis.' },
+      { pa: 'ਮਨੁੱਖੀ ਖੋਪੜੀ (Skull) ਕਿਸ ਅੰਗ ਦੀ ਰੱਖਿਆ ਕਰਦੀ ਹੈ?', en: 'The human skull protects which vital organ?', optsPa: ['ਦਿਲ', 'ਦਿਮਾਗ਼ (Brain)', 'ਫੇਫੜੇ', 'ਗੁਰਦੇ'], optsEn: ['Heart', 'Brain', 'Lungs', 'Kidneys'], ans: 1, expPa: 'ਖੋਪੜੀ ਦੀਆਂ ਹੱਡੀਆਂ ਦਿਮਾਗ਼ ਨੂੰ ਸੱਟ ਤੋਂ ਬਚਾਉਂਦੀਆਂ ਹਨ।', expEn: 'The skull protects the brain from injury.' },
+      { pa: 'ਲੰਬਾਈ ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', en: 'What is the SI unit of length?', optsPa: ['ਸੈਂਟੀਮੀਟਰ', 'ਮੀਟਰ (m)', 'ਕਿਲੋਮੀਟਰ', 'ਫੁੱਟ'], optsEn: ['Centimetre', 'Metre (m)', 'Kilometre', 'Foot'], ans: 1, expPa: 'ਲੰਬਾਈ ਦੀ ਮਿਆਰੀ SI ਇਕਾਈ ਮੀਟਰ (m) ਹੈ।', expEn: 'The standard SI unit of length is metre (m).' },
+      { pa: 'ਕਿਹੜੀ ਵਸਤੂ ਪਾਰਦਰਸ਼ੀ (Transparent) ਹੈ?', en: 'Which object is transparent?', optsPa: ['ਲੱਕੜ ਦਾ ਦਰਵਾਜ਼ਾ', 'ਸਾਫ਼ ਕੱਚ (Clear Glass)', 'ਗੱਤਾ', 'ਲੋਹੇ ਦੀ ਚਾਦਰ'], optsEn: ['Wooden door', 'Clear glass', 'Cardboard', 'Iron sheet'], ans: 1, expPa: 'ਸਾਫ਼ ਕੱਚ ਵਿੱਚੋਂ ਪ੍ਰਕਾਸ਼ ਆਸਾਨੀ ਨਾਲ ਆਰ-ਪਾਰ ਲੰਘ ਜਾਂਦਾ ਹੈ।', expEn: 'Light passes clearly through clear glass.' },
+      { pa: 'ਚੁੰਬਕ ਦੇ ਕਿੰਨੇ ਧਰੁਵ (Poles) ਹੁੰਦੇ ਹਨ?', en: 'How many poles does a magnet have?', optsPa: ['1', '2 (ਉੱਤਰੀ ਤੇ ਦੱਖਣੀ)', '3', '4'], optsEn: ['1', '2 (North & South)', '3', '4'], ans: 1, expPa: 'ਹਰ ਚੁੰਬਕ ਦੇ 2 ਧਰੁਵ ਹੁੰਦੇ ਹਨ — ਉੱਤਰੀ (N) ਅਤੇ ਦੱਖਣੀ (S)।', expEn: 'Every magnet has 2 poles: North and South.' },
+      { pa: 'ਬਿਜਲੀ ਸੈੱਲ ਵਿੱਚ ਕਿੰਨੇ ਟਰਮੀਨਲ ਹੁੰਦੇ ਹਨ?', en: 'How many terminals does an electric cell have?', optsPa: ['1', '2 (+ ਅਤੇ −)', '3', '4'], optsEn: ['1', '2 (+ and −)', '3', '4'], ans: 1, expPa: 'ਬਿਜਲੀ ਸੈੱਲ ਦੇ 2 ਟਰਮੀਨਲ ਹੁੰਦੇ ਹਨ — ਧਨਾਤਮਕ (+) ਅਤੇ ਰਿਣਾਤਮਕ (−)।', expEn: 'An electric cell has 2 terminals: positive (+) and negative (−).' },
+      { pa: 'ਵਾਯੂਮੰਡਲ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਕਿਹੜੀ ਗੈਸ ਪਾਈ ਜਾਂਦੀ ਹੈ?', en: 'Which gas is most abundant in Earth’s atmosphere?', optsPa: ['ਆਕਸੀਜਨ', 'ਨਾਈਟ੍ਰੋਜਨ (78%)', 'ਕਾਰਬਨ ਡਾਈਆਕਸਾਈਡ', 'ਹਾਈਡ੍ਰੋਜਨ'], optsEn: ['Oxygen', 'Nitrogen (78%)', 'Carbon dioxide', 'Hydrogen'], ans: 1, expPa: 'ਹਵਾ ਵਿੱਚ ਲਗਭਗ 78% ਨਾਈਟ੍ਰੋਜਨ ਅਤੇ 21% ਆਕਸੀਜਨ ਹੁੰਦੀ ਹੈ।', expEn: 'Air contains about 78% Nitrogen and 21% Oxygen.' }
+    ],
+    '7': [
+      { pa: 'ਮਨੁੱਖੀ ਸਰੀਰ ਦਾ ਸਧਾਰਨ ਤਾਪਮਾਨ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'What is the normal temperature of the human body?', optsPa: ['35°C', '37°C', '40°C', '98.6°C'], optsEn: ['35°C', '37°C', '40°C', '98.6°C'], ans: 1, expPa: 'ਸਧਾਰਨ ਮਨੁੱਖੀ ਸਰੀਰ ਦਾ ਤਾਪਮਾਨ 37°C (98.6°F) ਹੁੰਦਾ ਹੈ।', expEn: 'Normal human body temperature is 37°C (98.6°F).' },
+      { pa: 'ਪੱਤਿਆਂ ਵਿੱਚ ਹਰਾ ਰੰਗ ਕਿਸ ਪਿਗਮੈਂਟ ਕਾਰਨ ਹੁੰਦਾ ਹੈ?', en: 'Green colour of leaves is due to which pigment?', optsPa: ['ਹੀਮੋਗਲੋਬਿਨ', 'ਕਲੋਰੋਫਿਲ (Chlorophyll)', 'ਮੈਲਾਨਿਨ', 'ਸਟਾਰਚ'], optsEn: ['Haemoglobin', 'Chlorophyll', 'Melanin', 'Starch'], ans: 1, expPa: 'ਕਲੋਰੋਫਿਲ ਸੂਰਜੀ ਊਰਜਾ ਸੋਖ ਕੇ ਭੋਜਨ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।', expEn: 'Chlorophyll captures sunlight for photosynthesis.' },
+      { pa: 'ਮਨੁੱਖੀ ਸਰੀਰ ਦੀ ਸਭ ਤੋਂ ਵੱਡੀ ਗ੍ਰੰਥੀ (Largest Gland) ਕਿਹੜੀ ਹੈ?', en: 'Which is the largest gland in the human body?', optsPa: ['ਲਾਰ ਗ੍ਰੰਥੀ', 'ਜਿਗਰ (Liver)', 'ਲੁੱਬਾ', 'ਥਾਇਰਾਇਡ'], optsEn: ['Salivary gland', 'Liver', 'Pancreas', 'Thyroid'], ans: 1, expPa: 'ਜਿਗਰ (Liver) ਸਭ ਤੋਂ ਵੱਡੀ ਗ੍ਰੰਥੀ ਹੈ ਜੋ ਪਿੱਤ ਰਸ (Bile) ਬਣਾਉਂਦੀ ਹੈ।', expEn: 'Liver is the largest gland and secretes bile juice.' },
+      { pa: 'ਤੇਜ਼ਾਬ (Acid) ਨੀਲੇ ਲਿਟਮਸ ਪੇਪਰ ਨੂੰ ਕਿਸ ਰੰਗ ਵਿੱਚ ਬਦਲਦੇ ਹਨ?', en: 'Acids turn blue litmus paper into which colour?', optsPa: ['ਹਰਾ', 'ਲਾਲ (Red)', 'ਪੀਲਾ', 'ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ'], optsEn: ['Green', 'Red', 'Yellow', 'No change'], ans: 1, expPa: 'ਤੇਜ਼ਾਬ ਨੀਲੇ ਲਿਟਮਸ ਨੂੰ ਲਾਲ ਅਤੇ ਖਾਰ ਲਾਲ ਲਿਟਮਸ ਨੂੰ ਨੀਲਾ ਕਰਦੇ ਹਨ।', expEn: 'Acids turn blue litmus red; bases turn red litmus blue.' },
+      { pa: 'ਲੋਹੇ ਨੂੰ ਜੰਗਾਲ ਲੱਗਣਾ ਕਿਹੜਾ ਪਰਿਵਰਤਨ ਹੈ?', en: 'Rusting of iron is which type of change?', optsPa: ['ਭੌਤਿਕ ਪਰਿਵਰਤਨ', 'ਰਸਾਇਣਕ ਪਰਿਵਰਤਨ', 'ਉਲਟਾਉਣਯੋਗ ਪਰਿਵਰਤਨ', 'ਕੋਈ ਨਹੀਂ'], optsEn: ['Physical change', 'Chemical change', 'Reversible change', 'None'], ans: 1, expPa: 'ਜੰਗਾਲ ਲੱਗਣ ਨਾਲ ਨਵਾਂ ਪਦਾਰਥ (ਆਇਰਨ ਆਕਸਾਈਡ) ਬਣਦਾ ਹੈ, ਇਸ ਲਈ ਇਹ ਰਸਾਇਣਕ ਪਰਿਵਰਤਨ ਹੈ।', expEn: 'Rusting forms a new substance (iron oxide), so it is a chemical change.' },
+      { pa: 'ਲਹੂ ਦਾ ਲਾਲ ਰੰਗ ਕਿਸ ਕਾਰਨ ਹੁੰਦਾ ਹੈ?', en: 'Red colour of human blood is due to:', optsPa: ['ਪਲਾਜ਼ਮਾ', 'ਹੀਮੋਗਲੋਬਿਨ (Haemoglobin)', 'ਪਲੇਟਲੈਟਸ', 'ਚਿੱਟੇ ਸੈੱਲ'], optsEn: ['Plasma', 'Haemoglobin', 'Platelets', 'WBCs'], ans: 1, expPa: 'ਲਾਲ ਲਹੂ ਸੈੱਲਾਂ ਵਿੱਚ ਮੌਜੂਦ ਹੀਮੋਗਲੋਬਿਨ ਆਕਸੀਜਨ ਦੀ ਢੋਆ-ਢੁਆਈ ਕਰਦਾ ਹੈ।', expEn: 'Haemoglobin in RBCs gives blood its red colour and carries oxygen.' },
+      { pa: 'ਸੂਰਜ ਤੋਂ ਧਰਤੀ ਤੱਕ ਗਰਮੀ ਕਿਸ ਵਿਧੀ ਨਾਲ ਪਹੁੰਚਦੀ ਹੈ?', en: 'Heat from the Sun reaches Earth by which method?', optsPa: ['ਚਾਲਣ (Conduction)', 'ਸੰਵਹਿਣ (Convection)', 'ਵਿਕਿਰਣ (Radiation)', 'ਵਾਸ਼ਪੀਕਰਨ'], optsEn: ['Conduction', 'Convection', 'Radiation', 'Evaporation'], ans: 2, expPa: 'ਵਿਕਿਰਣ (Radiation) ਨੂੰ ਕਿਸੇ ਮਾਧਿਅਮ ਦੀ ਲੋੜ ਨਹੀਂ ਹੁੰਦੀ।', expEn: 'Radiation does not require any medium to transfer heat.' },
+      { pa: 'ਚਾਲ (Speed) ਦਾ ਸਹੀ ਸੂਤਰ ਕਿਹੜਾ ਹੈ?', en: 'What is the correct formula for Speed?', optsPa: ['ਦੂਰੀ × ਸਮਾਂ', 'ਦੂਰੀ / ਸਮਾਂ', 'ਸਮਾਂ / ਦੂਰੀ', 'ਦੂਰੀ + ਸਮਾਂ'], optsEn: ['Distance × Time', 'Distance / Time', 'Time / Distance', 'Distance + Time'], ans: 1, expPa: 'ਚਾਲ = ਤੈਅ ਕੀਤੀ ਦੂਰੀ / ਲੱਗਿਆ ਸਮਾਂ।', expEn: 'Speed = Distance travelled / Time taken.' },
+      { pa: 'ਸਮਤਲ ਦਰਪਣ (Plane Mirror) ਵਿੱਚ ਬਣਿਆ ਪ੍ਰਤੀਬਿੰਬ ਕਿਹੋ ਜਿਹਾ ਹੁੰਦਾ ਹੈ?', en: 'The image formed by a plane mirror is always:', optsPa: ['ਉਲਟਾ ਅਤੇ ਵੱਡਾ', 'ਸਿੱਧਾ ਅਤੇ ਬਰਾਬਰ ਆਕਾਰ ਦਾ', 'ਵਾਸਤਵਿਕ', 'ਛੋਟਾ'], optsEn: ['Inverted and magnified', 'Erect and same size', 'Real', 'Diminished'], ans: 1, expPa: 'ਸਮਤਲ ਦਰਪਣ ਹਮੇਸ਼ਾ ਸਿੱਧਾ, ਆਭਾਸੀ ਅਤੇ ਵਸਤੂ ਦੇ ਬਰਾਬਰ ਆਕਾਰ ਦਾ ਪ੍ਰਤੀਬਿੰਬ ਬਣਾਉਂਦਾ ਹੈ।', expEn: 'A plane mirror forms a virtual, erect image of the same size.' },
+      { pa: 'ਪੌਦਿਆਂ ਵਿੱਚ ਪ੍ਰਜਣਨ ਅੰਗ ਕਿਹੜਾ ਹੁੰਦਾ ਹੈ?', en: 'Which is the reproductive part of a flowering plant?', optsPa: ['ਪੱਤਾ', 'ਤਣਾ', 'ਫੁੱਲ (Flower)', 'ਜੜ੍ਹ'], optsEn: ['Leaf', 'Stem', 'Flower', 'Root'], ans: 2, expPa: 'ਫੁੱਲ ਵਿੱਚ ਪੁੰਕੇਸਰ ਅਤੇ ਇਸਤਰੀ-ਕੇਸਰ ਹੁੰਦੇ ਹਨ ਜੋ ਬੀਜ ਤੇ ਫਲ ਬਣਾਉਂਦੇ ਹਨ।', expEn: 'Flowers contain male and female reproductive parts of a plant.' }
+    ],
+    '8': [
+      { pa: 'ਸੂਖਮਜੀਵਾਂ ਦੁਆਰਾ ਖੰਡ ਨੂੰ ਅਲਕੋਹਲ ਵਿੱਚ ਬਦਲਣ ਦੀ ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਕੀ ਕਹਿੰਦੇ ਹਨ?', en: 'Conversion of sugar into alcohol by yeast is called:', optsPa: ['ਪਾਸਚੁਰਾਈਜ਼ੇਸ਼ਨ', 'ਖਮੀਰਨ (Fermentation)', 'ਵਾਸ਼ਪੀਕਰਨ', 'ਸੰਘਣਨ'], optsEn: ['Pasteurisation', 'Fermentation', 'Evaporation', 'Condensation'], ans: 1, expPa: 'ਲੂਈ ਪਾਸਚਰ ਨੇ ਖਮੀਰਨ (Fermentation) ਦੀ ਖੋਜ ਕੀਤੀ ਸੀ।', expEn: 'Yeast converts sugar into alcohol by Fermentation.' },
+      { pa: 'ਧੁਨੀ (Sound) ਕਿਸ ਮਾਧਿਅਮ ਵਿੱਚੋਂ ਨਹੀਂ ਲੰਘ ਸਕਦੀ?', en: 'Sound cannot travel through which medium?', optsPa: ['ਠੋਸ', 'ਦ੍ਰਵ', 'ਹਵਾ', 'ਨਿਰਵਾਤ (Vacuum)'], optsEn: ['Solid', 'Liquid', 'Air', 'Vacuum'], ans: 3, expPa: 'ਧੁਨੀ ਨੂੰ ਸੰਚਾਰ ਲਈ ਮਾਧਿਅਮ ਚਾਹੀਦਾ ਹੈ; ਇਹ ਨਿਰਵਾਤ ਵਿੱਚ ਨਹੀਂ ਚੱਲ ਸਕਦੀ।', expEn: 'Sound needs a material medium and cannot travel through vacuum.' },
+      { pa: 'ਮਲੇਰੀਆ ਫੈਲਾਉਣ ਵਾਲਾ ਵਾਹਕ (Carrier) ਕਿਹੜਾ ਹੈ?', en: 'Which is the carrier of malaria-causing protozoan?', optsPa: ['ਘਰੇਲੂ ਮੱਖੀ', 'ਮਾਦਾ ਐਨਾਫਲੀਜ਼ ਮੱਛਰ', 'ਕਾਕਰੋਚ', 'ਤਿਤਲੀ'], optsEn: ['Housefly', 'Female Anopheles mosquito', 'Cockroach', 'Butterfly'], ans: 1, expPa: 'ਮਾਦਾ ਐਨਾਫਲੀਜ਼ ਮੱਛਰ ਮਲੇਰੀਆ ਦੇ ਪਰਜੀਵੀ ਨੂੰ ਫੈਲਾਉਂਦਾ ਹੈ।', expEn: 'Female Anopheles mosquito carries the malaria parasite.' },
+      { pa: 'ਦਬਾਅ (Pressure) ਦਾ ਸਹੀ ਸੂਤਰ ਕੀ ਹੈ?', en: 'What is the formula for Pressure?', optsPa: ['ਬਲ × ਖੇਤਰਫਲ', 'ਬਲ / ਖੇਤਰਫਲ', 'ਖੇਤਰਫਲ / ਬਲ', 'ਪੁੰਜ × ਵੇਗ'], optsEn: ['Force × Area', 'Force / Area', 'Area / Force', 'Mass × Velocity'], ans: 1, expPa: 'ਦਬਾਅ = ਬਲ / ਖੇਤਰਫਲ (SI ਇਕਾਈ: ਪਾਸਕਲ)।', expEn: 'Pressure = Force / Area (SI unit: Pascal).' },
+      { pa: 'ਕਿਹੜਾ ਬਲ ਗਤੀ ਦਾ ਵਿਰੋਧ ਕਰਦਾ ਹੈ?', en: 'Which force always opposes motion between two surfaces?', optsPa: ['ਚੁੰਬਕੀ ਬਲ', 'ਰਗੜ ਬਲ (Friction)', 'ਗੁਰੂਤਾ ਬਲ', 'ਸਥਿਰ-ਬਿਜਲੀ ਬਲ'], optsEn: ['Magnetic force', 'Friction', 'Gravitational force', 'Electrostatic force'], ans: 1, expPa: 'ਰਗੜ ਬਲ ਦੋ ਸਤਹਾਂ ਵਿਚਕਾਰ ਗਤੀ ਦਾ ਵਿਰੋਧ ਕਰਦਾ ਹੈ।', expEn: 'Friction opposes relative motion between surfaces in contact.' },
+      { pa: 'ਪੈਟਰੋਲੀਅਮ ਨੂੰ ਕਿਸ ਨਾਮ ਨਾਲ ਵੀ ਜਾਣਿਆ ਜਾਂਦਾ ਹੈ?', en: 'Petroleum is also popularly known as:', optsPa: ['ਚਿੱਟਾ ਸੋਨਾ', 'ਕਾਲਾ ਸੋਨਾ (Black Gold)', 'ਹਰਾ ਈਂਧਣ', 'ਤਰਲ ਲੋਹਾ'], optsEn: ['White Gold', 'Black Gold', 'Green Fuel', 'Liquid Iron'], ans: 1, expPa: 'ਪੈਟਰੋਲੀਅਮ ਦੀ ਵੱਡੀ ਵਪਾਰਕ ਮਹੱਤਤਾ ਕਰਕੇ ਇਸ ਨੂੰ “ਕਾਲਾ ਸੋਨਾ” ਕਹਿੰਦੇ ਹਨ।', expEn: 'Due to its high commercial value, petroleum is called Black Gold.' },
+      { pa: 'ਬਲਣ (Combustion) ਲਈ ਕਿਹੜੀ ਗੈਸ ਜ਼ਰੂਰੀ ਹੈ?', en: 'Which gas is essential for combustion (burning)?', optsPa: ['ਨਾਈਟ੍ਰੋਜਨ', 'ਆਕਸੀਜਨ (O₂)', 'ਕਾਰਬਨ ਡਾਈਆਕਸਾਈਡ', 'ਆਰਗਨ'], optsEn: ['Nitrogen', 'Oxygen (O₂)', 'Carbon dioxide', 'Argon'], ans: 1, expPa: 'ਆਕਸੀਜਨ ਬਲਣ ਦੀ ਕਿਰਿਆ ਵਿੱਚ ਸਹਾਇਕ ਹੁੰਦੀ ਹੈ।', expEn: 'Oxygen supports combustion.' },
+      { pa: 'ਪ੍ਰਕਾਸ਼ ਦੇ ਪਰਾਵਰਤਨ ਵਿੱਚ ਆਪਤਨ ਕੋਣ (∠i) ਕਿਸ ਦੇ ਬਰਾਬਰ ਹੁੰਦਾ ਹੈ?', en: 'In reflection of light, angle of incidence is always equal to:', optsPa: ['90°', 'ਪਰਾਵਰਤਨ ਕੋਣ (∠r)', '0°', '180°'], optsEn: ['90°', 'Angle of reflection (∠r)', '0°', '180°'], ans: 1, expPa: 'ਪਰਾਵਰਤਨ ਦੇ ਪਹਿਲੇ ਨਿਯਮ ਅਨੁਸਾਰ ∠i = ∠r ਹੁੰਦਾ ਹੈ।', expEn: 'By the law of reflection, angle of incidence equals angle of reflection.' },
+      { pa: 'ਭੂਚਾਲ ਦੀ ਤੀਬਰਤਾ ਕਿਸ ਪੈਮਾਨੇ ’ਤੇ ਮਾਪੀ ਜਾਂਦੀ ਹੈ?', en: 'The magnitude of an earthquake is measured on the:', optsPa: ['ਸੈਲਸੀਅਸ ਪੈਮਾਨਾ', 'ਰਿਕਟਰ ਪੈਮਾਨਾ (Richter Scale)', 'pH ਪੈਮਾਨਾ', 'ਮੀਟਰ ਪੈਮਾਨਾ'], optsEn: ['Celsius scale', 'Richter scale', 'pH scale', 'Metre scale'], ans: 1, expPa: 'ਭੂਚਾਲ ਦੀ ਸ਼ਕਤੀ ਰਿਕਟਰ ਪੈਮਾਨੇ (Richter Scale) ’ਤੇ ਮਾਪੀ ਜਾਂਦੀ ਹੈ।', expEn: 'Earthquake magnitude is expressed on the Richter scale.' },
+      { pa: 'ਬਿਜਲੀ ਮੁਲੰਮਾਕਰਨ (Electroplating) ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਕਿਸ ਪ੍ਰਭਾਵ ’ਤੇ ਆਧਾਰਿਤ ਹੈ?', en: 'Electroplating is based on which effect of electric current?', optsPa: ['ਤਾਪ ਪ੍ਰਭਾਵ', 'ਰਸਾਇਣਕ ਪ੍ਰਭਾਵ (Chemical Effect)', 'ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ', 'ਪ੍ਰਕਾਸ਼ ਪ੍ਰਭਾਵ'], optsEn: ['Heating effect', 'Chemical effect', 'Magnetic effect', 'Light effect'], ans: 1, expPa: 'ਬਿਜਲੀ ਮੁਲੰਮਾਕਰਨ ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਰਸਾਇਣਕ ਪ੍ਰਭਾਵ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ।', expEn: 'Electroplating uses the chemical effect of electric current.' }
+    ],
+    '9': [
+      { pa: 'ਸੈੱਲ ਦਾ “ਬਿਜਲੀ ਘਰ” (Powerhouse of the Cell) ਕਿਸ ਨੂੰ ਕਹਿੰਦੇ ਹਨ?', en: 'Which organelle is known as the Powerhouse of the Cell?', optsPa: ['ਰਾਈਬੋਸੋਮ', 'ਮਾਈਟੋਕਾਂਡਰੀਆ', 'ਗਾਲਜੀ ਕਾਇਆ', 'ਲਾਈਸੋਸੋਮ'], optsEn: ['Ribosome', 'Mitochondria', 'Golgi Apparatus', 'Lysosome'], ans: 1, expPa: 'ਮਾਈਟੋਕਾਂਡਰੀਆ ATP ਦੇ ਰੂਪ ਵਿੱਚ ਊਰਜਾ ਪੈਦਾ ਕਰਦੇ ਹਨ।', expEn: 'Mitochondria generate cellular energy in the form of ATP.' },
+      { pa: 'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', en: 'What is the SI unit of Force?', optsPa: ['ਜੂਲ (J)', 'ਨਿਊਟਨ (N)', 'ਪਾਸਕਲ (Pa)', 'ਵਾਟ (W)'], optsEn: ['Joule (J)', 'Newton (N)', 'Pascal (Pa)', 'Watt (W)'], ans: 1, expPa: 'ਬਲ (F = m × a) ਦੀ SI ਇਕਾਈ ਨਿਊਟਨ (N) ਹੈ।', expEn: 'The SI unit of Force (F = m × a) is Newton (N).' },
+      { pa: 'ਕਿਸੇ ਵਸਤੂ ਦਾ ਭਾਰ ਚੰਦਰਮਾ ’ਤੇ ਧਰਤੀ ਦੇ ਭਾਰ ਦਾ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'Weight of an object on the Moon is what fraction of its weight on Earth?', optsPa: ['1/2', '1/4', '1/6', '6 ਗੁਣਾ'], optsEn: ['1/2', '1/4', '1/6', '6 times'], ans: 2, expPa: 'ਚੰਦਰਮਾ ’ਤੇ ਗੁਰੂਤਾ-ਆਕਰਸ਼ਣ ਧਰਤੀ ਦਾ 1/6ਵਾਂ ਹਿੱਸਾ ਹੁੰਦਾ ਹੈ।', expEn: 'Moon’s gravity is 1/6th of Earth’s gravity.' },
+      { pa: 'ਪੌਦਿਆਂ ਵਿੱਚ ਪਾਣੀ ਅਤੇ ਖਣਿਜਾਂ ਦਾ ਸੰਚਾਰ ਕਿਹੜਾ ਟਿਸ਼ੂ ਕਰਦਾ ਹੈ?', en: 'Which plant tissue transports water and minerals?', optsPa: ['ਫਲੋਇਮ', 'ਜ਼ਾਈਲਮ (Xylem)', 'ਪੈਰੇਨਕਾਈਮਾ', 'ਕੋਲੇਨਕਾਈਮਾ'], optsEn: ['Phloem', 'Xylem', 'Parenchyma', 'Collenchyma'], ans: 1, expPa: 'ਜ਼ਾਈਲਮ ਜੜ੍ਹਾਂ ਤੋਂ ਪੱਤਿਆਂ ਤੱਕ ਪਾਣੀ ਅਤੇ ਖਣਿਜ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।', expEn: 'Xylem transports water and minerals from roots to leaves.' },
+      { pa: 'ਠੋਸ ਦਾ ਸਿੱਧਾ ਗੈਸ ਵਿੱਚ ਬਦਲਣਾ ਕੀ ਕਹਾਉਂਦਾ ਹੈ?', en: 'Direct change of a solid into gas without becoming liquid is:', optsPa: ['ਵਾਸ਼ਪੀਕਰਨ', 'ਉਰਧਵ-ਪਾਤਨ (Sublimation)', 'ਸੰਘਣਨ', 'ਜੰਮਣਾ'], optsEn: ['Evaporation', 'Sublimation', 'Condensation', 'Freezing'], ans: 1, expPa: 'ਕਪੂਰ ਅਤੇ ਅਮੋਨੀਅਮ ਕਲੋਰਾਈਡ ਉਰਧਵ-ਪਾਤਨ (Sublimation) ਦਿਖਾਉਂਦੇ ਹਨ।', expEn: 'Camphor and ammonium chloride undergo sublimation.' },
+      { pa: 'ਪਰਮਾਣੂ ਦੇ ਕੇਂਦਰਕ (Nucleus) ਦੀ ਖੋਜ ਕਿਸ ਵਿਗਿਆਨੀ ਨੇ ਕੀਤੀ?', en: 'Who discovered the nucleus of an atom?', optsPa: ['ਜੇ.ਜੇ. ਥਾਮਸਨ', 'ਅਰਨੈਸਟ ਰਦਰਫ਼ੋਰਡ', 'ਡਾਲਟਨ', 'ਚੈਡਵਿਕ'], optsEn: ['J.J. Thomson', 'Ernest Rutherford', 'John Dalton', 'James Chadwick'], ans: 1, expPa: 'ਰਦਰਫ਼ੋਰਡ ਨੇ ਸੋਨੇ ਦੀ ਪੱਤਰੀ ਦੇ ਅਲਫ਼ਾ-ਕਣ ਪ੍ਰਯੋਗ ਨਾਲ ਕੇਂਦਰਕ ਦੀ ਖੋਜ ਕੀਤੀ।', expEn: 'Rutherford discovered the nucleus via the gold foil experiment.' },
+      { pa: 'ਕਿਹੜਾ ਅੰਗ ਸੈੱਲ ਦੀ “ਆਤਮ-ਘਾਤੀ ਥੈਲੀ” (Suicide Bag) ਕਹਾਉਂਦਾ ਹੈ?', en: 'Which organelle is called the “Suicide Bag” of the cell?', optsPa: ['ਰਾਈਬੋਸੋਮ', 'ਲਾਈਸੋਸੋਮ (Lysosome)', 'ਪਲਾਸਟਿਡ', 'ਰਸਧਾਨੀ'], optsEn: ['Ribosome', 'Lysosome', 'Plastid', 'Vacuole'], ans: 1, expPa: 'ਲਾਈਸੋਸੋਮ ਵਿੱਚ ਪਾਚਕ ਐਂਜ਼ਾਈਮ ਹੁੰਦੇ ਹਨ ਜੋ ਖ਼ਰਾਬ ਸੈੱਲ ਨੂੰ ਪਚਾ ਲੈਂਦੇ ਹਨ।', expEn: 'Lysosomes contain digestive enzymes that can digest a damaged cell.' },
+      { pa: 'ਕਾਰਜ ਅਤੇ ਊਰਜਾ (Work & Energy) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', en: 'What is the SI unit of Work and Energy?', optsPa: ['ਨਿਊਟਨ', 'ਜੂਲ (Joule)', 'ਵਾਟ', 'ਹਰਟਜ਼'], optsEn: ['Newton', 'Joule (J)', 'Watt', 'Hertz'], ans: 1, expPa: 'ਕਾਰਜ ਅਤੇ ਊਰਜਾ ਦੋਵਾਂ ਦੀ SI ਇਕਾਈ ਜੂਲ (J) ਹੈ।', expEn: 'Both work and energy have the SI unit Joule (J).' },
+      { pa: 'ਸਧਾਰਨ ਮਨੁੱਖੀ ਕੰਨ ਦੀ ਸੁਣਨ-ਯੋਗ ਆਵ੍ਰਿਤੀ ਸੀਮਾ ਕਿੰਨੀ ਹੈ?', en: 'What is the audible frequency range for the human ear?', optsPa: ['2 Hz ਤੋਂ 200 Hz', '20 Hz ਤੋਂ 20,000 Hz', '100 Hz ਤੋਂ 1,000 Hz', '20,000 Hz ਤੋਂ ਵੱਧ'], optsEn: ['2 Hz to 200 Hz', '20 Hz to 20,000 Hz', '100 Hz to 1,000 Hz', 'Above 20,000 Hz'], ans: 1, expPa: 'ਮਨੁੱਖ 20 Hz ਤੋਂ 20 kHz (20,000 Hz) ਤੱਕ ਦੀਆਂ ਧੁਨੀਆਂ ਸੁਣ ਸਕਦਾ ਹੈ।', expEn: 'Humans can hear sounds from 20 Hz to 20,000 Hz.' },
+      { pa: 'ਗਤੀ ਦਾ ਪਹਿਲਾ ਸਮੀਕਰਨ ਕਿਹੜਾ ਹੈ?', en: 'Which is the first equation of uniform accelerated motion?', optsPa: ['v = u + at', 's = ut + ½at²', 'v² − u² = 2as', 'F = ma'], optsEn: ['v = u + at', 's = ut + ½at²', 'v² − u² = 2as', 'F = ma'], ans: 0, expPa: 'ਪਹਿਲਾ ਸਮੀਕਰਨ v = u + at ਵੇਗ ਅਤੇ ਸਮੇਂ ਦਾ ਸਬੰਧ ਦਰਸਾਉਂਦਾ ਹੈ।', expEn: 'v = u + at relates velocity and time.' }
+    ],
+    '10': [
+      { pa: 'ਕਿਹੜੀ ਧਾਤ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ’ਤੇ ਤਰਲ ਅਵਸਥਾ ਵਿੱਚ ਹੁੰਦੀ ਹੈ?', en: 'Which metal is liquid at room temperature?', optsPa: ['ਸੋਡੀਅਮ', 'ਪਾਰਾ (Mercury)', 'ਲੋਹਾ', 'ਤਾਂਬਾ'], optsEn: ['Sodium', 'Mercury', 'Iron', 'Copper'], ans: 1, expPa: 'ਪਾਰਾ (Hg) ਇੱਕੋ-ਇੱਕ ਧਾਤ ਹੈ ਜੋ ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ’ਤੇ ਤਰਲ ਹੁੰਦੀ ਹੈ।', expEn: 'Mercury (Hg) is the only metal liquid at room temperature.' },
+      { pa: 'ਸ਼ੁੱਧ ਪਾਣੀ ਦਾ pH ਮੁੱਲ ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'What is the pH value of pure neutral water?', optsPa: ['0', '5', '7', '14'], optsEn: ['0', '5', '7', '14'], ans: 2, expPa: 'ਸ਼ੁੱਧ ਪਾਣੀ ਉਦਾਸੀਨ (Neutral) ਹੁੰਦਾ ਹੈ, ਇਸ ਦਾ pH = 7 ਹੁੰਦਾ ਹੈ।', expEn: 'Pure water is neutral and has a pH value of 7.' },
+      { pa: 'ਬਿਜਲੀ ਧਾਰਾ (Electric Current) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', en: 'What is the SI unit of electric current?', optsPa: ['ਵੋਲਟ (V)', 'ਓਹਮ (Ω)', 'ਐਂਪੀਅਰ (A)', 'ਵਾਟ (W)'], optsEn: ['Volt (V)', 'Ohm (Ω)', 'Ampere (A)', 'Watt (W)'], ans: 2, expPa: 'ਬਿਜਲੀ ਧਾਰਾ ਦੀ SI ਇਕਾਈ ਐਂਪੀਅਰ (A) ਹੈ।', expEn: 'The SI unit of electric current is Ampere (A).' },
+      { pa: 'ਮਨੁੱਖੀ ਗੁਰਦੇ ਦੀ ਪ੍ਰਮੁੱਖ ਕਿਰਿਆਤਮਕ ਇਕਾਈ ਕਿਹੜੀ ਹੈ?', en: 'What is the functional unit of the human kidney?', optsPa: ['ਨਿਊਰੋਨ', 'ਨੈਫਰਾਨ (Nephron)', 'ਐਲਵੀਓਲੀ', 'ਪਲੇਟਲੈਟ'], optsEn: ['Neuron', 'Nephron', 'Alveoli', 'Platelet'], ans: 1, expPa: 'ਨੈਫਰਾਨ (Nephron) ਗੁਰਦੇ ਵਿੱਚ ਲਹੂ ਨੂੰ ਛਾਣ ਕੇ ਮੂਤਰ ਬਣਾਉਂਦਾ ਹੈ।', expEn: 'Nephron filters blood and forms urine in the kidney.' },
+      { pa: 'ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ (Myopia) ਨੂੰ ਠੀਕ ਕਰਨ ਲਈ ਕਿਹੜਾ ਲੈਂਜ਼ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ?', en: 'Which lens corrects Myopia (near-sightedness)?', optsPa: ['ਉੱਤਲ ਲੈਂਜ਼', 'ਅਵਤਲ ਲੈਂਜ਼ (Concave)', 'ਬੇਲਣਾਕਾਰ ਲੈਂਜ਼', 'ਸਮਤਲ ਸ਼ੀਸ਼ਾ'], optsEn: ['Convex lens', 'Concave lens', 'Cylindrical lens', 'Plane mirror'], ans: 1, expPa: 'ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ ਲਈ ਅਵਤਲ ਲੈਂਜ਼ (Concave Lens) ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।', expEn: 'A concave (diverging) lens corrects Myopia.' },
+      { pa: 'ਸਧਾਰਨ ਮਨੁੱਖੀ ਅੱਖ ਦਾ ਨੇੜੇ ਦਾ ਬਿੰਦੂ (Near Point) ਕਿੰਨਾ ਹੁੰਦਾ ਹੈ?', en: 'What is the near point of a normal human eye?', optsPa: ['10 cm', '25 cm', '50 cm', 'ਅਨੰਤ (Infinity)'], optsEn: ['10 cm', '25 cm', '50 cm', 'Infinity'], ans: 1, expPa: 'ਸਧਾਰਨ ਅੱਖ ਲਈ ਸਪੱਸ਼ਟ ਦ੍ਰਿਸ਼ਟੀ ਦੀ ਘੱਟੋ-ਘੱਟ ਦੂਰੀ 25 cm ਹੁੰਦੀ ਹੈ।', expEn: 'The least distance of distinct vision for a normal eye is 25 cm.' },
+      { pa: 'ਮਨੁੱਖੀ ਸੈੱਲ ਵਿੱਚ ਗੁਣਸੂਤਰਾਂ (Chromosomes) ਦੇ ਕਿੰਨੇ ਜੋੜੇ ਹੁੰਦੇ ਹਨ?', en: 'How many pairs of chromosomes are in a human cell?', optsPa: ['22 ਜੋੜੇ', '23 ਜੋੜੇ (46)', '24 ਜੋੜੇ', '46 ਜੋੜੇ'], optsEn: ['22 pairs', '23 pairs (46)', '24 pairs', '46 pairs'], ans: 1, expPa: 'ਮਨੁੱਖੀ ਸੈੱਲ ਵਿੱਚ ਕੁੱਲ 46 ਗੁਣਸੂਤਰ (23 ਜੋੜੇ) ਹੁੰਦੇ ਹਨ।', expEn: 'Humans have 23 pairs (46 total) of chromosomes.' },
+      { pa: 'ਬੇਕਿੰਗ ਸੋਡਾ (Baking Soda) ਦਾ ਰਸਾਇਣਕ ਸੂਤਰ ਕੀ ਹੈ?', en: 'What is the chemical formula of Baking Soda?', optsPa: ['Na₂CO₃', 'NaHCO₃', 'NaOH', 'CaOCl₂'], optsEn: ['Na₂CO₃', 'NaHCO₃', 'NaOH', 'CaOCl₂'], ans: 1, expPa: 'ਬੇਕਿੰਗ ਸੋਡਾ ਸੋਡੀਅਮ ਹਾਈਡ੍ਰੋਜਨਕਾਰਬੋਨੇਟ (NaHCO₃) ਹੁੰਦਾ ਹੈ।', expEn: 'Baking soda is sodium hydrogencarbonate (NaHCO₃).' },
+      { pa: 'ਦੋ ਨਿਊਰੋਨਾਂ ਦੇ ਵਿਚਕਾਰਲੀ ਖਾਲੀ ਥਾਂ ਨੂੰ ਕੀ ਕਹਿੰਦੇ ਹਨ?', en: 'What is the gap between two neurons called?', optsPa: ['ਡੈਂਡਰਾਈਟ', 'ਸਾਈਨੈਪਸ (Synapse)', 'ਐਗਜ਼ਾਨ', 'ਕੇਂਦਰਕ'], optsEn: ['Dendrite', 'Synapse', 'Axon', 'Nucleus'], ans: 1, expPa: 'ਦੋ ਨਿਊਰੋਨਾਂ ਵਿਚਕਾਰਲੇ ਜੋੜ ਨੂੰ ਸਾਈਨੈਪਸ (Synapse) ਕਹਿੰਦੇ ਹਨ।', expEn: 'The functional junction between two neurons is called a Synapse.' },
+      { pa: 'ਓਹਮ ਦੇ ਨਿਯਮ (Ohm’s Law) ਅਨੁਸਾਰ ਸਹੀ ਸੂਤਰ ਕਿਹੜਾ ਹੈ?', en: 'Which equation correctly represents Ohm’s Law?', optsPa: ['V = I × R', 'V = I / R', 'R = V × I', 'I = V × R'], optsEn: ['V = I × R', 'V = I / R', 'R = V × I', 'I = V × R'], ans: 0, expPa: 'ਸਥਿਰ ਤਾਪਮਾਨ ’ਤੇ V = I × R ਹੁੰਦਾ ਹੈ।', expEn: 'At constant temperature, potential difference V = I × R.' }
+    ]
+  };
+
+  // Assign deterministic IDs to built-in fallback questions
+  Object.keys(BANK).forEach(function(cls) {
+    BANK[cls].forEach(function(item, i) {
+      if (!item.id) item.id = 'fb_' + cls + '_' + i;
+    });
+  });
+
+  var SEEN_STORAGE_KEY = 'amaredu_challenge_seen_v1';
+  var fullBankStatus = 'idle'; // 'idle' | 'loading' | 'ready' | 'fallback'
+
+  function normalizeExternalPool(rawList, cls) {
+    if (!Array.isArray(rawList)) return [];
+    return rawList.map(function(item, idx) {
+      var optsPa = Array.isArray(item.o) ? item.o : [];
+      var optsEn = (Array.isArray(item.oe) && item.oe.length === optsPa.length) ? item.oe : optsPa;
+      return {
+        id: item.id || ('ext_' + cls + '_' + idx),
+        pa: item.q || '',
+        en: item.qe || item.q || '',
+        optsPa: optsPa,
+        optsEn: optsEn,
+        ans: typeof item.a === 'number' ? item.a : 0,
+        expPa: item.expPa || '',
+        expEn: item.expEn || ''
+      };
+    }).filter(function(q) { return q.pa && q.optsPa.length >= 2; });
+  }
+
+  function loadFullDailyBank() {
+    if (window._aedFullDailyBank) {
+      fullBankStatus = 'ready';
+      return Promise.resolve(window._aedFullDailyBank);
+    }
+    if (window._aedFullDailyBankPromise) return window._aedFullDailyBankPromise;
+    fullBankStatus = 'loading';
+    window._aedFullDailyBankPromise = fetch('./daily-bank.json')
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(data) {
+        var normalized = {};
+        ['6', '7', '8', '9', '10'].forEach(function(c) {
+          var pool = normalizeExternalPool(data && data[c], c);
+          normalized[c] = pool.length ? pool : BANK[c];
+        });
+        window._aedFullDailyBank = normalized;
+        fullBankStatus = 'ready';
+        return normalized;
+      })
+      .catch(function() {
+        fullBankStatus = 'fallback';
+        window._aedFullDailyBankPromise = null;
+        return null;
+      });
+    return window._aedFullDailyBankPromise;
+  }
+
+  function getActivePool(cls) {
+    if (window._aedFullDailyBank && window._aedFullDailyBank[cls] && window._aedFullDailyBank[cls].length) {
+      return window._aedFullDailyBank[cls];
+    }
+    return BANK[cls] || BANK['10'];
+  }
+
+  function loadSeenMap() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(SEEN_STORAGE_KEY) || '{}');
+      return (raw && typeof raw === 'object') ? raw : {};
+    } catch (_) { return {}; }
+  }
+
+  function saveSeenMap(map) {
+    try { localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
+  }
+
+  function markQuestionSeen(cls, qid) {
+    if (!qid) return;
+    var map = loadSeenMap();
+    var arr = Array.isArray(map[cls]) ? map[cls] : [];
+    if (arr.indexOf(qid) === -1) {
+      arr.push(qid);
+      map[cls] = arr;
+      saveSeenMap(map);
+    }
+  }
+
+  function getClassProgress(cls) {
+    var pool = getActivePool(cls);
+    var map = loadSeenMap();
+    var seenSet = {};
+    (Array.isArray(map[cls]) ? map[cls] : []).forEach(function(id) { seenSet[id] = true; });
+    var unseenCount = 0;
+    for (var i = 0; i < pool.length; i++) {
+      if (!seenSet[pool[i].id]) unseenCount++;
+    }
+    return { total: pool.length, unseen: unseenCount, seen: pool.length - unseenCount };
+  }
+
+  function pickNonRepeatingQuestions(cls, count) {
+    var pool = getActivePool(cls);
+    var target = Math.min(count || 10, pool.length);
+    var map = loadSeenMap();
+    var seenArr = Array.isArray(map[cls]) ? map[cls] : [];
+    var seenSet = {};
+    seenArr.forEach(function(id) { seenSet[id] = true; });
+
+    var unseen = pool.filter(function(q) { return !seenSet[q.id]; });
+
+    if (unseen.length >= target) {
+      return shuffle(unseen).slice(0, target);
+    }
+
+    // Fewer than target unseen questions remain: serve all remaining unseen, reset cycle, and top up without duplicates
+    var picked = shuffle(unseen);
+    var pickedIds = {};
+    picked.forEach(function(q) { pickedIds[q.id] = true; });
+
+    map[cls] = [];
+    saveSeenMap(map);
+
+    var needed = target - picked.length;
+    if (needed > 0) {
+      var rest = shuffle(pool.filter(function(q) { return !pickedIds[q.id]; })).slice(0, needed);
+      picked = picked.concat(rest);
+    }
+    return picked;
+  }
 
   function getLang() {
     try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
     catch (_) { return 'pa'; }
   }
 
-  function getSelectedClass() {
-    var active = document.querySelector('#classTabs .cls-pill.bg-\\[\\#0f3d5e\\], #classTabs .cls-pill.active');
-    return (active && active.getAttribute('data-cls')) || '10';
+  function getHubSelectedClass() {
+    var active = document.querySelector('#classTabs .cls-pill.bg-\[\#0f3d5e\], #classTabs .cls-pill.active');
+    var c = active && active.getAttribute('data-cls');
+    return BANK[c] ? c : '10';
   }
 
   function loadStats() {
@@ -2397,24 +2607,17 @@ function loadCachedCms() {
     if (timerId) { clearInterval(timerId); timerId = null; }
   }
 
-  function pickQuestions(cls) {
-    var primary = BANK.filter(function(q) { return q.cls === cls; });
-    var rest = BANK.filter(function(q) { return q.cls !== cls; });
-    function shuffle(arr) {
-      var a = arr.slice();
-      for (var i = a.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
-      }
-      return a;
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
     }
-    var combined = shuffle(primary).concat(shuffle(rest));
-    return combined.slice(0, 10);
+    return a;
   }
 
   function formatTime(sec) {
-    var m = Math.floor(sec / 60);
-    var s = sec % 60;
+    var m = Math.floor(sec / 60), s = sec % 60;
     return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
   }
 
@@ -2425,19 +2628,109 @@ function loadCachedCms() {
     return lang === 'pa' ? '💡 ਅਭਿਆਸ ਜਾਰੀ ਰੱਖੋ' : '💡 Keep Practicing';
   }
 
-  function openChallenge() {
+  function closeChallenge() {
     stopTimer();
-    var cls = getSelectedClass();
+    modal.classList.remove('open');
+  }
+
+  // Step 1: Class Picker Screen + Lazy-Load 1,244-MCQ Non-Repeating Bank
+  function openClassPicker() {
+    stopTimer();
+    var l = getLang();
+    var pickedCls = getHubSelectedClass();
+    var st = loadStats();
+    var pickerActive = true;
+    modal.classList.add('open');
+
+    function getBankBadgeHtml() {
+      var prog = getClassProgress(pickedCls);
+      if (fullBankStatus === 'loading') {
+        return l === 'pa'
+          ? '⏳ 1,244 ਪ੍ਰਸ਼ਨਾਂ ਦਾ ਨਾਨ-ਰਿਪੀਟਿੰਗ ਬੈਂਕ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...'
+          : '⏳ Loading 1,244-MCQ Non-Repeating Bank...';
+      }
+      if (fullBankStatus === 'ready') {
+        return l === 'pa'
+          ? ('📚 ਜਮਾਤ ' + pickedCls + 'ਵੀਂ ਬੈਂਕ: ' + prog.total + ' ਪ੍ਰਸ਼ਨ • ' + prog.unseen + ' ਨਵੇਂ ਬਾਕੀ (ਕੋਈ ਰਿਪੀਟ ਨਹੀਂ!)')
+          : ('📚 Class ' + pickedCls + ' Bank: ' + prog.total + ' MCQs • ' + prog.unseen + ' Fresh Left (Non-Repeating!)');
+      }
+      return l === 'pa'
+        ? ('⚡ ਆਫ਼ਲਾਈਨ ਬੈਕਅੱਪ: ' + prog.total + ' ਪ੍ਰਸ਼ਨ ਤਿਆਰ (' + prog.unseen + ' ਨਵੇਂ)')
+        : ('⚡ Offline Backup: ' + prog.total + ' Questions Ready (' + prog.unseen + ' Fresh)');
+    }
+
+    function renderPicker() {
+      if (!pickerActive) return;
+      var classes = ['6', '7', '8', '9', '10'];
+      inner.innerHTML =
+        '<div style="text-align:center;">' +
+          '<div style="display:flex;justify-content:flex-end;">' +
+            '<button type="button" id="aedChPickClose" style="background:transparent;border:none;font-size:22px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
+          '</div>' +
+          '<div style="font-size:38px;margin-bottom:4px;">🎯</div>' +
+          '<h3 id="aedChTitle" style="font-size:20px;font-weight:800;margin:0 0 4px;">' + (l === 'pa' ? '5-ਮਿੰਟ ਡੇਲੀ ਸਾਇੰਸ ਚੈਲੇਂਜ' : '5-Minute Daily Science Challenge') + '</h3>' +
+          '<p style="font-size:13px;opacity:0.8;margin:0 0 12px;">' + (l === 'pa' ? 'ਪਹਿਲਾਂ ਆਪਣੀ ਜਮਾਤ ਚੁਣੋ (ਹਰ ਰੋਜ਼ 10 ਬਿਲਕੁਲ ਨਵੇਂ ਸਵਾਲ • 5 ਮਿੰਟ)' : 'Choose your Class first (10 Fresh Questions Daily • 5 Mins)') + '</p>' +
+          '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px;" id="aedChClsGrid">' +
+            classes.map(function(c) {
+              var lbl = l === 'pa' ? (c + 'ਵੀਂ') : ('Class ' + c);
+              return '<button type="button" class="aed-ch-cls-btn' + (c === pickedCls ? ' is-picked' : '') + '" data-pick-cls="' + c + '">' + lbl + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="aed-ch-bank-badge" id="aedChBankBadge">' + getBankBadgeHtml() + '</div>' +
+          '<button type="button" id="aedChStartNowBtn" class="aed-ch-btn" style="width:100%;background:linear-gradient(135deg,#059669,#047857);color:#fff;font-size:15px;padding:12px;">' +
+            (l === 'pa' ? ('🚀 ਜਮਾਤ ' + pickedCls + 'ਵੀਂ ਚੈਲੇਂਜ ਸ਼ੁਰੂ ਕਰੋ') : ('🚀 Start Class ' + pickedCls + ' Challenge')) +
+          '</button>' +
+          (st.played > 0 ? ('<p style="font-size:12px;opacity:0.75;margin:10px 0 0;">' + (l === 'pa' ? ('ਤੁਹਾਡਾ ਕੁੱਲ XP: ' + st.xp + ' • ਸਰਵੋਤਮ ਸਕੋਰ: ' + st.best + '/10') : ('Your Total XP: ' + st.xp + ' • Best Score: ' + st.best + '/10')) + '</p>') : '') +
+        '</div>';
+
+      document.getElementById('aedChPickClose').addEventListener('click', function() {
+        pickerActive = false;
+        closeChallenge();
+      });
+      document.querySelectorAll('#aedChClsGrid .aed-ch-cls-btn').forEach(function(b) {
+        b.addEventListener('click', function() {
+          pickedCls = b.getAttribute('data-pick-cls');
+          renderPicker();
+        });
+      });
+      document.getElementById('aedChStartNowBtn').addEventListener('click', function() {
+        pickerActive = false;
+        if (fullBankStatus === 'loading' && window._aedFullDailyBankPromise) {
+          var startBtn = document.getElementById('aedChStartNowBtn');
+          if (startBtn) {
+            startBtn.disabled = true;
+            startBtn.textContent = l === 'pa' ? '⏳ ਪ੍ਰਸ਼ਨ ਤਿਆਰ ਹੋ ਰਹੇ ਹਨ...' : '⏳ Preparing fresh questions...';
+          }
+          window._aedFullDailyBankPromise.then(function() {
+            startChallengeForClass(pickedCls);
+          });
+        } else {
+          startChallengeForClass(pickedCls);
+        }
+      });
+    }
+
+    // Trigger lazy-load ONLY now (when modal opens)
+    loadFullDailyBank().then(function() {
+      if (pickerActive && modal.classList.contains('open')) {
+        var badge = document.getElementById('aedChBankBadge');
+        if (badge) badge.textContent = getBankBadgeHtml();
+      }
+    });
+    renderPicker();
+  }
+
+  function startChallengeForClass(cls) {
+    stopTimer();
+    var pickedQs = pickNonRepeatingQuestions(cls, 10);
     chState = {
       cls: cls,
-      questions: pickQuestions(cls),
+      questions: pickedQs,
       idx: 0,
       score: 0,
       answered: false,
-      timeLeft: 300,
-      studentName: ''
+      timeLeft: 300
     };
-    modal.classList.add('open');
     renderQuestion();
     timerId = setInterval(function() {
       if (!chState) { stopTimer(); return; }
@@ -2451,21 +2744,17 @@ function loadCachedCms() {
     }, 1000);
   }
 
-  function closeChallenge() {
-    stopTimer();
-    modal.classList.remove('open');
-  }
-
   function renderQuestion() {
     var l = getLang();
     var q = chState.questions[chState.idx];
-    var pct = Math.round(((chState.idx) / chState.questions.length) * 100);
+    var pct = Math.round((chState.idx / chState.questions.length) * 100);
     var opts = l === 'pa' ? q.optsPa : q.optsEn;
     var letters = ['A', 'B', 'C', 'D'];
+    var clsTag = l === 'pa' ? ('ਜਮਾਤ ' + chState.cls + 'ਵੀਂ') : ('Class ' + chState.cls);
 
     inner.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
-        '<span style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fef3c7;color:#92400e;">🎯 ' + (l === 'pa' ? '5-ਮਿੰਟ ਡੇਲੀ ਚੈਲੇਂਜ' : '5-Min Daily Challenge') + ' • ' + (chState.idx + 1) + '/' + chState.questions.length + '</span>' +
+        '<span style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fef3c7;color:#92400e;">🎯 ' + clsTag + ' • ' + (chState.idx + 1) + '/' + chState.questions.length + '</span>' +
         '<div style="display:flex;align-items:center;gap:8px;">' +
           '<span id="aedChTimer" style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#0f172a;color:#fde047;">⏱️ ' + formatTime(chState.timeLeft) + '</span>' +
           '<button type="button" id="aedChCloseBtn" style="background:transparent;border:none;font-size:22px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
@@ -2478,7 +2767,7 @@ function loadCachedCms() {
       '<div id="aedChOpts" style="display:flex;flex-direction:column;gap:9px;">' +
         opts.map(function(o, i) {
           return '<button type="button" class="aed-ch-opt" data-opt-idx="' + i + '">' +
-            '<span style="width:26px;height:26px;border-radius:8px;background:#0f3d5e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">' + letters[i] + '</span>' +
+            '<span style="width:26px;height:26px;border-radius:8px;background:#0f3d5e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">' + (letters[i] || (i + 1)) + '</span>' +
             '<span>' + o + '</span>' +
           '</button>';
         }).join('') +
@@ -2496,6 +2785,9 @@ function loadCachedCms() {
       btn.addEventListener('click', function() {
         if (chState.answered) return;
         chState.answered = true;
+        // Mark seen only when actually answered so quitting early never wastes unseen questions
+        markQuestionSeen(chState.cls, q.id);
+
         var chosen = parseInt(btn.getAttribute('data-opt-idx'), 10);
         var isRight = chosen === q.ans;
         if (isRight) chState.score++;
@@ -2509,7 +2801,15 @@ function loadCachedCms() {
         exp.style.display = 'block';
         exp.style.background = isRight ? 'rgba(22,163,74,0.14)' : 'rgba(220,38,38,0.12)';
         exp.style.border = isRight ? '1px solid #16a34a' : '1px solid #dc2626';
-        exp.textContent = (isRight ? (l === 'pa' ? '✅ ਸ਼ਾਬਾਸ਼! ' : '✅ Correct! ') : (l === 'pa' ? '💡 ਸਹੀ ਉੱਤਰ: ' : '💡 Explanation: ')) + (l === 'pa' ? q.expPa : q.expEn);
+        var expText = l === 'pa' ? q.expPa : q.expEn;
+        var rightOpt = opts[q.ans] || '';
+        if (expText) {
+          exp.textContent = (isRight ? (l === 'pa' ? '✅ ਸ਼ਾਬਾਸ਼! ' : '✅ Correct! ') : (l === 'pa' ? '💡 ਸਹੀ ਉੱਤਰ: ' : '💡 Explanation: ')) + expText;
+        } else {
+          exp.textContent = isRight
+            ? (l === 'pa' ? ('✅ ਸ਼ਾਬਾਸ਼! ਬਿਲਕੁਲ ਸਹੀ ਉੱਤਰ: ' + rightOpt) : ('✅ Correct! Answer: ' + rightOpt))
+            : (l === 'pa' ? ('💡 ਸਹੀ ਉੱਤਰ: ' + rightOpt) : ('💡 Correct Answer: ' + rightOpt));
+        }
         document.getElementById('aedChNextBtn').style.display = 'inline-flex';
       });
     });
@@ -2526,7 +2826,7 @@ function loadCachedCms() {
     });
   }
 
-  function buildScoreCardPngDataUrl(name, score, total, xp, rankTxt) {
+  function buildScoreCardPngDataUrl(name, cls, score, total, xp, rankTxt) {
     var c = document.createElement('canvas');
     c.width = 1080; c.height = 1080;
     var ctx = c.getContext('2d');
@@ -2544,13 +2844,12 @@ function loadCachedCms() {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#fde047';
     ctx.font = '800 34px Inter, sans-serif';
-    ctx.fillText('AmaЯEduDesk Science Hub', 540, 130);
+    ctx.fillText('AmaЯEduDesk Science Hub', 540, 128);
 
     ctx.fillStyle = '#bae6fd';
     ctx.font = '700 26px "Noto Sans Gurmukhi", Inter, sans-serif';
-    ctx.fillText('5-MINUTE DAILY SCIENCE CHALLENGE', 540, 178);
+    ctx.fillText('CLASS ' + cls + ' • 5-MINUTE DAILY SCIENCE CHALLENGE', 540, 176);
 
-    // Big Score Circle
     ctx.beginPath(); ctx.arc(540, 415, 165, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(15, 23, 42, 0.72)'; ctx.fill();
     ctx.lineWidth = 10; ctx.strokeStyle = '#34d399'; ctx.stroke();
@@ -2570,12 +2869,12 @@ function loadCachedCms() {
     if (name && name.trim()) {
       ctx.fillStyle = '#6ee7b7';
       ctx.font = '700 34px "Noto Sans Gurmukhi", Inter, sans-serif';
-      ctx.fillText('Student: ' + name.trim(), 540, 742);
+      ctx.fillText('Student: ' + name.trim() + ' (Class ' + cls + ')', 540, 742);
     }
 
     ctx.fillStyle = '#e2e8f0';
     ctx.font = '600 26px "Noto Sans Gurmukhi", Inter, sans-serif';
-    ctx.fillText('PSEB + NCERT • Class 6–10 Bilingual Science', 540, 845);
+    ctx.fillText('PSEB + NCERT • ਜਮਾਤ ' + cls + 'ਵੀਂ ਸਾਇੰਸ', 540, 845);
 
     ctx.fillStyle = '#fbbf24';
     ctx.font = '700 24px "Noto Sans Gurmukhi", Inter, sans-serif';
@@ -2587,8 +2886,10 @@ function loadCachedCms() {
     var l = getLang();
     var total = chState.questions.length;
     var score = chState.score;
+    var cls = chState.cls;
     var xp = score * 10 + (score >= 8 ? 20 : 0);
     var rankTxt = getRank(score, l);
+    var prog = getClassProgress(cls);
 
     var st = loadStats();
     st.played = (st.played || 0) + 1;
@@ -2602,16 +2903,18 @@ function loadCachedCms() {
           '<button type="button" id="aedChResClose" style="background:transparent;border:none;font-size:22px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
         '</div>' +
         '<div style="font-size:44px;margin-bottom:4px;">' + (score >= 7 ? '🏆' : '🎯') + '</div>' +
-        '<h3 id="aedChTitle" style="font-size:22px;font-weight:800;margin:0 0 6px;">' + rankTxt + '</h3>' +
+        '<span style="font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#e0f2fe;color:#0369a1;">' + (l === 'pa' ? ('ਜਮਾਤ ' + cls + 'ਵੀਂ ਸਾਇੰਸ') : ('Class ' + cls + ' Science')) + '</span>' +
+        '<h3 id="aedChTitle" style="font-size:22px;font-weight:800;margin:8px 0 4px;">' + rankTxt + '</h3>' +
         '<p style="font-size:34px;font-weight:900;color:#059669;margin:4px 0;">' + score + ' / ' + total + '</p>' +
-        '<p style="font-size:13px;font-weight:700;opacity:0.8;margin:0 0 14px;">+' + xp + ' XP • ' + (l === 'pa' ? ('ਕੁੱਲ XP: ' + st.xp + ' • ਸਰਵੋਤਮ: ' + st.best + '/10') : ('Total XP: ' + st.xp + ' • Best: ' + st.best + '/10')) + '</p>' +
+        '<p style="font-size:13px;font-weight:700;opacity:0.8;margin:0 0 6px;">+' + xp + ' XP • ' + (l === 'pa' ? ('ਕੁੱਲ XP: ' + st.xp + ' • ਸਰਵੋਤਮ: ' + st.best + '/10') : ('Total XP: ' + st.xp + ' • Best: ' + st.best + '/10')) + '</p>' +
+        '<p style="font-size:12px;font-weight:700;color:#0284c7;margin:0 0 14px;">' + (l === 'pa' ? ('📚 ਜਮਾਤ ' + cls + 'ਵੀਂ ਦੇ ' + prog.unseen + '/' + prog.total + ' ਨਵੇਂ ਸਵਾਲ ਹੋਰ ਬਾਕੀ ਹਨ!') : ('📚 ' + prog.unseen + '/' + prog.total + ' fresh questions still left for Class ' + cls + '!')) + '</p>' +
         '<div style="margin:0 auto 14px;max-width:320px;">' +
           '<input type="text" id="aedChStudentName" maxlength="30" placeholder="' + (l === 'pa' ? 'ਆਪਣਾ ਨਾਮ ਲਿਖੋ (ਸਕੋਰ ਕਾਰਡ ਲਈ)' : 'Your Name (optional for Score Card)') + '" style="width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid #94a3b8;font-size:13px;background:transparent;color:inherit;" />' +
         '</div>' +
         '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px;">' +
           '<button type="button" id="aedChShareTextBtn" class="aed-ch-btn" style="background:#16a34a;color:#fff;">📤 ' + (l === 'pa' ? 'WhatsApp ਸ਼ੇਅਰ' : 'Share Score') + '</button>' +
           '<button type="button" id="aedChSaveCardBtn" class="aed-ch-btn" style="background:#f59e0b;color:#0f172a;">🖼️ ' + (l === 'pa' ? 'ਸਕੋਰ ਕਾਰਡ PNG' : 'Score Card PNG') + '</button>' +
-          '<button type="button" id="aedChRetryBtn" class="aed-ch-btn" style="background:#0f3d5e;color:#fff;">↻ ' + (l === 'pa' ? 'ਦੁਬਾਰਾ ਖੇਡੋ' : 'Play Again') + '</button>' +
+          '<button type="button" id="aedChRetryBtn" class="aed-ch-btn" style="background:#0f3d5e;color:#fff;">↻ ' + (l === 'pa' ? 'ਅਗਲੇ 10 ਨਵੇਂ ਸਵਾਲ' : 'Next 10 Fresh Qs') + '</button>' +
         '</div>' +
         '<div id="aedChCardPreviewWrap" style="display:none;margin-top:10px;">' +
           '<img id="aedChCardPreviewImg" src="" alt="Score Card" style="width:100%;max-width:300px;border-radius:16px;border:2px solid #fbbf24;margin:0 auto 8px;display:block;" />' +
@@ -2620,14 +2923,14 @@ function loadCachedCms() {
       '</div>';
 
     document.getElementById('aedChResClose').addEventListener('click', closeChallenge);
-    document.getElementById('aedChRetryBtn').addEventListener('click', openChallenge);
+    document.getElementById('aedChRetryBtn').addEventListener('click', openClassPicker);
 
     document.getElementById('aedChShareTextBtn').addEventListener('click', function() {
       var nm = (document.getElementById('aedChStudentName').value || '').trim();
       var url = window.location.origin + window.location.pathname;
       var msg = l === 'pa'
-        ? ('🏆 ' + (nm ? nm + ' ਨੇ ' : 'ਮੈਂ ') + 'AmaЯEduDesk Science Hub ਦੇ 5-ਮਿੰਟ ਡੇਲੀ ਚੈਲੇਂਜ ਵਿੱਚ ' + score + '/' + total + ' (' + rankTxt + ') ਸਕੋਰ ਕੀਤਾ! ਤੁਸੀਂ ਵੀ ਟਰਾਈ ਕਰੋ 👉 ' + url)
-        : ('🏆 ' + (nm ? nm + ' scored ' : 'I scored ') + score + '/' + total + ' (' + rankTxt + ') in the AmaЯEduDesk 5-Min Daily Science Challenge! Try it here 👉 ' + url);
+        ? ('🏆 ' + (nm ? nm + ' ਨੇ ' : 'ਮੈਂ ') + 'AmaЯEduDesk Science Hub (ਜਮਾਤ ' + cls + 'ਵੀਂ) ਦੇ 5-ਮਿੰਟ ਡੇਲੀ ਚੈਲੇਂਜ ਵਿੱਚ ' + score + '/' + total + ' (' + rankTxt + ') ਸਕੋਰ ਕੀਤਾ! ਤੁਸੀਂ ਵੀ ਟਰਾਈ ਕਰੋ 👉 ' + url)
+        : ('🏆 ' + (nm ? nm + ' scored ' : 'I scored ') + score + '/' + total + ' (' + rankTxt + ') in the AmaЯEduDesk Class ' + cls + ' Daily Science Challenge! Try it here 👉 ' + url);
       if (navigator.share) {
         navigator.share({ title: 'AmaЯEduDesk Daily Challenge', text: msg }).catch(function() {});
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2639,7 +2942,7 @@ function loadCachedCms() {
 
     document.getElementById('aedChSaveCardBtn').addEventListener('click', function() {
       var nm = (document.getElementById('aedChStudentName').value || '').trim();
-      var dataUrl = buildScoreCardPngDataUrl(nm, score, total, xp, rankTxt);
+      var dataUrl = buildScoreCardPngDataUrl(nm, cls, score, total, xp, rankTxt);
       var wrap = document.getElementById('aedChCardPreviewWrap');
       var img = document.getElementById('aedChCardPreviewImg');
       img.src = dataUrl;
@@ -2647,7 +2950,7 @@ function loadCachedCms() {
       try {
         var a = document.createElement('a');
         a.href = dataUrl;
-        a.download = 'AmaREduDesk_Daily_Challenge_Score.png';
+        a.download = 'AmaREduDesk_Class' + cls + '_Challenge_Score.png';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
       } catch (_) {}
     });
@@ -2660,7 +2963,7 @@ function loadCachedCms() {
       btn.type = 'button';
       btn.id = 'aedDailyChallengeBtn';
       btn.className = 'aed-challenge-launch-btn';
-      btn.addEventListener('click', openChallenge);
+      btn.addEventListener('click', openClassPicker);
       meta.insertBefore(btn, meta.firstChild);
     }
     syncChallengeBtnLabel();
