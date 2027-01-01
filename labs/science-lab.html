@@ -138,24 +138,29 @@ footer{text-align:center;padding:12px 16px;font-size:12px;color:var(--slate-500)
 .sp-flow{stroke-dasharray:7 7;animation:spFlowDash 1s linear infinite}
 .sp-flow.off{animation-play-state:paused;opacity:.18}
 
-/* AmaЯEduDesk Science Hub High-Contrast Dark Mode Sync */
-body.dark-mode{background:#020617;color:#f8fafc}
+/* AmaЯEduDesk Science Hub High-Contrast Dark Mode Sync (V5.3 Complete) */
+body.dark-mode{
+  --slate-900:#f8fafc;--slate-700:#e2e8f0;--slate-500:#cbd5e1;
+  background:#020617;color:#f8fafc;
+}
 body.dark-mode .topbar{background:linear-gradient(125deg,#07172e,#0f3d5e);border-bottom:1.5px solid rgba(56,189,248,.35)}
 body.dark-mode .nav-wrap,body.dark-mode .card,body.dark-mode .modal-card{background:#0f172a!important;color:#f8fafc!important;border-color:#334155!important}
+body.dark-mode .class-label,body.dark-mode .ctrl-head,body.dark-mode .legend-bar,body.dark-mode label{color:#e2e8f0!important}
 body.dark-mode .cls-btn,body.dark-mode .lab-pill,body.dark-mode .btn,body.dark-mode .bio-chip,body.dark-mode .metal-pill,body.dark-mode .elem-btn{background:#1e293b;color:#f1f5f9;border-color:#334155}
 body.dark-mode .cls-btn:hover,body.dark-mode .lab-pill:hover,body.dark-mode .btn:hover{background:#334155;color:#ffffff}
 body.dark-mode .cls-btn.active,body.dark-mode .lab-pill.active,body.dark-mode .btn.active,body.dark-mode .btn-primary,body.dark-mode .bio-chip.active,body.dark-mode .metal-pill.active,body.dark-mode .elem-btn.active{background:#0284c7!important;color:#ffffff!important;border-color:#38bdf8!important}
 body.dark-mode .btn-amber{background:rgba(245,158,11,.22);color:#fde68a;border-color:#f59e0b}
 body.dark-mode .readout-box{background:#0b2520!important;border-color:#10b981!important;color:#f1f5f9!important}
 body.dark-mode .readout-title{color:#6ee7b7!important}
+body.dark-mode .readout-box *{color:#f1f5f9}
+body.dark-mode .readout-box .readout-title{color:#6ee7b7!important}
 body.dark-mode .stat-card{background:#1e293b!important;border-color:#334155!important;color:#f8fafc!important}
-body.dark-mode .stat-lbl{color:#94a3b8!important}
-body.dark-mode .stat-val{color:#38bdf8!important}
+body.dark-mode .stat-lbl{color:#cbd5e1!important}
+body.dark-mode .stat-num,body.dark-mode .stat-val{color:#38bdf8!important}
 body.dark-mode .info-box{background:#0c2438!important;border-color:#0284c7!important;color:#e0f2fe!important}
 body.dark-mode .eq-box,body.dark-mode .bal-row{background:#1e293b!important;border-color:#f59e0b!important;color:#fef08a!important}
 body.dark-mode .coef-box{background:#0f172a!important;border-color:#38bdf8!important;color:#ffffff!important}
 body.dark-mode .ctrl-val{background:#0c4a6e!important;color:#e0f2fe!important}
-body.dark-mode .ctrl-lbl,body.dark-mode label{color:#e2e8f0!important}
 body.dark-mode .data-tbl th{background:#0f3d5e!important;color:#ffffff!important}
 body.dark-mode .data-tbl td{color:#f1f5f9!important;border-color:#334155!important}
 body.dark-mode .data-tbl tr.hl{background:#422006!important;color:#fef08a!important}
@@ -165,6 +170,9 @@ body.dark-mode .punnett-tbl td{background:#1e293b!important;color:#f8fafc!import
 body.dark-mode .bal-ok{background:rgba(16,185,129,.22)!important;color:#6ee7b7!important;border:1px solid rgba(52,211,153,.35)}
 body.dark-mode .bal-no{background:rgba(239,68,68,.22)!important;color:#fca5a5!important;border:1px solid rgba(248,113,113,.35)}
 body.dark-mode .bar-track{background:#334155!important}
+body.dark-mode .card [style*="color:#0B4F5C"],body.dark-mode .card [style*="color:#0b4f5c"]{color:#7dd3fc!important}
+body.dark-mode .card [style*="color:#065F46"],body.dark-mode .card [style*="color:#065f46"],body.dark-mode .card [style*="color:#059669"],body.dark-mode .card [style*="color:#0D9488"]{color:#6ee7b7!important}
+body.dark-mode .card [style*="color:#0F172A"],body.dark-mode .card [style*="color:#334155"],body.dark-mode .card [style*="color:#64748B"]{color:#e2e8f0!important}
 body.dark-mode footer{background:#0f172a;color:#94a3b8;border-top:1px solid #1e293b}
 body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;border-color:#475569}
 </style>
