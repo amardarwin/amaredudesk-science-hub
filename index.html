@@ -222,6 +222,199 @@
     }
 
   </style>
+
+<!-- AMAREDU_DASHBOARD_V2_STYLE_START -->
+<style id="amareduDashboardV2Style">
+  /* World-Class Student-First Visual Polish */
+  body {
+    background: radial-gradient(circle at 12% 0%, #e0f2fe 0%, #f8fafc 46%, #fefce8 100%);
+    padding-bottom: 76px;
+  }
+  @media (min-width: 640px) {
+    body { padding-bottom: 16px; }
+  }
+  body.dark-mode {
+    background: radial-gradient(circle at 15% 0%, #0b1e38 0%, #080f1e 55%, #0f172a 100%) !important;
+  }
+
+  /* Clean Responsive Header: hide desktop nav on narrow mobile (Bottom Tab Bar takes over!) */
+  @media (max-width: 639px) {
+    header nav[aria-label="Student navigation"] {
+      display: none !important;
+    }
+  }
+
+  /* Premium Luminous Hero Banner */
+  #hubHero {
+    border-radius: 22px !important;
+    border: 1px solid rgba(14, 116, 144, 0.18) !important;
+    box-shadow: 0 12px 32px -12px rgba(15, 61, 94, 0.14) !important;
+    overflow: hidden;
+  }
+  #hubHero > div:first-child {
+    background: linear-gradient(125deg, #0b2c48 0%, #0f4c75 55%, #0e7490 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    padding: 18px 20px !important;
+    position: relative;
+  }
+  #hubHero > div:first-child h1 {
+    color: #ffffff !important;
+    letter-spacing: -0.015em;
+  }
+  #hubHero > div:first-child p {
+    color: #bae6fd !important;
+  }
+  #hubHero > div:first-child [data-i18n="heroPill"] {
+    background: rgba(251, 191, 36, 0.2) !important;
+    color: #fde68a !important;
+    border-color: rgba(251, 191, 36, 0.45) !important;
+  }
+  .aed-hero-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .aed-streak-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.18);
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    color: #fef08a;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  }
+  .aed-install-btn {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #10b981;
+    color: #022c22;
+    font-size: 12px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    transition: transform 0.15s ease;
+  }
+  .aed-install-btn:hover { transform: translateY(-1px); }
+
+  /* Tactile Elevated Cards & Quick Access */
+  #hubHero .grid > div,
+  #studentDashRow > div,
+  #quickAccessSection,
+  #quickAccessSection button,
+  #quickAccessSection a {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  #hubHero .grid > div:hover,
+  #quickAccessSection button:hover,
+  #quickAccessSection a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -8px rgba(15, 61, 94, 0.18);
+  }
+  #studentDashRow > div {
+    border-radius: 20px !important;
+    box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.12) !important;
+  }
+  #classTabs .cls-pill {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  #classTabs .cls-pill:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Dark Mode Card & Text Polish */
+  body.dark-mode #hubHero,
+  body.dark-mode #studentDashRow > div,
+  body.dark-mode #quickAccessSection {
+    background: rgba(15, 23, 42, 0.86) !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+  }
+  body.dark-mode #hubHero .grid > div {
+    background: rgba(30, 41, 59, 0.72) !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+  }
+  body.dark-mode #hubHero .grid > div .text-slate-600,
+  body.dark-mode #studentDashRow .text-slate-500,
+  body.dark-mode #studentDashRow .text-slate-600,
+  body.dark-mode #qaHeading {
+    color: #cbd5e1 !important;
+  }
+  body.dark-mode #studentDashRow h3,
+  body.dark-mode #qotdQuestion,
+  body.dark-mode #dashProgPct {
+    color: #f8fafc !important;
+  }
+  body.dark-mode #quickAccessSection button,
+  body.dark-mode #quickAccessSection a {
+    background: rgba(30, 41, 59, 0.78) !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+  }
+  body.dark-mode #quickAccessSection span {
+    color: #f1f5f9 !important;
+  }
+
+  /* Native-App Mobile Bottom Navigation Bar */
+  #mobileBottomNav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid #e2e8f0;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  }
+  @media (min-width: 640px) {
+    #mobileBottomNav { display: none !important; }
+  }
+  body.dark-mode #mobileBottomNav {
+    background: rgba(15, 23, 42, 0.96);
+    border-top-color: rgba(148, 163, 184, 0.2);
+  }
+  .mbn-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #475569;
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    min-width: 56px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  body.dark-mode .mbn-item { color: #94a3b8; }
+  .mbn-item.is-active {
+    color: #0f3d5e;
+    background: rgba(14, 165, 233, 0.12);
+  }
+  body.dark-mode .mbn-item.is-active {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.16);
+  }
+  .mbn-icon { font-size: 18px; line-height: 1.1; }
+</style>
+<!-- AMAREDU_DASHBOARD_V2_STYLE_END -->
 </head>
 <body class="text-slate-800 antialiased">
 
@@ -400,7 +593,7 @@
             <i data-lucide="gamepad-2" class="w-5 h-5 text-emerald-700"></i>
             <span class="text-xs font-extrabold text-emerald-700" id="qaQuizLbl">ਕੁਇਜ਼ (1,244)</span>
           </a>
-          <button type="button" id="qaDiagramsLink" onclick="switchGlobalView(\'diagrams\')" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-amber-200 bg-amber-50/50 hover:border-amber-400 transition">
+          <button type="button" id="qaDiagramsLink" data-qa-view="diagrams" class="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border border-amber-200 bg-amber-50/50 hover:border-amber-400 transition">
             <i data-lucide="image" class="w-5 h-5 text-amber-700"></i>
             <span class="text-xs font-extrabold text-amber-800" id="qaDiagramsLbl">ਚਿੱਤਰ (44)</span>
           </button>
@@ -1265,7 +1458,7 @@ function loadCachedCms() {
             <div class="text-sm font-extrabold text-amber-900">🎨 ${lang === 'pa' ? 'ਇੰਟਰੈਕਟਿਵ HD ਡਾਇਗ੍ਰਾਮ (' + interItems.length + ') — ਟੈਪ, ਕੁਇਜ਼, ਸਕੈੱਚ ਤੇ A4 ਪ੍ਰਿੰਟ' : 'Interactive HD Diagrams (' + interItems.length + ') — Tap, Quiz, Sketch & A4 Print'}</div>
             <div class="text-xs text-amber-800 mt-0.5">${lang === 'pa' ? 'ਕਿਸੇ ਵੀ ਡਾਇਗ੍ਰਾਮ ’ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਸਿੱਧਾ ਖੋਲ੍ਹੋ:' : 'Tap any diagram below to launch it directly:'}</div>
           </div>
-          <button type="button" onclick="switchGlobalView('diagrams')" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold whitespace-nowrap">${lang === 'pa' ? 'ਸਾਰੇ 44 ਡਾਇਗ੍ਰਾਮ →' : 'All 44 Diagrams →'}</button>
+          <button type="button" data-qa-view="diagrams" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold whitespace-nowrap">${lang === 'pa' ? 'ਸਾਰੇ 44 ਡਾਇਗ੍ਰਾਮ →' : 'All 44 Diagrams →'}</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
           ${interItems.map((item, idx) => `
@@ -1865,5 +2058,174 @@ function loadCachedCms() {
 })();
 </script>
 <!-- AMAREDU_SPEED_ENGINE_V1_END -->
+
+<!-- AMAREDU_DASHBOARD_V2_START -->
+<nav id="mobileBottomNav" aria-label="Mobile quick navigation" class="no-print">
+  <button type="button" class="mbn-item is-active" data-mbn-view="chapters">
+    <span class="mbn-icon">📚</span>
+    <span data-mbn-pa="ਅਧਿਆਇ" data-mbn-en="Chapters">ਅਧਿਆਇ</span>
+  </button>
+  <button type="button" class="mbn-item" data-mbn-view="diagrams">
+    <span class="mbn-icon">🎨</span>
+    <span data-mbn-pa="ਚਿੱਤਰ" data-mbn-en="Diagrams">ਚਿੱਤਰ</span>
+  </button>
+  <button type="button" class="mbn-item" data-mbn-view="formulas">
+    <span class="mbn-icon">📐</span>
+    <span data-mbn-pa="ਸੂਤਰ" data-mbn-en="Formulas">ਸੂਤਰ</span>
+  </button>
+  <a id="mbnQuizLink" href="quiz.html" class="mbn-item">
+    <span class="mbn-icon">🎮</span>
+    <span data-mbn-pa="ਕੁਇਜ਼" data-mbn-en="Quiz">ਕੁਇਜ਼</span>
+  </a>
+  <button type="button" class="mbn-item" data-mbn-view="bookmarks">
+    <span class="mbn-icon">⭐</span>
+    <span data-mbn-pa="ਸੇਵ" data-mbn-en="Saved">ਸੇਵ</span>
+  </button>
+</nav>
+<script id="amareduDashboardV2Script">
+(function() {
+  if (window.__amareduDashV2Init) return;
+  window.__amareduDashV2Init = true;
+
+  function getLangSafe() {
+    try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
+    catch (_) { return 'pa'; }
+  }
+
+  // 1. Daily Study Streak Engine (Stored cleanly in localStorage)
+  function updateAndGetStreak() {
+    try {
+      var today = new Date();
+      var key = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+      var data = JSON.parse(localStorage.getItem('amaredu_streak_v1') || '{"last":"","count":0}');
+      if (data.last !== key) {
+        var yest = new Date(today.getTime() - 86400000);
+        var yKey = yest.getFullYear() + '-' + String(yest.getMonth() + 1).padStart(2, '0') + '-' + String(yest.getDate()).padStart(2, '0');
+        data.count = (data.last === yKey) ? (data.count + 1) : 1;
+        data.last = key;
+        localStorage.setItem('amaredu_streak_v1', JSON.stringify(data));
+      }
+      return Math.max(1, data.count || 1);
+    } catch (_) {
+      return 1;
+    }
+  }
+
+  // 2. Inject Streak Badge & PWA Install Button into Hero Header
+  var deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    var ib = document.getElementById('aedInstallAppBtn');
+    if (ib) ib.style.display = 'inline-flex';
+  });
+
+  function enhanceHeroAndStats() {
+    var heroTop = document.querySelector('#hubHero > div:first-child');
+    if (heroTop && !document.getElementById('aedHeroMeta')) {
+      var streak = updateAndGetStreak();
+      var meta = document.createElement('div');
+      meta.id = 'aedHeroMeta';
+      meta.className = 'aed-hero-meta';
+
+      var sp = document.createElement('span');
+      sp.id = 'aedStreakPill';
+      sp.className = 'aed-streak-pill';
+      sp.dataset.streak = String(streak);
+
+      var ib = document.createElement('button');
+      ib.type = 'button';
+      ib.id = 'aedInstallAppBtn';
+      ib.className = 'aed-install-btn';
+      ib.textContent = '📲 Install App';
+      ib.addEventListener('click', function() {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.finally(function() {
+          deferredInstallPrompt = null;
+          ib.style.display = 'none';
+        });
+      });
+
+      meta.appendChild(sp);
+      meta.appendChild(ib);
+      heroTop.appendChild(meta);
+    }
+
+    // Make the 4 Hero Stat Cards clickable shortcuts
+    var statCards = document.querySelectorAll('#hubHero .grid > div');
+    if (statCards.length >= 4) {
+      statCards[2].style.cursor = 'pointer';
+      statCards[2].addEventListener('click', function() {
+        window.location.href = 'quiz.html?lang=' + getLangSafe() + '&from=hub';
+      });
+      statCards[3].style.cursor = 'pointer';
+      statCards[3].addEventListener('click', function() {
+        if (typeof switchGlobalView === 'function') switchGlobalView('bookmarks');
+      });
+    }
+
+    syncDashV2Labels();
+  }
+
+  function syncDashV2Labels() {
+    var l = getLangSafe();
+    var sp = document.getElementById('aedStreakPill');
+    if (sp) {
+      var cnt = sp.dataset.streak || '1';
+      sp.textContent = l === 'pa' ? ('🔥 ' + cnt + ' ਦਿਨ ਸਟ੍ਰੀਕ') : ('🔥 ' + cnt + ' Day Streak');
+    }
+    var ib = document.getElementById('aedInstallAppBtn');
+    if (ib) {
+      ib.textContent = l === 'pa' ? '📲 ਐਪ ਇੰਸਟਾਲ ਕਰੋ' : '📲 Install App';
+    }
+    document.querySelectorAll('#mobileBottomNav [data-mbn-pa]').forEach(function(el) {
+      el.textContent = l === 'pa' ? el.getAttribute('data-mbn-pa') : el.getAttribute('data-mbn-en');
+    });
+    var mbnQuiz = document.getElementById('mbnQuizLink');
+    if (mbnQuiz) mbnQuiz.href = 'quiz.html?lang=' + l + '&from=hub';
+  }
+
+  // 3. Wire Mobile Bottom Navigation Bar to existing switchGlobalView
+  document.querySelectorAll('#mobileBottomNav button[data-mbn-view]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var view = btn.getAttribute('data-mbn-view');
+      if (typeof switchGlobalView === 'function') {
+        switchGlobalView(view);
+      } else {
+        var topBtn = document.querySelector('.gnav-btn[data-gview="' + view + '"]');
+        if (topBtn) topBtn.click();
+      }
+      document.querySelectorAll('#mobileBottomNav .mbn-item').forEach(function(b) {
+        b.classList.toggle('is-active', b === btn);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Keep mobile bottom nav active state in sync when desktop/quick-access buttons switch views
+  document.addEventListener('click', function(e) {
+    var target = e.target && e.target.closest ? e.target.closest('[data-gview], [data-qa-view], #langToggleBtn') : null;
+    if (!target) return;
+    if (target.id === 'langToggleBtn') {
+      setTimeout(syncDashV2Labels, 40);
+      return;
+    }
+    var v = target.getAttribute('data-gview') || target.getAttribute('data-qa-view');
+    if (v) {
+      document.querySelectorAll('#mobileBottomNav button[data-mbn-view]').forEach(function(b) {
+        b.classList.toggle('is-active', b.getAttribute('data-mbn-view') === v);
+      });
+    }
+  }, true);
+
+  if (document.readyState === 'complete') {
+    setTimeout(enhanceHeroAndStats, 40);
+  } else {
+    window.addEventListener('load', function() { setTimeout(enhanceHeroAndStats, 40); });
+  }
+})();
+</script>
+<!-- AMAREDU_DASHBOARD_V2_END -->
 </body>
 </html>
