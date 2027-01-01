@@ -131,16 +131,42 @@ footer{text-align:center;padding:12px 16px;font-size:12px;color:var(--slate-500)
 .elem-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
 
 
-/* AmaЯEduDesk Science Hub Dark Mode Sync */
+/* Balancer Status Pills & Series-Parallel Flow Animation */
+.bal-ok{background:#D1FAE5;color:#065F46;font-weight:700}
+.bal-no{background:#FEE2E2;color:#991B1B;font-weight:700}
+@keyframes spFlowDash{from{stroke-dashoffset:28}to{stroke-dashoffset:0}}
+.sp-flow{stroke-dasharray:7 7;animation:spFlowDash 1s linear infinite}
+.sp-flow.off{animation-play-state:paused;opacity:.18}
+
+/* AmaЯEduDesk Science Hub High-Contrast Dark Mode Sync */
 body.dark-mode{background:#020617;color:#f8fafc}
 body.dark-mode .topbar{background:linear-gradient(125deg,#07172e,#0f3d5e);border-bottom:1.5px solid rgba(56,189,248,.35)}
-body.dark-mode .nav-wrap,body.dark-mode .card,body.dark-mode .modal-box,body.dark-mode .ctrl-card,body.dark-mode .info-card,body.dark-mode .readout{background:#0f172a!important;color:#f8fafc!important;border-color:#334155!important}
-body.dark-mode .cls-btn,body.dark-mode .lab-pill,body.dark-mode .btn{background:#1e293b;color:#f1f5f9;border-color:#334155}
-body.dark-mode .cls-btn.active,body.dark-mode .lab-pill.active{background:#0284c7!important;color:#ffffff!important;border-color:#38bdf8!important}
-body.dark-mode .stat-box,body.dark-mode .formula-box,body.dark-mode .note-box,body.dark-mode .mcq-opt,body.dark-mode .sub-card{background:#1e293b!important;color:#f8fafc!important;border-color:#334155!important}
+body.dark-mode .nav-wrap,body.dark-mode .card,body.dark-mode .modal-card{background:#0f172a!important;color:#f8fafc!important;border-color:#334155!important}
+body.dark-mode .cls-btn,body.dark-mode .lab-pill,body.dark-mode .btn,body.dark-mode .bio-chip,body.dark-mode .metal-pill,body.dark-mode .elem-btn{background:#1e293b;color:#f1f5f9;border-color:#334155}
+body.dark-mode .cls-btn:hover,body.dark-mode .lab-pill:hover,body.dark-mode .btn:hover{background:#334155;color:#ffffff}
+body.dark-mode .cls-btn.active,body.dark-mode .lab-pill.active,body.dark-mode .btn.active,body.dark-mode .btn-primary,body.dark-mode .bio-chip.active,body.dark-mode .metal-pill.active,body.dark-mode .elem-btn.active{background:#0284c7!important;color:#ffffff!important;border-color:#38bdf8!important}
+body.dark-mode .btn-amber{background:rgba(245,158,11,.22);color:#fde68a;border-color:#f59e0b}
+body.dark-mode .readout-box{background:#0b2520!important;border-color:#10b981!important;color:#f1f5f9!important}
+body.dark-mode .readout-title{color:#6ee7b7!important}
+body.dark-mode .stat-card{background:#1e293b!important;border-color:#334155!important;color:#f8fafc!important}
+body.dark-mode .stat-lbl{color:#94a3b8!important}
+body.dark-mode .stat-val{color:#38bdf8!important}
+body.dark-mode .info-box{background:#0c2438!important;border-color:#0284c7!important;color:#e0f2fe!important}
+body.dark-mode .eq-box,body.dark-mode .bal-row{background:#1e293b!important;border-color:#f59e0b!important;color:#fef08a!important}
+body.dark-mode .coef-box{background:#0f172a!important;border-color:#38bdf8!important;color:#ffffff!important}
+body.dark-mode .ctrl-val{background:#0c4a6e!important;color:#e0f2fe!important}
+body.dark-mode .ctrl-lbl,body.dark-mode label{color:#e2e8f0!important}
+body.dark-mode .data-tbl th{background:#0f3d5e!important;color:#ffffff!important}
+body.dark-mode .data-tbl td{color:#f1f5f9!important;border-color:#334155!important}
+body.dark-mode .data-tbl tr.hl{background:#422006!important;color:#fef08a!important}
+body.dark-mode .data-tbl tr.hl td{color:#fef08a!important}
+body.dark-mode .punnett-tbl th{background:#0c4a6e!important;color:#e0f2fe!important;border-color:#38bdf8!important}
+body.dark-mode .punnett-tbl td{background:#1e293b!important;color:#f8fafc!important;border-color:#38bdf8!important}
+body.dark-mode .bal-ok{background:rgba(16,185,129,.22)!important;color:#6ee7b7!important;border:1px solid rgba(52,211,153,.35)}
+body.dark-mode .bal-no{background:rgba(239,68,68,.22)!important;color:#fca5a5!important;border:1px solid rgba(248,113,113,.35)}
+body.dark-mode .bar-track{background:#334155!important}
 body.dark-mode footer{background:#0f172a;color:#94a3b8;border-top:1px solid #1e293b}
 body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;border-color:#475569}
-
 </style>
 </head>
 <body>
@@ -156,8 +182,6 @@ body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;bord
     </div>
     <div class="top-actions">
       <button class="top-pill hidden" id="btn-install-pwa" type="button" style="background:#F59E0B;color:#fff;border-color:#F59E0B">📲 Install App</button>
-      <button class="top-pill" id="btn-open-formulas" type="button">📐 Formulas</button>
-      <button class="top-pill" id="btn-open-quiz" type="button">📝 Quick MCQ</button>
       <button class="top-pill" id="btn-theme-lab" type="button">🌙</button>
       <button class="top-pill" id="btn-fullscreen" type="button">⛶ Fullscreen</button>
       <div class="lang-toggle" role="group" aria-label="Language">
@@ -903,30 +927,31 @@ body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;bord
 </section>
 
 <!-- ==================== 23. CLASS 10: CARBON COMPOUNDS & MENDEL GENETICS ==================== -->
-<section class="lab-section" id="sec-carbgen">
+<section class="lab-section" id="sec-carbon">
   <div class="card">
-    <div class="toolbar">
-      <div class="btn-group">
-        <button class="btn active" id="cg-tab-carb" type="button">Ch 4: Carbon Functional Groups</button>
-        <button class="btn" id="cg-tab-gen" type="button">Ch 8: Mendel's Punnett Square</button>
-      </div>
-    </div>
-    <div id="cg-panel-carb" class="grid-main">
+    <div style="font-size:14px;font-weight:800;margin-bottom:10px" id="carb-head-lbl">Ch 4: Carbon &amp; Functional Groups (Chemistry)</div>
+    <div class="grid-main">
       <div>
-        <div style="font-size:12.5px;font-weight:700;margin-bottom:6px">1. Carbon Atoms (C1–C5):</div>
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:6px" id="carb-c-lbl">1. Carbon Atoms (C1–C5):</div>
         <div class="btn-group" style="margin-bottom:10px" id="cg-c-btns"></div>
-        <div style="font-size:12.5px;font-weight:700;margin-bottom:6px">2. Functional Group / Series:</div>
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:6px" id="carb-g-lbl">2. Functional Group / Series:</div>
         <div class="btn-group" style="margin-bottom:10px" id="cg-g-btns"></div>
         <div class="eq-box" id="cg-carb-out">CH₄ — Methane (Alkane)</div>
       </div>
       <div>
         <div class="readout-box" style="margin-top:0">
-          <div class="readout-title">IUPAC Name, Formula &amp; Series</div>
+          <div class="readout-title" id="carb-res-lbl">IUPAC Name, Formula &amp; Series</div>
           <div id="cg-carb-desc" style="font-size:13.5px;line-height:1.6"></div>
         </div>
       </div>
     </div>
-    <div id="cg-panel-gen" class="grid-main hidden">
+  </div>
+</section>
+
+<section class="lab-section" id="sec-genetics">
+  <div class="card">
+    <div style="font-size:14px;font-weight:800;margin-bottom:10px" id="gen-head-lbl">Ch 8: Heredity — Mendel's Punnett Square (Biology)</div>
+    <div class="grid-main">
       <div>
         <div class="btn-group" style="margin-bottom:12px">
           <span style="font-weight:700;font-size:13px">Parent 1:</span>
@@ -942,8 +967,53 @@ body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;bord
       </div>
       <div>
         <div class="readout-box" style="margin-top:0">
-          <div class="readout-title">Offspring Ratio (F₂ Generation)</div>
+          <div class="readout-title" id="gen-res-lbl">Offspring Ratio (F₂ Generation)</div>
           <div id="cg-gen-desc" style="font-size:13.5px;line-height:1.6"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lab-section" id="sec-serpar">
+  <div class="card">
+    <div class="toolbar">
+      <div class="btn-group">
+        <button class="btn active" id="sp-mode-series" type="button">⚡ ਲੜੀ-ਕ੍ਰਮ (Series)</button>
+        <button class="btn" id="sp-mode-parallel" type="button">🔀 ਸਮਾਂਤਰ-ਕ੍ਰਮ (Parallel)</button>
+      </div>
+      <button class="btn btn-amber" id="sp-fault-btn" type="button">💡 ਬਲਬ 1: ਠੀਕ ਹੈ (Click to Fuse)</button>
+    </div>
+    <div class="grid-main">
+      <div>
+        <div class="svg-stage" style="padding:10px;background:#0f172a;border-color:#334155;">
+          <svg id="sp-svg" viewBox="0 0 540 300" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+        <div class="eq-box" id="sp-formula-box" style="margin-top:10px;text-align:center;">Rs = R₁ + R₂</div>
+      </div>
+      <div>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px">
+            <span id="sp-lbl-v">ਬੈਟਰੀ ਵੋਲਟੇਜ (V)</span><span class="ctrl-val" id="sp-v-val">12 V</span>
+          </div>
+          <input type="range" id="sp-v" min="3" max="24" step="1" value="12" style="width:100%" />
+        </div>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px">
+            <span id="sp-lbl-r1">ਪ੍ਰਤੀਰੋਧ R₁ (Bulb 1)</span><span class="ctrl-val" id="sp-r1-val">4 Ω</span>
+          </div>
+          <input type="range" id="sp-r1" min="1" max="20" step="1" value="4" style="width:100%" />
+        </div>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px">
+            <span id="sp-lbl-r2">ਪ੍ਰਤੀਰੋਧ R₂ (Bulb 2)</span><span class="ctrl-val" id="sp-r2-val">6 Ω</span>
+          </div>
+          <input type="range" id="sp-r2" min="1" max="20" step="1" value="6" style="width:100%" />
+        </div>
+        <div class="readout-box" style="margin-top:10px">
+          <div class="readout-title" id="sp-readout-title">Live Circuit Readings</div>
+          <div id="sp-readings" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"></div>
+          <div id="sp-note" style="font-size:12.5px;margin-top:10px;line-height:1.5;font-weight:600;"></div>
         </div>
       </div>
     </div>
@@ -1012,11 +1082,13 @@ body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;bord
     {id:'balancer', cls:['10'], en:'Equation Balancer', pa:'ਸਮੀਕਰਨ ਸੰਤੁਲਨ', tag:'10'},
     {id:'indicators', cls:['10'], en:'Acids & Indicators', pa:'ਤੇਜ਼ਾਬ ਤੇ ਸੂਚਕ', tag:'10'},
     {id:'ph', cls:['10'], en:'pH Scale Lab', pa:'pH ਸਕੇਲ ਲੈਬ', tag:'10'},
-    {id:'carbgen', cls:['10'], en:'Carbon & Genetics', pa:'ਕਾਰਬਨ ਤੇ ਅਨੁਵੰਸ਼ਿਕਤਾ', tag:'10'},
+    {id:'carbon', cls:['10'], en:'Carbon Functional Groups', pa:'ਕਾਰਬਨ ਤੇ ਫੰਕਸ਼ਨਲ ਗਰੁੱਪ', tag:'10'},
+    {id:'genetics', cls:['10'], en:'Heredity (Mendel Cross)', pa:'ਅਨੁਵੰਸ਼ਿਕਤਾ (ਮੈਂਡਲ)', tag:'10'},
     {id:'biology', cls:['10','9'], en:'Biology Diagrams', pa:'ਜੀਵ ਵਿਗਿਆਨ ਚਿੱਤਰ', tag:'10'},
     {id:'optics', cls:['10'], en:'Optics (Light)', pa:'ਪ੍ਰਕਾਸ਼ (ਦਰਪਣ/ਲੈੱਨਜ਼)', tag:'10'},
     {id:'eye', cls:['10'], en:'Human Eye Defects', pa:'ਮਨੁੱਖੀ ਅੱਖ ਤੇ ਦੋਸ਼', tag:'10'},
     {id:'elec', cls:['10'], en:'Electricity (Ohm)', pa:'ਬਿਜਲੀ (ਓਹਮ ਨਿਯਮ)', tag:'10'},
+    {id:'serpar', cls:['10'], en:'Series & Parallel Circuits', pa:'ਸੀਰੀਜ਼ ਤੇ ਪੈਰਲਲ ਸਰਕਟ', tag:'10'},
     {id:'magnet', cls:['10'], en:'Magnetic Effects', pa:'ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ', tag:'10'},
     {id:'bohr', cls:['9'], en:'Bohr Atom (1–20)', pa:'ਬੋਹਰ ਪਰਮਾਣੂ ਮਾਡਲ', tag:'9'},
     {id:'matter', cls:['9'], en:'Matter & Energy', pa:'ਪਦਾਰਥ ਤੇ ਊਰਜਾ', tag:'9'},
@@ -1075,6 +1147,7 @@ body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;bord
     document.querySelectorAll('.lab-section').forEach(s => s.classList.remove('active'));
     const act = document.getElementById('sec-' + activeLab);
     if(act) act.classList.add('active');
+    if(activeLab==='biology') renderBiology();
     if(activeLab !== 'sound' && sndAudioOn) toggleSoundAudio(false);
   }
 
@@ -1755,7 +1828,9 @@ body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;bord
     document.getElementById('bio-parts-lbl').textContent = lang==='pa'?'ਚਿੱਤਰ ਉੱਤੇ ਨੰਬਰ ਜਾਂ ਹੇਠਾਂ ਨਾਮ ਦਬਾਓ:':'Click any pin on diagram or label below:';
 
     const db = document.getElementById('bio-diag-btns'); db.innerHTML='';
-    Object.keys(BIO_DIAGS).forEach(k=>{
+    const allowedBioKeys = (activeClass === '9') ? ['neuron'] : Object.keys(BIO_DIAGS);
+    if (!allowedBioKeys.includes(bioKey)) { bioKey = allowedBioKeys[0]; bioSel = 1; }
+    allowedBioKeys.forEach(k=>{
       const b = document.createElement('button'); b.type='button';
       b.className='btn btn-sm'+(k===bioKey?' active':'');
       b.textContent = T(BIO_DIAGS[k].title);
@@ -3376,7 +3451,7 @@ body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;bord
     let ok = true;
     const tbl = allEls.map(el=>{
       const lv=L[el]||0, rv=R[el]||0, eqv=lv===rv; if(!eqv) ok=false;
-      return `<div style="display:flex;justify-content:space-between;padding:4px 8px;border-radius:6px;margin-bottom:4px;background:${eqv?'#D1FAE5':'#FEE2E2'}"><strong>${el}</strong><span>LHS: ${lv} | RHS: ${rv} ${eqv?'✅':'❌'}</span></div>`;
+      return `<div class="${eqv?'bal-ok':'bal-no'}" style="display:flex;justify-content:space-between;padding:5px 9px;border-radius:7px;margin-bottom:5px;"><strong>${el}</strong><span>LHS: ${lv} | RHS: ${rv} ${eqv?'✅':'❌'}</span></div>`;
     }).join('');
     document.getElementById('bal-atom-table').innerHTML = tbl;
     document.getElementById('bal-status-text').innerHTML = ok
@@ -3395,45 +3470,168 @@ body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;bord
     {id:'aldehyde', en:'Aldehyde (−CHO)', suf:'anal', f:n=>n===1?'HCHO':`C${n-1>1?n-1:''}H${2*(n-1)+1}CHO`},
     {id:'acid', en:'Carboxylic Acid (−COOH)', suf:'anoic acid', f:n=>n===1?'HCOOH':`C${n-1>1?n-1:''}H${2*(n-1)+1}COOH`}
   ];
-  function renderCarbGen(){
-    document.getElementById('cg-tab-carb').classList.toggle('active', cgTab==='carb');
-    document.getElementById('cg-tab-gen').classList.toggle('active', cgTab==='gen');
-    document.getElementById('cg-panel-carb').classList.toggle('hidden', cgTab!=='carb');
-    document.getElementById('cg-panel-gen').classList.toggle('hidden', cgTab!=='gen');
-    if(cgTab==='carb'){
-      const cb=document.getElementById('cg-c-btns'); cb.innerHTML='';
-      [1,2,3,4,5].forEach(n=>{
-        const b=document.createElement('button'); b.type='button'; b.className='btn btn-sm'+(n===cgC?' active':'');
-        b.textContent=`C${n} (${C_PREF[n]})`; b.addEventListener('click', ()=>{ cgC=n; renderCarbGen(); }); cb.appendChild(b);
-      });
-      const gb=document.getElementById('cg-g-btns'); gb.innerHTML='';
-      C_GRPS.forEach(g=>{
-        const b=document.createElement('button'); b.type='button'; b.className='btn btn-sm'+(g.id===cgGrp?' active':'');
-        b.textContent=g.en; b.addEventListener('click', ()=>{ cgGrp=g.id; renderCarbGen(); }); gb.appendChild(b);
-      });
-      const gObj=C_GRPS.find(g=>g.id===cgGrp);
-      const name = (cgGrp==='alkene' && cgC===1) ? 'Methene does not exist (needs C=C double bond)' : (C_PREF[cgC]+gObj.suf);
-      document.getElementById('cg-carb-out').textContent = `${gObj.f(cgC)}  —  ${name}`;
-      document.getElementById('cg-carb-desc').textContent = `Homologous Series: ${gObj.en}. Successive members differ by a −CH₂− unit (14 u mass).`;
+  function renderCarbon(){
+    document.getElementById('carb-head-lbl').textContent = lang==='pa' ? 'ਅਧਿਆਇ 4: ਕਾਰਬਨ ਅਤੇ ਫੰਕਸ਼ਨਲ ਗਰੁੱਪ (ਰਸਾਇਣ ਵਿਗਿਆਨ)' : 'Ch 4: Carbon & Functional Groups (Chemistry)';
+    document.getElementById('carb-c-lbl').textContent = lang==='pa' ? '1. ਕਾਰਬਨ ਪਰਮਾਣੂ (C1–C5):' : '1. Carbon Atoms (C1–C5):';
+    document.getElementById('carb-g-lbl').textContent = lang==='pa' ? '2. ਫੰਕਸ਼ਨਲ ਗਰੁੱਪ / ਲੜੀ:' : '2. Functional Group / Series:';
+    document.getElementById('carb-res-lbl').textContent = lang==='pa' ? 'IUPAC ਨਾਮ, ਸੂਤਰ ਅਤੇ ਸਮਜਾਤੀ ਲੜੀ' : 'IUPAC Name, Formula & Homologous Series';
+    const cb=document.getElementById('cg-c-btns'); cb.innerHTML='';
+    [1,2,3,4,5].forEach(n=>{
+      const b=document.createElement('button'); b.type='button'; b.className='btn btn-sm'+(n===cgC?' active':'');
+      b.textContent=`C${n} (${C_PREF[n]})`; b.addEventListener('click', ()=>{ cgC=n; renderCarbon(); }); cb.appendChild(b);
+    });
+    const gb=document.getElementById('cg-g-btns'); gb.innerHTML='';
+    C_GRPS.forEach(g=>{
+      const b=document.createElement('button'); b.type='button'; b.className='btn btn-sm'+(g.id===cgGrp?' active':'');
+      b.textContent=g.en; b.addEventListener('click', ()=>{ cgGrp=g.id; renderCarbon(); }); gb.appendChild(b);
+    });
+    const gObj=C_GRPS.find(g=>g.id===cgGrp);
+    const name = (cgGrp==='alkene' && cgC===1) ? (lang==='pa'?'ਮੀਥੀਨ ਨਹੀਂ ਬਣਦਾ (ਘੱਟੋ-ਘੱਟ 2 ਕਾਰਬਨ ਚਾਹੀਦੇ ਹਨ)':'Methene does not exist (needs C=C double bond)') : (C_PREF[cgC]+gObj.suf);
+    document.getElementById('cg-carb-out').textContent = `${gObj.f(cgC)}  —  ${name}`;
+    document.getElementById('cg-carb-desc').textContent = lang==='pa'
+      ? `ਸਮਜਾਤੀ ਲੜੀ (Homologous Series): ${gObj.en}। ਇਸ ਲੜੀ ਦੇ ਦੋ ਲਗਾਤਾਰ ਮੈਂਬਰਾਂ ਵਿੱਚ −CH₂− ਇਕਾਈ (14 u ਪੁੰਜ) ਦਾ ਅੰਤਰ ਹੁੰਦਾ ਹੈ।`
+      : `Homologous Series: ${gObj.en}. Successive members differ by a −CH₂− unit (14 u molecular mass).`;
+  }
+
+  function renderGenetics(){
+    document.getElementById('gen-head-lbl').textContent = lang==='pa' ? 'ਅਧਿਆਇ 8: ਅਨੁਵੰਸ਼ਿਕਤਾ — ਮੈਂਡਲ ਦਾ ਪੁਨੈੱਟ ਵਰਗ (ਜੀਵ ਵਿਗਿਆਨ)' : 'Ch 8: Heredity — Mendel\'s Punnett Square (Biology)';
+    document.getElementById('gen-res-lbl').textContent = lang==='pa' ? 'ਸੰਤਾਨ ਅਨੁਪਾਤ (F₂ ਪੀੜ੍ਹੀ)' : 'Offspring Ratio (F₂ Generation)';
+    const a1=cgP1.split(''), a2=cgP2.split('');
+    const cells=[]; let tall=0, dwarf=0, cnts={TT:0,Tt:0,tt:0};
+    a1.forEach(x=>a2.forEach(y=>{
+      const g=[x,y].sort().join('');
+      cells.push(g); cnts[g]++; if(g.includes('T')) tall++; else dwarf++;
+    }));
+    const tLbl = lang==='pa'?'🌱 ਲੰਬਾ (Tall)':'🌱 Tall';
+    const dLbl = lang==='pa'?'🌿 ਬੌਣਾ (Dwarf)':'🌿 Dwarf';
+    document.getElementById('cg-punnett-wrap').innerHTML = `<table class="punnett-tbl">
+      <tr><th>×</th><th>${a2[0]}</th><th>${a2[1]}</th></tr>
+      <tr><th>${a1[0]}</th><td>${cells[0]}<br><small>${cells[0].includes('T')?tLbl:dLbl}</small></td><td>${cells[1]}<br><small>${cells[1].includes('T')?tLbl:dLbl}</small></td></tr>
+      <tr><th>${a1[1]}</th><td>${cells[2]}<br><small>${cells[2].includes('T')?tLbl:dLbl}</small></td><td>${cells[3]}<br><small>${cells[3].includes('T')?tLbl:dLbl}</small></td></tr>
+    </table>`;
+    document.getElementById('cg-gen-desc').innerHTML = lang==='pa'
+      ? `<strong>ਫੀਨੋਟਾਈਪ ਅਨੁਪਾਤ:</strong> ਲੰਬੇ ${tall} : ਬੌਣੇ ${dwarf} (${Math.round(tall*25)}% ਲੰਬੇ, ${Math.round(dwarf*25)}% ਬੌਣੇ)<br><strong>ਜੀਨੋਟਾਈਪ:</strong> TT = ${cnts.TT}, Tt = ${cnts.Tt}, tt = ${cnts.tt}<br>ਪ੍ਰਭਾਵੀ ਗੁਣ (T = ਲੰਬਾ) TT ਅਤੇ Tt ਦੋਵਾਂ ਵਿੱਚ ਪ੍ਰਗਟ ਹੁੰਦਾ ਹੈ।`
+      : `<strong>Phenotype Ratio:</strong> Tall ${tall} : Dwarf ${dwarf} (${Math.round(tall*25)}% Tall, ${Math.round(dwarf*25)}% Dwarf)<br><strong>Genotype Counts:</strong> TT = ${cnts.TT}, Tt = ${cnts.Tt}, tt = ${cnts.tt}<br>Dominant trait (T = Tall) expresses in both TT and Tt.`;
+  }
+
+  document.querySelectorAll('[data-p1]').forEach(b=>b.addEventListener('click', ()=>{
+    cgP1=b.dataset.p1;
+    document.querySelectorAll('[data-p1]').forEach(x=>x.classList.toggle('active', x===b));
+    renderGenetics();
+  }));
+  document.querySelectorAll('[data-p2]').forEach(b=>b.addEventListener('click', ()=>{
+    cgP2=b.dataset.p2;
+    document.querySelectorAll('[data-p2]').forEach(x=>x.classList.toggle('active', x===b));
+    renderGenetics();
+  }));
+
+  /* ==================== CLASS 10: SERIES & PARALLEL CIRCUIT LAB ==================== */
+  let spMode = 'series';
+  let spBulb1Broken = false;
+  document.getElementById('sp-mode-series').addEventListener('click', ()=>{ spMode='series'; renderSerPar(); });
+  document.getElementById('sp-mode-parallel').addEventListener('click', ()=>{ spMode='parallel'; renderSerPar(); });
+  document.getElementById('sp-fault-btn').addEventListener('click', ()=>{ spBulb1Broken=!spBulb1Broken; renderSerPar(); });
+  ['sp-v','sp-r1','sp-r2'].forEach(id => document.getElementById(id).addEventListener('input', renderSerPar));
+
+  function renderSerPar(){
+    const V = parseFloat(document.getElementById('sp-v').value);
+    const R1 = parseFloat(document.getElementById('sp-r1').value);
+    const R2 = parseFloat(document.getElementById('sp-r2').value);
+
+    document.getElementById('sp-mode-series').classList.toggle('active', spMode==='series');
+    document.getElementById('sp-mode-parallel').classList.toggle('active', spMode==='parallel');
+    document.getElementById('sp-mode-series').textContent = lang==='pa' ? '⚡ ਲੜੀ-ਕ੍ਰਮ (Series)' : '⚡ Series Circuit';
+    document.getElementById('sp-mode-parallel').textContent = lang==='pa' ? '🔀 ਸਮਾਂਤਰ-ਕ੍ਰਮ (Parallel)' : '🔀 Parallel Circuit';
+    document.getElementById('sp-fault-btn').textContent = spBulb1Broken
+      ? (lang==='pa' ? '❌ ਬਲਬ 1 ਫ਼ਿਊਜ਼ ਹੈ (ਠੀਕ ਕਰੋ)' : '❌ Bulb 1 Fused (Fix Bulb)')
+      : (lang==='pa' ? '💡 ਬਲਬ 1: ਠੀਕ ਹੈ (ਫ਼ਿਊਜ਼ ਟੈਸਟ ਕਰੋ)' : '💡 Bulb 1: Working (Test Fuse)');
+    document.getElementById('sp-lbl-v').textContent = lang==='pa' ? 'ਬੈਟਰੀ ਵੋਲਟੇਜ (V)' : 'Battery Voltage (V)';
+    document.getElementById('sp-lbl-r1').textContent = lang==='pa' ? 'ਪ੍ਰਤੀਰੋਧ R₁ (ਬਲਬ 1)' : 'Resistor R₁ (Bulb 1)';
+    document.getElementById('sp-lbl-r2').textContent = lang==='pa' ? 'ਪ੍ਰਤੀਰੋਧ R₂ (ਬਲਬ 2)' : 'Resistor R₂ (Bulb 2)';
+    document.getElementById('sp-readout-title').textContent = lang==='pa' ? 'ਸਰਕਟ ਦੀ ਲਾਈਵ ਰੀਡਿੰਗ' : 'Live Circuit Readings';
+    document.getElementById('sp-v-val').textContent = V + ' V';
+    document.getElementById('sp-r1-val').textContent = R1 + ' Ω';
+    document.getElementById('sp-r2-val').textContent = R2 + ' Ω';
+
+    let Req, Itot, I1, I2, V1, V2, b1Glow, b2Glow;
+    if (spMode === 'series') {
+      Req = R1 + R2;
+      Itot = spBulb1Broken ? 0 : (V / Req);
+      I1 = Itot; I2 = Itot;
+      V1 = Itot * R1; V2 = Itot * R2;
+      b1Glow = spBulb1Broken ? 0 : Math.min(0.95, (V1 * I1) / 30);
+      b2Glow = spBulb1Broken ? 0 : Math.min(0.95, (V2 * I2) / 30);
+      document.getElementById('sp-formula-box').textContent = `Rs = R₁ + R₂ = ${R1} + ${R2} = ${Req.toFixed(2)} Ω  |  I = V/Rs = ${Itot.toFixed(2)} A`;
+      document.getElementById('sp-note').textContent = spBulb1Broken
+        ? (lang==='pa' ? '⚠️ ਲੜੀ-ਕ੍ਰਮ (Series) ਵਿੱਚ ਬਲਬ 1 ਫ਼ਿਊਜ਼ ਹੋਣ ’ਤੇ ਪੂਰਾ ਸਰਕਟ ਟੁੱਟ ਗਿਆ — ਬਲਬ 2 ਵੀ ਬੰਦ ਹੋ ਗਿਆ!' : '⚠️ In Series, fusing Bulb 1 breaks the single path — Bulb 2 turns OFF too!')
+        : (lang==='pa' ? '💡 ਲੜੀ-ਕ੍ਰਮ ਵਿੱਚ ਦੋਵਾਂ ਬਲਬਾਂ ਵਿੱਚੋਂ ਇੱਕੋ ਧਾਰਾ (I₁ = I₂) ਲੰਘਦੀ ਹੈ, ਪਰ ਵੋਲਟੇਜ (V₁ + V₂ = V) ਵੰਡੀ ਜਾਂਦੀ ਹੈ।' : '💡 In Series, same current flows through both bulbs (I₁ = I₂), while Voltage divides (V₁ + V₂ = V).');
     } else {
-      const a1=cgP1.split(''), a2=cgP2.split('');
-      const cells=[]; let tall=0, dwarf=0, cnts={TT:0,Tt:0,tt:0};
-      a1.forEach(x=>a2.forEach(y=>{
-        const g=[x,y].sort().join(''); // T comes before t
-        cells.push(g); cnts[g]++; if(g.includes('T')) tall++; else dwarf++;
-      }));
-      document.getElementById('cg-punnett-wrap').innerHTML = `<table class="punnett-tbl">
-        <tr><th>×</th><th>${a2[0]}</th><th>${a2[1]}</th></tr>
-        <tr><th>${a1[0]}</th><td>${cells[0]}<br><small>${cells[0].includes('T')?'🌱 Tall':'🌿 Dwarf'}</small></td><td>${cells[1]}<br><small>${cells[1].includes('T')?'🌱 Tall':'🌿 Dwarf'}</small></td></tr>
-        <tr><th>${a1[1]}</th><td>${cells[2]}<br><small>${cells[2].includes('T')?'🌱 Tall':'🌿 Dwarf'}</small></td><td>${cells[3]}<br><small>${cells[3].includes('T')?'🌱 Tall':'🌿 Dwarf'}</small></td></tr>
-      </table>`;
-      document.getElementById('cg-gen-desc').innerHTML = `<strong>Phenotype Ratio:</strong> Tall ${tall} : Dwarf ${dwarf} (${tall*25}% Tall, ${dwarf*25}% Dwarf)<br><strong>Genotype Counts:</strong> TT = ${cnts.TT}, Tt = ${cnts.Tt}, tt = ${cnts.tt}<br><em>Dominant trait (T = Tall) expresses in both TT and Tt.</em>`;
+      Req = spBulb1Broken ? R2 : ((R1 * R2) / (R1 + R2));
+      I1 = spBulb1Broken ? 0 : (V / R1);
+      I2 = V / R2;
+      Itot = I1 + I2;
+      V1 = spBulb1Broken ? 0 : V; V2 = V;
+      b1Glow = spBulb1Broken ? 0 : Math.min(0.95, (V * I1) / 30);
+      b2Glow = Math.min(0.95, (V * I2) / 30);
+      document.getElementById('sp-formula-box').textContent = spBulb1Broken
+        ? `R₁ Open → Rp = R₂ = ${R2.toFixed(2)} Ω  |  I = I₂ = ${Itot.toFixed(2)} A`
+        : `1/Rp = 1/${R1} + 1/${R2}  ⇒  Rp = ${Req.toFixed(2)} Ω  |  I = I₁ + I₂ = ${Itot.toFixed(2)} A`;
+      document.getElementById('sp-note').textContent = spBulb1Broken
+        ? (lang==='pa' ? '✅ ਸਮਾਂਤਰ-ਕ੍ਰਮ (Parallel) ਦਾ ਫ਼ਾਇਦਾ: ਬਲਬ 1 ਫ਼ਿਊਜ਼ ਹੋਣ ’ਤੇ ਵੀ ਬਲਬ 2 ਪੂਰੀ ਰੌਸ਼ਨੀ ਨਾਲ ਜਗਦਾ ਰਹਿੰਦਾ ਹੈ! (ਘਰੇਲੂ ਵਾਇਰਿੰਗ)' : '✅ Parallel advantage: Even when Bulb 1 fuses, Bulb 2 keeps glowing at full brightness! (Home wiring)')
+        : (lang==='pa' ? '💡 ਸਮਾਂਤਰ-ਕ੍ਰਮ ਵਿੱਚ ਹਰ ਬਲਬ ਨੂੰ ਪੂਰੀ ਵੋਲਟੇਜ (V₁ = V₂ = V) ਮਿਲਦੀ ਹੈ, ਪਰ ਧਾਰਾ (I = I₁ + I₂) ਵੰਡੀ ਜਾਂਦੀ ਹੈ।' : '💡 In Parallel, each bulb gets full voltage (V₁ = V₂ = V), while total current splits (I = I₁ + I₂).');
+    }
+
+    document.getElementById('sp-readings').innerHTML =
+      `<div class="stat-card"><div class="stat-lbl">${lang==='pa'?'ਕੁੱਲ ਪ੍ਰਤੀਰੋਧ (Req)':'Equivalent R'}</div><div class="stat-val">${Req.toFixed(2)} Ω</div></div>` +
+      `<div class="stat-card"><div class="stat-lbl">${lang==='pa'?'ਕੁੱਲ ਧਾਰਾ (I)':'Total Current (I)'}</div><div class="stat-val">${Itot.toFixed(2)} A</div></div>` +
+      `<div class="stat-card"><div class="stat-lbl">Bulb 1 (I₁ / V₁)</div><div class="stat-val" style="font-size:14px">${I1.toFixed(2)}A • ${V1.toFixed(1)}V</div></div>` +
+      `<div class="stat-card"><div class="stat-lbl">Bulb 2 (I₂ / V₂)</div><div class="stat-val" style="font-size:14px">${I2.toFixed(2)}A • ${V2.toFixed(1)}V</div></div>`;
+
+    const svg = document.getElementById('sp-svg');
+    const durTot = Itot > 0.05 ? Math.max(0.2, Math.min(2.2, 2.0 / Itot)).toFixed(2) + 's' : '2s';
+    const dur1 = I1 > 0.05 ? Math.max(0.2, Math.min(2.2, 2.0 / I1)).toFixed(2) + 's' : '2s';
+    const dur2 = I2 > 0.05 ? Math.max(0.2, Math.min(2.2, 2.0 / I2)).toFixed(2) + 's' : '2s';
+
+    if (spMode === 'series') {
+      svg.innerHTML = `
+        <rect x="75" y="55" width="390" height="190" rx="20" fill="none" stroke="#64748b" stroke-width="6"/>
+        <rect class="sp-flow ${Itot<=0?'off':''}" style="animation-duration:${durTot}" x="75" y="55" width="390" height="190" rx="20" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+        <rect x="48" y="114" width="54" height="72" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+        <text x="75" y="144" text-anchor="middle" fill="#fde047" font-size="14" font-weight="900">${V}V</text>
+        <text x="75" y="168" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="800">${Itot.toFixed(2)}A</text>
+        <circle cx="200" cy="55" r="34" fill="#facc15" opacity="${b1Glow.toFixed(2)}"/>
+        <circle cx="200" cy="55" r="20" fill="${spBulb1Broken?'#475569':(b1Glow>0?'#fef08a':'#94a3b8')}" stroke="${spBulb1Broken?'#ef4444':'#eab308'}" stroke-width="3"/>
+        <text x="200" y="60" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">${spBulb1Broken?'✕':'R₁'}</text>
+        <text x="200" y="22" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800">R₁=${R1}Ω (${V1.toFixed(1)}V)</text>
+        <circle cx="350" cy="55" r="34" fill="#facc15" opacity="${b2Glow.toFixed(2)}"/>
+        <circle cx="350" cy="55" r="20" fill="${b2Glow>0?'#fef08a':'#94a3b8'}" stroke="#eab308" stroke-width="3"/>
+        <text x="350" y="60" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">R₂</text>
+        <text x="350" y="22" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800">R₂=${R2}Ω (${V2.toFixed(1)}V)</text>
+        <text x="270" y="274" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">${lang==='pa'?'ਲੜੀ-ਕ੍ਰਮ (Single Path)':'SERIES CIRCUIT (Single Path)'}</text>`;
+    } else {
+      svg.innerHTML = `
+        <path d="M75 150 L75 60 L465 60 L465 240 L75 240 L75 150" fill="none" stroke="#64748b" stroke-width="6"/>
+        <line x1="175" y1="60" x2="175" y2="240" stroke="#64748b" stroke-width="6"/>
+        <line x1="365" y1="60" x2="365" y2="240" stroke="#64748b" stroke-width="6"/>
+        <path class="sp-flow ${I1<=0?'off':''}" style="animation-duration:${dur1}" d="M175 60 L175 240" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+        <path class="sp-flow ${I2<=0?'off':''}" style="animation-duration:${dur2}" d="M365 60 L365 240" fill="none" stroke="#34d399" stroke-width="3.5"/>
+        <path class="sp-flow ${Itot<=0?'off':''}" style="animation-duration:${durTot}" d="M75 60 L465 60" fill="none" stroke="#fde047" stroke-width="3.5"/>
+        <rect x="48" y="114" width="54" height="72" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+        <text x="75" y="144" text-anchor="middle" fill="#fde047" font-size="14" font-weight="900">${V}V</text>
+        <text x="75" y="168" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="800">${Itot.toFixed(2)}A</text>
+        <circle cx="175" cy="150" r="34" fill="#facc15" opacity="${b1Glow.toFixed(2)}"/>
+        <circle cx="175" cy="150" r="20" fill="${spBulb1Broken?'#475569':'#fef08a'}" stroke="${spBulb1Broken?'#ef4444':'#eab308'}" stroke-width="3"/>
+        <text x="175" y="155" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">${spBulb1Broken?'✕':'R₁'}</text>
+        <text x="235" y="145" text-anchor="start" fill="#f8fafc" font-size="11.5" font-weight="800">R₁=${R1}Ω</text>
+        <text x="235" y="163" text-anchor="start" fill="#38bdf8" font-size="11" font-weight="800">I₁=${I1.toFixed(2)}A</text>
+        <circle cx="365" cy="150" r="34" fill="#facc15" opacity="${b2Glow.toFixed(2)}"/>
+        <circle cx="365" cy="150" r="20" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
+        <text x="365" y="155" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">R₂</text>
+        <text x="420" y="145" text-anchor="start" fill="#f8fafc" font-size="11.5" font-weight="800">R₂=${R2}Ω</text>
+        <text x="420" y="163" text-anchor="start" fill="#34d399" font-size="11" font-weight="800">I₂=${I2.toFixed(2)}A</text>
+        <text x="270" y="274" text-anchor="middle" fill="#34d399" font-size="13" font-weight="800">${lang==='pa'?'ਸਮਾਂਤਰ-ਕ੍ਰਮ (Independent Branches)':'PARALLEL CIRCUIT (Independent Branches)'}</text>`;
     }
   }
-  document.getElementById('cg-tab-carb').addEventListener('click', ()=>{ cgTab='carb'; renderCarbGen(); });
-  document.getElementById('cg-tab-gen').addEventListener('click', ()=>{ cgTab='gen'; renderCarbGen(); });
-  document.querySelectorAll('[data-p1]').forEach(b=>b.addEventListener('click', ()=>{ cgP1=b.dataset.p1; document.querySelectorAll('[data-p1]').forEach(x=>x.classList.toggle('active',x===b)); renderCarbGen(); }));
-  document.querySelectorAll('[data-p2]').forEach(b=>b.addEventListener('click', ()=>{ cgP2=b.dataset.p2; document.querySelectorAll('[data-p2]').forEach(x=>x.classList.toggle('active',x===b)); renderCarbGen(); }));
 
   /* ==================== MODALS: FORMULAS, QUICK MCQ & FULLSCREEN ==================== */
   const MCQS = [
@@ -3469,9 +3667,9 @@ body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;bord
       ow.appendChild(b);
     });
   }
-  document.getElementById('btn-open-formulas').addEventListener('click', ()=>document.getElementById('modal-formulas').classList.remove('hidden'));
+  document.getElementById('btn-open-formulas')?.addEventListener('click', ()=>document.getElementById('modal-formulas').classList.remove('hidden'));
   document.getElementById('btn-close-formulas').addEventListener('click', ()=>document.getElementById('modal-formulas').classList.add('hidden'));
-  document.getElementById('btn-open-quiz').addEventListener('click', ()=>{ mcqIdx=0; mcqScore=0; mcqDone=false; renderMcq(); document.getElementById('modal-quiz').classList.remove('hidden'); });
+  document.getElementById('btn-open-quiz')?.addEventListener('click', ()=>{ mcqIdx=0; mcqScore=0; mcqDone=false; renderMcq(); document.getElementById('modal-quiz').classList.remove('hidden'); });
   document.getElementById('btn-close-quiz').addEventListener('click', ()=>document.getElementById('modal-quiz').classList.add('hidden'));
   document.getElementById('btn-fullscreen').addEventListener('click', ()=>{
     try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }catch(e){}
@@ -3500,7 +3698,9 @@ body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;bord
     else if(activeLab==='matter') renderMatterUI();
     else if(activeLab==='eye') renderEye();
     else if(activeLab==='balancer') renderBalancer();
-    else if(activeLab==='carbgen') renderCarbGen();
+    else if(activeLab==='carbon') renderCarbon();
+    else if(activeLab==='genetics') renderGenetics();
+    else if(activeLab==='serpar') renderSerPar();
   }
   function refreshAllText(){
     renderChemRxn(); renderIndicators(); renderBiology(); updateMagUI();
@@ -3508,7 +3708,7 @@ body.dark-mode input,body.dark-mode select{background:#1e293b;color:#f8fafc;bord
     renderSoundUI(); renderOptics(); renderElecUI(); renderPH();
     renderCl6Phy(); renderSep(); renderHeatUI(); renderPendUI();
     renderPressUI(); renderCl8Mix(); renderBohrUI(); renderMatterUI();
-    renderEye(); renderBalancer(); renderCarbGen();
+    renderEye(); renderBalancer(); renderCarbon(); renderGenetics(); renderSerPar();
   }
 
   function tick(){
