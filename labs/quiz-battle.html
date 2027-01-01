@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmaЯEduDesk — 2-Team Science Quiz Battle (Classes 6–10)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --teamA: #0284c7;
+      --teamB: #ea580c;
+    }
+    body.dark-mode {
+      --bg: #020617;
+      --card: #0f172a;
+      --soft: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+    .hdr {
+      background: linear-gradient(125deg, #07172e 0%, #0f3d5e 55%, #7c2d12 100%);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid #fbbf24;
+    }
+    .hdr-title { font-size: 16px; font-weight: 900; }
+    .hdr-sub { font-size: 11.5px; color: #fde68a; font-weight: 700; }
+    .hdr-btns { display: flex; align-items: center; gap: 6px; }
+    .hbtn {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hbtn:hover { background: rgba(255,255,255,0.24); }
+    .wrap {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.12);
+    }
+    .cls-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+    .pill {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .pill.active {
+      background: linear-gradient(135deg, #0f3d5e, #0284c7);
+      color: #fff;
+      border-color: #38bdf8;
+    }
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 620px) {
+      .setup-grid { grid-template-columns: 1fr; }
+    }
+    .team-box {
+      padding: 12px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--soft);
+    }
+    .team-box.a { border-color: #0284c7; }
+    .team-box.b { border-color: #ea580c; }
+    .team-inp {
+      width: 100%;
+      margin-top: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .opt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .big-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+    }
+    .big-btn:hover { opacity: 0.95; }
+
+    /* Arena */
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .score-card {
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: 2.5px solid var(--border);
+      background: var(--soft);
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .score-card.turn-a {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(2,132,199,0.18), rgba(14,165,233,0.08));
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.28);
+      transform: scale(1.02);
+    }
+    .score-card.turn-b {
+      border-color: #fb923c;
+      background: linear-gradient(135deg, rgba(234,88,12,0.18), rgba(249,115,22,0.08));
+      box-shadow: 0 0 0 3px rgba(251,146,60,0.28);
+      transform: scale(1.02);
+    }
+    .score-name { font-size: 13.5px; font-weight: 800; }
+    .score-num { font-size: 32px; font-weight: 900; line-height: 1.1; margin-top: 2px; }
+    .vs-badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .turn-banner {
+      padding: 9px 14px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .turn-banner.a { background: linear-gradient(135deg, #0369a1, #0284c7); }
+    .turn-banner.b { background: linear-gradient(135deg, #c2410c, #ea580c); }
+    .timer-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .timer-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+      transition: width 0.25s linear;
+    }
+    .q-text {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.48;
+      margin-bottom: 14px;
+    }
+    .opts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .opts-grid { grid-template-columns: 1fr; }
+      .q-text { font-size: 16px; }
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: #38bdf8; transform: translateY(-1px); }
+    .opt-btn.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; }
+    .opt-btn.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
+    .opt-let {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: #0f3d5e; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900; flex-shrink: 0;
+    }
+    .feedback-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feedback-bar.ok { background: rgba(16,185,129,0.16); border: 1.5px solid #10b981; }
+    .feedback-bar.no { background: rgba(239,68,68,0.16); border: 1.5px solid #ef4444; }
+    .next-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      background: #0f3d5e;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .ftr {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div>
+      <div class="hdr-title" id="hdrTitle">⚔️ AmaЯEduDesk 2-ਟੀਮ ਸਾਇੰਸ ਕੁਇਜ਼ ਬੈਟਲ</div>
+      <div class="hdr-sub" id="hdrSub">PSEB + NCERT • 1,244 MCQs • ਕਲਾਸਰੂਮ ਸਮਾਰਟਬੋਰਡ ਤੇ ਮੋਬਾਈਲ ਮੋਡ</div>
+    </div>
+    <div class="hdr-btns">
+      <button type="button" class="hbtn" id="soundBtn">🔊</button>
+      <button type="button" class="hbtn" id="langBtn">English</button>
+      <button type="button" class="hbtn" id="themeBtn">🌙</button>
+      <button type="button" class="hbtn" id="fsBtn">⛶</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card" id="appRoot"></div>
+  </main>
+
+  <footer class="ftr">AmaЯEduDesk Science Hub • PSEB + NCERT • ਸਿੱਖਿਆ • ਪ੍ਰੇਰਣਾ • ਕਾਮਯਾਬੀ</footer>
+
+  <script>
+  (function() {
+    var qp = new URLSearchParams(window.location.search);
+    var lang = qp.get('lang') === 'en' ? 'en' : 'pa';
+    var isDark = qp.get('theme') === 'dark';
+    var selectedCls = ['6','7','8','9','10'].includes(qp.get('cls')) ? qp.get('cls') : '10';
+    if (isDark) document.body.classList.add('dark-mode');
+
+    var soundOn = true;
+    var totalQs = 10;
+    var secPerQ = 20;
+    var teamAName = lang === 'pa' ? '🔵 ਟੀਮ A (ਨਿਊਟਨ)' : '🔵 Team A (Newton)';
+    var teamBName = lang === 'pa' ? '🟠 ਟੀਮ B (ਆਈਨਸਟਾਈਨ)' : '🟠 Team B (Einstein)';
+    var fullBank = null;
+    var bankStatus = 'loading';
+
+    var state = null;
+    var timerId = null;
+
+    function beep(freq, dur, type) {
+      if (!soundOn) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.14, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function stopTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+    }
+
+    function shuffle(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    function syncHeader() {
+      document.getElementById('hdrTitle').textContent = lang === 'pa'
+        ? '⚔️ AmaЯEduDesk 2-ਟੀਮ ਸਾਇੰਸ ਕੁਇਜ਼ ਬੈਟਲ'
+        : '⚔️ AmaЯEduDesk 2-Team Science Quiz Battle';
+      document.getElementById('hdrSub').textContent = lang === 'pa'
+        ? 'PSEB + NCERT • 1,244 MCQs • ਕਲਾਸਰੂਮ ਸਮਾਰਟਬੋਰਡ ਤੇ ਮੋਬਾਈਲ ਮੋਡ'
+        : 'PSEB + NCERT • 1,244 MCQs • Smartboard & Mobile Battle Mode';
+      document.getElementById('langBtn').textContent = lang === 'pa' ? 'English' : 'ਪੰਜਾਬੀ';
+      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+    }
+
+    document.getElementById('soundBtn').addEventListener('click', function() {
+      soundOn = !soundOn; syncHeader();
+    });
+    document.getElementById('themeBtn').addEventListener('click', function() {
+      isDark = !isDark;
+      document.body.classList.toggle('dark-mode', isDark);
+      syncHeader();
+    });
+    document.getElementById('langBtn').addEventListener('click', function() {
+      lang = lang === 'pa' ? 'en' : 'pa';
+      syncHeader();
+      if (!state) renderSetup();
+      else if (state.done) renderWinner();
+      else renderQuestion();
+    });
+    document.getElementById('fsBtn').addEventListener('click', function() {
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(function() {});
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function() {});
+        }
+      } catch (_) {}
+    });
+
+    function loadBank() {
+      fetch('../daily-bank.json')
+        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(d) {
+          fullBank = d;
+          bankStatus = 'ready';
+          if (!state) renderSetup();
+        })
+        .catch(function() {
+          bankStatus = 'error';
+          if (!state) renderSetup();
+        });
+    }
+
+    function renderSetup() {
+      stopTimer();
+      state = null;
+      var root = document.getElementById('appRoot');
+      var classes = ['6','7','8','9','10'];
+      var bankCount = (fullBank && fullBank[selectedCls]) ? fullBank[selectedCls].length : 0;
+
+      root.innerHTML =
+        '<div>' +
+          '<h2 style="font-size:20px;font-weight:900;text-align:center;margin-bottom:4px;">🏆 ' + (lang === 'pa' ? 'ਮੁਕਾਬਲਾ ਸੈੱਟਅੱਪ ਕਰੋ' : 'Setup Classroom Battle') + '</h2>' +
+          '<p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:14px;">' +
+            (bankStatus === 'ready'
+              ? (lang === 'pa' ? ('📚 ਜਮਾਤ ' + selectedCls + 'ਵੀਂ ਦੇ ' + bankCount + ' ਸਵਾਲ ਤਿਆਰ ਹਨ!') : ('📚 ' + bankCount + ' Class ' + selectedCls + ' MCQs ready!'))
+              : (bankStatus === 'loading' ? (lang === 'pa' ? '⏳ 1,244 MCQs ਬੈਂਕ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...' : '⏳ Loading 1,244-MCQ bank...') : (lang === 'pa' ? '⚠️ ਇੰਟਰਨੈੱਟ/ਫਾਈਲ ਚੈੱਕ ਕਰੋ (daily-bank.json)' : '⚠️ Could not load daily-bank.json'))) +
+          '</p>' +
+          '<div style="font-size:13px;font-weight:800;">1. ' + (lang === 'pa' ? 'ਜਮਾਤ ਚੁਣੋ:' : 'Choose Class:') + '</div>' +
+          '<div class="cls-grid" id="clsGrid">' +
+            classes.map(function(c) {
+              return '<button type="button" class="pill' + (c === selectedCls ? ' active' : '') + '" data-c="' + c + '">' + (lang === 'pa' ? (c + 'ਵੀਂ') : ('Class ' + c)) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="setup-grid">' +
+            '<div class="team-box a">' +
+              '<div style="font-size:12.5px;font-weight:900;color:#0284c7;">' + (lang === 'pa' ? 'ਟੀਮ A ਦਾ ਨਾਮ' : 'Team A Name') + '</div>' +
+              '<input type="text" id="inpTeamA" class="team-inp" maxlength="26" value="' + teamAName.replace(/"/g, '&quot;') + '" />' +
+            '</div>' +
+            '<div class="team-box b">' +
+              '<div style="font-size:12.5px;font-weight:900;color:#ea580c;">' + (lang === 'pa' ? 'ਟੀਮ B ਦਾ ਨਾਮ' : 'Team B Name') + '</div>' +
+              '<input type="text" id="inpTeamB" class="team-inp" maxlength="26" value="' + teamBName.replace(/"/g, '&quot;') + '" />' +
+            '</div>' +
+          '</div>' +
+          '<div class="setup-grid">' +
+            '<div>' +
+              '<div style="font-size:12.5px;font-weight:800;">' + (lang === 'pa' ? 'ਕੁੱਲ ਸਵਾਲ (ਦੋਵਾਂ ਟੀਮਾਂ ਲਈ):' : 'Total Questions:') + '</div>' +
+              '<div class="opt-row" id="qCountRow">' +
+                [10, 16, 20].map(function(n) {
+                  return '<button type="button" class="pill' + (n === totalQs ? ' active' : '') + '" style="padding:7px 14px;" data-n="' + n + '">' + n + ' (' + (n/2) + '-' + (n/2) + ')</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div style="font-size:12.5px;font-weight:800;">' + (lang === 'pa' ? 'ਹਰ ਸਵਾਲ ਲਈ ਸਮਾਂ:' : 'Timer per Question:') + '</div>' +
+              '<div class="opt-row" id="secRow">' +
+                [15, 20, 30, 0].map(function(s) {
+                  var lbl = s === 0 ? (lang === 'pa' ? 'ਬਿਨਾਂ ਟਾਈਮਰ' : 'Off') : (s + 's');
+                  return '<button type="button" class="pill' + (s === secPerQ ? ' active' : '') + '" style="padding:7px 14px;" data-s="' + s + '">' + lbl + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" id="startBattleBtn" class="big-btn" ' + (bankStatus !== 'ready' ? 'disabled style="opacity:0.6"' : '') + '>⚔️ ' + (lang === 'pa' ? ('ਜਮਾਤ ' + selectedCls + 'ਵੀਂ ਕੁਇਜ਼ ਬੈਟਲ ਸ਼ੁਰੂ ਕਰੋ!') : ('Start Class ' + selectedCls + ' Quiz Battle!')) + '</button>' +
+        '</div>';
+
+      document.getElementById('inpTeamA').addEventListener('input', function(e) { teamAName = e.target.value; });
+      document.getElementById('inpTeamB').addEventListener('input', function(e) { teamBName = e.target.value; });
+      document.querySelectorAll('#clsGrid .pill').forEach(function(b) {
+        b.addEventListener('click', function() { selectedCls = b.getAttribute('data-c'); renderSetup(); });
+      });
+      document.querySelectorAll('#qCountRow .pill').forEach(function(b) {
+        b.addEventListener('click', function() { totalQs = parseInt(b.getAttribute('data-n'), 10); renderSetup(); });
+      });
+      document.querySelectorAll('#secRow .pill').forEach(function(b) {
+        b.addEventListener('click', function() { secPerQ = parseInt(b.getAttribute('data-s'), 10); renderSetup(); });
+      });
+      document.getElementById('startBattleBtn').addEventListener('click', startBattle);
+    }
+
+    function startBattle() {
+      if (!fullBank || !fullBank[selectedCls]) return;
+      var pool = shuffle(fullBank[selectedCls]).slice(0, totalQs);
+      state = {
+        cls: selectedCls,
+        qs: pool,
+        idx: 0,
+        scoreA: 0,
+        scoreB: 0,
+        turn: 'A',
+        answered: false,
+        left: secPerQ,
+        done: false
+      };
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      stopTimer();
+      var q = state.qs[state.idx];
+      var qTxt = lang === 'pa' ? q.q : (q.qe || q.q);
+      var opts = lang === 'pa' ? q.o : ((q.oe && q.oe.length) ? q.oe : q.o);
+      var letters = ['A','B','C','D'];
+      var turnName = state.turn === 'A' ? (teamAName || 'Team A') : (teamBName || 'Team B');
+      var root = document.getElementById('appRoot');
+
+      root.innerHTML =
+        '<div>' +
+          '<div class="scoreboard">' +
+            '<div class="score-card' + (state.turn === 'A' ? ' turn-a' : '') + '">' +
+              '<div class="score-name" style="color:#0284c7;">' + (teamAName || 'Team A') + '</div>' +
+              '<div class="score-num">' + state.scoreA + '</div>' +
+            '</div>' +
+            '<div class="vs-badge">VS<br><span style="font-size:10px;opacity:0.85;">' + (state.idx + 1) + '/' + state.qs.length + '</span></div>' +
+            '<div class="score-card' + (state.turn === 'B' ? ' turn-b' : '') + '">' +
+              '<div class="score-name" style="color:#ea580c;">' + (teamBName || 'Team B') + '</div>' +
+              '<div class="score-num">' + state.scoreB + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="turn-banner ' + (state.turn === 'A' ? 'a' : 'b') + '">' +
+            '<span>🎯 ' + (lang === 'pa' ? ('ਹੁਣ ਵਾਰੀ: ' + turnName) : ('Current Turn: ' + turnName)) + '</span>' +
+            (secPerQ > 0 ? '<span id="battleTimerTxt">⏱️ ' + state.left + 's</span>' : '<span>♾️</span>') +
+          '</div>' +
+          (secPerQ > 0 ? '<div class="timer-track"><div class="timer-fill" id="battleTimerBar" style="width:100%;"></div></div>' : '') +
+          '<div class="q-text">' + (state.idx + 1) + '. ' + qTxt + '</div>' +
+          '<div class="opts-grid" id="battleOpts">' +
+            opts.map(function(o, i) {
+              return '<button type="button" class="opt-btn" data-i="' + i + '"><span class="opt-let">' + (letters[i] || (i+1)) + '</span><span>' + o + '</span></button>';
+            }).join('') +
+          '</div>' +
+          '<div class="feedback-bar" id="battleFb">' +
+            '<span id="battleFbTxt"></span>' +
+            '<button type="button" class="next-btn" id="battleNextBtn">' + (state.idx === state.qs.length - 1 ? (lang === 'pa' ? 'ਜੇਤੂ ਦੇਖੋ 🏆' : 'See Winner 🏆') : (lang === 'pa' ? 'ਅਗਲੀ ਵਾਰੀ →' : 'Next Turn →')) + '</button>' +
+          '</div>' +
+        '</div>';
+
+      function finishTurn(chosenIdx, timedOut) {
+        if (state.answered) return;
+        state.answered = true;
+        stopTimer();
+        var isRight = !timedOut && chosenIdx === q.a;
+        if (isRight) {
+          if (state.turn === 'A') state.scoreA++; else state.scoreB++;
+          beep(660, 0.14, 'triangle');
+          setTimeout(function() { beep(880, 0.18, 'triangle'); }, 110);
+        } else {
+          beep(220, 0.25, 'sawtooth');
+        }
+        document.querySelectorAll('#battleOpts .opt-btn').forEach(function(b) {
+          b.disabled = true;
+          var bi = parseInt(b.getAttribute('data-i'), 10);
+          if (bi === q.a) b.classList.add('correct');
+          else if (bi === chosenIdx && !isRight) b.classList.add('wrong');
+        });
+        var fb = document.getElementById('battleFb');
+        fb.style.display = 'flex';
+        fb.classList.add(isRight ? 'ok' : 'no');
+        var rightTxt = opts[q.a] || '';
+        document.getElementById('battleFbTxt').textContent = isRight
+          ? (lang === 'pa' ? ('✅ ਸ਼ਾਬਾਸ਼ ' + turnName + '! +1 ਅੰਕ') : ('✅ Correct ' + turnName + '! +1 Point'))
+          : (timedOut
+              ? (lang === 'pa' ? ('⏱️ ਸਮਾਂ ਖ਼ਤਮ! ਸਹੀ ਉੱਤਰ: ' + rightTxt) : ('⏱️ Time Up! Answer: ' + rightTxt))
+              : (lang === 'pa' ? ('❌ ਗ਼ਲਤ! ਸਹੀ ਉੱਤਰ: ' + rightTxt) : ('❌ Wrong! Answer: ' + rightTxt)));
+        // Update live score display immediately
+        var nums = document.querySelectorAll('.score-num');
+        if (nums[0]) nums[0].textContent = state.scoreA;
+        if (nums[1]) nums[1].textContent = state.scoreB;
+      }
+
+      document.querySelectorAll('#battleOpts .opt-btn').forEach(function(b) {
+        b.addEventListener('click', function() {
+          finishTurn(parseInt(b.getAttribute('data-i'), 10), false);
+        });
+      });
+
+      document.getElementById('battleNextBtn').addEventListener('click', function() {
+        state.idx++;
+        state.answered = false;
+        state.turn = state.turn === 'A' ? 'B' : 'A';
+        state.left = secPerQ;
+        if (state.idx >= state.qs.length) {
+          state.done = true;
+          renderWinner();
+        } else {
+          renderQuestion();
+        }
+      });
+
+      if (secPerQ > 0) {
+        timerId = setInterval(function() {
+          if (!state || state.answered) { stopTimer(); return; }
+          state.left--;
+          var tEl = document.getElementById('battleTimerTxt');
+          var bEl = document.getElementById('battleTimerBar');
+          if (tEl) tEl.textContent = '⏱️ ' + Math.max(0, state.left) + 's';
+          if (bEl) bEl.style.width = Math.max(0, (state.left / secPerQ) * 100) + '%';
+          if (state.left <= 3 && state.left > 0) beep(520, 0.06, 'sine');
+          if (state.left <= 0) finishTurn(-1, true);
+        }, 1000);
+      }
+    }
+
+    function renderWinner() {
+      stopTimer();
+      beep(523, 0.12, 'triangle');
+      setTimeout(function() { beep(659, 0.12, 'triangle'); }, 120);
+      setTimeout(function() { beep(784, 0.28, 'triangle'); }, 240);
+
+      var tie = state.scoreA === state.scoreB;
+      var winName = state.scoreA > state.scoreB ? (teamAName || 'Team A') : (teamBName || 'Team B');
+      var root = document.getElementById('appRoot');
+      root.innerHTML =
+        '<div style="text-align:center;padding:12px 6px;">' +
+          '<div style="font-size:60px;margin-bottom:6px;">' + (tie ? '🤝' : '🏆') + '</div>' +
+          '<h2 style="font-size:24px;font-weight:900;margin-bottom:6px;">' +
+            (tie
+              ? (lang === 'pa' ? 'ਮੁਕਾਬਲਾ ਬਰਾਬਰ ਰਿਹਾ!' : 'It’s a Tie!')
+              : (lang === 'pa' ? (winName + ' ਜੇਤੂ ਰਹੀ! 🎉') : (winName + ' Wins! 🎉'))) +
+          '</h2>' +
+          '<p style="font-size:13.5px;color:var(--muted);margin-bottom:18px;">' + (lang === 'pa' ? ('ਜਮਾਤ ' + state.cls + 'ਵੀਂ ਸਾਇੰਸ ਕੁਇਜ਼ ਬੈਟਲ') : ('Class ' + state.cls + ' Science Quiz Battle')) + '</p>' +
+          '<div class="scoreboard" style="max-width:520px;margin:0 auto 20px;">' +
+            '<div class="score-card' + (state.scoreA >= state.scoreB ? ' turn-a' : '') + '"><div class="score-name" style="color:#0284c7;">' + (teamAName || 'Team A') + '</div><div class="score-num">' + state.scoreA + '</div></div>' +
+            '<div class="vs-badge">FINAL</div>' +
+            '<div class="score-card' + (state.scoreB >= state.scoreA ? ' turn-b' : '') + '"><div class="score-name" style="color:#ea580c;">' + (teamBName || 'Team B') + '</div><div class="score-num">' + state.scoreB + '</div></div>' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">' +
+            '<button type="button" id="rematchBtn" class="next-btn" style="background:#059669;padding:12px 22px;">🔁 ' + (lang === 'pa' ? 'ਦੁਬਾਰਾ ਮੁਕਾਬਲਾ (Rematch)' : 'Rematch') + '</button>' +
+            '<button type="button" id="setupAgainBtn" class="next-btn" style="background:#0f3d5e;padding:12px 22px;">⚙️ ' + (lang === 'pa' ? 'ਜਮਾਤ / ਟੀਮ ਬਦਲੋ' : 'Change Class / Teams') + '</button>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById('rematchBtn').addEventListener('click', startBattle);
+      document.getElementById('setupAgainBtn').addEventListener('click', renderSetup);
+    }
+
+    syncHeader();
+    renderSetup();
+    loadBank();
+  })();
+  </script>
+</body>
+</html>
