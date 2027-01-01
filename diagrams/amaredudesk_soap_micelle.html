@@ -2347,7 +2347,28 @@ body.dark-mode .diagram-wrap * {
     });
     var tips = [];
     document.querySelectorAll('.tip-card, .tips-grid > div, .exam-tip').forEach(function(el) {
-      var txt = el.textContent.replace(/\s+/g, ' ').trim();
+      var hd = el.querySelector('h3, h4, h5, .tip-title, .tip-head, strong, b');
+      var bd = el.querySelector('p, .tip-body, .tip-desc');
+      var txt = '';
+      if (hd && bd && hd !== bd && !hd.contains(bd)) {
+        var hTxt = hd.textContent.replace(/\s+/g, ' ').trim().replace(/[:：\-\u2014]+$/, '').trim();
+        var bTxt = bd.textContent.replace(/\s+/g, ' ').trim();
+        txt = (hTxt && bTxt) ? (hTxt + ': ' + bTxt) : (hTxt || bTxt);
+      } else if (el.children && el.children.length >= 2) {
+        var parts = [];
+        for (var c = 0; c < el.children.length; c++) {
+          var pt = el.children[c].textContent.replace(/\s+/g, ' ').trim();
+          if (pt) parts.push(pt);
+        }
+        if (parts.length >= 2) {
+          parts[0] = parts[0].replace(/[:：\-\u2014]+$/, '').trim();
+          txt = parts[0] + ': ' + parts.slice(1).join(' ');
+        } else {
+          txt = parts.join(' ');
+        }
+      } else {
+        txt = el.textContent.replace(/\s+/g, ' ').trim();
+      }
       if (txt && txt.length > 6) tips.push(txt);
     });
     return { headers: headers, rows: bestRows, tips: tips.slice(0, 4) };
