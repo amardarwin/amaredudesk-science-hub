@@ -2834,6 +2834,9 @@ function loadCachedCms() {
             }
             return '';
           })() +
+          '<button type="button" id="aedChBattleBtn" class="aed-ch-btn" style="width:100%;margin-top:8px;background:linear-gradient(135deg,#4f46e5,#d97706);color:#fff;font-size:13.5px;padding:10px;">' +
+            (l === 'pa' ? ('⚔️ 2-ਟੀਮ ਕਲਾਸਰੂਮ ਕੁਇਜ਼ ਬੈਟਲ (ਜਮਾਤ ' + pickedCls + 'ਵੀਂ)') : ('⚔️ 2-Team Classroom Quiz Battle (Class ' + pickedCls + ')')) +
+          '</button>' +
           (st.played > 0 ? ('<p style="font-size:12px;opacity:0.75;margin:10px 0 0;">' + (l === 'pa' ? ('ਤੁਹਾਡਾ ਕੁੱਲ XP: ' + st.xp + ' • ਸਰਵੋਤਮ ਸਕੋਰ: ' + st.best + '/10') : ('Your Total XP: ' + st.xp + ' • Best Score: ' + st.best + '/10')) + '</p>') : '') +
         '</div>';
 
@@ -2852,6 +2855,16 @@ function loadCachedCms() {
         mBtn.addEventListener('click', function() {
           pickerActive = false;
           openMistakeNotebook(pickedCls);
+        });
+      }
+      var battleBtn = document.getElementById('aedChBattleBtn');
+      if (battleBtn) {
+        battleBtn.addEventListener('click', function() {
+          pickerActive = false;
+          closeChallenge();
+          if (typeof window.__amareduOpenQuizBattle === 'function') {
+            window.__amareduOpenQuizBattle(pickedCls);
+          }
         });
       }
       document.getElementById('aedChStartNowBtn').addEventListener('click', function() {
@@ -3828,6 +3841,25 @@ function loadCachedCms() {
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(16, 185, 129, 0.46);
   }
+  .aed-battle-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #4f46e5, #d97706);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.36);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .aed-battle-launch-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.5);
+  }
   #aedLabModal {
     position: fixed;
     inset: 0;
@@ -3932,6 +3964,34 @@ function loadCachedCms() {
     modal.classList.add('open');
   }
 
+  function openQuizBattle(customCls) {
+    if (!modal || !frame) return;
+    var l = getLang();
+    var theme = isDarkMode() ? 'dark' : 'light';
+    var cls = '10';
+    if (customCls && ['6','7','8','9','10'].indexOf(String(customCls)) !== -1) {
+      cls = String(customCls);
+    } else {
+      try {
+        var sv = localStorage.getItem('amaredu_hub_cls_v1');
+        if (sv && ['6','7','8','9','10'].indexOf(sv) !== -1) cls = sv;
+      } catch (_) {}
+    }
+    var url = './labs/quiz-battle.html?lang=' + l + '&theme=' + theme + '&cls=' + cls;
+    document.getElementById('aedLabModalTitle').textContent = l === 'pa'
+      ? '🏆 AmaЯEduDesk 2-ਟੀਮ ਕੁਇਜ਼ ਬੈਟਲ (ਸਮਾਰਟਬੋਰਡ • ਜਮਾਤ ' + cls + 'ਵੀਂ)'
+      : '🏆 AmaЯEduDesk 2-Team Quiz Battle (Smartboard • Class ' + cls + ')';
+    document.getElementById('aedLabNewTab').textContent = l === 'pa' ? '↗ ਪੂਰੀ ਸਕ੍ਰੀਨ' : '↗ Full Screen';
+    document.getElementById('aedLabNewTab').href = url;
+    document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
+    if (frame.getAttribute('data-loaded-url') !== url) {
+      frame.src = url;
+      frame.setAttribute('data-loaded-url', url);
+    }
+    modal.classList.add('open');
+  }
+  window.__amareduOpenQuizBattle = openQuizBattle;
+
   function closeVirtualLab() {
     if (modal) modal.classList.remove('open');
   }
@@ -3948,13 +4008,25 @@ function loadCachedCms() {
       if (prBtn && prBtn.nextSibling) meta.insertBefore(btn, prBtn.nextSibling);
       else meta.appendChild(btn);
     }
+    if (meta && !document.getElementById('aedQuizBattleBtn')) {
+      var bBtn = document.createElement('button');
+      bBtn.type = 'button';
+      bBtn.id = 'aedQuizBattleBtn';
+      bBtn.className = 'aed-battle-launch-btn';
+      bBtn.addEventListener('click', function() { openQuizBattle(); });
+      var labBtn = document.getElementById('aedVirtualLabBtn');
+      if (labBtn && labBtn.nextSibling) meta.insertBefore(bBtn, labBtn.nextSibling);
+      else meta.appendChild(bBtn);
+    }
     syncLabBtnLabel();
   }
 
   function syncLabBtnLabel() {
+    var l = getLang();
     var btn = document.getElementById('aedVirtualLabBtn');
-    if (!btn) return;
-    btn.textContent = getLang() === 'pa' ? '🧪 ਵਰਚੁਅਲ ਲੈਬ' : '🧪 Virtual Lab';
+    if (btn) btn.textContent = l === 'pa' ? '🧪 ਵਰਚੁਅਲ ਲੈਬ' : '🧪 Virtual Lab';
+    var bBtn = document.getElementById('aedQuizBattleBtn');
+    if (bBtn) bBtn.textContent = l === 'pa' ? '⚔️ 2-ਟੀਮ ਬੈਟਲ' : '⚔️ 2-Team Battle';
   }
 
   if (modal) {
