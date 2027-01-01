@@ -4022,6 +4022,25 @@ function loadCachedCms() {
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(124, 58, 237, 0.48);
   }
+  .aed-num-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0d9488, #0369a1);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.36);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .aed-num-launch-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.5);
+  }
   #aedLabModal {
     position: fixed;
     inset: 0;
@@ -4174,6 +4193,29 @@ function loadCachedCms() {
   }
   window.__amareduOpenPeriodicTable = openPeriodicTable;
 
+  function openNumericalLab() {
+    if (!modal || !frame) return;
+    var l = getLang();
+    var theme = isDarkMode() ? 'dark' : 'light';
+    var cls = '10';
+    try {
+      if (localStorage.getItem('amaredu_hub_cls_v1') === '9') cls = '9';
+    } catch (_) {}
+    var url = './labs/numerical-lab.html?lang=' + l + '&theme=' + theme + '&cls=' + cls;
+    document.getElementById('aedLabModalTitle').textContent = l === 'pa'
+      ? '🧮 AmaЯEduDesk ਫਿਜ਼ਿਕਸ ਨਿਊਮੈਰੀਕਲ ਲੈਬ (ਜਮਾਤ 9ਵੀਂ–10ਵੀਂ)'
+      : '🧮 AmaЯEduDesk Physics Numerical Lab (Classes 9–10)';
+    document.getElementById('aedLabNewTab').textContent = l === 'pa' ? '↗ ਪੂਰੀ ਸਕ੍ਰੀਨ' : '↗ Full Screen';
+    document.getElementById('aedLabNewTab').href = url;
+    document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
+    if (frame.getAttribute('data-loaded-url') !== url) {
+      frame.src = url;
+      frame.setAttribute('data-loaded-url', url);
+    }
+    modal.classList.add('open');
+  }
+  window.__amareduOpenNumericalLab = openNumericalLab;
+
   function closeVirtualLab() {
     if (modal) modal.classList.remove('open');
   }
@@ -4210,6 +4252,16 @@ function loadCachedCms() {
       if (qbBtn && qbBtn.nextSibling) meta.insertBefore(pBtn, qbBtn.nextSibling);
       else meta.appendChild(pBtn);
     }
+    if (meta && !document.getElementById('aedNumericalBtn')) {
+      var nBtn = document.createElement('button');
+      nBtn.type = 'button';
+      nBtn.id = 'aedNumericalBtn';
+      nBtn.className = 'aed-num-launch-btn';
+      nBtn.addEventListener('click', openNumericalLab);
+      var ptBtn = document.getElementById('aedPeriodicBtn');
+      if (ptBtn && ptBtn.nextSibling) meta.insertBefore(nBtn, ptBtn.nextSibling);
+      else meta.appendChild(nBtn);
+    }
     syncLabBtnLabel();
   }
 
@@ -4221,6 +4273,8 @@ function loadCachedCms() {
     if (bBtn) bBtn.textContent = l === 'pa' ? '⚔️ 2-ਟੀਮ ਬੈਟਲ' : '⚔️ 2-Team Battle';
     var pBtn = document.getElementById('aedPeriodicBtn');
     if (pBtn) pBtn.textContent = l === 'pa' ? '⚛️ ਪੀਰੀਆਡਿਕ ਟੇਬਲ' : '⚛️ Periodic Table';
+    var nBtn = document.getElementById('aedNumericalBtn');
+    if (nBtn) nBtn.textContent = l === 'pa' ? '🧮 ਨਿਊਮੈਰੀਕਲ ਲੈਬ' : '🧮 Numerical Lab';
   }
 
   if (modal) {
