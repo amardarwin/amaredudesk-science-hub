@@ -1,8 +1,9 @@
-/* AmaЯEduDesk Science Hub — Ultra-Fast Offline-First Service Worker (v7) */
-const CACHE_SHELL = 'amaredu-shell-v7';
+/* AmaЯEduDesk Science Hub — Ultra-Fast Offline-First Service Worker (v8) */
+const CACHE_SHELL = 'amaredu-shell-v8';
 const CACHE_DIAGRAMS = 'amaredu-diagrams-v3';
 const CACHE_CDN = 'amaredu-cdn-v3';
 const CACHE_BANKS = 'amaredu-banks-v1';
+const CACHE_LABS = 'amaredu-labs-v1';
 
 // Keep initial install ultra-light (daily-bank.json is lazy-cached on first Daily Challenge open)
 const CORE_ASSETS = [
@@ -20,7 +21,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const keep = new Set([CACHE_SHELL, CACHE_DIAGRAMS, CACHE_CDN, CACHE_BANKS]);
+  const keep = new Set([CACHE_SHELL, CACHE_DIAGRAMS, CACHE_CDN, CACHE_BANKS, CACHE_LABS]);
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
@@ -82,6 +83,25 @@ self.addEventListener('fetch', (event) => {
           const netFetch = fetch(req).then((res) => {
             if (res && res.ok) {
               cache.put(req, res.clone()).catch(() => {});
+            }
+            return res;
+          }).catch(() => cached);
+          return cached || netFetch;
+        })
+      )
+    );
+    return;
+  }
+
+  // 3b. Lazy-loaded Virtual Science Lab (/labs/*.html): On-Demand Stale-While-Revalidate (ignore ?lang=&theme=)
+  if (url.origin === self.location.origin && url.pathname.indexOf('/labs/') !== -1) {
+    const cleanKey = new Request(url.origin + url.pathname);
+    event.respondWith(
+      caches.open(CACHE_LABS).then((cache) =>
+        cache.match(cleanKey).then((cached) => {
+          const netFetch = fetch(req).then((res) => {
+            if (res && res.ok) {
+              cache.put(cleanKey, res.clone()).catch(() => {});
             }
             return res;
           }).catch(() => cached);

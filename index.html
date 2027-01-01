@@ -3260,7 +3260,15 @@ function loadCachedCms() {
     } catch (_) { return fallback; }
   }
 
-  function getMotivation(overallPct, lang) {
+  function getMotivation(overallPct, hasStarted, lang) {
+    if (!hasStarted) {
+      return {
+        badgePa: '🌱 ਸਫ਼ਰ ਸ਼ੁਰੂ ਕਰੋ!',
+        badgeEn: '🌱 Ready to Begin!',
+        linePa: 'ਹਰ ਵੱਡੀ ਕਾਮਯਾਬੀ ਪਹਿਲੇ ਕਦਮ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ — ਅੱਜ ਆਪਣਾ ਪਹਿਲਾ ਅਧਿਆਇ ਜਾਂ 5-ਮਿੰਟ ਚੈਲੇਂਜ ਸ਼ੁਰੂ ਕਰੋ!',
+        lineEn: 'Every big success starts with the first step — try your first chapter or 5-Minute Challenge today!'
+      };
+    }
     if (overallPct >= 80) {
       return {
         badgePa: '🏆 ਸਾਇੰਸ ਚੈਂਪੀਅਨ',
@@ -3348,7 +3356,7 @@ function loadCachedCms() {
   }
 
   function buildProgressCardPng(name, d, lang) {
-    var mot = getMotivation(d.overallPct, lang);
+    var mot = getMotivation(d.overallPct, (d.chDone > 0 || d.mcqSolved > 0), lang);
     var c = document.createElement('canvas');
     c.width = 1080; c.height = 1080;
     var ctx = c.getContext('2d');
@@ -3474,7 +3482,7 @@ function loadCachedCms() {
 
     function renderModal() {
       var d = collectClassProgress(viewCls);
-      var mot = getMotivation(d.overallPct, l);
+      var mot = getMotivation(d.overallPct, (d.chDone > 0 || d.mcqSolved > 0), l);
       var classes = ['6', '7', '8', '9', '10'];
       var clsTitle = l === 'pa' ? ('ਜਮਾਤ ' + d.cls + 'ਵੀਂ ਪ੍ਰਗਤੀ ਰਿਪੋਰਟ') : ('Class ' + d.cls + ' Progress Report');
 
@@ -3621,6 +3629,175 @@ function loadCachedCms() {
 })();
 </script>
 <!-- AMAREDU_PROGRESS_V4_END -->
+
+
+<!-- AMAREDU_VIRTUAL_LAB_V5_START -->
+<style id="amareduLabV5Style">
+  .aed-lab-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #10b981, #047857);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.34);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .aed-lab-launch-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.46);
+  }
+  #aedLabModal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.84);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 10px;
+  }
+  #aedLabModal.open { display: flex; }
+  .aed-lab-shell {
+    width: 100%;
+    max-width: 1100px;
+    height: 92vh;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1.5px solid rgba(56, 189, 248, 0.4);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+  }
+  .aed-lab-topbar {
+    background: linear-gradient(125deg, #07172e, #0f3d5e);
+    color: #ffffff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1.5px solid rgba(251, 191, 36, 0.5);
+    font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, sans-serif;
+  }
+  .aed-lab-topbtn {
+    padding: 6px 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.14);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .aed-lab-topbtn:hover { background: rgba(255,255,255,0.24); }
+</style>
+
+<div id="aedLabModal" role="dialog" aria-modal="true" aria-labelledby="aedLabModalTitle">
+  <div class="aed-lab-shell">
+    <div class="aed-lab-topbar">
+      <div id="aedLabModalTitle" style="font-size:14.5px;font-weight:800;">🧪 AmaЯEduDesk ਵਰਚੁਅਲ ਸਾਇੰਸ ਲੈਬ</div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <a id="aedLabNewTab" href="./labs/science-lab.html" target="_blank" rel="noopener" class="aed-lab-topbtn">↗ ਪੂਰੀ ਸਕ੍ਰੀਨ</a>
+        <button type="button" id="aedLabCloseBtn" class="aed-lab-topbtn">✕ ਬੰਦ ਕਰੋ</button>
+      </div>
+    </div>
+    <iframe id="aedLabFrame" src="about:blank" title="AmaЯEduDesk Virtual Science Lab" style="width:100%;flex:1;border:0;background:#0f172a;" allow="fullscreen"></iframe>
+  </div>
+</div>
+
+<script id="amareduLabV5Script">
+(function() {
+  if (window.__amareduLabV5Init) return;
+  window.__amareduLabV5Init = true;
+
+  function getLang() {
+    try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
+    catch (_) { return 'pa'; }
+  }
+
+  function isDarkMode() {
+    return document.body && document.body.classList.contains('dark-mode');
+  }
+
+  var modal = document.getElementById('aedLabModal');
+  var frame = document.getElementById('aedLabFrame');
+
+  function openVirtualLab() {
+    if (!modal || !frame) return;
+    var l = getLang();
+    var theme = isDarkMode() ? 'dark' : 'light';
+    var url = './labs/science-lab.html?lang=' + l + '&theme=' + theme;
+    document.getElementById('aedLabModalTitle').textContent = l === 'pa'
+      ? '🧪 AmaЯEduDesk ਵਰਚੁਅਲ ਸਾਇੰਸ ਲੈਬ (4 ਇੰਟਰਐਕਟਿਵ ਪ੍ਰਯੋਗ)'
+      : '🧪 AmaЯEduDesk Virtual Science Lab (4 Interactive Experiments)';
+    document.getElementById('aedLabNewTab').textContent = l === 'pa' ? '↗ ਪੂਰੀ ਸਕ੍ਰੀਨ' : '↗ Full Screen';
+    document.getElementById('aedLabNewTab').href = url;
+    document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
+    // Lazy-load ONLY on click (0ms initial page load impact!)
+    if (frame.getAttribute('data-loaded-url') !== url) {
+      frame.src = url;
+      frame.setAttribute('data-loaded-url', url);
+    }
+    modal.classList.add('open');
+  }
+
+  function closeVirtualLab() {
+    if (modal) modal.classList.remove('open');
+  }
+
+  function injectLabButton() {
+    var meta = document.getElementById('aedHeroMeta') || document.querySelector('#hubHero > div:first-child');
+    if (meta && !document.getElementById('aedVirtualLabBtn')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'aedVirtualLabBtn';
+      btn.className = 'aed-lab-launch-btn';
+      btn.addEventListener('click', openVirtualLab);
+      var prBtn = document.getElementById('aedProgressReportBtn');
+      if (prBtn && prBtn.nextSibling) meta.insertBefore(btn, prBtn.nextSibling);
+      else meta.appendChild(btn);
+    }
+    syncLabBtnLabel();
+  }
+
+  function syncLabBtnLabel() {
+    var btn = document.getElementById('aedVirtualLabBtn');
+    if (!btn) return;
+    btn.textContent = getLang() === 'pa' ? '🧪 ਵਰਚੁਅਲ ਲੈਬ' : '🧪 Virtual Lab';
+  }
+
+  if (modal) {
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeVirtualLab();
+    });
+  }
+  var closeBtn = document.getElementById('aedLabCloseBtn');
+  if (closeBtn) closeBtn.addEventListener('click', closeVirtualLab);
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('#langToggleBtn')) {
+      setTimeout(syncLabBtnLabel, 70);
+    }
+  }, true);
+
+  if (document.readyState === 'complete') {
+    setTimeout(injectLabButton, 180);
+  } else {
+    window.addEventListener('load', function() { setTimeout(injectLabButton, 180); });
+  }
+})();
+</script>
+<!-- AMAREDU_VIRTUAL_LAB_V5_END -->
 
 </body>
 </html>
