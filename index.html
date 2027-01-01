@@ -3115,7 +3115,7 @@ function loadCachedCms() {
   #aedProgressModal.open { display: flex; }
   .aed-pr-card {
     width: 100%;
-    max-width: 560px;
+    max-width: 540px;
     max-height: 92vh;
     overflow-y: auto;
     border-radius: 24px;
@@ -3131,11 +3131,39 @@ function loadCachedCms() {
     color: #f8fafc;
     border-color: rgba(148, 163, 184, 0.28);
   }
+  .aed-pr-cls-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .aed-pr-cls-tab {
+    padding: 7px 4px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  body.dark-mode .aed-pr-cls-tab {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+  .aed-pr-cls-tab.is-active {
+    background: linear-gradient(135deg, #0f3d5e, #0284c7) !important;
+    color: #ffffff !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+  }
   .aed-pr-kpi-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .aed-pr-kpi {
     padding: 11px 12px;
@@ -3148,26 +3176,43 @@ function loadCachedCms() {
     background: #1e293b;
     border-color: #334155;
   }
-  .aed-pr-cls-row {
-    padding: 9px 12px;
+  .aed-pr-meter-box {
+    padding: 10px 12px;
     border-radius: 14px;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    margin-bottom: 8px;
+    margin-bottom: 9px;
   }
-  body.dark-mode .aed-pr-cls-row {
+  body.dark-mode .aed-pr-meter-box {
     background: #1e293b;
     border-color: #334155;
   }
   .aed-pr-bar-track {
     width: 100%;
-    height: 7px;
+    height: 9px;
     border-radius: 999px;
     background: #e2e8f0;
     overflow: hidden;
-    margin-top: 5px;
+    margin-top: 6px;
   }
   body.dark-mode .aed-pr-bar-track { background: #334155; }
+  .aed-pr-quote {
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fefce8, #ecfdf5);
+    border: 1.5px solid #fcd34d;
+    color: #064e3b;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 12px 0;
+    text-align: center;
+  }
+  body.dark-mode .aed-pr-quote {
+    background: rgba(251, 191, 36, 0.12);
+    border-color: rgba(251, 191, 36, 0.4);
+    color: #fef08a;
+  }
   .aed-pr-btn {
     padding: 10px 15px;
     border-radius: 12px;
@@ -3194,11 +3239,18 @@ function loadCachedCms() {
   window.__amareduProgressV4Init = true;
 
   var BANK_TOTALS = { '6': 220, '7': 260, '8': 280, '9': 240, '10': 244 };
-  var TOTAL_MCQS = 1244;
 
   function getLang() {
     try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
     catch (_) { return 'pa'; }
+  }
+
+  function getActiveHubClass() {
+    try {
+      var saved = localStorage.getItem('amaredu_hub_cls_v1');
+      if (saved && BANK_TOTALS[saved]) return saved;
+    } catch (_) {}
+    return '10';
   }
 
   function safeJson(key, fallback) {
@@ -3208,7 +3260,40 @@ function loadCachedCms() {
     } catch (_) { return fallback; }
   }
 
-  function collectStudentProgress() {
+  function getMotivation(overallPct, lang) {
+    if (overallPct >= 80) {
+      return {
+        badgePa: '🏆 ਸਾਇੰਸ ਚੈਂਪੀਅਨ',
+        badgeEn: '🏆 Science Champion',
+        linePa: 'ਕਮਾਲ ਕਰ ਦਿੱਤਾ! ਤੁਸੀਂ ਆਪਣੀ ਜਮਾਤ ਦੇ ਸੱਚੇ ਸਾਇੰਸ ਚੈਂਪੀਅਨ ਹੋ — ਸਫ਼ਲਤਾ ਤੁਹਾਡੇ ਕਦਮਾਂ ਵਿੱਚ ਹੈ!',
+        lineEn: 'Outstanding! You are a true Science Champion of your class — success is yours!'
+      };
+    }
+    if (overallPct >= 50) {
+      return {
+        badgePa: '🔥 ਸਾਇੰਸ ਸਟਾਰ',
+        badgeEn: '🔥 Science Star',
+        linePa: 'ਅੱਧੇ ਤੋਂ ਵੱਧ ਸਫ਼ਰ ਪੂਰਾ! ਤੁਹਾਡੀ ਲਗਨ ਸ਼ਾਨਦਾਰ ਹੈ — ਇਸੇ ਤਰ੍ਹਾਂ ਮਿਹਨਤ ਜਾਰੀ ਰੱਖੋ!',
+        lineEn: 'Over halfway there! Your dedication is shining bright — keep up the stellar work!'
+      };
+    }
+    if (overallPct >= 20) {
+      return {
+        badgePa: '🚀 ਉੱਭਰਦਾ ਵਿਗਿਆਨੀ',
+        badgeEn: '🚀 Rising Scientist',
+        linePa: 'ਬਹੁਤ ਵਧੀਆ ਰਫ਼ਤਾਰ! ਤੁਹਾਡੀ ਰੋਜ਼ਾਨਾ ਮਿਹਨਤ ਰੰਗ ਲਿਆ ਰਹੀ ਹੈ — ਅੱਗੇ ਵਧਦੇ ਰਹੋ!',
+        lineEn: 'Awesome momentum! Your daily effort is paying off — keep pushing forward!'
+      };
+    }
+    return {
+      badgePa: '🌟 ਸ਼ਾਨਦਾਰ ਸ਼ੁਰੂਆਤ',
+      badgeEn: '🌟 Bright Beginning',
+      linePa: 'ਸ਼ਾਨਦਾਰ ਸ਼ੁਰੂਆਤ! ਹਰ ਰੋਜ਼ ਸਿਰਫ਼ 10 ਸਵਾਲਾਂ ਦਾ ਛੋਟਾ ਕਦਮ ਤੁਹਾਨੂੰ ਸਾਇੰਸ ਦਾ ਚੈਂਪੀਅਨ ਬਣਾ ਦੇਵੇਗਾ।',
+      lineEn: 'Great start! Just 10 science questions a day will turn you into a Science Champion.'
+    };
+  }
+
+  function collectClassProgress(cls) {
     var chapters = (window.__amareduHubMeta && Array.isArray(window.__amareduHubMeta.chapters))
       ? window.__amareduHubMeta.chapters : [];
     var doneList = safeJson('amaredu_done_ch_v1', []);
@@ -3219,46 +3304,51 @@ function loadCachedCms() {
     var chStats = safeJson('amaredu_challenge_stats_v1', { best: 0, xp: 0, played: 0 });
     var seenMap = safeJson('amaredu_challenge_seen_v1', {});
 
-    var totalCh = chapters.length || 62;
-    var doneCh = 0;
-    Object.keys(doneSet).forEach(function() { doneCh++; });
+    var clsChs = chapters.filter(function(c) { return String(c.cls) === String(cls); });
+    var chTotal = clsChs.length || 12;
+    var chDone = clsChs.filter(function(c) { return !!doneSet[c.id]; }).length;
+    var chPct = chTotal ? Math.round((chDone / chTotal) * 100) : 0;
 
-    var classes = ['6', '7', '8', '9', '10'];
-    var totalMcqSolved = 0;
-    var perClass = classes.map(function(cls) {
-      var clsChs = chapters.filter(function(c) { return String(c.cls) === cls; });
-      var clsChTotal = clsChs.length || 12;
-      var clsChDone = clsChs.filter(function(c) { return !!doneSet[c.id]; }).length;
-      var seenArr = Array.isArray(seenMap[cls]) ? seenMap[cls] : [];
-      var mcqSolved = seenArr.length;
-      var mcqTotal = BANK_TOTALS[cls] || 200;
-      totalMcqSolved += mcqSolved;
-      return {
-        cls: cls,
-        chDone: clsChDone,
-        chTotal: clsChTotal,
-        chPct: clsChTotal ? Math.round((clsChDone / clsChTotal) * 100) : 0,
-        mcqSolved: mcqSolved,
-        mcqTotal: mcqTotal,
-        mcqPct: mcqTotal ? Math.min(100, Math.round((mcqSolved / mcqTotal) * 100)) : 0
-      };
-    });
+    var seenArr = Array.isArray(seenMap[cls]) ? seenMap[cls] : [];
+    var mcqSolved = seenArr.length;
+    var mcqTotal = BANK_TOTALS[cls] || 240;
+    var mcqPct = mcqTotal ? Math.min(100, Math.round((mcqSolved / mcqTotal) * 100)) : 0;
+    var overallPct = Math.round((chPct + mcqPct) / 2);
 
     return {
+      cls: String(cls),
       streak: (streakObj && streakObj.count) ? streakObj.count : 1,
-      doneCh: doneCh,
-      totalCh: totalCh,
-      chPct: totalCh ? Math.round((doneCh / totalCh) * 100) : 0,
+      chDone: chDone,
+      chTotal: chTotal,
+      chPct: chPct,
+      mcqSolved: mcqSolved,
+      mcqTotal: mcqTotal,
+      mcqPct: mcqPct,
+      overallPct: overallPct,
       xp: (chStats && chStats.xp) ? chStats.xp : 0,
-      best: (chStats && chStats.best) ? chStats.best : 0,
-      played: (chStats && chStats.played) ? chStats.played : 0,
-      totalMcqSolved: totalMcqSolved,
-      totalMcqs: TOTAL_MCQS,
-      perClass: perClass
+      best: (chStats && chStats.best) ? chStats.best : 0
     };
   }
 
-  function buildProgressCardPng(name, data) {
+  function wrapCanvasLines(ctx, text, maxWidth) {
+    var words = String(text || '').split(/\s+/);
+    var lines = [];
+    var cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? (cur + ' ' + words[i]) : words[i];
+      if (ctx.measureText(test).width > maxWidth && cur) {
+        lines.push(cur);
+        cur = words[i];
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function buildProgressCardPng(name, d, lang) {
+    var mot = getMotivation(d.overallPct, lang);
     var c = document.createElement('canvas');
     c.width = 1080; c.height = 1080;
     var ctx = c.getContext('2d');
@@ -3276,29 +3366,34 @@ function loadCachedCms() {
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#fde047';
-    ctx.font = '800 36px Inter, sans-serif';
-    ctx.fillText('AmaЯEduDesk Science Hub', 540, 120);
+    ctx.font = '800 38px Inter, sans-serif';
+    ctx.fillText('AmaЯEduDesk Science Hub', 540, 118);
 
     ctx.fillStyle = '#bae6fd';
     ctx.font = '700 26px "Noto Sans Gurmukhi", Inter, sans-serif';
-    ctx.fillText('STUDENT PROGRESS REPORT  •  PSEB + NCERT', 540, 166);
+    ctx.fillText((lang === 'pa' ? ('ਜਮਾਤ ' + d.cls + 'ਵੀਂ  •  ਵਿਦਿਆਰਥੀ ਪ੍ਰਗਤੀ ਕਾਰਡ') : ('CLASS ' + d.cls + '  •  STUDENT PROGRESS CARD')), 540, 166);
 
     if (name && name.trim()) {
-      ctx.fillStyle = '#6ee7b7';
-      ctx.font = '800 36px "Noto Sans Gurmukhi", Inter, sans-serif';
-      ctx.fillText(name.trim(), 540, 224);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 40px "Noto Sans Gurmukhi", Inter, sans-serif';
+      ctx.fillText(name.trim() + (lang === 'pa' ? (' (ਜਮਾਤ ' + d.cls + 'ਵੀਂ)') : (' (Class ' + d.cls + ')')), 540, 228);
     }
 
-    // 4 KPI Boxes
+    // Motivational Rank Badge
+    ctx.fillStyle = '#6ee7b7';
+    ctx.font = '800 30px "Noto Sans Gurmukhi", Inter, sans-serif';
+    ctx.fillText(lang === 'pa' ? mot.badgePa : mot.badgeEn, 540, name && name.trim() ? 276 : 238);
+
+    // 4 Class-Focused KPI Boxes
     var kpis = [
-      { lbl: 'STUDY STREAK', val: data.streak + ' Days', col: '#fbbf24' },
-      { lbl: 'CHAPTERS DONE', val: data.doneCh + '/' + data.totalCh, col: '#34d399' },
-      { lbl: 'CHALLENGE XP', val: data.xp + ' XP', col: '#38bdf8' },
-      { lbl: 'MCQs SOLVED', val: data.totalMcqSolved + '/' + data.totalMcqs, col: '#c084fc' }
+      { lbl: lang === 'pa' ? 'ਦਿਨ ਸਟ੍ਰੀਕ' : 'STUDY STREAK', val: d.streak + (lang === 'pa' ? ' ਦਿਨ' : ' Days'), col: '#fbbf24' },
+      { lbl: lang === 'pa' ? ('ਜਮਾਤ ' + d.cls + 'ਵੀਂ ਅਧਿਆਇ') : ('CLASS ' + d.cls + ' CHAPTERS'), val: d.chDone + ' / ' + d.chTotal, col: '#34d399' },
+      { lbl: lang === 'pa' ? ('ਜਮਾਤ ' + d.cls + 'ਵੀਂ MCQs') : ('CLASS ' + d.cls + ' MCQs'), val: d.mcqSolved + ' / ' + d.mcqTotal, col: '#c084fc' },
+      { lbl: lang === 'pa' ? 'CHALLENGE XP' : 'CHALLENGE XP', val: d.xp + ' XP', col: '#38bdf8' }
     ];
     for (var i = 0; i < 4; i++) {
       var bx = (i % 2 === 0) ? 95 : 560;
-      var by = (i < 2) ? 265 : 410;
+      var by = (i < 2) ? 310 : 455;
       ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
       ctx.fillRect(bx, by, 425, 120);
       ctx.strokeStyle = kpis[i].col;
@@ -3306,37 +3401,60 @@ function loadCachedCms() {
       ctx.strokeRect(bx, by, 425, 120);
 
       ctx.fillStyle = kpis[i].col;
-      ctx.font = '800 44px Inter, sans-serif';
-      ctx.fillText(kpis[i].val, bx + 212, by + 64);
+      ctx.font = '800 42px "Noto Sans Gurmukhi", Inter, sans-serif';
+      ctx.fillText(kpis[i].val, bx + 212, by + 62);
 
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '700 20px Inter, sans-serif';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '700 20px "Noto Sans Gurmukhi", Inter, sans-serif';
       ctx.fillText(kpis[i].lbl, bx + 212, by + 100);
     }
 
-    // Class-wise progress bars
+    // 2 Dedicated Single-Class Progress Bars
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#fde047';
-    ctx.font = '800 24px "Noto Sans Gurmukhi", Inter, sans-serif';
-    ctx.fillText('CLASS-WISE SYLLABUS & MCQ PROGRESS', 95, 588);
-
-    data.perClass.forEach(function(r, idx) {
-      var ry = 620 + idx * 62;
+    var bars = [
+      {
+        lbl: lang === 'pa' ? ('📘 ਜਮਾਤ ' + d.cls + 'ਵੀਂ ਸਿਲੇਬਸ ਅਧਿਆਇ: ' + d.chDone + '/' + d.chTotal + ' (' + d.chPct + '%)') : ('📘 Class ' + d.cls + ' Syllabus Chapters: ' + d.chDone + '/' + d.chTotal + ' (' + d.chPct + '%)'),
+        pct: d.chPct,
+        col: '#34d399'
+      },
+      {
+        lbl: lang === 'pa' ? ('🧠 ਜਮਾਤ ' + d.cls + 'ਵੀਂ MCQs ਅਭਿਆਸ: ' + d.mcqSolved + '/' + d.mcqTotal + ' (' + d.mcqPct + '%)') : ('🧠 Class ' + d.cls + ' MCQ Mastery: ' + d.mcqSolved + '/' + d.mcqTotal + ' (' + d.mcqPct + '%)'),
+        pct: d.mcqPct,
+        col: '#38bdf8'
+      }
+    ];
+    bars.forEach(function(b, idx) {
+      var by2 = 620 + idx * 78;
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 22px "Noto Sans Gurmukhi", Inter, sans-serif';
-      ctx.fillText('Class ' + r.cls + '  •  Chapters: ' + r.chDone + '/' + r.chTotal + '  •  MCQs: ' + r.mcqSolved + '/' + r.mcqTotal, 95, ry + 20);
-
-      ctx.fillStyle = 'rgba(255,255,255,0.16)';
-      ctx.fillRect(95, ry + 30, 890, 14);
-      var combinedPct = Math.max(r.chPct, r.mcqPct);
-      ctx.fillStyle = '#34d399';
-      ctx.fillRect(95, ry + 30, Math.round(890 * (combinedPct / 100)), 14);
+      ctx.font = '700 24px "Noto Sans Gurmukhi", Inter, sans-serif';
+      ctx.fillText(b.lbl, 95, by2);
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.fillRect(95, by2 + 16, 890, 20);
+      ctx.fillStyle = b.col;
+      ctx.fillRect(95, by2 + 16, Math.round(890 * (b.pct / 100)), 20);
     });
 
+    // Motivational Quote Box
+    ctx.fillStyle = 'rgba(251, 191, 36, 0.14)';
+    ctx.fillRect(95, 795, 890, 126);
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(95, 795, 890, 126);
+
     ctx.textAlign = 'center';
+    ctx.fillStyle = '#fef08a';
+    ctx.font = '700 25px "Noto Sans Gurmukhi", Inter, sans-serif';
+    var quoteTxt = lang === 'pa' ? ('“' + mot.linePa + '”') : ('“' + mot.lineEn + '”');
+    var qLines = wrapCanvasLines(ctx, quoteTxt, 820).slice(0, 3);
+    var startY = qLines.length === 1 ? 866 : (qLines.length === 2 ? 848 : 834);
+    qLines.forEach(function(ln, li) {
+      ctx.fillText(ln, 540, startY + li * 36);
+    });
+
+    // Footer
     ctx.fillStyle = '#fbbf24';
     ctx.font = '700 24px "Noto Sans Gurmukhi", Inter, sans-serif';
-    ctx.fillText('ਸਿੱਖਿਆ • ਪ੍ਰੇਰਣਾ • ਕਾਮਯਾਬੀ  |  ' + new Date().toLocaleDateString(), 540, 985);
+    ctx.fillText('PSEB + NCERT • ਸਿੱਖਿਆ • ਪ੍ਰੇਰਣਾ • ਕਾਮਯਾਬੀ  |  ' + new Date().toLocaleDateString(), 540, 985);
     return c.toDataURL('image/png');
   }
 
@@ -3347,80 +3465,109 @@ function loadCachedCms() {
     if (modal) modal.classList.remove('open');
   }
 
-  function openProgressModal() {
+  function openProgressModal(initialCls) {
     var l = getLang();
-    var d = collectStudentProgress();
+    var viewCls = (initialCls && BANK_TOTALS[initialCls]) ? String(initialCls) : getActiveHubClass();
+    var savedName = '';
     if (!modal || !inner) return;
     modal.classList.add('open');
 
-    inner.innerHTML =
-      '<div>' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
-          '<h3 id="aedPrTitle" style="font-size:19px;font-weight:800;margin:0;">📊 ' + (l === 'pa' ? 'ਮੇਰੀ ਸਾਇੰਸ ਪ੍ਰਗਤੀ ਰਿਪੋਰਟ' : 'My Science Progress Report') + '</h3>' +
-          '<button type="button" id="aedPrCloseBtn" style="background:transparent;border:none;font-size:24px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
-        '</div>' +
-        '<div class="aed-pr-kpi-grid">' +
-          '<div class="aed-pr-kpi"><div style="font-size:22px;font-weight:900;color:#d97706;">🔥 ' + d.streak + '</div><div style="font-size:11.5px;font-weight:700;opacity:0.8;">' + (l === 'pa' ? 'ਦਿਨ ਸਟ੍ਰੀਕ' : 'Day Streak') + '</div></div>' +
-          '<div class="aed-pr-kpi"><div style="font-size:22px;font-weight:900;color:#059669;">✅ ' + d.doneCh + '/' + d.totalCh + '</div><div style="font-size:11.5px;font-weight:700;opacity:0.8;">' + (l === 'pa' ? 'ਪੂਰੇ ਕੀਤੇ ਅਧਿਆਇ' : 'Chapters Done') + '</div></div>' +
-          '<div class="aed-pr-kpi"><div style="font-size:22px;font-weight:900;color:#0284c7;">⭐ ' + d.xp + ' XP</div><div style="font-size:11.5px;font-weight:700;opacity:0.8;">' + (l === 'pa' ? ('ਸਰਵੋਤਮ ਸਕੋਰ: ' + d.best + '/10') : ('Best Challenge: ' + d.best + '/10')) + '</div></div>' +
-          '<div class="aed-pr-kpi"><div style="font-size:22px;font-weight:900;color:#7c3aed;">🧠 ' + d.totalMcqSolved + '/' + d.totalMcqs + '</div><div style="font-size:11.5px;font-weight:700;opacity:0.8;">' + (l === 'pa' ? 'ਨਵੇਂ MCQs ਹੱਲ ਕੀਤੇ' : 'Unique MCQs Solved') + '</div></div>' +
-        '</div>' +
-        '<div style="font-size:12.5px;font-weight:800;margin:0 0 8px;opacity:0.85;">' + (l === 'pa' ? '📚 ਜਮਾਤ ਅਨੁਸਾਰ ਪ੍ਰਗਤੀ (6ਵੀਂ–10ਵੀਂ):' : '📚 Class-Wise Progress (Class 6–10):') + '</div>' +
-        d.perClass.map(function(r) {
-          var clsLbl = l === 'pa' ? ('ਜਮਾਤ ' + r.cls + 'ਵੀਂ') : ('Class ' + r.cls);
-          var chTxt = l === 'pa' ? ('ਅਧਿਆਇ: ' + r.chDone + '/' + r.chTotal) : ('Chapters: ' + r.chDone + '/' + r.chTotal);
-          var mcqTxt = l === 'pa' ? ('MCQs: ' + r.mcqSolved + '/' + r.mcqTotal) : ('MCQs: ' + r.mcqSolved + '/' + r.mcqTotal);
-          var barW = Math.max(r.chPct, r.mcqPct);
-          return '<div class="aed-pr-cls-row">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;">' +
-              '<span>' + clsLbl + '</span>' +
-              '<span style="font-weight:700;opacity:0.85;">' + chTxt + ' &nbsp;•&nbsp; ' + mcqTxt + '</span>' +
+    function renderModal() {
+      var d = collectClassProgress(viewCls);
+      var mot = getMotivation(d.overallPct, l);
+      var classes = ['6', '7', '8', '9', '10'];
+      var clsTitle = l === 'pa' ? ('ਜਮਾਤ ' + d.cls + 'ਵੀਂ ਪ੍ਰਗਤੀ ਰਿਪੋਰਟ') : ('Class ' + d.cls + ' Progress Report');
+
+      inner.innerHTML =
+        '<div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+            '<h3 id="aedPrTitle" style="font-size:18.5px;font-weight:800;margin:0;">📊 ' + clsTitle + '</h3>' +
+            '<button type="button" id="aedPrCloseBtn" style="background:transparent;border:none;font-size:24px;cursor:pointer;color:inherit;line-height:1;">×</button>' +
+          '</div>' +
+          '<div class="aed-pr-cls-tabs" id="aedPrClsTabs">' +
+            classes.map(function(c) {
+              return '<button type="button" class="aed-pr-cls-tab' + (c === viewCls ? ' is-active' : '') + '" data-pr-cls="' + c + '">' + (l === 'pa' ? (c + 'ਵੀਂ') : ('Cls ' + c)) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="aed-pr-kpi-grid">' +
+            '<div class="aed-pr-kpi"><div style="font-size:22px;font-weight:900;color:#d97706;">🔥 ' + d.streak + '</div><div style="font-size:11.5px;font-weight:700;opacity:0.8;">' + (l === 'pa' ? 'ਦਿਨ ਸਟ੍ਰੀਕ' : 'Day Streak') + '</div></div>' +
+            '<div class="aed-pr-kpi"><div style="font-size:22px;font-weight:900;color:#059669;">✅ ' + d.chDone + '/' + d.chTotal + '</div><div style="font-size:11.5px;font-weight:700;opacity:0.8;">' + (l === 'pa' ? ('ਜਮਾਤ ' + d.cls + 'ਵੀਂ ਅਧਿਆਇ') : ('Class ' + d.cls + ' Chapters')) + '</div></div>' +
+            '<div class="aed-pr-kpi"><div style="font-size:22px;font-weight:900;color:#7c3aed;">🧠 ' + d.mcqSolved + '/' + d.mcqTotal + '</div><div style="font-size:11.5px;font-weight:700;opacity:0.8;">' + (l === 'pa' ? ('ਜਮਾਤ ' + d.cls + 'ਵੀਂ MCQs') : ('Class ' + d.cls + ' MCQs')) + '</div></div>' +
+            '<div class="aed-pr-kpi"><div style="font-size:22px;font-weight:900;color:#0284c7;">⭐ ' + d.xp + ' XP</div><div style="font-size:11.5px;font-weight:700;opacity:0.8;">' + (l === 'pa' ? ('ਸਰਵੋਤਮ ਸਕੋਰ: ' + d.best + '/10') : ('Best Challenge: ' + d.best + '/10')) + '</div></div>' +
+          '</div>' +
+          '<div class="aed-pr-meter-box">' +
+            '<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;">' +
+              '<span>📘 ' + (l === 'pa' ? ('ਜਮਾਤ ' + d.cls + 'ਵੀਂ ਸਿਲੇਬਸ ਅਧਿਆਇ') : ('Class ' + d.cls + ' Syllabus Chapters')) + '</span>' +
+              '<span style="color:#059669;">' + d.chDone + '/' + d.chTotal + ' (' + d.chPct + '%)</span>' +
             '</div>' +
-            '<div class="aed-pr-bar-track"><div style="width:' + barW + '%;height:100%;background:linear-gradient(90deg,#0ea5e9,#10b981);"></div></div>' +
-          '</div>';
-        }).join('') +
-        '<div style="margin:12px 0;">' +
-          '<input type="text" id="aedPrStudentName" maxlength="30" placeholder="' + (l === 'pa' ? 'ਆਪਣਾ ਨਾਮ ਲਿਖੋ (ਰਿਪੋਰਟ ਕਾਰਡ ਲਈ)' : 'Your Name (optional for Report Card)') + '" style="width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid #94a3b8;font-size:13px;background:transparent;color:inherit;" />' +
-        '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">' +
-          '<button type="button" id="aedPrShareBtn" class="aed-pr-btn" style="background:#16a34a;color:#fff;">📤 ' + (l === 'pa' ? 'WhatsApp ਸ਼ੇਅਰ' : 'Share Report') + '</button>' +
-          '<button type="button" id="aedPrPngBtn" class="aed-pr-btn" style="background:#f59e0b;color:#0f172a;">🖼️ ' + (l === 'pa' ? 'ਪ੍ਰਗਤੀ ਕਾਰਡ PNG' : 'Progress Card PNG') + '</button>' +
-        '</div>' +
-        '<div id="aedPrPreviewWrap" style="display:none;margin-top:12px;text-align:center;">' +
-          '<img id="aedPrPreviewImg" src="" alt="Progress Card" style="width:100%;max-width:300px;border-radius:16px;border:2px solid #38bdf8;margin:0 auto 6px;display:block;" />' +
-          '<p style="font-size:12px;opacity:0.85;margin:0;">' + (l === 'pa' ? '📱 ਮੋਬਾਈਲ ’ਤੇ ਸੇਵ ਕਰਨ ਲਈ ਤਸਵੀਰ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ (Long-press → Save Image)' : '📱 Long-press image on mobile to Save to Gallery') + '</p>' +
-        '</div>' +
-      '</div>';
+            '<div class="aed-pr-bar-track"><div style="width:' + d.chPct + '%;height:100%;background:linear-gradient(90deg,#10b981,#059669);"></div></div>' +
+          '</div>' +
+          '<div class="aed-pr-meter-box">' +
+            '<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;">' +
+              '<span>🧠 ' + (l === 'pa' ? ('ਜਮਾਤ ' + d.cls + 'ਵੀਂ MCQs ਅਭਿਆਸ') : ('Class ' + d.cls + ' MCQ Practice')) + '</span>' +
+              '<span style="color:#0284c7;">' + d.mcqSolved + '/' + d.mcqTotal + ' (' + d.mcqPct + '%)</span>' +
+            '</div>' +
+            '<div class="aed-pr-bar-track"><div style="width:' + d.mcqPct + '%;height:100%;background:linear-gradient(90deg,#0ea5e9,#6366f1);"></div></div>' +
+          '</div>' +
+          '<div class="aed-pr-quote">' +
+            '<div style="font-size:13.5px;font-weight:900;margin-bottom:4px;">' + (l === 'pa' ? mot.badgePa : mot.badgeEn) + '</div>' +
+            '<div>“' + (l === 'pa' ? mot.linePa : mot.lineEn) + '”</div>' +
+          '</div>' +
+          '<div style="margin:0 0 12px;">' +
+            '<input type="text" id="aedPrStudentName" maxlength="30" value="' + savedName.replace(/"/g, '&quot;') + '" placeholder="' + (l === 'pa' ? 'ਆਪਣਾ ਨਾਮ ਲਿਖੋ (ਪ੍ਰਗਤੀ ਕਾਰਡ ਲਈ)' : 'Your Name (optional for Progress Card)') + '" style="width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid #94a3b8;font-size:13px;background:transparent;color:inherit;" />' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">' +
+            '<button type="button" id="aedPrShareBtn" class="aed-pr-btn" style="background:#16a34a;color:#fff;">📤 ' + (l === 'pa' ? 'WhatsApp ਸ਼ੇਅਰ' : 'Share Report') + '</button>' +
+            '<button type="button" id="aedPrPngBtn" class="aed-pr-btn" style="background:#f59e0b;color:#0f172a;">🖼️ ' + (l === 'pa' ? 'ਪ੍ਰਗਤੀ ਕਾਰਡ PNG' : 'Progress Card PNG') + '</button>' +
+          '</div>' +
+          '<div id="aedPrPreviewWrap" style="display:none;margin-top:12px;text-align:center;">' +
+            '<img id="aedPrPreviewImg" src="" alt="Progress Card" style="width:100%;max-width:300px;border-radius:16px;border:2px solid #38bdf8;margin:0 auto 6px;display:block;" />' +
+            '<p style="font-size:12px;opacity:0.85;margin:0;">' + (l === 'pa' ? '📱 ਮੋਬਾਈਲ ’ਤੇ ਸੇਵ ਕਰਨ ਲਈ ਤਸਵੀਰ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ (Long-press → Save Image)' : '📱 Long-press image on mobile to Save to Gallery') + '</p>' +
+          '</div>' +
+        '</div>';
 
-    document.getElementById('aedPrCloseBtn').addEventListener('click', closeProgressModal);
+      document.getElementById('aedPrCloseBtn').addEventListener('click', closeProgressModal);
 
-    document.getElementById('aedPrShareBtn').addEventListener('click', function() {
-      var nm = (document.getElementById('aedPrStudentName').value || '').trim();
-      var url = window.location.origin + window.location.pathname;
-      var msg = l === 'pa'
-        ? ('📊 ' + (nm ? (nm + ' ਦੀ ') : 'ਮੇਰੀ ') + 'AmaЯEduDesk Science Hub ਪ੍ਰਗਤੀ ਰਿਪੋਰਟ:\n🔥 ਸਟ੍ਰੀਕ: ' + d.streak + ' ਦਿਨ\n✅ ਪੂਰੇ ਅਧਿਆਇ: ' + d.doneCh + '/' + d.totalCh + '\n⭐ Challenge XP: ' + d.xp + ' (ਸਰਵੋਤਮ ' + d.best + '/10)\n🧠 ਹੱਲ ਕੀਤੇ MCQs: ' + d.totalMcqSolved + '/' + d.totalMcqs + '\n👉 ' + url)
-        : ('📊 ' + (nm ? (nm + '\'s ') : 'My ') + 'AmaЯEduDesk Science Hub Progress Report:\n🔥 Streak: ' + d.streak + ' Days\n✅ Chapters Done: ' + d.doneCh + '/' + d.totalCh + '\n⭐ Challenge XP: ' + d.xp + ' (Best ' + d.best + '/10)\n🧠 Unique MCQs Solved: ' + d.totalMcqSolved + '/' + d.totalMcqs + '\n👉 ' + url);
-      if (navigator.share) {
-        navigator.share({ title: 'AmaЯEduDesk Progress Report', text: msg }).catch(function() {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(msg).then(function() {
-          document.getElementById('aedPrShareBtn').textContent = '✓ Copied!';
-        }).catch(function() {});
-      }
-    });
+      var nameInp = document.getElementById('aedPrStudentName');
+      nameInp.addEventListener('input', function() { savedName = nameInp.value; });
 
-    document.getElementById('aedPrPngBtn').addEventListener('click', function() {
-      var nm = (document.getElementById('aedPrStudentName').value || '').trim();
-      var dataUrl = buildProgressCardPng(nm, d);
-      document.getElementById('aedPrPreviewImg').src = dataUrl;
-      document.getElementById('aedPrPreviewWrap').style.display = 'block';
-      try {
-        var a = document.createElement('a');
-        a.href = dataUrl;
-        a.download = 'AmaREduDesk_Student_Progress_Report.png';
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      } catch (_) {}
-    });
+      document.querySelectorAll('#aedPrClsTabs .aed-pr-cls-tab').forEach(function(b) {
+        b.addEventListener('click', function() {
+          viewCls = b.getAttribute('data-pr-cls');
+          renderModal();
+        });
+      });
+
+      document.getElementById('aedPrShareBtn').addEventListener('click', function() {
+        var nm = (nameInp.value || '').trim();
+        var url = window.location.origin + window.location.pathname;
+        var msg = l === 'pa'
+          ? ('📊 ' + (nm ? (nm + ' ਦਾ ') : 'ਮੇਰਾ ') + 'AmaЯEduDesk Science Hub (ਜਮਾਤ ' + d.cls + 'ਵੀਂ) ਪ੍ਰਗਤੀ ਕਾਰਡ:\n' + mot.badgePa + '\n🔥 ਸਟ੍ਰੀਕ: ' + d.streak + ' ਦਿਨ\n✅ ਅਧਿਆਇ: ' + d.chDone + '/' + d.chTotal + '\n🧠 MCQs ਹੱਲ: ' + d.mcqSolved + '/' + d.mcqTotal + '\n⭐ XP: ' + d.xp + '\n💡 “' + mot.linePa + '”\n👉 ' + url)
+          : ('📊 ' + (nm ? (nm + '\'s ') : 'My ') + 'AmaЯEduDesk Science Hub (Class ' + d.cls + ') Progress Card:\n' + mot.badgeEn + '\n🔥 Streak: ' + d.streak + ' Days\n✅ Chapters: ' + d.chDone + '/' + d.chTotal + '\n🧠 MCQs Solved: ' + d.mcqSolved + '/' + d.mcqTotal + '\n⭐ XP: ' + d.xp + '\n💡 “' + mot.lineEn + '”\n👉 ' + url);
+        if (navigator.share) {
+          navigator.share({ title: 'AmaЯEduDesk Class ' + d.cls + ' Progress Card', text: msg }).catch(function() {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(function() {
+            document.getElementById('aedPrShareBtn').textContent = '✓ Copied!';
+          }).catch(function() {});
+        }
+      });
+
+      document.getElementById('aedPrPngBtn').addEventListener('click', function() {
+        var nm = (nameInp.value || '').trim();
+        var dataUrl = buildProgressCardPng(nm, d, l);
+        document.getElementById('aedPrPreviewImg').src = dataUrl;
+        document.getElementById('aedPrPreviewWrap').style.display = 'block';
+        try {
+          var a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = 'AmaREduDesk_Class' + d.cls + '_Progress_Card.png';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        } catch (_) {}
+      });
+    }
+
+    renderModal();
   }
 
   function injectProgressTriggers() {
@@ -3430,21 +3577,20 @@ function loadCachedCms() {
       btn.type = 'button';
       btn.id = 'aedProgressReportBtn';
       btn.className = 'aed-progress-launch-btn';
-      btn.addEventListener('click', openProgressModal);
+      btn.addEventListener('click', function() { openProgressModal(); });
       var chBtn = document.getElementById('aedDailyChallengeBtn');
       if (chBtn && chBtn.nextSibling) meta.insertBefore(btn, chBtn.nextSibling);
       else meta.appendChild(btn);
     }
     syncProgressBtnLabel();
 
-    // Also make Dashboard progress bar clickable to open full report
     var bar = document.getElementById('dashProgBar');
     if (bar && bar.parentElement && bar.parentElement.parentElement && !bar.parentElement.parentElement.__aedPrBound) {
       var card = bar.parentElement.parentElement;
       card.__aedPrBound = true;
       card.style.cursor = 'pointer';
       card.title = getLang() === 'pa' ? 'ਪੂਰੀ ਪ੍ਰਗਤੀ ਰਿਪੋਰਟ ਦੇਖੋ' : 'View Full Progress Report';
-      card.addEventListener('click', openProgressModal);
+      card.addEventListener('click', function() { openProgressModal(); });
     }
   }
 
