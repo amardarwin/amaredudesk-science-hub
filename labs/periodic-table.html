@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmaЯEduDesk — Interactive Periodic Table (118 Elements • PSEB/NCERT)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    body.dark-mode {
+      --bg: #020617;
+      --card: #0f172a;
+      --soft: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.4;
+    }
+    .hdr {
+      background: linear-gradient(125deg, #07172e 0%, #0f3d5e 55%, #1e3a8a 100%);
+      color: #fff;
+      padding: 11px 15px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid #38bdf8;
+    }
+    .hdr-title { font-size: 15.5px; font-weight: 900; }
+    .hdr-sub { font-size: 11.5px; color: #bae6fd; font-weight: 700; }
+    .hdr-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .hbtn {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hbtn:hover { background: rgba(255,255,255,0.24); }
+    .hbtn.quiz-active { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #fde68a; color: #0f172a; }
+
+    .controls {
+      max-width: 1260px;
+      width: 100%;
+      margin: 10px auto 0;
+      padding: 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-inp {
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .fbtn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .fbtn.active {
+      background: linear-gradient(135deg, #0f3d5e, #0284c7);
+      color: #fff;
+      border-color: #38bdf8;
+    }
+
+    .board-wrap {
+      max-width: 1260px;
+      width: 100%;
+      margin: 10px auto;
+      padding: 0 12px 14px;
+      overflow-x: auto;
+      flex: 1;
+    }
+    .pt-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(56px, 1fr));
+      gap: 4px;
+      min-width: 1060px;
+    }
+    .el-cell {
+      border-radius: 10px;
+      padding: 5px 4px;
+      border: 1.5px solid rgba(15,23,42,0.14);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 62px;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.12s ease;
+      position: relative;
+      text-align: center;
+    }
+    .el-cell:hover { transform: scale(1.08); z-index: 5; box-shadow: 0 8px 20px rgba(0,0,0,0.28); }
+    .el-cell.dim { opacity: 0.18; filter: grayscale(0.6); }
+    .el-z { font-size: 9.5px; font-weight: 800; align-self: flex-start; opacity: 0.85; line-height: 1; }
+    .el-sym { font-size: 16px; font-weight: 900; line-height: 1.1; }
+    .el-name { font-size: 8.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; opacity: 0.92; }
+
+    /* High-contrast category colors (Light + Dark readable!) */
+    .cat-am  { background: #fee2e2; color: #7f1d1d; border-color: #f87171; }
+    .cat-ae  { background: #ffedd5; color: #7c2d12; border-color: #fb923c; }
+    .cat-tm  { background: #fef3c7; color: #78350f; border-color: #fbbf24; }
+    .cat-pm  { background: #dcfce7; color: #14532d; border-color: #4ade80; }
+    .cat-mt  { background: #ccfbf1; color: #134e4a; border-color: #2dd4bf; }
+    .cat-nm  { background: #dbeafe; color: #1e3a8a; border-color: #60a5fa; }
+    .cat-hal { background: #e0e7ff; color: #312e81; border-color: #818cf8; }
+    .cat-ng  { background: #f3e8ff; color: #581c87; border-color: #c084fc; }
+    .cat-la  { background: #fce7f3; color: #831843; border-color: #f472b6; }
+    .cat-ac  { background: #ffe4e6; color: #881337; border-color: #fb7185; }
+
+    body.dark-mode .cat-am  { background: #450a0a; color: #fecaca; border-color: #ef4444; }
+    body.dark-mode .cat-ae  { background: #431407; color: #fed7aa; border-color: #f97316; }
+    body.dark-mode .cat-tm  { background: #422006; color: #fde68a; border-color: #eab308; }
+    body.dark-mode .cat-pm  { background: #052e16; color: #bbf7d0; border-color: #22c55e; }
+    body.dark-mode .cat-mt  { background: #042f2e; color: #99f6e4; border-color: #14b8a6; }
+    body.dark-mode .cat-nm  { background: #172554; color: #bfdbfe; border-color: #3b82f6; }
+    body.dark-mode .cat-hal { background: #1e1b4b; color: #c7d2fe; border-color: #6366f1; }
+    body.dark-mode .cat-ng  { background: #3b0764; color: #e9d5ff; border-color: #a855f7; }
+    body.dark-mode .cat-la  { background: #500724; color: #fbcfe8; border-color: #ec4899; }
+    body.dark-mode .cat-ac  { background: #4c0519; color: #fecdd3; border-color: #f43f5e; }
+
+    .f-label {
+      grid-column: 1 / span 3;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    /* Inspector Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2,6,23,0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 99;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.48);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .stat-box {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+    }
+    .stat-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .stat-val { font-size: 14px; font-weight: 900; margin-top: 2px; }
+
+    /* Quiz Card */
+    .quiz-wrap {
+      max-width: 660px;
+      margin: 14px auto;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(2,6,23,0.12);
+    }
+    .q-opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .q-opt.ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; }
+    .q-opt.no { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
+    .ftr {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div>
+      <div class="hdr-title" id="hdrTitle">⚛️ AmaЯEduDesk ਇੰਟਰਐਕਟਿਵ ਪੀਰੀਆਡਿਕ ਟੇਬਲ (118 ਤੱਤ)</div>
+      <div class="hdr-sub" id="hdrSub">PSEB + NCERT • ਲਾਈਵ ਬੋਹਰ ਪਰਮਾਣੂ ਮਾਡਲ • ਸੰਯੋਜਕਤਾ ਤੇ ਆਵਾਜ਼ • 100% ਆਫ਼ਲਾਈਨ</div>
+    </div>
+    <div class="hdr-btns">
+      <button type="button" class="hbtn" id="quizToggleBtn">🎯 ਚਿੰਨ੍ਹ ਤੇ ਸੰਯੋਜਕਤਾ ਕੁਇਜ਼</button>
+      <button type="button" class="hbtn" id="langBtn">English</button>
+      <button type="button" class="hbtn" id="themeBtn">🌙</button>
+      <button type="button" class="hbtn" id="fsBtn">⛶</button>
+    </div>
+  </header>
+
+  <div class="controls" id="ctrlBar">
+    <input type="search" id="searchInp" class="search-inp" placeholder="🔍 ਤੱਤ ਖੋਜੋ (ਜਿਵੇਂ: ਸੋਡੀਅਮ, Na, 11, Iron)..." />
+    <div class="filter-row" id="filterRow"></div>
+  </div>
+
+  <main class="board-wrap" id="mainArea"></main>
+
+  <div class="modal-bg" id="elModal" role="dialog" aria-modal="true">
+    <div class="modal-card" id="elModalInner"></div>
+  </div>
+
+  <footer class="ftr">AmaЯEduDesk Science Hub • PSEB + NCERT • ਸਿੱਖਿਆ • ਪ੍ਰੇਰਣਾ • ਕਾਮਯਾਬੀ</footer>
+
+  <script>
+  (function() {
+    var DATA = [[1,"H","Hydrogen","ਹਾਈਡ੍ਰੋਜਨ","1.008",1,1,"nm","G",[1],"1","ਸਭ ਤੋਂ ਹਲਕਾ ਤੱਤ; ਪਾਣੀ (H₂O) ਅਤੇ ਤੇਜ਼ਾਬਾਂ ਦਾ ਮੁੱਖ ਹਿੱਸਾ।","Lightest element; key part of water (H₂O) and acids."],[2,"He","Helium","ਹੀਲੀਅਮ","4.003",18,1,"ng","G",[2],"0","ਅਕਿਰਿਆਸ਼ੀਲ ਗੈਸ; ਗੁਬਾਰਿਆਂ ਅਤੇ ਸੂਰਜ ਵਿੱਚ ਮਿਲਦੀ ਹੈ।","Noble gas; used in weather balloons and found in the Sun."],[3,"Li","Lithium","ਲਿਥੀਅਮ","6.94",1,2,"am","S",[2,1],"1","ਸਭ ਤੋਂ ਹਲਕੀ ਧਾਤ; ਮੋਬਾਈਲ ਬੈਟਰੀਆਂ ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।","Lightest metal; used in rechargeable mobile batteries."],[4,"Be","Beryllium","ਬੇਰੀਲੀਅਮ","9.012",2,2,"ae","S",[2,2],"2","ਹਲਕੀ ਤੇ ਮਜ਼ਬੂਤ ਧਾਤ; ਐਕਸ-ਰੇ ਵਿੰਡੋ ਅਤੇ ਮਿਸ਼ਰਤ ਧਾਤਾਂ ਵਿੱਚ।","Light strong metal; used in X-ray windows and alloys."],[5,"B","Boron","ਬੋਰੋਨ","10.81",13,2,"mt","S",[2,3],"3","ਉਪ-ਧਾਤ (Metalloid); ਬੋਰੋਸਿਲੀਕੇਟ ਕੱਚ (ਲੈਬ ਬੀਕਰ) ਬਣਾਉਣ ਲਈ।","Metalloid; used to make heat-resistant borosilicate lab glass."],[6,"C","Carbon","ਕਾਰਬਨ","12.011",14,2,"nm","S",[2,4],"4","ਚਤੁਰ-ਸੰਯੋਜਕ (Tetravalent); ਹੀਰਾ, ਗ੍ਰੇਫਾਈਟ ਅਤੇ ਸਾਰੇ ਜੀਵਿਤ ਪਦਾਰਥਾਂ ਦਾ ਆਧਾਰ।","Tetravalent element; forms diamond, graphite, and all organic life."],[7,"N","Nitrogen","ਨਾਈਟ੍ਰੋਜਨ","14.007",15,2,"nm","G",[2,5],"3","ਹਵਾ ਵਿੱਚ 78% ਹੁੰਦੀ ਹੈ; ਪ੍ਰੋਟੀਨ ਅਤੇ ਖਾਦਾਂ (ਯੂਰੀਆ) ਲਈ ਜ਼ਰੂਰੀ।","Makes up 78% of air; essential for proteins and fertilizers."],[8,"O","Oxygen","ਆਕਸੀਜਨ","15.999",16,2,"nm","G",[2,6],"2","ਹਵਾ ਵਿੱਚ 21%; ਸਾਹ ਕਿਰਿਆ ਅਤੇ ਬਲਣ (Combustion) ਲਈ ਜ਼ਰੂਰੀ।","21% of air; essential for respiration and combustion."],[9,"F","Fluorine","ਫਲੋਰੀਨ","18.998",17,2,"hal","G",[2,7],"1","ਸਭ ਤੋਂ ਵੱਧ ਕਿਰਿਆਸ਼ੀਲ ਅਧਾਤ (ਹੈਲੋਜਨ); ਟੁੱਥਪੇਸਟ ਵਿੱਚ ਦੰਦਾਂ ਦੀ ਸੁਰੱਖਿਆ ਲਈ।","Most reactive non-metal (halogen); prevents tooth decay in toothpaste."],[10,"Ne","Neon","ਨਿਓਨ","20.180",18,2,"ng","G",[2,8],"0","ਅਕਿਰਿਆਸ਼ੀਲ ਗੈਸ; ਚਮਕਦਾਰ ਸਾਈਨ-ਬੋਰਡਾਂ (Neon Signs) ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।","Noble gas; glows bright red-orange in advertising neon signs."],[11,"Na","Sodium","ਸੋਡੀਅਮ","22.990",1,3,"am","S",[2,8,1],"1","ਬਹੁਤ ਕਿਰਿਆਸ਼ੀਲ ਨਰਮ ਧਾਤ (ਚਾਕੂ ਨਾਲ ਕੱਟੀ ਜਾ ਸਕਦੀ ਹੈ); ਮਿੱਟੀ ਦੇ ਤੇਲ ਵਿੱਚ ਰੱਖੀ ਜਾਂਦੀ ਹੈ।","Very reactive soft metal; stored under kerosene oil, forms common salt (NaCl)."],[12,"Mg","Magnesium","ਮੈਗਨੀਸ਼ੀਅਮ","24.305",2,3,"ae","S",[2,8,2],"2","ਚਿੱਟੀ ਚਮਕਦਾਰ ਲਾਟ ਨਾਲ ਬਲਦੀ ਹੈ (MgO); ਪੌਦਿਆਂ ਦੇ ਕਲੋਰੋਫਿਲ ਵਿੱਚ ਮੌਜੂਦ।","Burns with dazzling white flame (MgO); central atom in chlorophyll."],[13,"Al","Aluminium","ਐਲੂਮੀਨੀਅਮ","26.982",13,3,"pm","S",[2,8,3],"3","ਧਰਤੀ ਦੀ ਪੇਪੜੀ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਮਿਲਣ ਵਾਲੀ ਧਾਤ; ਹਵਾਈ ਜਹਾਜ਼, ਤਾਰਾਂ ਤੇ ਫੁਆਇਲ ਵਿੱਚ।","Most abundant metal in Earth's crust; used in aircraft, wires, and foil."],[14,"Si","Silicon","ਸਿਲੀਕਾਨ","28.085",14,3,"mt","S",[2,8,4],"4","ਮੁੱਖ ਉਪ-ਧਾਤ (Semiconductor); ਕੰਪਿਊਟਰ ਚਿੱਪ, ਸੋਲਰ ਪੈਨਲ ਤੇ ਰੇਤ (SiO₂) ਵਿੱਚ।","Key metalloid semiconductor; used in solar cells, microchips, and glass."],[15,"P","Phosphorus","ਫਾਸਫੋਰਸ","30.974",15,3,"nm","S",[2,8,5],"3, 5","ਮਾਚਿਸ ਦੀਆਂ ਤੀਲੀਆਂ, ਖਾਦਾਂ, ਹੱਡੀਆਂ ਅਤੇ DNA ਦਾ ਜ਼ਰੂਰੀ ਤੱਤ।","Used in matchboxes, fertilizers, bones, and DNA."],[16,"S","Sulphur","ਸਲਫ਼ਰ (ਗੰਧਕ)","32.06",16,3,"nm","S",[2,8,6],"2","ਪੀਲੇ ਰੰਗ ਦੀ ਅਧਾਤ; ਸਲਫਿਊਰਿਕ ਤੇਜ਼ਾਬ (H₂SO₄) ਅਤੇ ਰਬੜ ਵਲਕਨਾਈਜ਼ੇਸ਼ਨ ਵਿੱਚ।","Yellow non-metal; used in H₂SO₄ and rubber vulcanization."],[17,"Cl","Chlorine","ਕਲੋਰੀਨ","35.45",17,3,"hal","G",[2,8,7],"1","ਪੀਣ ਵਾਲੇ ਪਾਣੀ ਨੂੰ ਕੀਟਾਣੂ-ਮੁਕਤ ਕਰਨ ਅਤੇ ਬਲੀਚਿੰਗ ਪਾਊਡਰ (CaOCl₂) ਵਿੱਚ।","Disinfects drinking water and makes bleaching powder (CaOCl₂)."],[18,"Ar","Argon","ਆਰਗਨ","39.948",18,3,"ng","G",[2,8,8],"0","ਅਕਿਰਿਆਸ਼ੀਲ ਗੈਸ; ਬਿਜਲੀ ਦੇ ਬੱਲਬਾਂ ਵਿੱਚ ਫਿਲਾਮੈਂਟ ਦੀ ਰੱਖਿਆ ਲਈ ਭਰੀ ਜਾਂਦੀ ਹੈ।","Noble gas filled in electric bulbs to protect the tungsten filament."],[19,"K","Potassium","ਪੋਟਾਸ਼ੀਅਮ","39.098",1,4,"am","S",[2,8,8,1],"1","ਕਿਰਿਆਸ਼ੀਲਤਾ ਲੜੀ ਵਿੱਚ ਸਭ ਤੋਂ ਉੱਪਰ; ਮਿੱਟੀ ਦੇ ਤੇਲ ਵਿੱਚ ਰੱਖੀ ਜਾਂਦੀ ਹੈ।","Top of reactivity series; stored in kerosene oil, vital for nerves."],[20,"Ca","Calcium","ਕੈਲਸ਼ੀਅਮ","40.078",2,4,"ae","S",[2,8,8,2],"2","ਹੱਡੀਆਂ, ਦੰਦਾਂ, ਚੂਨੇ ਦੇ ਪੱਥਰ (CaCO₃) ਅਤੇ ਸੀਮਿੰਟ ਦਾ ਮੁੱਖ ਤੱਤ।","Essential for bones, teeth, limestone (CaCO₃), and cement."],[21,"Sc","Scandium","ਸਕੈਂਡੀਅਮ","44.956",3,4,"tm","S",[2,8,9,2],"3","ਹਲਕੀ ਸੰਕ੍ਰਮਣ ਧਾਤ; ਏਅਰੋਸਪੇਸ ਮਿਸ਼ਰਤ ਧਾਤਾਂ ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।","Light transition metal used in aerospace aluminium alloys."],[22,"Ti","Titanium","ਟਾਈਟੇਨੀਅਮ","47.867",4,4,"tm","S",[2,8,10,2],"4","ਬਹੁਤ ਮਜ਼ਬੂਤ, ਹਲਕੀ ਤੇ ਜੰਗ-ਰਹਿਤ ਧਾਤ; ਸਰਜਰੀ ਇੰਪਲਾਂਟ ਤੇ ਜਹਾਜ਼ਾਂ ਵਿੱਚ।","Ultra-strong, corrosion-resistant metal used in implants and aircraft."],[23,"V","Vanadium","ਵੈਨੇਡੀਅਮ","50.942",5,4,"tm","S",[2,8,11,2],"3, 5","ਸਟੀਲ ਨੂੰ ਹੋਰ ਮਜ਼ਬੂਤ ਬਣਾਉਣ (ਔਜ਼ਾਰਾਂ ਤੇ ਸਪਰਿੰਗਾਂ) ਲਈ ਮਿਲਾਇਆ ਜਾਂਦਾ ਹੈ।","Added to steel for extra strength in tools and springs."],[24,"Cr","Chromium","ਕ੍ਰੋਮੀਅਮ","51.996",6,4,"tm","S",[2,8,13,1],"3, 6","ਸਟੇਨਲੈੱਸ ਸਟੀਲ ਨੂੰ ਜੰਗ-ਰਹਿਤ ਤੇ ਚਮਕਦਾਰ (Chrome plating) ਬਣਾਉਂਦੀ ਹੈ।","Gives stainless steel rust resistance and shiny chrome plating."],[25,"Mn","Manganese","ਮੈਂਗਨੀਜ਼","54.938",7,4,"tm","S",[2,8,13,2],"2, 4","ਸਟੀਲ ਬਣਾਉਣ ਅਤੇ ਸੁੱਕੇ ਸੈੱਲਾਂ (MnO₂) ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।","Essential in steelmaking and dry-cell batteries (MnO₂)."],[26,"Fe","Iron","ਲੋਹਾ (ਆਇਰਨ)","55.845",8,4,"tm","S",[2,8,14,2],"2, 3","ਸਭ ਤੋਂ ਵੱਧ ਵਰਤੀ ਜਾਣ ਵਾਲੀ ਧਾਤ; ਖ਼ੂਨ ਦੇ ਹੀਮੋਗਲੋਬਿਨ ਵਿੱਚ ਵੀ ਮੌਜੂਦ।","Most widely used metal; also carries oxygen in blood haemoglobin."],[27,"Co","Cobalt","ਕੋਬਾਲਟ","58.933",9,4,"tm","S",[2,8,15,2],"2, 3","ਸ਼ਕਤੀਸ਼ਾਲੀ ਚੁੰਬਕਾਂ, ਨੀਲੇ ਕੱਚ ਅਤੇ ਵਿਟਾਮਿਨ B12 ਵਿੱਚ ਮੌਜੂਦ।","Used in strong magnets, blue glass, and Vitamin B12."],[28,"Ni","Nickel","ਨਿੱਕਲ","58.693",10,4,"tm","S",[2,8,16,2],"2","ਸਿੱਕਿਆਂ, ਸਟੇਨਲੈੱਸ ਸਟੀਲ ਅਤੇ ਬਨਸਪਤੀ ਘਿਓ ਦੇ ਹਾਈਡ੍ਰੋਜਨੀਕਰਨ ਵਿੱਚ ਉਤਪ੍ਰੇਰਕ।","Catalyst in hydrogenation of oils; used in coins and stainless steel."],[29,"Cu","Copper","ਤਾਂਬਾ (ਕਾਪਰ)","63.546",11,4,"tm","S",[2,8,18,1],"1, 2","ਬਿਜਲੀ ਦੀਆਂ ਤਾਰਾਂ, ਪਿੱਤਲ (Cu+Zn) ਅਤੇ ਕਾਂਸਾ (Cu+Sn) ਬਣਾਉਣ ਲਈ।","Excellent conductor for electric wires; forms Brass (Cu+Zn) & Bronze (Cu+Sn)."],[30,"Zn","Zinc","ਜ਼ਿੰਕ (ਜਿਸਤ)","65.38",12,4,"tm","S",[2,8,18,2],"2","ਲੋਹੇ ਨੂੰ ਜੰਗ ਤੋਂ ਬਚਾਉਣ (ਗੈਲਵਨੀਕਰਨ) ਅਤੇ ਪਿੱਤਲ ਬਣਾਉਣ ਲਈ।","Used in galvanization to protect iron from rust and in brass."],[31,"Ga","Gallium","ਗੈਲੀਅਮ","69.723",13,4,"pm","S",[2,8,18,3],"3","ਹਥੇਲੀ ਦੀ ਗਰਮੀ (29.8°C) ਨਾਲ ਪਿਘਲਣ ਵਾਲੀ ਧਾਤ; LED ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।","Melts in your hand (29.8°C); used in LEDs and semiconductors."],[32,"Ge","Germanium","ਜਰਮੇਨੀਅਮ","72.630",14,4,"mt","S",[2,8,18,4],"4","ਉਪ-ਧਾਤ; ਟਰਾਂਜ਼ਿਸਟਰਾਂ ਅਤੇ ਫਾਈਬਰ ਆਪਟਿਕਸ ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।","Metalloid semiconductor used in transistors and fiber optics."],[33,"As","Arsenic","ਆਰਸੈਨਿਕ","74.922",15,4,"mt","S",[2,8,18,5],"3, 5","ਉਪ-ਧਾਤ; ਸੈਮੀਕੰਡਕਟਰਾਂ (GaAs) ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।","Metalloid used in specialized semiconductors (GaAs)."],[34,"Se","Selenium","ਸਿਲੇਨੀਅਮ","78.971",16,4,"nm","S",[2,8,18,6],"2","ਫੋਟੋਕਾਪੀ ਮਸ਼ੀਨਾਂ ਅਤੇ ਸੋਲਰ ਸੈੱਲਾਂ ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਅਧਾਤ।","Photoconductive non-metal used in photocopiers and glass."],[35,"Br","Bromine","ਬ੍ਰੋਮੀਨ","79.904",17,4,"hal","L",[2,8,18,7],"1","ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ’ਤੇ ਤਰਲ ਅਵਸਥਾ ਵਿੱਚ ਮਿਲਣ ਵਾਲੀ ਇਕਲੌਤੀ ਅਧਾਤ!","The ONLY non-metal that is liquid at room temperature!"],[36,"Kr","Krypton","ਕ੍ਰਿਪਟਾਨ","83.798",18,4,"ng","G",[2,8,18,8],"0","ਅਕਿਰਿਆਸ਼ੀਲ ਗੈਸ; ਫੋਟੋਗ੍ਰਾਫੀ ਫਲੈਸ਼ ਲੈਂਪਾਂ ਵਿੱਚ।","Noble gas used in high-speed photography flash lamps."],[37,"Rb","Rubidium","ਰੂਬੀਡੀਅਮ","85.468",1,5,"am","S",[2,8,18,8,1],"1","ਬਹੁਤ ਕਿਰਿਆਸ਼ੀਲ ਖਾਰੀ ਧਾਤ; ਪਰਮਾਣੂ ਘੜੀਆਂ ਵਿੱਚ।","Highly reactive alkali metal used in atomic clocks."],[38,"Sr","Strontium","ਸਟਰੋਂਸ਼ੀਅਮ","87.62",2,5,"ae","S",[2,8,18,8,2],"2","ਆਤਿਸ਼ਬਾਜ਼ੀ ਵਿੱਚ ਗੂੜ੍ਹਾ ਲਾਲ ਰੰਗ ਪੈਦਾ ਕਰਦੀ ਹੈ।","Produces bright crimson-red color in fireworks."],[39,"Y","Yttrium","ਇਟਰੀਅਮ","88.906",3,5,"tm","S",[2,8,18,9,2],"3","LED ਲਾਈਟਾਂ ਅਤੇ ਲੇਜ਼ਰਾਂ ਵਿੱਚ ਵਰਤੀ ਜਾਂਦੀ ਧਾਤ।","Used in white LEDs and medical lasers."],[40,"Zr","Zirconium","ਜ਼ਿਰਕੋਨੀਅਮ","91.224",4,5,"tm","S",[2,8,18,10,2],"4","ਤਾਪ-ਰੋਧੀ ਧਾਤ; ਨਿਊਕਲੀਅਰ ਰਿਐਕਟਰਾਂ ਵਿੱਚ।","Heat-resistant metal used in nuclear reactors."],[41,"Nb","Niobium","ਨਾਈਓਬੀਅਮ","92.906",5,5,"tm","S",[2,8,18,12,1],"5","ਸੁਪਰਕੰਡਕਟਿੰਗ ਚੁੰਬਕਾਂ (MRI) ਵਿੱਚ।","Used in superconducting magnets for MRI scanners."],[42,"Mo","Molybdenum","ਮੋਲੀਬਡੇਨਮ","95.95",6,5,"tm","S",[2,8,18,13,1],"6","ਉੱਚ-ਤਾਪਮਾਨ ਸਟੀਲ ਅਤੇ ਪੌਦਿਆਂ ਦੇ ਐਨਜ਼ਾਈਮਾਂ ਵਿੱਚ।","Strengthens high-heat steel; essential trace element for plants."],[43,"Tc","Technetium","ਟੈਕਨੀਸ਼ੀਅਮ","(98)",7,5,"tm","S",[2,8,18,13,2],"7","ਪਹਿਲਾ ਮਨੁੱਖ-ਨਿਰਮਿਤ ਰੇਡੀਓਐਕਟਿਵ ਤੱਤ; ਮੈਡੀਕਲ ਸਕੈਨਿੰਗ ਵਿੱਚ।","First artificial radioactive element; used in medical imaging."],[44,"Ru","Ruthenium","ਰੂਥੀਨੀਅਮ","101.07",8,5,"tm","S",[2,8,18,15,1],"3, 4","ਪਲੈਟੀਨਮ ਸਮੂਹ ਦੀ ਧਾਤ; ਇਲੈਕਟ੍ਰਾਨਿਕਸ ਵਿੱਚ।","Platinum-group metal used in chip resistors."],[45,"Rh","Rhodium","ਰੋਡੀਅਮ","102.91",9,5,"tm","S",[2,8,18,16,1],"3","ਕਾਰਾਂ ਦੇ ਕੈਟਾਲਿਟਿਕ ਕਨਵਰਟਰਾਂ ਵਿੱਚ ਪ੍ਰਦੂਸ਼ਣ ਘਟਾਉਣ ਲਈ।","Used in car catalytic converters to cut emissions."],[46,"Pd","Palladium","ਪੈਲੇਡੀਅਮ","106.42",10,5,"tm","S",[2,8,18,18],"2, 4","ਹਾਈਡ੍ਰੋਜਨੀਕਰਨ ਉਤਪ੍ਰੇਰਕ ਅਤੇ ਕੈਟਾਲਿਟਿਕ ਕਨਵਰਟਰਾਂ ਵਿੱਚ।","Catalyst in hydrogenation and catalytic converters."],[47,"Ag","Silver","ਚਾਂਦੀ (ਸਿਲਵਰ)","107.87",11,5,"tm","S",[2,8,18,18,1],"1","ਬਿਜਲੀ ਅਤੇ ਤਾਪ ਦੀ ਸਭ ਤੋਂ ਵਧੀਆ ਚਾਲਕ ਧਾਤ; ਗਹਿਣੇ ਤੇ ਸ਼ੀਸ਼ਿਆਂ ਵਿੱਚ।","Best conductor of electricity & heat; used in jewelry and mirrors."],[48,"Cd","Cadmium","ਕੈਡਮੀਅਮ","112.41",12,5,"tm","S",[2,8,18,18,2],"2","Ni-Cd ਬੈਟਰੀਆਂ ਅਤੇ ਰੰਗਾਂ ਵਿੱਚ।","Used in rechargeable Ni-Cd batteries."],[49,"In","Indium","ਇੰਡੀਅਮ","114.82",13,5,"pm","S",[2,8,18,18,3],"3","ਮੋਬਾਈਲ ਟੱਚ-ਸਕ੍ਰੀਨਾਂ (ITO) ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।","Key component in smartphone touchscreens (ITO)."],[50,"Sn","Tin","ਟਿਨ (ਕਲੀ)","118.71",14,5,"pm","S",[2,8,18,18,4],"2, 4","ਸੋਲਡਰ (Pb+Sn) ਅਤੇ ਕਾਂਸਾ (Cu+Sn) ਬਣਾਉਣ ਲਈ।","Used in solder (Pb+Sn) and bronze (Cu+Sn)."],[51,"Sb","Antimony","ਐਂਟੀਮਨੀ","121.76",15,5,"mt","S",[2,8,18,18,5],"3, 5","ਉਪ-ਧਾਤ; ਅੱਗ-ਰੋਧੀ ਪਦਾਰਥਾਂ ਤੇ ਬੈਟਰੀਆਂ ਵਿੱਚ।","Metalloid used in flame retardants and lead batteries."],[52,"Te","Tellurium","ਟੈਲੂਰੀਅਮ","127.60",16,5,"mt","S",[2,8,18,18,6],"2, 4","ਉਪ-ਧਾਤ; ਸੋਲਰ ਪੈਨਲਾਂ ਵਿੱਚ।","Metalloid used in thin-film solar panels."],[53,"I","Iodine","ਆਇਓਡੀਨ","126.90",17,5,"hal","S",[2,8,18,18,7],"1","ਚਮਕਦਾਰ ਅਧਾਤ; ਥਾਇਰਾਇਡ ਗ੍ਰੰਥੀ (ਗਿੱਲੜ ਰੋਗ ਤੋਂ ਬਚਾਅ) ਲਈ ਜ਼ਰੂਰੀ!","Lustrous non-metal; essential for thyroid gland (prevents goitre)."],[54,"Xe","Xenon","ਜ਼ੀਨੋਨ","131.29",18,5,"ng","G",[2,8,18,18,8],"0","ਅਕਿਰਿਆਸ਼ੀਲ ਗੈਸ; ਕਾਰਾਂ ਦੀਆਂ ਤੇਜ਼ ਹੈੱਡਲਾਈਟਾਂ ਵਿੱਚ।","Noble gas used in bright car headlights and cinema projectors."],[55,"Cs","Caesium","ਸੀਜ਼ੀਅਮ","132.91",1,6,"am","S",[2,8,18,18,8,1],"1","ਬਹੁਤ ਘੱਟ ਪਿਘਲਣ ਦਰਜਾ (28.5°C); ਪਰਮਾਣੂ ਘੜੀਆਂ ਵਿੱਚ।","Melts at 28.5°C; defines the second in atomic clocks."],[56,"Ba","Barium","ਬੇਰੀਅਮ","137.33",2,6,"ae","S",[2,8,18,18,8,2],"2","ਆਤਿਸ਼ਬਾਜ਼ੀ ਵਿੱਚ ਹਰਾ ਰੰਗ ਅਤੇ ਪੇਟ ਦੇ ਐਕਸ-ਰੇ (BaSO₄) ਵਿੱਚ।","Gives green fireworks; BaSO₄ is used in stomach X-rays."],[57,"La","Lanthanum","ਲੈਂਥੇਨਮ","138.91",3,6,"la","S",[2,8,18,18,9,2],"3","ਲੈਂਥੇਨਾਈਡ ਲੜੀ ਦਾ ਪਹਿਲਾ ਤੱਤ; ਕੈਮਰਾ ਲੈਂਜ਼ਾਂ ਵਿੱਚ।","First lanthanide; used in high-quality camera lenses."],[58,"Ce","Cerium","ਸੀਰੀਅਮ","140.12",4,9,"la","S",[2,8,18,19,9,2],"3, 4","ਲਾਈਟਰ ਦੇ ਫਲਿੰਟ ਅਤੇ ਕੱਚ ਪਾਲਿਸ਼ ਕਰਨ ਵਿੱਚ।","Used in lighter flints and glass polishing."],[59,"Pr","Praseodymium","ਪ੍ਰੈਸੀਓਡੀਮੀਅਮ","140.91",5,9,"la","S",[2,8,18,21,8,2],"3","ਵੈਲਡਿੰਗ ਐਨਕਾਂ ਅਤੇ ਮਜ਼ਬੂਤ ਚੁੰਬਕਾਂ ਵਿੱਚ।","Used in welder's goggles and aircraft magnets."],[60,"Nd","Neodymium","ਨੀਓਡੀਮੀਅਮ","144.24",6,9,"la","S",[2,8,18,22,8,2],"3","ਦੁਨੀਆ ਦੇ ਸਭ ਤੋਂ ਸ਼ਕਤੀਸ਼ਾਲੀ ਸਥਾਈ ਚੁੰਬਕ (ਸਪੀਕਰ, EV ਮੋਟਰਾਂ) ਬਣਾਉਣ ਲਈ।","Makes the world's strongest permanent magnets (speakers, EVs)."],[61,"Pm","Promethium","ਪ੍ਰੋਮੀਥੀਅਮ","(145)",7,9,"la","S",[2,8,18,23,8,2],"3","ਰੇਡੀਓਐਕਟਿਵ ਲੈਂਥੇਨਾਈਡ; ਨਿਊਕਲੀਅਰ ਬੈਟਰੀਆਂ ਵਿੱਚ।","Radioactive lanthanide used in miniature nuclear batteries."],[62,"Sm","Samarium","ਸਮੈਰੀਅਮ","150.36",8,9,"la","S",[2,8,18,24,8,2],"3","ਉੱਚ-ਤਾਪਮਾਨ ਚੁੰਬਕਾਂ ਅਤੇ ਹੈੱਡਫੋਨਾਂ ਵਿੱਚ।","Used in high-temperature magnets and headphones."],[63,"Eu","Europium","ਯੂਰੋਪੀਅਮ","151.96",9,9,"la","S",[2,8,18,25,8,2],"3","ਟੀਵੀ ਸਕ੍ਰੀਨਾਂ ਅਤੇ ਨੋਟਾਂ ਦੀ ਸੁਰੱਖਿਆ ਸਿਆਹੀ ਵਿੱਚ।","Used in red phosphors and anti-counterfeit banknote ink."],[64,"Gd","Gadolinium","ਗੈਡੋਲੀਨੀਅਮ","157.25",10,9,"la","S",[2,8,18,25,9,2],"3","MRI ਸਕੈਨ ਵਿੱਚ ਕੰਟ੍ਰਾਸਟ ਏਜੰਟ ਵਜੋਂ।","Used as a contrast agent in MRI scans."],[65,"Tb","Terbium","ਟਰਬੀਅਮ","158.93",11,9,"la","S",[2,8,18,27,8,2],"3","ਹਰੇ ਫਾਸਫੋਰ ਅਤੇ ਸੋਲਿਡ-ਸਟੇਟ ਡਿਵਾਈਸਾਂ ਵਿੱਚ।","Used in green phosphors and solid-state devices."],[66,"Dy","Dysprosium","ਡਿਸਪ੍ਰੋਸੀਅਮ","162.50",12,9,"la","S",[2,8,18,28,8,2],"3","ਇਲੈਕਟ੍ਰਿਕ ਵਾਹਨਾਂ ਦੀਆਂ ਮੋਟਰਾਂ ਅਤੇ ਵਿੰਡ ਟਰਬਾਈਨਾਂ ਵਿੱਚ।","Used in EV motors and wind turbine magnets."],[67,"Ho","Holmium","ਹੋਲਮੀਅਮ","164.93",13,9,"la","S",[2,8,18,29,8,2],"3","ਮੈਡੀਕਲ ਲੇਜ਼ਰਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।","Used in precision medical lasers."],[68,"Er","Erbium","ਅਰਬੀਅਮ","167.26",14,9,"la","S",[2,8,18,30,8,2],"3","ਇੰਟਰਨੈੱਟ ਫਾਈਬਰ-ਆਪਟਿਕ ਕੇਬਲਾਂ ਵਿੱਚ ਸਿਗਨਲ ਵਧਾਉਣ ਲਈ।","Amplifies signals in fiber-optic internet cables."],[69,"Tm","Thulium","ਥੂਲੀਅਮ","168.93",15,9,"la","S",[2,8,18,31,8,2],"3","ਪੋਰਟੇਬਲ ਐਕਸ-ਰੇ ਮਸ਼ੀਨਾਂ ਵਿੱਚ।","Used in portable medical X-ray devices."],[70,"Yb","Ytterbium","ਇਟਰਬੀਅਮ","173.05",16,9,"la","S",[2,8,18,32,8,2],"3","ਫਾਈਬਰ ਲੇਜ਼ਰਾਂ ਅਤੇ ਪਰਮਾਣੂ ਘੜੀਆਂ ਵਿੱਚ।","Used in fiber lasers and optical atomic clocks."],[71,"Lu","Lutetium","ਲੂਟੀਸ਼ੀਅਮ","174.97",17,9,"la","S",[2,8,18,32,9,2],"3","PET ਸਕੈਨ ਡਿਟੈਕਟਰਾਂ ਵਿੱਚ।","Used in PET medical scan detectors."],[72,"Hf","Hafnium","ਹੈਫਨੀਅਮ","178.49",4,6,"tm","S",[2,8,18,32,10,2],"4","ਕੰਪਿਊਟਰ ਪ੍ਰੋਸੈਸਰਾਂ ਅਤੇ ਨਿਊਕਲੀਅਰ ਕੰਟਰੋਲ ਰਾਡਾਂ ਵਿੱਚ।","Used in microprocessors and nuclear control rods."],[73,"Ta","Tantalum","ਟੈਂਟਲਮ","180.95",5,6,"tm","S",[2,8,18,32,11,2],"5","ਮੋਬਾਈਲ ਕੈਪੈਸੀਟਰਾਂ ਅਤੇ ਸਰਜਰੀ ਔਜ਼ਾਰਾਂ ਵਿੱਚ।","Used in smartphone capacitors and surgical tools."],[74,"W","Tungsten","ਟੰਗਸਟਨ","183.84",6,6,"tm","S",[2,8,18,32,12,2],"6","ਸਭ ਤੋਂ ਵੱਧ ਪਿਘਲਣ ਦਰਜਾ (3380°C); ਬਿਜਲੀ ਦੇ ਬੱਲਬ ਦੇ ਫਿਲਾਮੈਂਟ ਵਿੱਚ!","Highest melting point of any metal (3380°C); used in bulb filaments!"],[75,"Re","Rhenium","ਰੀਨੀਅਮ","186.21",7,6,"tm","S",[2,8,18,32,13,2],"4, 7","ਜੈੱਟ ਇੰਜਣਾਂ ਦੇ ਸੁਪਰ-ਐਲੋਏ ਵਿੱਚ।","Used in high-heat jet engine superalloys."],[76,"Os","Osmium","ਓਸਮੀਅਮ","190.23",8,6,"tm","S",[2,8,18,32,14,2],"4","ਸਭ ਤੋਂ ਵੱਧ ਘਣਤਾ (Densest) ਵਾਲਾ ਕੁਦਰਤੀ ਤੱਤ।","Densest naturally occurring element on Earth."],[77,"Ir","Iridium","ਇਰੀਡੀਅਮ","192.22",9,6,"tm","S",[2,8,18,32,15,2],"3, 4","ਬਹੁਤ ਜੰਗ-ਰਹਿਤ ਧਾਤ; ਸਪਾਰਕ ਪਲੱਗਾਂ ਵਿੱਚ।","Extremely corrosion-resistant; used in spark plugs."],[78,"Pt","Platinum","ਪਲੈਟੀਨਮ","195.08",10,6,"tm","S",[2,8,18,32,17,1],"2, 4","ਬਹੁਤ ਘੱਟ ਕਿਰਿਆਸ਼ੀਲ ਕੀਮਤੀ ਧਾਤ; ਗਹਿਣੇ ਅਤੇ ਉਤਪ੍ਰੇਰਕ ਵਜੋਂ।","Noble precious metal used in jewelry and catalysts."],[79,"Au","Gold","ਸੋਨਾ (ਗੋਲਡ)","196.97",11,6,"tm","S",[2,8,18,32,18,1],"1, 3","ਸਭ ਤੋਂ ਵੱਧ ਖਿੱਚਣਯੋਗ (Ductile) ਤੇ ਕੁਟੀਣਯੋਗ (Malleable) ਧਾਤ!","Most malleable & ductile metal; 1 gram draws a 2 km wire!"],[80,"Hg","Mercury","ਪਾਰਾ (ਮਰਕਰੀ)","200.59",12,6,"tm","L",[2,8,18,32,18,2],"1, 2","ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ’ਤੇ ਤਰਲ ਅਵਸਥਾ ਵਿੱਚ ਮਿਲਣ ਵਾਲੀ ਇਕਲੌਤੀ ਧਾਤ! ਥਰਮਾਮੀਟਰ ਵਿੱਚ।","The ONLY metal that is liquid at room temperature! Used in thermometers."],[81,"Tl","Thallium","ਥੈਲੀਅਮ","204.38",13,6,"pm","S",[2,8,18,32,18,3],"1, 3","ਇਨਫਰਾਰੈੱਡ ਡਿਟੈਕਟਰਾਂ ਅਤੇ ਵਿਸ਼ੇਸ਼ ਕੱਚ ਵਿੱਚ।","Used in infrared detectors and special optical glass."],[82,"Pb","Lead","ਸਿੱਕਾ (ਲੈੱਡ)","207.2",14,6,"pm","S",[2,8,18,32,18,4],"2, 4","ਕਾਰ ਬੈਟਰੀਆਂ, ਐਕਸ-ਰੇ ਸ਼ੀਲਡ ਅਤੇ ਸੋਲਡਰ (Pb+Sn) ਵਿੱਚ।","Used in car batteries, X-ray shields, and solder."],[83,"Bi","Bismuth","ਬਿਸਮਥ","208.98",15,6,"pm","S",[2,8,18,32,18,5],"3","ਫਾਇਰ ਸਪ੍ਰਿੰਕਲਰਾਂ ਅਤੇ ਦਵਾਈਆਂ ਵਿੱਚ।","Used in fire sprinklers and stomach medicines."],[84,"Po","Polonium","ਪੋਲੋਨੀਅਮ","(209)",16,6,"mt","S",[2,8,18,32,18,6],"2, 4","ਮੈਰੀ ਕਿਊਰੀ ਵੱਲੋਂ ਖੋਜਿਆ ਗਿਆ ਰੇਡੀਓਐਕਟਿਵ ਤੱਤ।","Radioactive element discovered by Marie Curie."],[85,"At","Astatine","ਐਸਟਾਟੀਨ","(210)",17,6,"hal","S",[2,8,18,32,18,7],"1","ਧਰਤੀ ਉੱਤੇ ਸਭ ਤੋਂ ਦੁਰਲੱਭ ਰੇਡੀਓਐਕਟਿਵ ਹੈਲੋਜਨ।","Rarest naturally occurring radioactive halogen."],[86,"Rn","Radon","ਰੇਡਾਨ","(222)",18,6,"ng","G",[2,8,18,32,18,8],"0","ਰੇਡੀਓਐਕਟਿਵ ਅਕਿਰਿਆਸ਼ੀਲ ਗੈਸ।","Radioactive noble gas formed from radium decay."],[87,"Fr","Francium","ਫ੍ਰਾਂਸੀਅਮ","(223)",1,7,"am","S",[2,8,18,32,18,8,1],"1","ਬਹੁਤ ਅਸਥਿਰ ਅਤੇ ਰੇਡੀਓਐਕਟਿਵ ਖਾਰੀ ਧਾਤ।","Extremely unstable radioactive alkali metal."],[88,"Ra","Radium","ਰੇਡੀਅਮ","(226)",2,7,"ae","S",[2,8,18,32,18,8,2],"2","ਮੈਰੀ ਅਤੇ ਪੀਅਰੇ ਕਿਊਰੀ ਵੱਲੋਂ ਖੋਜਿਆ ਰੇਡੀਓਐਕਟਿਵ ਤੱਤ।","Radioactive element discovered by Marie & Pierre Curie."],[89,"Ac","Actinium","ਐਕਟੀਨੀਅਮ","(227)",3,7,"ac","S",[2,8,18,32,18,9,2],"3","ਐਕਟੀਨਾਈਡ ਲੜੀ ਦਾ ਪਹਿਲਾ ਰੇਡੀਓਐਕਟਿਵ ਤੱਤ।","First element of the radioactive actinide series."],[90,"Th","Thorium","ਥੋਰੀਅਮ","232.04",4,10,"ac","S",[2,8,18,32,18,10,2],"4","ਭਾਰਤ (ਕੇਰਲ) ਵਿੱਚ ਭਰਪੂਰ ਮਿਲਦਾ ਨਿਊਕਲੀਅਰ ਬਾਲਣ।","Nuclear fuel found abundantly in India (Kerala monazite)."],[91,"Pa","Protactinium","ਪ੍ਰੋਟੈਕਟੀਨੀਅਮ","231.04",5,10,"ac","S",[2,8,18,32,20,9,2],"5","ਦੁਰਲੱਭ ਰੇਡੀਓਐਕਟਿਵ ਐਕਟੀਨਾਈਡ।","Rare radioactive actinide element."],[92,"U","Uranium","ਯੂਰੇਨੀਅਮ","238.03",6,10,"ac","S",[2,8,18,32,21,9,2],"4, 6","ਨਿਊਕਲੀਅਰ ਬਿਜਲੀ ਘਰਾਂ (U-235) ਦਾ ਮੁੱਖ ਬਾਲਣ।","Primary fuel (U-235) in nuclear power plants."],[93,"Np","Neptunium","ਨੈਪਚੂਨੀਅਮ","(237)",7,10,"ac","S",[2,8,18,32,22,9,2],"5","ਪਹਿਲਾ ਟਰਾਂਸ-ਯੂਰੇਨੀਅਮ ਰੇਡੀਓਐਕਟਿਵ ਤੱਤ।","First transuranium radioactive element."],[94,"Pu","Plutonium","ਪਲੂਟੋਨੀਅਮ","(244)",8,10,"ac","S",[2,8,18,32,24,8,2],"4","ਨਿਊਕਲੀਅਰ ਰਿਐਕਟਰਾਂ ਅਤੇ ਸਪੇਸ-ਪ੍ਰੋਬ ਬੈਟਰੀਆਂ ਵਿੱਚ।","Used in nuclear reactors and deep-space probe power."],[95,"Am","Americium","ਅਮੈਰੀਸ਼ੀਅਮ","(243)",9,10,"ac","S",[2,8,18,32,25,8,2],"3","ਘਰੇਲੂ ਸਮੋਕ-ਡਿਟੈਕਟਰਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।","Used in household smoke detectors."],[96,"Cm","Curium","ਕਿਊਰੀਅਮ","(247)",10,10,"ac","S",[2,8,18,32,25,9,2],"3","ਮੰਗਲ ਗ੍ਰਹਿ ਰੋਵਰਾਂ ਦੇ ਐਕਸ-ਰੇ ਸਪੈਕਟਰੋਮੀਟਰਾਂ ਵਿੱਚ।","Used in Mars rover X-ray spectrometers."],[97,"Bk","Berkelium","ਬਰਕੇਲੀਅਮ","(247)",11,10,"ac","S",[2,8,18,32,27,8,2],"3","ਲੈਬ ਵਿੱਚ ਬਣਿਆ ਰੇਡੀਓਐਕਟਿਵ ਤੱਤ।","Synthetic radioactive actinide element."],[98,"Cf","Californium","ਕੈਲੀਫੋਰਨੀਅਮ","(251)",12,10,"ac","S",[2,8,18,32,28,8,2],"3","ਨਿਊਟ੍ਰਾਨ ਸਰੋਤ ਵਜੋਂ ਨਿਊਕਲੀਅਰ ਰਿਐਕਟਰਾਂ ਵਿੱਚ।","Strong neutron emitter used to start nuclear reactors."],[99,"Es","Einsteinium","ਆਈਨਸਟਾਈਨੀਅਮ","(252)",13,10,"ac","S",[2,8,18,32,29,8,2],"3","ਐਲਬਰਟ ਆਈਨਸਟਾਈਨ ਦੇ ਨਾਮ ’ਤੇ ਰੱਖਿਆ ਤੱਤ।","Named in honor of Albert Einstein."],[100,"Fm","Fermium","ਫਰਮੀਅਮ","(257)",14,10,"ac","S",[2,8,18,32,30,8,2],"3","ਐਨਰੀਕੋ ਫਰਮੀ ਦੇ ਨਾਮ ’ਤੇ ਰੱਖਿਆ ਤੱਤ।","Named in honor of physicist Enrico Fermi."],[101,"Md","Mendelevium","ਮੈਂਡਲੀਵੀਅਮ","(258)",15,10,"ac","S",[2,8,18,32,31,8,2],"3","ਪੀਰੀਆਡਿਕ ਟੇਬਲ ਦੇ ਪਿਤਾਮਾ ਮੈਂਡਲੀਵ ਦੇ ਨਾਮ ’ਤੇ।","Named after Dmitri Mendeleev, creator of the Periodic Table."],[102,"No","Nobelium","ਨੋਬੇਲੀਅਮ","(259)",16,10,"ac","S",[2,8,18,32,32,8,2],"2","ਐਲਫ੍ਰੈਡ ਨੋਬੇਲ ਦੇ ਨਾਮ ’ਤੇ ਰੱਖਿਆ ਤੱਤ।","Named after Alfred Nobel."],[103,"Lr","Lawrencium","ਲਾਰੈਂਸ਼ੀਅਮ","(266)",17,10,"ac","S",[2,8,18,32,32,8,3],"3","ਐਕਟੀਨਾਈਡ ਲੜੀ ਦਾ ਆਖ਼ਰੀ ਤੱਤ।","Final element of the actinide series."],[104,"Rf","Rutherfordium","ਰਦਰਫੋਰਡੀਅਮ","(267)",4,7,"tm","S",[2,8,18,32,32,10,2],"4","ਅਰਨੈਸਟ ਰਦਰਫੋਰਡ ਦੇ ਨਾਮ ’ਤੇ।","Named after nuclear physicist Ernest Rutherford."],[105,"Db","Dubnium","ਡਬਨੀਅਮ","(268)",5,7,"tm","S",[2,8,18,32,32,11,2],"5","ਮਨੁੱਖ-ਨਿਰਮਿਤ ਸੁਪਰ-ਭਾਰੀ ਤੱਤ।","Synthetic superheavy transition metal."],[106,"Sg","Seaborgium","ਸੀਬੋਰਗੀਅਮ","(269)",6,7,"tm","S",[2,8,18,32,32,12,2],"6","ਗਲੇਨ ਸੀਬੋਰਗ ਦੇ ਨਾਮ ’ਤੇ।","Named after chemist Glenn Seaborg."],[107,"Bh","Bohrium","ਬੋਹਰੀਅਮ","(270)",7,7,"tm","S",[2,8,18,32,32,13,2],"7","ਨੀਲਜ਼ ਬੋਹਰ (ਪਰਮਾਣੂ ਮਾਡਲ) ਦੇ ਨਾਮ ’ਤੇ।","Named after Niels Bohr (Bohr atomic model)."],[108,"Hs","Hassium","ਹੈਸੀਅਮ","(277)",8,7,"tm","S",[2,8,18,32,32,14,2],"8","ਮਨੁੱਖ-ਨਿਰਮਿਤ ਰੇਡੀਓਐਕਟਿਵ ਤੱਤ।","Synthetic radioactive element."],[109,"Mt","Meitnerium","ਮਾਈਟਨਰੀਅਮ","(278)",9,7,"tm","S",[2,8,18,32,32,15,2],"—","ਲੀਜ਼ ਮਾਈਟਨਰ ਦੇ ਨਾਮ ’ਤੇ।","Named after nuclear physicist Lise Meitner."],[110,"Ds","Darmstadtium","ਡਾਰਮਸਟੈਡਟੀਅਮ","(281)",10,7,"tm","S",[2,8,18,32,32,17,1],"—","ਲੈਬ ਵਿੱਚ ਬਣਿਆ ਸੁਪਰ-ਭਾਰੀ ਤੱਤ।","Synthetic superheavy element."],[111,"Rg","Roentgenium","ਰੋਂਟਜੈਨੀਅਮ","(282)",11,7,"tm","S",[2,8,18,32,32,18,1],"—","ਐਕਸ-ਰੇ ਖੋਜੀ ਵਿਲਹੈਲਮ ਰੋਂਟਜੈਨ ਦੇ ਨਾਮ ’ਤੇ।","Named after X-ray discoverer Wilhelm Röntgen."],[112,"Cn","Copernicium","ਕੋਪਰਨੀਸ਼ੀਅਮ","(285)",12,7,"tm","L",[2,8,18,32,32,18,2],"2","ਨਿਕੋਲਸ ਕੋਪਰਨੀਕਸ ਦੇ ਨਾਮ ’ਤੇ।","Named after astronomer Nicolaus Copernicus."],[113,"Nh","Nihonium","ਨਿਹੋਨੀਅਮ","(286)",13,7,"pm","S",[2,8,18,32,32,18,3],"—","ਜਪਾਨ ਵਿੱਚ ਖੋਜਿਆ ਗਿਆ ਸੁਪਰ-ਭਾਰੀ ਤੱਤ।","Synthetic element discovered in Japan."],[114,"Fl","Flerovium","ਫਲੈਰੋਵੀਅਮ","(289)",14,7,"pm","S",[2,8,18,32,32,18,4],"—","ਸੁਪਰ-ਭਾਰੀ ਰੇਡੀਓਐਕਟਿਵ ਤੱਤ।","Superheavy radioactive element."],[115,"Mc","Moscovium","ਮਾਸਕੋਵੀਅਮ","(290)",15,7,"pm","S",[2,8,18,32,32,18,5],"—","ਸੁਪਰ-ਭਾਰੀ ਰੇਡੀਓਐਕਟਿਵ ਤੱਤ।","Superheavy radioactive element."],[116,"Lv","Livermorium","ਲਿਵਰਮੋਰੀਅਮ","(293)",16,7,"pm","S",[2,8,18,32,32,18,6],"—","ਸੁਪਰ-ਭਾਰੀ ਰੇਡੀਓਐਕਟਿਵ ਤੱਤ।","Superheavy radioactive element."],[117,"Ts","Tennessine","ਟੈਨੇਸੀਨ","(294)",17,7,"hal","S",[2,8,18,32,32,18,7],"—","ਸਭ ਤੋਂ ਭਾਰੀ ਹੈਲੋਜਨ ਸਮੂਹ ਦਾ ਤੱਤ।","Heaviest element in the halogen group."],[118,"Og","Oganesson","ਓਗਾਨੈਸਨ","(294)",18,7,"ng","S",[2,8,18,32,32,18,8],"0","ਆਧੁਨਿਕ ਪੀਰੀਆਡਿਕ ਟੇਬਲ ਦਾ 118ਵਾਂ ਅਤੇ ਸਭ ਤੋਂ ਭਾਰੀ ਤੱਤ।","118th and heaviest known element in the Periodic Table."]];
+    var qp = new URLSearchParams(window.location.search);
+    var lang = qp.get('lang') === 'en' ? 'en' : 'pa';
+    var isDark = qp.get('theme') === 'dark';
+    if (isDark) document.body.classList.add('dark-mode');
+
+    var activeFilter = 'top30'; // default focuses PSEB Class 9-10 First 30 elements while showing full table!
+    var searchTerm = '';
+    var quizMode = false;
+    var quizState = null;
+
+    var CAT_LABELS = {
+      am:  { pa: 'ਖਾਰੀ ਧਾਤ', en: 'Alkali Metal' },
+      ae:  { pa: 'ਖਾਰੀ ਭੂਮੀ ਧਾਤ', en: 'Alkaline Earth' },
+      tm:  { pa: 'ਸੰਕ੍ਰਮਣ ਧਾਤ', en: 'Transition Metal' },
+      pm:  { pa: 'ਹੋਰ ਧਾਤ', en: 'Post-Transition Metal' },
+      mt:  { pa: 'ਉਪ-ਧਾਤ (Metalloid)', en: 'Metalloid' },
+      nm:  { pa: 'ਅਧਾਤ (Non-Metal)', en: 'Non-Metal' },
+      hal: { pa: 'ਹੈਲੋਜਨ (Halogen)', en: 'Halogen' },
+      ng:  { pa: 'ਅਕਿਰਿਆਸ਼ੀਲ ਗੈਸ', en: 'Noble Gas' },
+      la:  { pa: 'ਲੈਂਥੇਨਾਈਡ', en: 'Lanthanide' },
+      ac:  { pa: 'ਐਕਟੀਨਾਈਡ', en: 'Actinide' }
+    };
+
+    var STATE_LABELS = {
+      S: { pa: 'ਠੋਸ (Solid)', en: 'Solid' },
+      L: { pa: 'ਤਰਲ (Liquid)', en: 'Liquid' },
+      G: { pa: 'ਗੈਸ (Gas)', en: 'Gas' }
+    };
+
+    var FILTERS = [
+      { id: 'top30', pa: '⭐ ਪਹਿਲੇ 30 (9ਵੀਂ–10ਵੀਂ)', en: '⭐ First 30 (Cl 9–10)' },
+      { id: 'all',   pa: 'ਸਾਰੇ 118', en: 'All 118' },
+      { id: 'metals',pa: 'ਧਾਤਾਂ', en: 'Metals' },
+      { id: 'nm',    pa: 'ਅਧਾਤਾਂ', en: 'Non-Metals' },
+      { id: 'mt',    pa: 'ਉਪ-ਧਾਤਾਂ', en: 'Metalloids' },
+      { id: 'ng',    pa: 'ਅਕਿਰਿਆਸ਼ੀਲ ਗੈਸਾਂ', en: 'Noble Gases' },
+      { id: 'hal',   pa: 'ਹੈਲੋਜਨ', en: 'Halogens' }
+    ];
+
+    function matchesFilter(el) {
+      var z = el[0], sym = el[1], en = el[2], pa = el[3], cat = el[7];
+      if (searchTerm) {
+        var q = searchTerm.toLowerCase();
+        if (String(z) !== q && sym.toLowerCase().indexOf(q) === -1 && en.toLowerCase().indexOf(q) === -1 && pa.toLowerCase().indexOf(q) === -1) {
+          return false;
+        }
+      }
+      if (activeFilter === 'all') return true;
+      if (activeFilter === 'top30') return z <= 30;
+      if (activeFilter === 'metals') return ['am','ae','tm','pm','la','ac'].indexOf(cat) !== -1;
+      if (activeFilter === 'nm') return cat === 'nm' || cat === 'hal' || cat === 'ng';
+      return cat === activeFilter;
+    }
+
+    function syncHeader() {
+      document.getElementById('hdrTitle').textContent = lang === 'pa'
+        ? '⚛️ AmaЯEduDesk ਇੰਟਰਐਕਟਿਵ ਪੀਰੀਆਡਿਕ ਟੇਬਲ (118 ਤੱਤ)'
+        : '⚛️ AmaЯEduDesk Interactive Periodic Table (118 Elements)';
+      document.getElementById('hdrSub').textContent = lang === 'pa'
+        ? 'PSEB + NCERT • ਲਾਈਵ ਬੋਹਰ ਪਰਮਾਣੂ ਮਾਡਲ • ਸੰਯੋਜਕਤਾ ਤੇ ਆਵਾਜ਼ • 100% ਆਫ਼ਲਾਈਨ'
+        : 'PSEB + NCERT • Live Bohr Atom Model • Valency & Voice • 100% Offline';
+      document.getElementById('langBtn').textContent = lang === 'pa' ? 'English' : 'ਪੰਜਾਬੀ';
+      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+      var qBtn = document.getElementById('quizToggleBtn');
+      qBtn.textContent = quizMode
+        ? (lang === 'pa' ? '⚛️ ਟੇਬਲ ’ਤੇ ਵਾਪਸ' : '⚛️ Back to Table')
+        : (lang === 'pa' ? '🎯 ਚਿੰਨ੍ਹ ਤੇ ਸੰਯੋਜਕਤਾ ਕੁਇਜ਼' : '🎯 Symbol & Valency Quiz');
+      qBtn.classList.toggle('quiz-active', quizMode);
+      document.getElementById('searchInp').placeholder = lang === 'pa'
+        ? '🔍 ਤੱਤ ਖੋਜੋ (ਜਿਵੇਂ: ਸੋਡੀਅਮ, Na, 11, Iron)...'
+        : '🔍 Search element (e.g. Sodium, Na, 11, Iron)...';
+    }
+
+    function renderFilters() {
+      var row = document.getElementById('filterRow');
+      row.innerHTML = FILTERS.map(function(f) {
+        return '<button type="button" class="fbtn' + (activeFilter === f.id ? ' active' : '') + '" data-f="' + f.id + '">' + (lang === 'pa' ? f.pa : f.en) + '</button>';
+      }).join('');
+      row.querySelectorAll('.fbtn').forEach(function(b) {
+        b.addEventListener('click', function() {
+          activeFilter = b.getAttribute('data-f');
+          renderFilters();
+          renderBoard();
+        });
+      });
+    }
+
+    function renderBoard() {
+      document.getElementById('ctrlBar').style.display = quizMode ? 'none' : 'flex';
+      var main = document.getElementById('mainArea');
+      if (quizMode) { renderQuiz(); return; }
+
+      var html = '<div class="pt-grid">';
+      // Main 7 periods (excluding La 58-71 & Ac 90-103)
+      DATA.forEach(function(el) {
+        var z = el[0], sym = el[1], en = el[2], pa = el[3], grp = el[5], per = el[6], cat = el[7];
+        var row = per;
+        var col = grp;
+        if (per === 9) { row = 9; col = grp; }
+        if (per === 10) { row = 10; col = grp; }
+        var dim = matchesFilter(el) ? '' : ' dim';
+        html += '<button type="button" class="el-cell cat-' + cat + dim + '" data-z="' + z + '" style="grid-column:' + col + ';grid-row:' + row + ';">' +
+          '<span class="el-z">' + z + '</span>' +
+          '<span class="el-sym">' + sym + '</span>' +
+          '<span class="el-name">' + (lang === 'pa' ? pa : en) + '</span>' +
+        '</button>';
+      });
+      html += '<div style="grid-column:1 / span 18;grid-row:8;height:12px;"></div>';
+      html += '<div class="f-label" style="grid-row:9;">' + (lang === 'pa' ? 'ਲੈਂਥੇਨਾਈਡ (58–71) →' : 'Lanthanides (58–71) →') + '</div>';
+      html += '<div class="f-label" style="grid-row:10;">' + (lang === 'pa' ? 'ਐਕਟੀਨਾਈਡ (90–103) →' : 'Actinides (90–103) →') + '</div>';
+      html += '</div>';
+      main.innerHTML = html;
+
+      main.querySelectorAll('.el-cell').forEach(function(c) {
+        c.addEventListener('click', function() {
+          var z = parseInt(c.getAttribute('data-z'), 10);
+          var el = DATA[z - 1];
+          if (el) openElementModal(el);
+        });
+      });
+    }
+
+    function buildBohrSVG(sym, shells) {
+      var cx = 110, cy = 110;
+      var n = shells.length;
+      var maxR = 96;
+      var minR = 28;
+      var step = n > 1 ? (maxR - minR) / (n - 1) : 0;
+      var strokeCol = isDark ? '#64748b' : '#94a3b8';
+      var eCol = isDark ? '#38bdf8' : '#0284c7';
+      var svg = '<svg viewBox="0 0 220 220" width="186" height="186" style="display:block;margin:0 auto;">';
+      // Nucleus
+      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="17" fill="#f59e0b" stroke="#b45309" stroke-width="2" />';
+      svg += '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">' + sym + '</text>';
+      for (var i = 0; i < n; i++) {
+        var r = Math.round(minR + i * step);
+        svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + strokeCol + '" stroke-width="1.3" stroke-dasharray="3,2" />';
+        var cnt = shells[i];
+        var drawCnt = Math.min(cnt, 32);
+        for (var j = 0; j < drawCnt; j++) {
+          var ang = (2 * Math.PI * j / drawCnt) - Math.PI / 2;
+          var ex = (cx + r * Math.cos(ang)).toFixed(1);
+          var ey = (cy + r * Math.sin(ang)).toFixed(1);
+          svg += '<circle cx="' + ex + '" cy="' + ey + '" r="' + (n >= 6 ? '2.8' : '3.8') + '" fill="' + eCol + '" stroke="#ffffff" stroke-width="0.9" />';
+        }
+      }
+      svg += '</svg>';
+      return svg;
+    }
+
+    function speakText(txt) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = lang === 'pa' ? 'pa-IN' : 'en-IN';
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function openElementModal(el) {
+      var z = el[0], sym = el[1], en = el[2], pa = el[3], mass = el[4], grp = el[5], per = el[6], cat = el[7], st = el[8], shells = el[9], val = el[10], fPa = el[11], fEn = el[12];
+      var catTxt = (CAT_LABELS[cat] && CAT_LABELS[cat][lang]) || cat;
+      var stTxt = (STATE_LABELS[st] && STATE_LABELS[st][lang]) || st;
+      var shellNames = ['K','L','M','N','O','P','Q'];
+      var shellStr = shells.map(function(c, i) { return shellNames[i] + '=' + c; }).join(', ');
+      var actualPer = per >= 9 ? (per === 9 ? 6 : 7) : per;
+      var actualGrp = per >= 9 ? 3 : grp;
+
+      var modal = document.getElementById('elModal');
+      var inner = document.getElementById('elModalInner');
+      inner.innerHTML =
+        '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">' +
+          '<div style="display:flex;align-items:center;gap:12px;">' +
+            '<div class="cat-' + cat + '" style="width:62px;height:62px;border-radius:16px;border:2px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">' +
+              '<span style="font-size:11px;font-weight:800;">' + z + '</span>' +
+              '<span style="font-size:24px;font-weight:900;line-height:1;">' + sym + '</span>' +
+            '</div>' +
+            '<div>' +
+              '<div style="font-size:20px;font-weight:900;">' + (lang === 'pa' ? (pa + ' (' + en + ')') : (en + ' (' + pa + ')')) + '</div>' +
+              '<div style="font-size:12.5px;color:var(--muted);font-weight:700;">' + catTxt + ' • ' + stTxt + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" id="closeElModal" style="background:transparent;border:none;font-size:24px;cursor:pointer;color:var(--text);line-height:1;">×</button>' +
+        '</div>' +
+        '<div style="margin:12px 0 6px;padding:10px;border-radius:16px;background:var(--soft);border:1px solid var(--border);text-align:center;">' +
+          '<div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:4px;">⚛️ ' + (lang === 'pa' ? 'ਲਾਈਵ ਬੋਹਰ ਪਰਮਾਣੂ ਮਾਡਲ (ਇਲੈਕਟ੍ਰਾਨ ਸ਼ੈੱਲ)' : 'Live Bohr Atomic Model (Electron Shells)') + '</div>' +
+          buildBohrSVG(sym, shells) +
+          '<div style="font-size:12px;font-weight:800;color:#0284c7;margin-top:4px;">' + shellStr + ' (' + shells.join(', ') + ')</div>' +
+        '</div>' +
+        '<div class="stat-grid">' +
+          '<div class="stat-box"><div class="stat-lbl">' + (lang === 'pa' ? 'ਪਰਮਾਣੂ ਅੰਕ (Z)' : 'Atomic Number (Z)') + '</div><div class="stat-val">' + z + '</div></div>' +
+          '<div class="stat-box"><div class="stat-lbl">' + (lang === 'pa' ? 'ਪਰਮਾਣੂ ਪੁੰਜ (u)' : 'Atomic Mass (u)') + '</div><div class="stat-val">' + mass + '</div></div>' +
+          '<div class="stat-box"><div class="stat-lbl">' + (lang === 'pa' ? 'ਸੰਯੋਜਕਤਾ (Valency)' : 'Valency') + '</div><div class="stat-val" style="color:#059669;">' + val + '</div></div>' +
+          '<div class="stat-box"><div class="stat-lbl">' + (lang === 'pa' ? 'ਗਰੁੱਪ / ਪੀਰੀਅਡ' : 'Group / Period') + '</div><div class="stat-val">' + (lang === 'pa' ? ('ਗਰੁੱਪ ' + actualGrp + ' • ਪੀਰੀਅਡ ' + actualPer) : ('Group ' + actualGrp + ' • Period ' + actualPer)) + '</div></div>' +
+        '</div>' +
+        '<div style="padding:11px 13px;border-radius:14px;background:rgba(16,185,129,0.12);border:1.5px solid #10b981;font-size:13.5px;font-weight:700;margin-bottom:12px;">' +
+          '💡 ' + (lang === 'pa' ? fPa : fEn) +
+        '</div>' +
+        '<div style="display:flex;gap:8px;">' +
+          '<button type="button" id="speakElBtn" style="flex:1;padding:10px;border-radius:12px;border:none;background:linear-gradient(135deg,#0f3d5e,#0284c7);color:#fff;font-size:13.5px;font-weight:800;cursor:pointer;">🔊 ' + (lang === 'pa' ? 'ਆਵਾਜ਼ ਵਿੱਚ ਸੁਣੋ' : 'Listen Aloud') + '</button>' +
+          '<button type="button" id="okElBtn" style="padding:10px 16px;border-radius:12px;border:1.5px solid var(--border);background:var(--soft);color:var(--text);font-size:13.5px;font-weight:800;cursor:pointer;">' + (lang === 'pa' ? 'ਬੰਦ ਕਰੋ' : 'Close') + '</button>' +
+        '</div>';
+
+      modal.classList.add('open');
+      document.getElementById('closeElModal').addEventListener('click', closeElModal);
+      document.getElementById('okElBtn').addEventListener('click', closeElModal);
+      document.getElementById('speakElBtn').addEventListener('click', function() {
+        var msg = lang === 'pa'
+          ? (pa + '। ਚਿੰਨ੍ਹ ' + sym + '। ਪਰਮਾਣੂ ਅੰਕ ' + z + '। ਸੰਯੋਜਕਤਾ ' + val + '। ' + fPa)
+          : (en + '. Symbol ' + sym + '. Atomic number ' + z + '. Valency ' + val + '. ' + fEn);
+        speakText(msg);
+      });
+    }
+
+    function closeElModal() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+      document.getElementById('elModal').classList.remove('open');
+    }
+
+    // Built-in Symbol & Valency Quiz (First 20/30 PSEB elements)
+    function startQuiz() {
+      var top30 = DATA.slice(0, 30);
+      var qs = [];
+      for (var i = 0; i < 10; i++) {
+        var el = top30[Math.floor(Math.random() * top30.length)];
+        var mode = i % 3; // 0=Symbol, 1=Atomic Number, 2=Valency
+        var qPa, qEn, correct, opts = [];
+        if (mode === 0) {
+          qPa = el[3] + ' (' + el[2] + ') ਦਾ ਰਸਾਇਣਕ ਚਿੰਨ੍ਹ (Symbol) ਕੀ ਹੈ?';
+          qEn = 'What is the chemical symbol of ' + el[2] + ' (' + el[3] + ')?';
+          correct = el[1];
+          opts = [correct];
+          while (opts.length < 4) {
+            var r = top30[Math.floor(Math.random() * top30.length)][1];
+            if (opts.indexOf(r) === -1) opts.push(r);
+          }
+        } else if (mode === 1) {
+          qPa = el[3] + ' (' + el[1] + ') ਦਾ ਪਰਮਾਣੂ ਅੰਕ (Atomic Number) ਕਿੰਨਾ ਹੈ?';
+          qEn = 'What is the Atomic Number of ' + el[2] + ' (' + el[1] + ')?';
+          correct = String(el[0]);
+          opts = [correct];
+          while (opts.length < 4) {
+            var r2 = String(top30[Math.floor(Math.random() * top30.length)][0]);
+            if (opts.indexOf(r2) === -1) opts.push(r2);
+          }
+        } else {
+          var el20 = DATA.slice(0, 20)[Math.floor(Math.random() * 20)];
+          qPa = el20[3] + ' (' + el20[1] + ', Z=' + el20[0] + ') ਦੀ ਸੰਯੋਜਕਤਾ (Valency) ਕਿੰਨੀ ਹੈ?';
+          qEn = 'What is the Valency of ' + el20[2] + ' (' + el20[1] + ', Z=' + el20[0] + ')?';
+          correct = String(el20[10]).split(',')[0].trim();
+          opts = [correct];
+          var poolV = ['0','1','2','3','4'];
+          poolV.forEach(function(v) { if (opts.length < 4 && opts.indexOf(v) === -1) opts.push(v); });
+        }
+        opts.sort(function() { return Math.random() - 0.5; });
+        qs.push({ qPa: qPa, qEn: qEn, opts: opts, ans: opts.indexOf(correct) });
+      }
+      quizState = { qs: qs, idx: 0, score: 0, answered: false };
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      var main = document.getElementById('mainArea');
+      if (!quizState) { startQuiz(); return; }
+      if (quizState.idx >= quizState.qs.length) {
+        main.innerHTML =
+          '<div class="quiz-wrap" style="text-align:center;">' +
+            '<div style="font-size:48px;">🏆</div>' +
+            '<h2 style="font-size:22px;font-weight:900;margin:6px 0;">' + (lang === 'pa' ? ('ਕੁਇਜ਼ ਪੂਰਾ! ਸਕੋਰ: ' + quizState.score + '/10') : ('Quiz Complete! Score: ' + quizState.score + '/10')) + '</h2>' +
+            '<p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">' + (lang === 'pa' ? 'ਸ਼ਾਬਾਸ਼! ਪਹਿਲੇ 30 ਤੱਤਾਂ ਦੇ ਚਿੰਨ੍ਹ, ਪਰਮਾਣੂ ਅੰਕ ਅਤੇ ਸੰਯੋਜਕਤਾ ਪੱਕੇ ਕਰੋ।' : 'Great job mastering the symbols, atomic numbers, and valency of the first 30 elements!') + '</p>' +
+            '<div style="display:flex;gap:10px;justify-content:center;">' +
+              '<button type="button" id="ptQuizAgain" class="hbtn" style="background:#059669;border:none;padding:10px 18px;font-size:14px;">🔁 ' + (lang === 'pa' ? 'ਦੁਬਾਰਾ ਖੇਡੋ' : 'Play Again') + '</button>' +
+              '<button type="button" id="ptQuizBack" class="hbtn" style="background:#0f3d5e;border:none;padding:10px 18px;font-size:14px;">⚛️ ' + (lang === 'pa' ? 'ਟੇਬਲ ਦੇਖੋ' : 'View Table') + '</button>' +
+            '</div>' +
+          '</div>';
+        document.getElementById('ptQuizAgain').addEventListener('click', startQuiz);
+        document.getElementById('ptQuizBack').addEventListener('click', function() { quizMode = false; syncHeader(); renderBoard(); });
+        return;
+      }
+      var q = quizState.qs[quizState.idx];
+      main.innerHTML =
+        '<div class="quiz-wrap">' +
+          '<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:10px;">' +
+            '<span>🎯 ' + (lang === 'pa' ? ('ਸਵਾਲ ' + (quizState.idx + 1) + '/10') : ('Question ' + (quizState.idx + 1) + '/10')) + '</span>' +
+            '<span style="color:#059669;">⭐ ' + (lang === 'pa' ? 'ਸਕੋਰ' : 'Score') + ': ' + quizState.score + '</span>' +
+          '</div>' +
+          '<div style="font-size:17.5px;font-weight:900;margin-bottom:14px;">' + (lang === 'pa' ? q.qPa : q.qEn) + '</div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="ptQOpts">' +
+            q.opts.map(function(o, i) {
+              return '<button type="button" class="q-opt" data-i="' + i + '">' + o + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div id="ptQNextWrap" style="margin-top:14px;text-align:right;display:none;">' +
+            '<button type="button" id="ptQNext" class="hbtn" style="background:#0f3d5e;border:none;padding:9px 18px;font-size:14px;">' + (lang === 'pa' ? 'ਅਗਲਾ ਸਵਾਲ →' : 'Next →') + '</button>' +
+          '</div>' +
+        '</div>';
+
+      document.querySelectorAll('#ptQOpts .q-opt').forEach(function(b) {
+        b.addEventListener('click', function() {
+          if (quizState.answered) return;
+          quizState.answered = true;
+          var pick = parseInt(b.getAttribute('data-i'), 10);
+          document.querySelectorAll('#ptQOpts .q-opt').forEach(function(btn, idx) {
+            btn.disabled = true;
+            if (idx === q.ans) btn.classList.add('ok');
+            else if (idx === pick) btn.classList.add('no');
+          });
+          if (pick === q.ans) quizState.score++;
+          document.getElementById('ptQNextWrap').style.display = 'block';
+        });
+      });
+      document.getElementById('ptQNext').addEventListener('click', function() {
+        quizState.idx++;
+        quizState.answered = false;
+        renderQuiz();
+      });
+    }
+
+    document.getElementById('elModal').addEventListener('click', function(e) {
+      if (e.target.id === 'elModal') closeElModal();
+    });
+    document.getElementById('searchInp').addEventListener('input', function(e) {
+      searchTerm = (e.target.value || '').trim();
+      if (searchTerm && activeFilter === 'top30') {
+        activeFilter = 'all';
+        renderFilters();
+      }
+      renderBoard();
+    });
+    document.getElementById('themeBtn').addEventListener('click', function() {
+      isDark = !isDark;
+      document.body.classList.toggle('dark-mode', isDark);
+      syncHeader();
+    });
+    document.getElementById('langBtn').addEventListener('click', function() {
+      lang = lang === 'pa' ? 'en' : 'pa';
+      syncHeader();
+      renderFilters();
+      renderBoard();
+    });
+    document.getElementById('quizToggleBtn').addEventListener('click', function() {
+      quizMode = !quizMode;
+      if (quizMode) quizState = null;
+      syncHeader();
+      renderBoard();
+    });
+    document.getElementById('fsBtn').addEventListener('click', function() {
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(function() {});
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function() {});
+        }
+      } catch (_) {}
+    });
+
+    syncHeader();
+    renderFilters();
+    renderBoard();
+  })();
+  </script>
+</body>
+</html>
