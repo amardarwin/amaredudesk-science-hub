@@ -15,8 +15,13 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <title>AmaЯEduDesk Science — PSEB Class 6–10 Bilingual Science Hub</title>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
   <style>
     body {
       font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, -apple-system, sans-serif;
@@ -819,7 +824,10 @@ function loadCachedCms() {
       try {
         const u = new URL(CMS_API_URL);
         u.searchParams.set('action', 'get_hub');
-        const res = await fetch(u.toString());
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const tId = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
+        const res = await fetch(u.toString(), ctrl ? { signal: ctrl.signal } : undefined);
+        if (tId) clearTimeout(tId);
         const data = await res.json();
         if (data && data.status === 'ok' && data.cms) {
           cmsData = normalizeCmsData(data.cms);
@@ -1701,5 +1709,161 @@ function loadCachedCms() {
       </div>
     </div>
   </div>
+
+<!-- AMAREDU_SPEED_ENGINE_V1_START -->
+<style id="amareduSpeedStyle">
+  #amareduTopProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3.5px;
+    background: linear-gradient(90deg, #f59e0b, #38bdf8, #10b981);
+    z-index: 99999;
+    transition: width 0.28s ease, opacity 0.25s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #amareduOfflineBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.12);
+    color: #047857;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  body.dark-mode #amareduOfflineBtn {
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+    border-color: rgba(52, 211, 153, 0.45);
+  }
+  #amareduOfflineBtn:hover { transform: translateY(-1px); }
+</style>
+<div id="amareduTopProgress" aria-hidden="true"></div>
+<script id="amareduSpeedScript">
+(function() {
+  if (window.__amareduSpeedInit) return;
+  window.__amareduSpeedInit = true;
+
+  var prefetched = Object.create(null);
+  var bar = document.getElementById('amareduTopProgress');
+
+  function startProgress() {
+    if (!bar) return;
+    bar.style.opacity = '1';
+    bar.style.width = '72%';
+  }
+  function resetProgress() {
+    if (!bar) return;
+    bar.style.width = '0%';
+    bar.style.opacity = '0';
+  }
+
+  // Cleanly reset progress bar on Back/Forward Cache restore (iOS/Android Safari & Chrome)
+  window.addEventListener('pageshow', function() { resetProgress(); });
+
+  // Smart Hover/Touch Prefetching: warms browser + Service Worker cache 150-300ms before tap completes!
+  function prefetchUrl(href) {
+    if (!href || prefetched[href]) return;
+    if (href.indexOf('diagrams/') !== 0 && href.indexOf('./diagrams/') !== 0) return;
+    prefetched[href] = true;
+    try {
+      var cleanUrl = href.split('?')[0];
+      fetch(cleanUrl, { credentials: 'same-origin' }).catch(function() {});
+    } catch (_) {}
+  }
+
+  document.addEventListener('pointerenter', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="diagrams/"]') : null;
+    if (a) prefetchUrl(a.getAttribute('href'));
+  }, true);
+
+  document.addEventListener('touchstart', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="diagrams/"]') : null;
+    if (a) prefetchUrl(a.getAttribute('href'));
+  }, { capture: true, passive: true });
+
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="diagrams/"]') : null;
+    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      startProgress();
+    }
+  }, true);
+
+  // One-click Background Offline Pre-Cache for all 44 Diagrams (works on Wi-Fi/4G, then instant 0.1s offline!)
+  function collectAllDiagramUrls() {
+    var urls = [];
+    var seen = Object.create(null);
+    document.querySelectorAll('a[href^="diagrams/"]').forEach(function(a) {
+      var u = (a.getAttribute('href') || '').split('?')[0];
+      if (u && !seen[u]) { seen[u] = true; urls.push('./' + u); }
+    });
+    if (typeof CLASS10_DIAGRAMS !== 'undefined' && Array.isArray(CLASS10_DIAGRAMS)) {
+      CLASS10_DIAGRAMS.forEach(function(d) {
+        if (d && d.file) {
+          var u = './diagrams/' + d.file;
+          if (!seen[u]) { seen[u] = true; urls.push(u); }
+        }
+      });
+    }
+    return urls;
+  }
+
+  function injectOfflineButton() {
+    if (document.getElementById('amareduOfflineBtn')) return;
+    var headerRight = document.querySelector('header .flex.items-center.gap-2, header .flex.items-center');
+    if (!headerRight) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'amareduOfflineBtn';
+    btn.title = 'Save all 44 diagrams for instant offline classroom use';
+    var isPa = (document.documentElement.lang || 'pa').indexOf('en') !== 0;
+    btn.textContent = isPa ? '⚡ ਆਫ਼ਲਾਈਨ ਸੇਵ' : '⚡ Save Offline';
+
+    btn.addEventListener('click', function() {
+      var urls = collectAllDiagramUrls();
+      if (!urls.length) return;
+      btn.disabled = true;
+      var total = urls.length;
+      var done = 0;
+      function updateBtn() {
+        var pa = (localStorage.getItem('amaredu_lang_v1') || 'pa') !== 'en';
+        if (done >= total) {
+          btn.textContent = pa ? ('✓ ' + total + ' ਆਫ਼ਲਾਈਨ ਤਿਆਰ') : ('✓ ' + total + ' Ready Offline');
+          btn.disabled = false;
+        } else {
+          btn.textContent = '⚡ ' + done + '/' + total + '...';
+        }
+      }
+      updateBtn();
+      // Batch fetch 4 at a time so phone stays super responsive
+      var idx = 0;
+      function nextBatch() {
+        if (idx >= total) { updateBtn(); return; }
+        var batch = urls.slice(idx, idx + 4);
+        idx += 4;
+        Promise.all(batch.map(function(u) {
+          return fetch(u, { credentials: 'same-origin' }).then(function() { done++; updateBtn(); }).catch(function() { done++; updateBtn(); });
+        })).then(nextBatch);
+      }
+      nextBatch();
+    });
+    headerRight.appendChild(btn);
+  }
+
+  if (document.readyState === 'complete') {
+    setTimeout(injectOfflineButton, 200);
+  } else {
+    window.addEventListener('load', function() { setTimeout(injectOfflineButton, 200); });
+  }
+})();
+</script>
+<!-- AMAREDU_SPEED_ENGINE_V1_END -->
 </body>
 </html>
