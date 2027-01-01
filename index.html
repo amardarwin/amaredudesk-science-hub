@@ -3736,10 +3736,15 @@ function loadCachedCms() {
     if (!modal || !frame) return;
     var l = getLang();
     var theme = isDarkMode() ? 'dark' : 'light';
-    var url = './labs/science-lab.html?lang=' + l + '&theme=' + theme;
+    var cls = 'all';
+    try {
+      var sv = localStorage.getItem('amaredu_hub_cls_v1');
+      if (sv && ['6','7','8','9','10'].indexOf(sv) !== -1) cls = sv;
+    } catch (_) {}
+    var url = './labs/science-lab.html?lang=' + l + '&theme=' + theme + '&cls=' + cls;
     document.getElementById('aedLabModalTitle').textContent = l === 'pa'
-      ? '🧪 AmaЯEduDesk ਵਰਚੁਅਲ ਸਾਇੰਸ ਲੈਬ (4 ਇੰਟਰਐਕਟਿਵ ਪ੍ਰਯੋਗ)'
-      : '🧪 AmaЯEduDesk Virtual Science Lab (4 Interactive Experiments)';
+      ? '🧪 AmaЯEduDesk ਵਰਚੁਅਲ ਸਾਇੰਸ ਲੈਬ (23 ਪ੍ਰਯੋਗ • ਜਮਾਤ 6–10)'
+      : '🧪 AmaЯEduDesk Virtual Science Lab (23 Labs • Classes 6–10)';
     document.getElementById('aedLabNewTab').textContent = l === 'pa' ? '↗ ਪੂਰੀ ਸਕ੍ਰੀਨ' : '↗ Full Screen';
     document.getElementById('aedLabNewTab').href = url;
     document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
