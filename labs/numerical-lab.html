@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmaЯEduDesk — Step-by-Step Physics Numerical Lab (Classes 9 & 10)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+    }
+    body.dark-mode {
+      --bg: #020617;
+      --card: #0f172a;
+      --soft: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+    .hdr {
+      background: linear-gradient(125deg, #07172e 0%, #0f3d5e 55%, #065f46 100%);
+      color: #fff;
+      padding: 11px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid #34d399;
+    }
+    .hdr-title { font-size: 15.5px; font-weight: 900; }
+    .hdr-sub { font-size: 11.5px; color: #a7f3d0; font-weight: 700; }
+    .hdr-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .hbtn {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hbtn:hover { background: rgba(255,255,255,0.24); }
+    .hbtn.active-mode { background: #fbbf24; color: #0f172a; border-color: #fde68a; }
+
+    .wrap {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px;
+      flex: 1;
+    }
+    .top-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: linear-gradient(135deg, #0f3d5e, #0284c7);
+      color: #fff;
+      border-color: #38bdf8;
+    }
+    .topic-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tbtn {
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tbtn.active {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff;
+      border-color: #34d399;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 10px 26px rgba(2,6,23,0.1);
+    }
+    .fld { margin-bottom: 10px; }
+    .fld label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .fld input, .fld select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .preset-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .preset-chip:hover { border-color: #38bdf8; }
+
+    .step-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .step-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+    .tag-1 { background: #0284c7; }
+    .tag-2 { background: #7c3aed; }
+    .tag-3 { background: #d97706; }
+    .tag-4 { background: #059669; }
+    .step-body { font-size: 14px; font-weight: 700; line-height: 1.55; }
+    .formula-box {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--accent);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .final-box {
+      background: rgba(16,185,129,0.14);
+      border: 2px solid #10b981;
+    }
+
+    .prac-opt {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .prac-opt.ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; }
+    .prac-opt.no { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
+
+    .big-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .ftr {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div>
+      <div class="hdr-title" id="hdrTitle">🧮 AmaЯEduDesk ਫਿਜ਼ਿਕਸ ਨਿਊਮੈਰੀਕਲ ਲੈਬ (ਜਮਾਤ 9ਵੀਂ ਤੇ 10ਵੀਂ)</div>
+      <div class="hdr-sub" id="hdrSub">PSEB + NCERT • ਸਟੈੱਪ-ਬਾਈ-ਸਟੈੱਪ ਬੋਰਡ ਹੱਲ + ਅਸੀਮਤ ਅਭਿਆਸ • 100% ਆਫ਼ਲਾਈਨ</div>
+    </div>
+    <div class="hdr-btns">
+      <button type="button" class="hbtn active-mode" id="modeSolveBtn">🧮 ਸਟੈੱਪ-ਬਾਈ-ਸਟੈੱਪ ਹੱਲ</button>
+      <button type="button" class="hbtn" id="modePracBtn">🎯 ਅਭਿਆਸ ਟੈਸਟ</button>
+      <button type="button" class="hbtn" id="langBtn">English</button>
+      <button type="button" class="hbtn" id="themeBtn">🌙</button>
+      <button type="button" class="hbtn" id="fsBtn">⛶</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="top-tabs">
+      <div class="pill-row" id="clsRow"></div>
+      <div id="pracScoreBadge" style="font-size:12.5px;font-weight:900;color:#059669;display:none;"></div>
+    </div>
+    <div class="topic-row" id="topicRow"></div>
+    <div id="labBody"></div>
+  </main>
+
+  <footer class="ftr">AmaЯEduDesk Science Hub • PSEB + NCERT • ਸਿੱਖਿਆ • ਪ੍ਰੇਰਣਾ • ਕਾਮਯਾਬੀ</footer>
+
+  <script>
+  (function() {
+    var qp = new URLSearchParams(window.location.search);
+    var lang = qp.get('lang') === 'en' ? 'en' : 'pa';
+    var isDark = qp.get('theme') === 'dark';
+    var selectedCls = qp.get('cls') === '9' ? '9' : '10';
+    if (isDark) document.body.classList.add('dark-mode');
+
+    var mode = 'solve'; // 'solve' | 'practice'
+    var pracScore = 0, pracTotal = 0;
+    var curPrac = null;
+
+    function fmt(n) {
+      if (!isFinite(n)) return '∞';
+      var r = Math.round(n * 100) / 100;
+      return String(r);
+    }
+
+    var TOPICS = [
+      // CLASS 10
+      {
+        id: 'mirror', cls: '10',
+        pa: '🪞 ਦਰਪਣ ਸੂਤਰ (Mirror)', en: '🪞 Mirror Formula',
+        fields: [
+          { k: 'type', type: 'select', pa: 'ਦਰਪਣ ਦੀ ਕਿਸਮ', en: 'Mirror Type', opts: [
+            { v: 'concave', pa: 'ਅਵਤਲ ਦਰਪਣ (Concave, f < 0)', en: 'Concave Mirror (f < 0)' },
+            { v: 'convex', pa: 'ਉੱਤਲ ਦਰਪਣ (Convex, f > 0)', en: 'Convex Mirror (f > 0)' }
+          ], def: 'concave' },
+          { k: 'f', type: 'number', pa: 'ਫੋਕਸ ਦੂਰੀ |f| (cm)', en: 'Focal Length |f| (cm)', def: 15 },
+          { k: 'u', type: 'number', pa: 'ਵਸਤੂ ਦੀ ਦੂਰੀ |u| (cm)', en: 'Object Distance |u| (cm)', def: 30 },
+          { k: 'h', type: 'number', pa: 'ਵਸਤੂ ਦੀ ਉਚਾਈ h (cm)', en: 'Object Height h (cm)', def: 4 }
+        ],
+        presets: [
+          { pa: 'ਬੋਰਡ ਸਵਾਲ 1 (f=15, u=30)', en: 'Board Ex 1 (f=15, u=30)', vals: { type:'concave', f:15, u:30, h:4 } },
+          { pa: 'ਬੋਰਡ ਸਵਾਲ 2 (f=10, u=15)', en: 'Board Ex 2 (f=10, u=15)', vals: { type:'concave', f:10, u:15, h:3 } },
+          { pa: 'ਉੱਤਲ ਦਰਪਣ (f=15, u=10)', en: 'Convex Ex (f=15, u=10)', vals: { type:'convex', f:15, u:10, h:5 } }
+        ],
+        solve: function(v, l) {
+          var fVal = Math.abs(parseFloat(v.f) || 15) * (v.type === 'concave' ? -1 : 1);
+          var uVal = -Math.abs(parseFloat(v.u) || 30);
+          var hVal = Math.abs(parseFloat(v.h) || 4);
+          var invV = (1 / fVal) - (1 / uVal);
+          var vPos = Math.abs(invV) < 1e-9 ? Infinity : (1 / invV);
+          var m = isFinite(vPos) ? (-vPos / uVal) : Infinity;
+          var hImg = isFinite(m) ? (m * hVal) : Infinity;
+          var naturePa = !isFinite(vPos) ? 'ਅਨੰਤ (Infinity) ’ਤੇ ਬਣੇਗਾ' : ((vPos < 0 ? 'ਵਾਸਤਵਿਕ ਅਤੇ ਉਲਟਾ' : 'ਆਭਾਸੀ ਅਤੇ ਸਿੱਧਾ') + ' • ' + (Math.abs(m) > 1.01 ? 'ਵੱਡਾ (Magnified)' : (Math.abs(m) < 0.99 ? 'ਛੋਟਾ (Diminished)' : 'ਬਰਾਬਰ ਆਕਾਰ')));
+          var natureEn = !isFinite(vPos) ? 'Formed at Infinity' : ((vPos < 0 ? 'Real & Inverted' : 'Virtual & Erect') + ' • ' + (Math.abs(m) > 1.01 ? 'Magnified' : (Math.abs(m) < 0.99 ? 'Diminished' : 'Same Size')));
+          return {
+            given: l === 'pa'
+              ? ('ਚਿੰਨ੍ਹ-ਪਰੰਪਰਾ ਅਨੁਸਾਰ: u = ' + fmt(uVal) + ' cm,  f = ' + fmt(fVal) + ' cm,  h = +' + fmt(hVal) + ' cm')
+              : ('By Sign Convention: u = ' + fmt(uVal) + ' cm,  f = ' + fmt(fVal) + ' cm,  h = +' + fmt(hVal) + ' cm'),
+            formula: '1/f = 1/v + 1/u   ⇒   1/v = 1/f − 1/u   |   m = −v/u = h′/h',
+            calc: '1/v = 1/(' + fmt(fVal) + ') − 1/(' + fmt(uVal) + ') = ' + fmt(invV) + ' cm⁻¹\n' +
+                  'v = ' + fmt(vPos) + ' cm\n' +
+                  'm = −(' + fmt(vPos) + ')/(' + fmt(uVal) + ') = ' + fmt(m) + '   |   h′ = m × h = ' + fmt(hImg) + ' cm',
+            ans: l === 'pa'
+              ? ('ਪ੍ਰਤਿਬਿੰਬ ਦੀ ਦੂਰੀ (v) = ' + fmt(vPos) + ' cm | ਵਡਦਰਸ਼ਨ (m) = ' + fmt(m) + ' | ਉਚਾਈ (h′) = ' + fmt(hImg) + ' cm\nਪ੍ਰਕਿਰਤੀ: ' + naturePa)
+              : ('Image Distance (v) = ' + fmt(vPos) + ' cm | Magnification (m) = ' + fmt(m) + ' | Height (h′) = ' + fmt(hImg) + ' cm\nNature: ' + natureEn),
+            numAns: vPos, unit: 'cm'
+          };
+        },
+        genPractice: function(l) {
+          var pairs = [[10,20,-20],[15,30,-30],[10,15,-30],[12,24,-24],[20,30,-60]];
+          var p = pairs[Math.floor(Math.random() * pairs.length)];
+          var vals = { type: 'concave', f: p[0], u: p[1], h: 4 };
+          var sol = this.solve(vals, l);
+          return {
+            qPa: 'ਇੱਕ ਅਵਤਲ ਦਰਪਣ ਦੀ ਫੋਕਸ ਦੂਰੀ ' + p[0] + ' cm ਹੈ। ਜੇਕਰ ਵਸਤੂ ਦਰਪਣ ਤੋਂ ' + p[1] + ' cm ਦੂਰ ਰੱਖੀ ਜਾਵੇ, ਤਾਂ ਪ੍ਰਤਿਬਿੰਬ ਦੀ ਦੂਰੀ (v) ਪਤਾ ਕਰੋ।',
+            qEn: 'A concave mirror has focal length ' + p[0] + ' cm. If an object is placed at ' + p[1] + ' cm in front of it, find image distance (v).',
+            correct: fmt(p[2]) + ' cm',
+            opts: [fmt(p[2]) + ' cm', fmt(-p[2]) + ' cm', fmt(p[2] / 2) + ' cm', fmt(p[2] - 10) + ' cm'],
+            sol: sol
+          };
+        }
+      },
+      {
+        id: 'lens', cls: '10',
+        pa: '🔍 ਲੈਂਜ਼ ਸੂਤਰ ਤੇ ਸ਼ਕਤੀ', en: '🔍 Lens Formula & Power',
+        fields: [
+          { k: 'type', type: 'select', pa: 'ਲੈਂਜ਼ ਦੀ ਕਿਸਮ', en: 'Lens Type', opts: [
+            { v: 'convex', pa: 'ਉੱਤਲ ਲੈਂਜ਼ (Convex, f > 0)', en: 'Convex Lens (f > 0)' },
+            { v: 'concave', pa: 'ਅਵਤਲ ਲੈਂਜ਼ (Concave, f < 0)', en: 'Concave Lens (f < 0)' }
+          ], def: 'convex' },
+          { k: 'f', type: 'number', pa: 'ਫੋਕਸ ਦੂਰੀ |f| (cm)', en: 'Focal Length |f| (cm)', def: 20 },
+          { k: 'u', type: 'number', pa: 'ਵਸਤੂ ਦੀ ਦੂਰੀ |u| (cm)', en: 'Object Distance |u| (cm)', def: 30 }
+        ],
+        presets: [
+          { pa: 'ਉੱਤਲ ਲੈਂਜ਼ (f=20, u=30)', en: 'Convex (f=20, u=30)', vals: { type:'convex', f:20, u:30 } },
+          { pa: 'ਉੱਤਲ ਲੈਂਜ਼ (f=10, u=15)', en: 'Convex (f=10, u=15)', vals: { type:'convex', f:10, u:15 } },
+          { pa: 'ਅਵਤਲ ਲੈਂਜ਼ (f=15, u=30)', en: 'Concave (f=15, u=30)', vals: { type:'concave', f:15, u:30 } }
+        ],
+        solve: function(v, l) {
+          var fVal = Math.abs(parseFloat(v.f) || 20) * (v.type === 'concave' ? -1 : 1);
+          var uVal = -Math.abs(parseFloat(v.u) || 30);
+          var invV = (1 / fVal) + (1 / uVal);
+          var vPos = Math.abs(invV) < 1e-9 ? Infinity : (1 / invV);
+          var m = isFinite(vPos) ? (vPos / uVal) : Infinity;
+          var P = 100 / fVal;
+          var natPa = !isFinite(vPos) ? 'ਅਨੰਤ ’ਤੇ' : (vPos > 0 ? 'ਵਾਸਤਵਿਕ ਅਤੇ ਉਲਟਾ' : 'ਆਭਾਸੀ ਅਤੇ ਸਿੱਧਾ');
+          var natEn = !isFinite(vPos) ? 'At Infinity' : (vPos > 0 ? 'Real & Inverted' : 'Virtual & Erect');
+          return {
+            given: 'u = ' + fmt(uVal) + ' cm,  f = ' + fmt(fVal) + ' cm = ' + fmt(fVal / 100) + ' m',
+            formula: '1/f = 1/v − 1/u   ⇒   1/v = 1/f + 1/u   |   P = 100 / f(cm) D',
+            calc: '1/v = 1/(' + fmt(fVal) + ') + 1/(' + fmt(uVal) + ') = ' + fmt(invV) + ' cm⁻¹\n' +
+                  'v = ' + fmt(vPos) + ' cm  |  m = v/u = ' + fmt(m) + '\n' +
+                  'P = 100 / (' + fmt(fVal) + ') = ' + (P > 0 ? '+' : '') + fmt(P) + ' D',
+            ans: l === 'pa'
+              ? ('v = ' + fmt(vPos) + ' cm | ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ (P) = ' + (P > 0 ? '+' : '') + fmt(P) + ' D | ਪ੍ਰਕਿਰਤੀ: ' + natPa)
+              : ('v = ' + fmt(vPos) + ' cm | Power (P) = ' + (P > 0 ? '+' : '') + fmt(P) + ' D | Nature: ' + natEn)
+          };
+        },
+        genPractice: function(l) {
+          var fs = [20, 25, 50, 10, 40];
+          var f = fs[Math.floor(Math.random() * fs.length)];
+          var isConc = Math.random() < 0.4;
+          var vals = { type: isConc ? 'concave' : 'convex', f: f, u: 30 };
+          var sol = this.solve(vals, l);
+          var P = (isConc ? -100 : 100) / f;
+          var cStr = (P > 0 ? '+' : '') + fmt(P) + ' D';
+          return {
+            qPa: 'ਇੱਕ ' + (isConc ? 'ਅਵਤਲ' : 'ਉੱਤਲ') + ' ਲੈਂਜ਼ ਦੀ ਫੋਕਸ ਦੂਰੀ ' + f + ' cm ਹੈ। ਇਸ ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ (Power) ਡਾਇਆਪਟਰ (D) ਵਿੱਚ ਪਤਾ ਕਰੋ।',
+            qEn: 'Find the Power (in Dioptre) of a ' + (isConc ? 'concave' : 'convex') + ' lens of focal length ' + f + ' cm.',
+            correct: cStr,
+            opts: [cStr, (P > 0 ? '-' : '+') + fmt(Math.abs(P)) + ' D', '+' + fmt(Math.abs(P) * 2) + ' D', '+' + fmt(Math.abs(P) / 2) + ' D'],
+            sol: sol
+          };
+        }
+      },
+      {
+        id: 'ohm', cls: '10',
+        pa: '⚡ ਓਹਮ ਨਿਯਮ ਤੇ ਸਰਕਟ (R_s / R_p)', en: '⚡ Ohm’s Law & Circuits',
+        fields: [
+          { k: 'conn', type: 'select', pa: 'ਜੋੜ ਦੀ ਕਿਸਮ', en: 'Circuit Type', opts: [
+            { v: 'series', pa: 'ਲੜੀਵਾਰ ਜੋੜ (Series: R = R₁ + R₂)', en: 'Series (R = R₁ + R₂)' },
+            { v: 'parallel', pa: 'ਸਮਾਨਾਂਤਰ ਜੋੜ (Parallel: 1/R = 1/R₁ + 1/R₂)', en: 'Parallel (1/R = 1/R₁ + 1/R₂)' }
+          ], def: 'series' },
+          { k: 'V', type: 'number', pa: 'ਵੋਲਟੇਜ V (Volts)', en: 'Voltage V (Volts)', def: 12 },
+          { k: 'R1', type: 'number', pa: 'ਪ੍ਰਤੀਰੋਧ R₁ (Ω)', en: 'Resistance R₁ (Ω)', def: 4 },
+          { k: 'R2', type: 'number', pa: 'ਪ੍ਰਤੀਰੋਧ R₂ (Ω)', en: 'Resistance R₂ (Ω)', def: 6 }
+        ],
+        presets: [
+          { pa: 'ਲੜੀਵਾਰ (12V, 4Ω, 6Ω)', en: 'Series (12V, 4Ω, 6Ω)', vals: { conn:'series', V:12, R1:4, R2:6 } },
+          { pa: 'ਸਮਾਨਾਂਤਰ (12V, 6Ω, 3Ω)', en: 'Parallel (12V, 6Ω, 3Ω)', vals: { conn:'parallel', V:12, R1:6, R2:3 } }
+        ],
+        solve: function(v, l) {
+          var V = Math.abs(parseFloat(v.V) || 12);
+          var R1 = Math.max(0.1, Math.abs(parseFloat(v.R1) || 4));
+          var R2 = Math.max(0.1, Math.abs(parseFloat(v.R2) || 6));
+          var Req = v.conn === 'series' ? (R1 + R2) : ((R1 * R2) / (R1 + R2));
+          var I = V / Req;
+          return {
+            given: 'V = ' + fmt(V) + ' V,  R₁ = ' + fmt(R1) + ' Ω,  R₂ = ' + fmt(R2) + ' Ω',
+            formula: v.conn === 'series'
+              ? 'R_eq = R₁ + R₂   |   I = V / R_eq'
+              : '1/R_eq = 1/R₁ + 1/R₂   |   I = V / R_eq',
+            calc: (v.conn === 'series'
+              ? ('R_eq = ' + fmt(R1) + ' + ' + fmt(R2) + ' = ' + fmt(Req) + ' Ω\n')
+              : ('1/R_eq = 1/' + fmt(R1) + ' + 1/' + fmt(R2) + '  ⇒  R_eq = (' + fmt(R1) + '×' + fmt(R2) + ')/(' + fmt(R1 + R2) + ') = ' + fmt(Req) + ' Ω\n')) +
+              'I = ' + fmt(V) + ' / ' + fmt(Req) + ' = ' + fmt(I) + ' A',
+            ans: l === 'pa'
+              ? ('ਕੁੱਲ ਪ੍ਰਤੀਰੋਧ (R_eq) = ' + fmt(Req) + ' Ω  |  ਕੁੱਲ ਕਰੰਟ (I) = ' + fmt(I) + ' A')
+              : ('Equivalent Resistance (R_eq) = ' + fmt(Req) + ' Ω  |  Total Current (I) = ' + fmt(I) + ' A')
+          };
+        },
+        genPractice: function(l) {
+          var isPar = Math.random() < 0.5;
+          var pairs = isPar ? [[6,3,12,6],[4,4,8,4],[6,6,12,4],[10,10,20,4]] : [[4,6,20,2],[3,5,16,2],[2,4,12,2],[5,5,20,2]];
+          var p = pairs[Math.floor(Math.random() * pairs.length)];
+          var vals = { conn: isPar ? 'parallel' : 'series', V: p[2], R1: p[0], R2: p[1] };
+          var sol = this.solve(vals, l);
+          var cStr = fmt(p[3]) + ' A';
+          return {
+            qPa: p[0] + ' Ω ਅਤੇ ' + p[1] + ' Ω ਦੇ ਦੋ ਪ੍ਰਤੀਰੋਧ ' + (isPar ? 'ਸਮਾਨਾਂਤਰ (Parallel)' : 'ਲੜੀਵਾਰ (Series)') + ' ਵਿੱਚ ' + p[2] + ' V ਬੈਟਰੀ ਨਾਲ ਜੁੜੇ ਹਨ। ਸਰਕਟ ਵਿੱਚ ਕੁੱਲ ਕਰੰਟ (I) ਪਤਾ ਕਰੋ।',
+            qEn: 'Two resistors of ' + p[0] + ' Ω and ' + p[1] + ' Ω are connected in ' + (isPar ? 'parallel' : 'series') + ' across a ' + p[2] + ' V battery. Find total current (I).',
+            correct: cStr,
+            opts: [cStr, fmt(p[3] + 1) + ' A', fmt(p[3] * 2) + ' A', fmt(Math.max(0.5, p[3] / 2)) + ' A'],
+            sol: sol
+          };
+        }
+      },
+      {
+        id: 'bill', cls: '10',
+        pa: '💡 ਬਿਜਲੀ ਦਾ ਬਿੱਲ (kWh / Units)', en: '💡 Electric Power & Bill (kWh)',
+        fields: [
+          { k: 'P', type: 'number', pa: 'ਉਪਕਰਨ ਦੀ ਸ਼ਕਤੀ P (Watt)', en: 'Appliance Power P (Watts)', def: 400 },
+          { k: 'hrs', type: 'number', pa: 'ਰੋਜ਼ਾਨਾ ਵਰਤੋਂ (ਘੰਟੇ/ਦਿਨ)', en: 'Usage (Hours / Day)', def: 8 },
+          { k: 'days', type: 'number', pa: 'ਕੁੱਲ ਦਿਨ', en: 'Total Days', def: 30 },
+          { k: 'rate', type: 'number', pa: 'ਪ੍ਰਤੀ ਯੂਨਿਟ ਰੇਟ (₹/kWh)', en: 'Rate per Unit (₹/kWh)', def: 5 }
+        ],
+        presets: [
+          { pa: 'NCERT ਫਰਿੱਜ (400W, 8h, 30d, ₹3)', en: 'NCERT Fridge (400W, 8h, 30d, ₹3)', vals: { P:400, hrs:8, days:30, rate:3 } },
+          { pa: 'ਹੀਟਰ (1000W, 2h, 30d, ₹6)', en: 'Heater (1000W, 2h, 30d, ₹6)', vals: { P:1000, hrs:2, days:30, rate:6 } }
+        ],
+        solve: function(v, l) {
+          var P = Math.abs(parseFloat(v.P) || 400);
+          var hrs = Math.abs(parseFloat(v.hrs) || 8);
+          var days = Math.abs(parseFloat(v.days) || 30);
+          var rate = Math.abs(parseFloat(v.rate) || 5);
+          var totH = hrs * days;
+          var units = (P * totH) / 1000;
+          var cost = units * rate;
+          return {
+            given: 'P = ' + fmt(P) + ' W = ' + fmt(P/1000) + ' kW,  t = ' + fmt(hrs) + ' h × ' + fmt(days) + ' = ' + fmt(totH) + ' h,  Rate = ₹' + fmt(rate) + '/kWh',
+            formula: 'E (Units / kWh) = (P × t) / 1000   |   Bill = Units × Rate',
+            calc: 'E = (' + fmt(P) + ' × ' + fmt(totH) + ') / 1000 = ' + fmt(units) + ' kWh (Units)\n' +
+                  'Bill = ' + fmt(units) + ' × ₹' + fmt(rate) + ' = ₹' + fmt(cost),
+            ans: l === 'pa'
+              ? ('ਖ਼ਰਚ ਹੋਈ ਊਰਜਾ = ' + fmt(units) + ' ਯੂਨਿਟ (kWh)  |  ਕੁੱਲ ਬਿੱਲ = ₹' + fmt(cost))
+              : ('Energy Consumed = ' + fmt(units) + ' Units (kWh)  |  Total Bill = ₹' + fmt(cost))
+          };
+        },
+        genPractice: function(l) {
+          var sets = [[400,8,30,3,288],[500,4,30,5,300],[1000,2,30,4,240],[200,5,30,6,180]];
+          var s = sets[Math.floor(Math.random() * sets.length)];
+          var vals = { P: s[0], hrs: s[1], days: s[2], rate: s[3] };
+          var sol = this.solve(vals, l);
+          var cStr = '₹' + s[4];
+          return {
+            qPa: 'ਇੱਕ ' + s[0] + ' W ਦਾ ਉਪਕਰਨ ਰੋਜ਼ਾਨਾ ' + s[1] + ' ਘੰਟੇ ਚੱਲਦਾ ਹੈ। ₹' + s[3] + ' ਪ੍ਰਤੀ ਯੂਨਿਟ ਦੇ ਹਿਸਾਬ ਨਾਲ ' + s[2] + ' ਦਿਨਾਂ ਦਾ ਬਿਜਲੀ ਬਿੱਲ ਕਿੰਨਾ ਹੋਵੇਗਾ?',
+            qEn: 'An appliance rated ' + s[0] + ' W operates ' + s[1] + ' hours/day. What is the cost of energy for ' + s[2] + ' days at ₹' + s[3] + ' per kWh?',
+            correct: cStr,
+            opts: [cStr, '₹' + (s[4] + 60), '₹' + Math.round(s[4] / 2), '₹' + (s[4] * 2)],
+            sol: sol
+          };
+        }
+      },
+      {
+        id: 'refract', cls: '10',
+        pa: '💎 ਅਪਵਰਤਨ ਅੰਕ (n = c/v)', en: '💎 Refractive Index (n = c/v)',
+        fields: [
+          { k: 'n', type: 'number', pa: 'ਅਪਵਰਤਨ ਅੰਕ (n)', en: 'Refractive Index (n)', def: 1.5 }
+        ],
+        presets: [
+          { pa: 'ਕੱਚ / Glass (n = 1.5)', en: 'Glass (n = 1.5)', vals: { n: 1.5 } },
+          { pa: 'ਪਾਣੀ / Water (n = 1.33)', en: 'Water (n = 1.33)', vals: { n: 1.33 } },
+          { pa: 'ਹੀਰਾ / Diamond (n = 2.42)', en: 'Diamond (n = 2.42)', vals: { n: 2.42 } }
+        ],
+        solve: function(v, l) {
+          var n = Math.max(1, parseFloat(v.n) || 1.5);
+          var speed = 3 / n;
+          return {
+            given: 'c = 3 × 10⁸ m/s,   n = ' + fmt(n),
+            formula: 'n = c / v   ⇒   v = c / n',
+            calc: 'v = (3 × 10⁸) / ' + fmt(n) + ' = ' + fmt(speed) + ' × 10⁸ m/s',
+            ans: l === 'pa'
+              ? ('ਮਾਧਿਅਮ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ ਦੀ ਚਾਲ (v) = ' + fmt(speed) + ' × 10⁸ m/s')
+              : ('Speed of light in medium (v) = ' + fmt(speed) + ' × 10⁸ m/s')
+          };
+        },
+        genPractice: function(l) {
+          var ns = [[1.5, 2], [2.0, 1.5], [1.2, 2.5], [2.5, 1.2]];
+          var p = ns[Math.floor(Math.random() * ns.length)];
+          var sol = this.solve({ n: p[0] }, l);
+          var cStr = fmt(p[1]) + ' × 10⁸ m/s';
+          return {
+            qPa: 'ਕਿਸੇ ਮਾਧਿਅਮ ਦਾ ਅਪਵਰਤਨ ਅੰਕ ' + p[0] + ' ਹੈ। ਉਸ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ ਦੀ ਚਾਲ ਕਿੰਨੀ ਹੋਵੇਗੀ? (c = 3 × 10⁸ m/s)',
+            qEn: 'The refractive index of a medium is ' + p[0] + '. Find the speed of light in it (c = 3 × 10⁸ m/s).',
+            correct: cStr,
+            opts: [cStr, fmt(p[1] + 0.5) + ' × 10⁸ m/s', '3 × 10⁸ m/s', fmt(p[0]) + ' × 10⁸ m/s'],
+            sol: sol
+          };
+        }
+      },
+      // CLASS 9
+      {
+        id: 'motion', cls: '9',
+        pa: '🚗 ਗਤੀ ਦੇ ਸਮੀਕਰਨ (Motion)', en: '🚗 Equations of Motion',
+        fields: [
+          { k: 'u', type: 'number', pa: 'ਆਰੰਭਿਕ ਵੇਗ u (m/s)', en: 'Initial Velocity u (m/s)', def: 0 },
+          { k: 'a', type: 'number', pa: 'ਪ੍ਰਵੇਗ a (m/s²)', en: 'Acceleration a (m/s²)', def: 2 },
+          { k: 't', type: 'number', pa: 'ਸਮਾਂ t (s)', en: 'Time t (s)', def: 5 }
+        ],
+        presets: [
+          { pa: 'ਵਿਰਾਮ ਤੋਂ ਸ਼ੁਰੂ (u=0, a=2, t=5)', en: 'From Rest (u=0, a=2, t=5)', vals: { u:0, a:2, t:5 } },
+          { pa: 'ਬ੍ਰੇਕ ਲਗਾਉਣਾ (u=20, a=-4, t=5)', en: 'Braking (u=20, a=-4, t=5)', vals: { u:20, a:-4, t:5 } }
+        ],
+        solve: function(v, l) {
+          var u = parseFloat(v.u) || 0;
+          var a = parseFloat(v.a) || 0;
+          var t = Math.max(0, parseFloat(v.t) || 0);
+          var vf = u + a * t;
+          var s = u * t + 0.5 * a * t * t;
+          return {
+            given: 'u = ' + fmt(u) + ' m/s,  a = ' + fmt(a) + ' m/s²,  t = ' + fmt(t) + ' s',
+            formula: 'v = u + at   |   s = ut + ½at²',
+            calc: 'v = ' + fmt(u) + ' + (' + fmt(a) + ' × ' + fmt(t) + ') = ' + fmt(vf) + ' m/s\n' +
+                  's = (' + fmt(u) + '×' + fmt(t) + ') + 0.5 × ' + fmt(a) + ' × ' + fmt(t) + '² = ' + fmt(s) + ' m',
+            ans: l === 'pa'
+              ? ('ਅੰਤਿਮ ਵੇਗ (v) = ' + fmt(vf) + ' m/s  |  ਤੈਅ ਕੀਤੀ ਦੂਰੀ (s) = ' + fmt(s) + ' m')
+              : ('Final Velocity (v) = ' + fmt(vf) + ' m/s  |  Distance (s) = ' + fmt(s) + ' m')
+          };
+        },
+        genPractice: function(l) {
+          var sets = [[0,2,5,25],[0,4,5,50],[10,2,5,75],[0,2,10,100]];
+          var p = sets[Math.floor(Math.random() * sets.length)];
+          var sol = this.solve({ u:p[0], a:p[1], t:p[2] }, l);
+          var cStr = p[3] + ' m';
+          return {
+            qPa: 'ਇੱਕ ਕਾਰ u = ' + p[0] + ' m/s ਤੋਂ ' + p[1] + ' m/s² ਪ੍ਰਵੇਗ ਨਾਲ ' + p[2] + ' ਸਕਿੰਟ ਚੱਲਦੀ ਹੈ। ਤੈਅ ਕੀਤੀ ਦੂਰੀ (s) ਪਤਾ ਕਰੋ।',
+            qEn: 'A car starts with u = ' + p[0] + ' m/s and accelerates at ' + p[1] + ' m/s² for ' + p[2] + ' s. Find distance covered (s).',
+            correct: cStr,
+            opts: [cStr, (p[3] + 15) + ' m', (p[3] * 2) + ' m', Math.max(5, p[3] - 10) + ' m'],
+            sol: sol
+          };
+        }
+      },
+      {
+        id: 'force', cls: '9',
+        pa: '💪 ਬਲ ਤੇ ਸੰਵੇਗ (F = ma)', en: '💪 Force & Momentum',
+        fields: [
+          { k: 'm', type: 'number', pa: 'ਪੁੰਜ m (kg)', en: 'Mass m (kg)', def: 5 },
+          { k: 'u', type: 'number', pa: 'ਆਰੰਭਿਕ ਵੇਗ u (m/s)', en: 'Initial Velocity u (m/s)', def: 3 },
+          { k: 'v', type: 'number', pa: 'ਅੰਤਿਮ ਵੇਗ v (m/s)', en: 'Final Velocity v (m/s)', def: 7 },
+          { k: 't', type: 'number', pa: 'ਸਮਾਂ t (s)', en: 'Time t (s)', def: 2 }
+        ],
+        presets: [
+          { pa: 'NCERT ਸਵਾਲ (m=5, u=3, v=7, t=2)', en: 'NCERT Ex (m=5, u=3, v=7, t=2)', vals: { m:5, u:3, v:7, t:2 } },
+          { pa: 'ਕਾਰ ਬ੍ਰੇਕ (m=1000, u=20, v=0, t=4)', en: 'Car Stop (m=1000, u=20, v=0, t=4)', vals: { m:1000, u:20, v:0, t:4 } }
+        ],
+        solve: function(val, l) {
+          var m = Math.max(0.1, parseFloat(val.m) || 5);
+          var u = parseFloat(val.u) || 0;
+          var vf = parseFloat(val.v) || 0;
+          var t = Math.max(0.1, parseFloat(val.t) || 1);
+          var a = (vf - u) / t;
+          var F = m * a;
+          var dp = m * (vf - u);
+          return {
+            given: 'm = ' + fmt(m) + ' kg,  u = ' + fmt(u) + ' m/s,  v = ' + fmt(vf) + ' m/s,  t = ' + fmt(t) + ' s',
+            formula: 'a = (v − u) / t   |   F = m × a   |   Δp = m(v − u)',
+            calc: 'a = (' + fmt(vf) + ' − ' + fmt(u) + ') / ' + fmt(t) + ' = ' + fmt(a) + ' m/s²\n' +
+                  'F = ' + fmt(m) + ' × ' + fmt(a) + ' = ' + fmt(F) + ' N\n' +
+                  'Δp = ' + fmt(dp) + ' kg·m/s',
+            ans: l === 'pa'
+              ? ('ਲਗਾਇਆ ਗਿਆ ਬਲ (F) = ' + fmt(F) + ' N  |  ਸੰਵੇਗ ਵਿੱਚ ਪਰਿਵਰਤਨ (Δp) = ' + fmt(dp) + ' kg·m/s')
+              : ('Applied Force (F) = ' + fmt(F) + ' N  |  Change in Momentum (Δp) = ' + fmt(dp) + ' kg·m/s')
+          };
+        },
+        genPractice: function(l) {
+          var sets = [[5,3,7,2,10],[10,0,20,4,50],[4,2,10,2,16],[2,5,15,5,4]];
+          var p = sets[Math.floor(Math.random() * sets.length)];
+          var sol = this.solve({ m:p[0], u:p[1], v:p[2], t:p[3] }, l);
+          var cStr = p[4] + ' N';
+          return {
+            qPa: p[0] + ' kg ਪੁੰਜ ਵਾਲੀ ਵਸਤੂ ਦਾ ਵੇਗ ' + p[3] + ' s ਵਿੱਚ ' + p[1] + ' m/s ਤੋਂ ' + p[2] + ' m/s ਹੋ ਜਾਂਦਾ ਹੈ। ਲਗਾਇਆ ਗਿਆ ਬਲ (F) ਪਤਾ ਕਰੋ।',
+            qEn: 'A constant force acts on a ' + p[0] + ' kg object for ' + p[3] + ' s, increasing its velocity from ' + p[1] + ' m/s to ' + p[2] + ' m/s. Find force (F).',
+            correct: cStr,
+            opts: [cStr, (p[4] * 2) + ' N', Math.max(1, p[4] / 2) + ' N', (p[4] + 5) + ' N'],
+            sol: sol
+          };
+        }
+      },
+      {
+        id: 'energy', cls: '9',
+        pa: '⚡ ਊਰਜਾ ਤੇ ਭਾਰ (KE, PE, W=mg)', en: '⚡ Energy & Weight (KE, PE, mg)',
+        fields: [
+          { k: 'm', type: 'number', pa: 'ਪੁੰਜ m (kg)', en: 'Mass m (kg)', def: 10 },
+          { k: 'v', type: 'number', pa: 'ਵੇਗ v (m/s)', en: 'Velocity v (m/s)', def: 4 },
+          { k: 'h', type: 'number', pa: 'ਉਚਾਈ h (m)', en: 'Height h (m)', def: 6 },
+          { k: 'g', type: 'select', pa: 'ਗੁਰੂਤਾ ਪ੍ਰਵੇਗ (g)', en: 'Gravity (g)', opts: [
+            { v: '9.8', pa: '9.8 m/s² (ਮਿਆਰੀ)', en: '9.8 m/s² (Standard)' },
+            { v: '10', pa: '10 m/s² (ਸੌਖੀ ਗਣਨਾ)', en: '10 m/s² (Approx)' }
+          ], def: '9.8' }
+        ],
+        presets: [
+          { pa: 'NCERT ਸਵਾਲ (m=10, h=6, g=9.8)', en: 'NCERT Ex (m=10, h=6, g=9.8)', vals: { m:10, v:4, h:6, g:'9.8' } },
+          { pa: 'ਗਤਿਜ ਊਰਜਾ (m=15, v=4)', en: 'Kinetic Energy (m=15, v=4)', vals: { m:15, v:4, h:5, g:'10' } }
+        ],
+        solve: function(val, l) {
+          var m = Math.max(0.1, parseFloat(val.m) || 10);
+          var vel = Math.abs(parseFloat(val.v) || 0);
+          var h = Math.abs(parseFloat(val.h) || 0);
+          var g = parseFloat(val.g) || 9.8;
+          var ke = 0.5 * m * vel * vel;
+          var pe = m * g * h;
+          var wt = m * g;
+          return {
+            given: 'm = ' + fmt(m) + ' kg,  v = ' + fmt(vel) + ' m/s,  h = ' + fmt(h) + ' m,  g = ' + fmt(g) + ' m/s²',
+            formula: 'KE = ½mv²   |   PE = mgh   |   Weight (W) = mg',
+            calc: 'KE = 0.5 × ' + fmt(m) + ' × ' + fmt(vel) + '² = ' + fmt(ke) + ' J\n' +
+                  'PE = ' + fmt(m) + ' × ' + fmt(g) + ' × ' + fmt(h) + ' = ' + fmt(pe) + ' J\n' +
+                  'Weight (W) = ' + fmt(m) + ' × ' + fmt(g) + ' = ' + fmt(wt) + ' N',
+            ans: l === 'pa'
+              ? ('ਗਤਿਜ ਊਰਜਾ (KE) = ' + fmt(ke) + ' J  |  ਸਥਿਤਿਜ ਊਰਜਾ (PE) = ' + fmt(pe) + ' J  |  ਭਾਰ (W) = ' + fmt(wt) + ' N')
+              : ('Kinetic Energy (KE) = ' + fmt(ke) + ' J  |  Potential Energy (PE) = ' + fmt(pe) + ' J  |  Weight (W) = ' + fmt(wt) + ' N')
+          };
+        },
+        genPractice: function(l) {
+          var sets = [[10,4,80],[15,4,120],[20,3,90],[10,6,180]];
+          var p = sets[Math.floor(Math.random() * sets.length)];
+          var sol = this.solve({ m:p[0], v:p[1], h:5, g:'10' }, l);
+          var cStr = p[2] + ' J';
+          return {
+            qPa: p[0] + ' kg ਪੁੰਜ ਵਾਲੀ ਵਸਤੂ ' + p[1] + ' m/s ਦੇ ਇਕਸਾਰ ਵੇਗ ਨਾਲ ਗਤੀਸ਼ੀਲ ਹੈ। ਵਸਤੂ ਦੀ ਗਤਿਜ ਊਰਜਾ (KE) ਕਿੰਨੀ ਹੋਵੇਗੀ?',
+            qEn: 'An object of mass ' + p[0] + ' kg is moving with a uniform velocity of ' + p[1] + ' m/s. What is its Kinetic Energy (KE)?',
+            correct: cStr,
+            opts: [cStr, (p[2] * 2) + ' J', Math.round(p[2] / 2) + ' J', (p[2] + 40) + ' J'],
+            sol: sol
+          };
+        }
+      }
+    ];
+
+    var activeTopicId = selectedCls === '9' ? 'motion' : 'mirror';
+    var curVals = {};
+
+    function getTopic() {
+      for (var i = 0; i < TOPICS.length; i++) {
+        if (TOPICS[i].id === activeTopicId) return TOPICS[i];
+      }
+      return TOPICS[0];
+    }
+
+    function initValsForTopic(t) {
+      curVals = {};
+      t.fields.forEach(function(f) { curVals[f.k] = f.def; });
+    }
+
+    function syncHeader() {
+      document.getElementById('hdrTitle').textContent = lang === 'pa'
+        ? '🧮 AmaЯEduDesk ਫਿਜ਼ਿਕਸ ਨਿਊਮੈਰੀਕਲ ਲੈਬ (ਜਮਾਤ 9ਵੀਂ ਤੇ 10ਵੀਂ)'
+        : '🧮 AmaЯEduDesk Physics Numerical Lab (Classes 9 & 10)';
+      document.getElementById('hdrSub').textContent = lang === 'pa'
+        ? 'PSEB + NCERT • ਸਟੈੱਪ-ਬਾਈ-ਸਟੈੱਪ ਬੋਰਡ ਹੱਲ + ਅਸੀਮਤ ਅਭਿਆਸ • 100% ਆਫ਼ਲਾਈਨ'
+        : 'PSEB + NCERT • Step-by-Step Board Solutions + Unlimited Practice • 100% Offline';
+      document.getElementById('modeSolveBtn').textContent = lang === 'pa' ? '🧮 ਸਟੈੱਪ-ਬਾਈ-ਸਟੈੱਪ ਹੱਲ' : '🧮 Step-by-Step Solver';
+      document.getElementById('modePracBtn').textContent = lang === 'pa' ? '🎯 ਅਭਿਆਸ ਟੈਸਟ' : '🎯 Practice Mode';
+      document.getElementById('modeSolveBtn').classList.toggle('active-mode', mode === 'solve');
+      document.getElementById('modePracBtn').classList.toggle('active-mode', mode === 'practice');
+      document.getElementById('langBtn').textContent = lang === 'pa' ? 'English' : 'ਪੰਜਾਬੀ';
+      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+      var sb = document.getElementById('pracScoreBadge');
+      sb.style.display = mode === 'practice' ? 'block' : 'none';
+      sb.textContent = lang === 'pa' ? ('⭐ ਅਭਿਆਸ ਸਕੋਰ: ' + pracScore + '/' + pracTotal) : ('⭐ Practice Score: ' + pracScore + '/' + pracTotal);
+    }
+
+    function renderTabs() {
+      var clsRow = document.getElementById('clsRow');
+      clsRow.innerHTML = ['10', '9'].map(function(c) {
+        return '<button type="button" class="pill' + (c === selectedCls ? ' active' : '') + '" data-c="' + c + '">' + (lang === 'pa' ? ('ਜਮਾਤ ' + c + 'ਵੀਂ ਫਿਜ਼ਿਕਸ') : ('Class ' + c + ' Physics')) + '</button>';
+      }).join('');
+      clsRow.querySelectorAll('.pill').forEach(function(b) {
+        b.addEventListener('click', function() {
+          selectedCls = b.getAttribute('data-c');
+          var first = TOPICS.filter(function(t) { return t.cls === selectedCls; })[0];
+          activeTopicId = first.id;
+          initValsForTopic(first);
+          curPrac = null;
+          renderAll();
+        });
+      });
+
+      var tRow = document.getElementById('topicRow');
+      var list = TOPICS.filter(function(t) { return t.cls === selectedCls; });
+      tRow.innerHTML = list.map(function(t) {
+        return '<button type="button" class="tbtn' + (t.id === activeTopicId ? ' active' : '') + '" data-id="' + t.id + '">' + (lang === 'pa' ? t.pa : t.en) + '</button>';
+      }).join('');
+      tRow.querySelectorAll('.tbtn').forEach(function(b) {
+        b.addEventListener('click', function() {
+          activeTopicId = b.getAttribute('data-id');
+          initValsForTopic(getTopic());
+          curPrac = null;
+          renderAll();
+        });
+      });
+    }
+
+    function renderSolutionCards(sol) {
+      return '<div class="step-card">' +
+          '<span class="step-tag tag-1">' + (lang === 'pa' ? 'ਕਦਮ 1: ਦਿੱਤਾ ਗਿਆ ਹੈ (Given)' : 'Step 1: Given') + '</span>' +
+          '<div class="step-body">' + sol.given + '</div>' +
+        '</div>' +
+        '<div class="step-card">' +
+          '<span class="step-tag tag-2">' + (lang === 'pa' ? 'ਕਦਮ 2: ਸੂਤਰ (Formula)' : 'Step 2: Formula') + '</span>' +
+          '<div class="formula-box">' + sol.formula + '</div>' +
+        '</div>' +
+        '<div class="step-card">' +
+          '<span class="step-tag tag-3">' + (lang === 'pa' ? 'ਕਦਮ 3: ਗਣਨਾ (Calculation)' : 'Step 3: Calculation') + '</span>' +
+          '<div class="step-body" style="white-space:pre-line;font-family:Inter,system-ui,sans-serif;">' + sol.calc + '</div>' +
+        '</div>' +
+        '<div class="step-card final-box">' +
+          '<span class="step-tag tag-4">' + (lang === 'pa' ? 'ਕਦਮ 4: ਅੰਤਿਮ ਉੱਤਰ (Final Answer)' : 'Step 4: Final Answer') + '</span>' +
+          '<div class="step-body" style="white-space:pre-line;font-size:15px;font-weight:900;">✅ ' + sol.ans + '</div>' +
+        '</div>';
+    }
+
+    function renderBody() {
+      var body = document.getElementById('labBody');
+      var t = getTopic();
+      if (mode === 'solve') {
+        var sol = t.solve(curVals, lang);
+        body.innerHTML =
+          '<div class="grid-2">' +
+            '<div class="card">' +
+              '<div style="font-size:14.5px;font-weight:900;margin-bottom:8px;">⚙️ ' + (lang === 'pa' ? 'ਮੁੱਲ ਭਰੋ (Inputs)' : 'Enter Values (Inputs)') + '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;" id="presetBox">' +
+                t.presets.map(function(pr, i) {
+                  return '<button type="button" class="preset-chip" data-pi="' + i + '">📌 ' + (lang === 'pa' ? pr.pa : pr.en) + '</button>';
+                }).join('') +
+              '</div>' +
+              t.fields.map(function(f) {
+                if (f.type === 'select') {
+                  return '<div class="fld"><label>' + (lang === 'pa' ? f.pa : f.en) + '</label>' +
+                    '<select data-k="' + f.k + '">' +
+                      f.opts.map(function(o) {
+                        return '<option value="' + o.v + '"' + (String(curVals[f.k]) === String(o.v) ? ' selected' : '') + '>' + (lang === 'pa' ? o.pa : o.en) + '</option>';
+                      }).join('') +
+                    '</select></div>';
+                }
+                return '<div class="fld"><label>' + (lang === 'pa' ? f.pa : f.en) + '</label>' +
+                  '<input type="number" step="any" data-k="' + f.k + '" value="' + curVals[f.k] + '" /></div>';
+              }).join('') +
+            '</div>' +
+            '<div class="card" id="solPanel">' +
+              '<div style="font-size:15px;font-weight:900;margin-bottom:10px;">📝 ' + (lang === 'pa' ? 'ਬੋਰਡ ਪ੍ਰੀਖਿਆ ਸਟੈੱਪ-ਬਾਈ-ਸਟੈੱਪ ਹੱਲ' : 'Board Exam Step-by-Step Solution') + '</div>' +
+              renderSolutionCards(sol) +
+            '</div>' +
+          '</div>';
+
+        body.querySelectorAll('input[data-k], select[data-k]').forEach(function(inp) {
+          inp.addEventListener('input', function() {
+            curVals[inp.getAttribute('data-k')] = inp.value;
+            var s = t.solve(curVals, lang);
+            document.getElementById('solPanel').innerHTML =
+              '<div style="font-size:15px;font-weight:900;margin-bottom:10px;">📝 ' + (lang === 'pa' ? 'ਬੋਰਡ ਪ੍ਰੀਖਿਆ ਸਟੈੱਪ-ਬਾਈ-ਸਟੈੱਪ ਹੱਲ' : 'Board Exam Step-by-Step Solution') + '</div>' +
+              renderSolutionCards(s);
+          });
+        });
+        body.querySelectorAll('.preset-chip').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var pr = t.presets[parseInt(btn.getAttribute('data-pi'), 10)];
+            if (pr) { curVals = Object.assign({}, pr.vals); renderBody(); }
+          });
+        });
+      } else {
+        if (!curPrac) {
+          curPrac = t.genPractice(lang);
+          curPrac.shuffledOpts = curPrac.opts.slice().sort(function() { return Math.random() - 0.5; });
+          curPrac.answered = false;
+          curPrac.picked = null;
+        }
+        body.innerHTML =
+          '<div class="card" style="max-width:720px;margin:0 auto;">' +
+            '<div style="font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:6px;">🎯 ' + (lang === 'pa' ? (t.pa + ' — ਬੋਰਡ ਅਭਿਆਸ ਸਵਾਲ') : (t.en + ' — Board Practice Problem')) + '</div>' +
+            '<div style="font-size:17px;font-weight:900;margin-bottom:14px;">' + (lang === 'pa' ? curPrac.qPa : curPrac.qEn) + '</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;" id="pracOpts">' +
+              curPrac.shuffledOpts.map(function(o, i) {
+                var cls = '';
+                if (curPrac.answered) {
+                  if (o === curPrac.correct) cls = ' ok';
+                  else if (o === curPrac.picked) cls = ' no';
+                }
+                return '<button type="button" class="prac-opt' + cls + '" data-v="' + o.replace(/"/g, '&quot;') + '"' + (curPrac.answered ? ' disabled' : '') + '>' + o + '</button>';
+              }).join('') +
+            '</div>' +
+            (curPrac.answered ? (
+              '<div style="margin-bottom:12px;">' + renderSolutionCards(curPrac.sol) + '</div>' +
+              '<button type="button" id="nextPracBtn" class="big-btn">🚀 ' + (lang === 'pa' ? 'ਅਗਲਾ ਨਵਾਂ ਨਿਊਮੈਰੀਕਲ' : 'Next Fresh Numerical') + '</button>'
+            ) : '') +
+          '</div>';
+
+        body.querySelectorAll('#pracOpts .prac-opt').forEach(function(b) {
+          b.addEventListener('click', function() {
+            if (curPrac.answered) return;
+            curPrac.answered = true;
+            curPrac.picked = b.getAttribute('data-v');
+            pracTotal++;
+            if (curPrac.picked === curPrac.correct) pracScore++;
+            syncHeader();
+            renderBody();
+          });
+        });
+        var nxt = document.getElementById('nextPracBtn');
+        if (nxt) nxt.addEventListener('click', function() { curPrac = null; renderBody(); });
+      }
+    }
+
+    function renderAll() {
+      syncHeader();
+      renderTabs();
+      renderBody();
+    }
+
+    document.getElementById('modeSolveBtn').addEventListener('click', function() { mode = 'solve'; renderAll(); });
+    document.getElementById('modePracBtn').addEventListener('click', function() { mode = 'practice'; curPrac = null; renderAll(); });
+    document.getElementById('themeBtn').addEventListener('click', function() {
+      isDark = !isDark;
+      document.body.classList.toggle('dark-mode', isDark);
+      syncHeader();
+    });
+    document.getElementById('langBtn').addEventListener('click', function() {
+      lang = lang === 'pa' ? 'en' : 'pa';
+      if (curPrac) curPrac = null;
+      renderAll();
+    });
+    document.getElementById('fsBtn').addEventListener('click', function() {
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(function() {});
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function() {});
+        }
+      } catch (_) {}
+    });
+
+    initValsForTopic(getTopic());
+    renderAll();
+  })();
+  </script>
+</body>
+</html>
