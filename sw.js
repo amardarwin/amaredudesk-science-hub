@@ -1,5 +1,5 @@
-/* AmaЯEduDesk Science Hub — Ultra-Fast Offline-First Service Worker (v4) */
-const CACHE_SHELL = 'amaredu-shell-v4';
+/* AmaЯEduDesk Science Hub — Ultra-Fast Offline-First Service Worker (v5) */
+const CACHE_SHELL = 'amaredu-shell-v5';
 const CACHE_DIAGRAMS = 'amaredu-diagrams-v3';
 const CACHE_CDN = 'amaredu-cdn-v3';
 const CACHE_BANKS = 'amaredu-banks-v1';

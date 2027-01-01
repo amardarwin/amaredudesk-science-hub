@@ -2585,9 +2585,17 @@ function loadCachedCms() {
   }
 
   function getHubSelectedClass() {
-    var active = document.querySelector('#classTabs .cls-pill.bg-\[\#0f3d5e\], #classTabs .cls-pill.active');
-    var c = active && active.getAttribute('data-cls');
-    return BANK[c] ? c : '10';
+    try {
+      var pills = document.querySelectorAll('#classTabs .cls-pill, #classTabs button[data-cls]');
+      for (var i = 0; i < pills.length; i++) {
+        var clsName = pills[i].className || '';
+        if (clsName.indexOf('bg-[#0f3d5e]') !== -1 || pills[i].classList.contains('active') || pills[i].getAttribute('aria-pressed') === 'true') {
+          var c = pills[i].getAttribute('data-cls');
+          if (BANK[c]) return c;
+        }
+      }
+    } catch (_) {}
+    return '10';
   }
 
   function loadStats() {
