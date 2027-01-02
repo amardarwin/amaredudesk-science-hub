@@ -2012,7 +2012,27 @@ function loadCachedCms() {
       });
 
       // Expose read-only chapter catalog for Progress Report V4
-      window.__amareduHubMeta = { chapters: CHAPTERS, getFormulas: () => (cmsData && cmsData.formulas) ? cmsData.formulas : [] };
+      window.__amareduHubMeta = {
+        chapters: CHAPTERS,
+        getFormulas: () => (cmsData && cmsData.formulas) ? cmsData.formulas : [],
+        getSolutions: () => (cmsData && cmsData.solutions) ? cmsData.solutions : [],
+        getBookmarksCount: () => (bookmarks || []).length,
+        switchGlobalView: (v) => switchGlobalView(v),
+        openChapterById: (chId, modId) => {
+          const ch = CHAPTERS.find(c => c.id === chId);
+          if (!ch) return;
+          if (String(ch.cls) !== String(selectedClass)) {
+            selectedClass = String(ch.cls);
+            try { localStorage.setItem('amaredu_hub_cls_v1', selectedClass); } catch (_) {}
+            const pill = document.querySelector(`.cls-pill[data-cls="${selectedClass}"]`);
+            if (pill) pill.click();
+          }
+          activeChapter = ch;
+          activeModule = modId || 'solutions';
+          switchGlobalView('chapter-detail');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
 
       // Direct Chapter Share Link button (?cls=10&ch=6&tab=...)
       const shareChBtn = document.getElementById('shareChLinkBtn');
@@ -3231,6 +3251,7 @@ function loadCachedCms() {
   }
 
   window.__amareduOpenMistakes = openMistakeNotebook;
+  window.__amareduOpenDailyChallenge = openClassPicker;
 
   function startChallengeForClass(cls, selectedChs) {
     stopTimer();
@@ -4232,6 +4253,33 @@ function loadCachedCms() {
     text-decoration: none;
   }
   .aed-lab-topbtn:hover { background: rgba(255,255,255,0.24); }
+  .aed-lab-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: rgba(15, 23, 42, 0.94);
+    color: #f8fafc;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+  }
+  .aed-lab-loader.active { display: flex; }
+  .aed-lab-spin {
+    width: 42px;
+    height: 42px;
+    border: 4px solid rgba(56, 189, 248, 0.25);
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    animation: aedLabSpin 0.75s linear infinite;
+  }
+  @keyframes aedLabSpin { to { transform: rotate(360deg); } }
+  .aed-lab-loader-title { font-size: 15px; font-weight: 800; color: #ffffff; }
+  .aed-lab-loader-sub { font-size: 12px; font-weight: 600; color: #94a3b8; max-width: 300px; }
 </style>
 
 <div id="aedLabModal" role="dialog" aria-modal="true" aria-labelledby="aedLabModalTitle">
@@ -4243,7 +4291,14 @@ function loadCachedCms() {
         <button type="button" id="aedLabCloseBtn" class="aed-lab-topbtn">✕ ਬੰਦ ਕਰੋ</button>
       </div>
     </div>
-    <iframe id="aedLabFrame" src="about:blank" title="AmaЯEduDesk Virtual Science Lab" style="width:100%;flex:1;border:0;background:#0f172a;" allow="fullscreen"></iframe>
+    <div class="aed-lab-framewrap" style="position:relative;flex:1;width:100%;display:flex;flex-direction:column;min-height:0;">
+      <div id="aedLabLoader" class="aed-lab-loader" aria-live="polite">
+        <div class="aed-lab-spin"></div>
+        <div id="aedLabLoaderTitle" class="aed-lab-loader-title">🧪 ਲੈਬ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</div>
+        <div id="aedLabLoaderSub" class="aed-lab-loader-sub">ਪਹਿਲੀ ਵਾਰ ਕੈਸ਼ ਹੋਣ ਤੋਂ ਬਾਅਦ 0ms ਵਿੱਚ ਖੁੱਲ੍ਹੇਗੀ</div>
+      </div>
+      <iframe id="aedLabFrame" src="about:blank" title="AmaЯEduDesk Virtual Science Lab" style="width:100%;flex:1;border:0;background:#0f172a;" allow="fullscreen"></iframe>
+    </div>
   </div>
 </div>
 
@@ -4263,6 +4318,39 @@ function loadCachedCms() {
 
   var modal = document.getElementById('aedLabModal');
   var frame = document.getElementById('aedLabFrame');
+  var loader = document.getElementById('aedLabLoader');
+  var loaderTimer = null;
+
+  function showLabLoader(l) {
+    if (!loader) return;
+    var t = document.getElementById('aedLabLoaderTitle');
+    var s = document.getElementById('aedLabLoaderSub');
+    if (t) t.textContent = l === 'pa' ? '🧪 ਲੈਬ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…' : '🧪 Loading Lab…';
+    if (s) s.textContent = l === 'pa' ? 'ਪਹਿਲੀ ਵਾਰ ਕੈਸ਼ ਹੋਣ ਤੋਂ ਬਾਅਦ 0ms ਵਿੱਚ ਖੁੱਲ੍ਹੇਗੀ' : 'Cached offline for instant 0ms opens after first load';
+    loader.classList.add('active');
+    if (loaderTimer) clearTimeout(loaderTimer);
+    loaderTimer = setTimeout(hideLabLoader, 12000);
+  }
+  function hideLabLoader() {
+    if (loaderTimer) { clearTimeout(loaderTimer); loaderTimer = null; }
+    if (loader) loader.classList.remove('active');
+  }
+  if (frame) {
+    frame.addEventListener('load', function() {
+      if (frame.getAttribute('src') && frame.getAttribute('src') !== 'about:blank') {
+        setTimeout(hideLabLoader, 80);
+      }
+    });
+  }
+  function loadLabUrl(url, l) {
+    if (frame.getAttribute('data-loaded-url') !== url) {
+      showLabLoader(l);
+      frame.src = url;
+      frame.setAttribute('data-loaded-url', url);
+    } else {
+      hideLabLoader();
+    }
+  }
 
   function openVirtualLab() {
     if (!modal || !frame) return;
@@ -4281,10 +4369,7 @@ function loadCachedCms() {
     document.getElementById('aedLabNewTab').href = url;
     document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
     // Lazy-load ONLY on click (0ms initial page load impact!)
-    if (frame.getAttribute('data-loaded-url') !== url) {
-      frame.src = url;
-      frame.setAttribute('data-loaded-url', url);
-    }
+    loadLabUrl(url, l);
     modal.classList.add('open');
   }
 
@@ -4309,10 +4394,7 @@ function loadCachedCms() {
     document.getElementById('aedLabNewTab').textContent = l === 'pa' ? '↗ ਪੂਰੀ ਸਕ੍ਰੀਨ' : '↗ Full Screen';
     document.getElementById('aedLabNewTab').href = url;
     document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
-    if (frame.getAttribute('data-loaded-url') !== url) {
-      frame.src = url;
-      frame.setAttribute('data-loaded-url', url);
-    }
+    loadLabUrl(url, l);
     modal.classList.add('open');
   }
   window.__amareduOpenQuizBattle = openQuizBattle;
@@ -4328,10 +4410,7 @@ function loadCachedCms() {
     document.getElementById('aedLabNewTab').textContent = l === 'pa' ? '↗ ਪੂਰੀ ਸਕ੍ਰੀਨ' : '↗ Full Screen';
     document.getElementById('aedLabNewTab').href = url;
     document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
-    if (frame.getAttribute('data-loaded-url') !== url) {
-      frame.src = url;
-      frame.setAttribute('data-loaded-url', url);
-    }
+    loadLabUrl(url, l);
     modal.classList.add('open');
   }
   window.__amareduOpenPeriodicTable = openPeriodicTable;
@@ -4351,10 +4430,7 @@ function loadCachedCms() {
     document.getElementById('aedLabNewTab').textContent = l === 'pa' ? '↗ ਪੂਰੀ ਸਕ੍ਰੀਨ' : '↗ Full Screen';
     document.getElementById('aedLabNewTab').href = url;
     document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
-    if (frame.getAttribute('data-loaded-url') !== url) {
-      frame.src = url;
-      frame.setAttribute('data-loaded-url', url);
-    }
+    loadLabUrl(url, l);
     modal.classList.add('open');
   }
   window.__amareduOpenNumericalLab = openNumericalLab;
@@ -4375,13 +4451,12 @@ function loadCachedCms() {
     document.getElementById('aedLabNewTab').textContent = l === 'pa' ? '↗ ਪੂਰੀ ਸਕ੍ਰੀਨ' : '↗ Full Screen';
     document.getElementById('aedLabNewTab').href = url;
     document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
-    if (frame.getAttribute('data-loaded-url') !== url) {
-      frame.src = url;
-      frame.setAttribute('data-loaded-url', url);
-    }
+    loadLabUrl(url, l);
     modal.classList.add('open');
   }
   window.__amareduOpenTestMaker = openTestMaker;
+
+  window.__amareduOpenVirtualLab = openVirtualLab;
 
   function closeVirtualLab() {
     if (modal) modal.classList.remove('open');
@@ -4798,6 +4873,7 @@ function loadCachedCms() {
     if (modal) modal.classList.remove('open');
   }
 
+  window.__amareduOpenFlashTest = function(c){ openFlashTest(c); };
   function openFlashTest(startCls) {
     stopSpeech();
     if (!modal || !inner) return;
@@ -5644,6 +5720,778 @@ function loadCachedCms() {
 })();
 </script>
 <!-- AMAREDU_SCIENTIST_BANNER_V12_END -->
+
+
+<!-- AMAREDU_NAV_SEARCH_V14_START -->
+<style id="amareduNavSearchV14Style">
+  /* === Global Smart Search Dropdown / Card === */
+  #aedGlobalSearchBox {
+    display: none;
+    margin: 0 16px 14px;
+    border-radius: 16px;
+    border: 1.5px solid #bae6fd;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(15, 61, 94, 0.12);
+    overflow: hidden;
+  }
+  #aedGlobalSearchBox.open { display: block; }
+  .aed-gs-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    background: #f0f9ff;
+    border-bottom: 1px solid #e0f2fe;
+  }
+  .aed-gs-title { font-size: 12.5px; font-weight: 800; color: #0f3d5e; }
+  .aed-gs-close {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #0369a1;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    padding: 3px 9px;
+    cursor: pointer;
+  }
+  .aed-gs-body {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 430px;
+    overflow-y: auto;
+  }
+  .aed-gs-sec-lbl {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #475569;
+    margin-bottom: 5px;
+  }
+  .aed-gs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 7px;
+  }
+  .aed-gs-item {
+    text-align: left;
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .aed-gs-item:hover {
+    border-color: #0284c7;
+    background: #f0f9ff;
+    transform: translateY(-1px);
+  }
+  .aed-gs-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .aed-gs-pill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .aed-gs-pill.lab { background: #dcfce7; color: #166534; }
+  .aed-gs-pill.el  { background: #f3e8ff; color: #6b21a8; }
+  .aed-gs-pill.frm { background: #fef3c7; color: #92400e; }
+  .aed-gs-pill.qa  { background: #fce7f3; color: #9d174d; }
+  .aed-gs-item-main {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+  }
+  .aed-gs-item-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .aed-gs-empty {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #64748b;
+    padding: 12px 4px;
+    text-align: center;
+  }
+
+  /* Dark Mode for Global Smart Search */
+  body.dark-mode #aedGlobalSearchBox {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  body.dark-mode .aed-gs-head {
+    background: #1e293b !important;
+    border-bottom-color: #334155 !important;
+  }
+  body.dark-mode .aed-gs-title { color: #e2e8f0 !important; }
+  body.dark-mode .aed-gs-close {
+    background: #0f172a !important;
+    color: #38bdf8 !important;
+    border-color: #334155 !important;
+  }
+  body.dark-mode .aed-gs-sec-lbl { color: #94a3b8 !important; }
+  body.dark-mode .aed-gs-item {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+  }
+  body.dark-mode .aed-gs-item:hover {
+    background: #1e3a5f !important;
+    border-color: #38bdf8 !important;
+  }
+  body.dark-mode .aed-gs-item-main { color: #f8fafc !important; }
+  body.dark-mode .aed-gs-item-sub { color: #cbd5e1 !important; }
+  body.dark-mode .aed-gs-pill { background: #0c4a6e !important; color: #bae6fd !important; }
+  body.dark-mode .aed-gs-pill.lab { background: #064e3b !important; color: #a7f3d0 !important; }
+  body.dark-mode .aed-gs-pill.el  { background: #4c1d95 !important; color: #e9d5ff !important; }
+  body.dark-mode .aed-gs-pill.frm { background: #78350f !important; color: #fde68a !important; }
+  body.dark-mode .aed-gs-pill.qa  { background: #831843 !important; color: #fbcfe8 !important; }
+
+  /* === Mobile-First Native Bottom Navigation Bar === */
+  #aedBottomNav {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid #cbd5e1;
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 5px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+  }
+  @media (max-width: 900px) {
+    #aedBottomNav { display: grid; }
+    body { padding-bottom: 74px !important; }
+  }
+  @media print {
+    #aedBottomNav, #aedLabsSheetBackdrop { display: none !important; }
+    body { padding-bottom: 0 !important; }
+  }
+  .aed-bnav-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 5px 2px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .aed-bnav-btn:active { transform: scale(0.94); }
+  .aed-bnav-ico { font-size: 18px; line-height: 1.1; }
+  .aed-bnav-lbl { line-height: 1.1; white-space: nowrap; }
+  .aed-bnav-btn.active {
+    background: #e0f2fe;
+    color: #0f3d5e;
+  }
+  .aed-bnav-badge {
+    position: absolute;
+    top: 2px;
+    right: calc(50% - 20px);
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 900;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .aed-bnav-badge.show { display: inline-flex; }
+
+  /* Mobile Labs Quick-Sheet */
+  #aedLabsSheetBackdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    align-items: flex-end;
+    justify-content: center;
+  }
+  #aedLabsSheetBackdrop.open { display: flex; }
+  .aed-labs-sheet {
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    border-radius: 22px 22px 0 0;
+    padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -10px 32px rgba(15, 23, 42, 0.25);
+    animation: aedSheetUp 0.2s ease-out;
+  }
+  @keyframes aedSheetUp {
+    from { transform: translateY(36px); opacity: 0.4; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .aed-sheet-handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    margin: 0 auto 10px;
+  }
+  .aed-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .aed-sheet-title { font-size: 14.5px; font-weight: 900; color: #0f3d5e; }
+  .aed-sheet-close {
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #334155;
+    border-radius: 9px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .aed-sheet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .aed-sheet-card {
+    text-align: left;
+    padding: 11px 12px;
+    border-radius: 14px;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: transform 0.12s, border-color 0.15s;
+  }
+  .aed-sheet-card:active { transform: scale(0.97); }
+  .aed-sheet-card.wide { grid-column: span 2; }
+  .aed-sheet-card-title { font-size: 13px; font-weight: 800; color: #0f172a; }
+  .aed-sheet-card-sub { font-size: 11px; font-weight: 600; color: #475569; }
+
+  /* Dark Mode for Bottom Nav & Labs Sheet */
+  body.dark-mode #aedBottomNav {
+    background: rgba(15, 23, 42, 0.96) !important;
+    border-top-color: #334155 !important;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.5);
+  }
+  body.dark-mode .aed-bnav-btn { color: #cbd5e1 !important; }
+  body.dark-mode .aed-bnav-btn.active {
+    background: #0c4a6e !important;
+    color: #ffffff !important;
+  }
+  body.dark-mode .aed-labs-sheet {
+    background: #0f172a !important;
+    border-top: 1px solid #334155;
+  }
+  body.dark-mode .aed-sheet-handle { background: #475569 !important; }
+  body.dark-mode .aed-sheet-title { color: #f8fafc !important; }
+  body.dark-mode .aed-sheet-close {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+  }
+  body.dark-mode .aed-sheet-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+  }
+  body.dark-mode .aed-sheet-card-title { color: #f8fafc !important; }
+  body.dark-mode .aed-sheet-card-sub { color: #94a3b8 !important; }
+</style>
+
+<nav id="aedBottomNav" class="no-print" aria-label="Mobile Navigation">
+  <button type="button" class="aed-bnav-btn active" data-bnav="home">
+    <span class="aed-bnav-ico">🏠</span>
+    <span class="aed-bnav-lbl" data-bnav-lbl="home">ਹੋਮ</span>
+  </button>
+  <button type="button" class="aed-bnav-btn" data-bnav="quiz">
+    <span class="aed-bnav-ico">⚡</span>
+    <span class="aed-bnav-lbl" data-bnav-lbl="quiz">ਕੁਇਜ਼</span>
+  </button>
+  <button type="button" class="aed-bnav-btn" data-bnav="labs">
+    <span class="aed-bnav-ico">🧪</span>
+    <span class="aed-bnav-lbl" data-bnav-lbl="labs">ਲੈਬਜ਼</span>
+  </button>
+  <button type="button" class="aed-bnav-btn" data-bnav="test">
+    <span class="aed-bnav-ico">🖨️</span>
+    <span class="aed-bnav-lbl" data-bnav-lbl="test">ਟੈਸਟ</span>
+  </button>
+  <button type="button" class="aed-bnav-btn" data-bnav="saved">
+    <span class="aed-bnav-ico">📌</span>
+    <span class="aed-bnav-lbl" data-bnav-lbl="saved">ਸੇਵਡ</span>
+    <span id="aedBnavSavedBadge" class="aed-bnav-badge">0</span>
+  </button>
+</nav>
+
+<div id="aedLabsSheetBackdrop" class="no-print" role="dialog" aria-modal="true" aria-label="Interactive Labs">
+  <div class="aed-labs-sheet">
+    <div class="aed-sheet-handle"></div>
+    <div class="aed-sheet-head">
+      <div id="aedLabsSheetTitle" class="aed-sheet-title">🧪 ਇੰਟਰਐਕਟਿਵ ਲੈਬਜ਼ ਅਤੇ ਟੂਲਜ਼</div>
+      <button type="button" id="aedLabsSheetClose" class="aed-sheet-close">✕ ਬੰਦ</button>
+    </div>
+    <div class="aed-sheet-grid" id="aedLabsSheetGrid"></div>
+  </div>
+</div>
+
+<script id="amareduNavSearchV14Script">
+(function() {
+  if (window.__amareduNavSearchV14Init) return;
+  window.__amareduNavSearchV14Init = true;
+
+  function getLang() {
+    try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
+    catch (_) { return 'pa'; }
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ==================== 1. GLOBAL SMART SEARCH CATALOG ==================== */
+  var LAB_CATALOG = [
+    {
+      id: 'vlab',
+      pa: '🧪 ਵਰਚੁਅਲ ਸਾਇੰਸ ਲੈਬ (25 ਪ੍ਰਯੋਗ)',
+      en: '🧪 Virtual Science Lab (25 Experiments)',
+      subPa: 'ਓਹਮ ਨਿਯਮ, pH, ਦਰਪਣ-ਲੈਂਜ਼, ਚੁੰਬਕ, ਸੈੱਲ, ਦਿਲ, ਰਗੜ, ਗੁਰੂਤਾ',
+      subEn: 'Ohm Law, pH, Mirrors-Lenses, Magnets, Cell, Heart, Friction, Gravity',
+      kw: 'virtual lab experiment ohm resistance circuit ph acid base indicator litmus mirror lens prism light magnet solenoid fleming friction gravity pendulum cell heart digestive respiration reaction metal displacement ਵਰਚੁਅਲ ਲੈਬ ਪ੍ਰਯੋਗ ਓਹਮ ਪ੍ਰਤੀਰੋਧ ਬਿਜਲੀ ਤੇਜ਼ਾਬ ਖਾਰ ਦਰਪਣ ਲੈਂਜ਼ ਪ੍ਰਕਾਸ਼ ਚੁੰਬਕ ਰਗੜ ਗੁਰੂਤਾ ਸੈੱਲ ਦਿਲ ਪਾਚਨ ਕਿਰਿਆ ਧਾਤ',
+      action: function() { if (window.__amareduOpenVirtualLab) window.__amareduOpenVirtualLab(); }
+    },
+    {
+      id: 'numlab',
+      pa: '🧮 ਫਿਜ਼ਿਕਸ ਨਿਊਮੈਰੀਕਲ ਲੈਬ (ਜਮਾਤ 9–10)',
+      en: '🧮 Physics Numerical Lab (Classes 9–10)',
+      subPa: 'ਦਰਪਣ/ਲੈਂਜ਼ ਸੂਤਰ, ਲੜੀਵਾਰ/ਸਮਾਂਤਰ, ਬਿਜਲੀ ਬਿੱਲ kWh, ਗਤੀ, ਬਲ, ਊਰਜਾ',
+      subEn: 'Mirror/Lens Formula, Series/Parallel, kWh Bill, Motion, Force, Energy',
+      kw: 'numerical physics solver mirror lens power dioptre ohm series parallel resistor electric bill kwh unit refractive index snell motion velocity acceleration force momentum energy work weight ਨਿਊਮੈਰੀਕਲ ਫਿਜ਼ਿਕਸ ਸਵਾਲ ਦਰਪਣ ਲੈਂਜ਼ ਸ਼ਕਤੀ ਓਹਮ ਲੜੀਵਾਰ ਸਮਾਂਤਰ ਬਿਜਲੀ ਬਿੱਲ ਯੂਨਿਟ ਅਪਵਰਤਨ ਗਤੀ ਬਲ ਊਰਜਾ',
+      action: function() { if (window.__amareduOpenNumericalLab) window.__amareduOpenNumericalLab(); }
+    },
+    {
+      id: 'ptable',
+      pa: '⚛️ ਇੰਟਰਐਕਟਿਵ ਪੀਰੀਆਡਿਕ ਟੇਬਲ (118 ਤੱਤ)',
+      en: '⚛️ Interactive Periodic Table (118 Elements)',
+      subPa: 'ਬੋਹਰ ਪਰਮਾਣੂ ਮਾਡਲ, ਸੰਯੋਜਕਤਾ, ਪਹਿਲੇ 30 ਤੱਤ ਅਤੇ ਕੁਇਜ਼',
+      subEn: 'Bohr Atom Model, Valency, First 30 Elements & Symbol Quiz',
+      kw: 'periodic table element atom bohr valency metal nonmetal noble gas halogen alkali atomic number mass symbol ਪੀਰੀਆਡਿਕ ਟੇਬਲ ਆਵਰਤ ਸਾਰਣੀ ਤੱਤ ਪਰਮਾਣੂ ਬੋਹਰ ਸੰਯੋਜਕਤਾ ਧਾਤ ਅਧਾਤ',
+      action: function() { if (window.__amareduOpenPeriodicTable) window.__amareduOpenPeriodicTable(); }
+    },
+    {
+      id: 'tmaker',
+      pa: '🖨️ 1-ਕਲਿੱਕ MCQ ਟੈਸਟ ਮੇਕਰ (Set A/B/C)',
+      en: '🖨️ 1-Click MCQ Test Maker (Set A/B/C)',
+      subPa: 'ਅਧਿਆਪਕਾਂ ਲਈ 2-ਕਾਲਮ A4 ਪ੍ਰਿੰਟ-ਰੈਡੀ ਪੇਪਰ ਅਤੇ ਉੱਤਰ-ਕੁੰਜੀ',
+      subEn: '2-Column A4 Print-Ready MCQ Paper & Answer Key for Teachers',
+      kw: 'test maker paper generator mcq print pdf worksheet set a b c teacher ਟੈਸਟ ਮੇਕਰ ਪੇਪਰ ਪ੍ਰਿੰਟ ਅਧਿਆਪਕ ਐਮਸੀਕਿਊ',
+      action: function() { if (window.__amareduOpenTestMaker) window.__amareduOpenTestMaker(); }
+    },
+    {
+      id: 'qbattle',
+      pa: '⚔️ 2-ਟੀਮ ਕਲਾਸਰੂਮ ਕੁਇਜ਼ ਬੈਟਲ',
+      en: '⚔️ 2-Team Classroom Quiz Battle',
+      subPa: 'ਸਮਾਰਟਬੋਰਡ ਲਈ ਟੀਮ A ਬਨਾਮ ਟੀਮ B ਲਾਈਵ ਮੁਕਾਬਲਾ',
+      subEn: 'Live Team A vs Team B Competition for Smartboards',
+      kw: 'quiz battle team smartboard competition game ਕੁਇਜ਼ ਬੈਟਲ ਟੀਮ ਮੁਕਾਬਲਾ ਸਮਾਰਟਬੋਰਡ',
+      action: function() { if (window.__amareduOpenQuizBattle) window.__amareduOpenQuizBattle(); }
+    },
+    {
+      id: 'daily',
+      pa: '⚡ 5-ਮਿੰਟ ਡੇਲੀ ਚੈਲੇਂਜ (1,244 MCQs)',
+      en: '⚡ 5-Min Daily Challenge (1,244 MCQs)',
+      subPa: 'ਅਧਿਆਇ-ਵਾਈਜ਼ ਪ੍ਰੈਕਟਿਸ ਅਤੇ ਸਮਾਰਟ ਗਲਤੀਆਂ ਦੀ ਕਾਪੀ',
+      subEn: 'Chapter-wise Practice & Smart Mistake Notebook',
+      kw: 'daily challenge quiz practice mcq mistake notebook ਡੇਲੀ ਚੈਲੇਂਜ ਪ੍ਰੈਕਟਿਸ ਗਲਤੀਆਂ',
+      action: function() { if (window.__amareduOpenDailyChallenge) window.__amareduOpenDailyChallenge(); }
+    },
+    {
+      id: 'flash',
+      pa: '⚡ ਫ਼ਾਰਮੂਲਾ ਫ਼ਲੈਸ਼-ਟੈਸਟ (Voice Read-Aloud)',
+      en: '⚡ Formula Flash-Test (Voice Read-Aloud)',
+      subPa: 'ਟੈਪ ਕਰਕੇ ਜਵਾਬ ਦੇਖੋ ਅਤੇ ਆਵਾਜ਼ ਵਿੱਚ ਸੁਣੋ',
+      subEn: 'Tap-to-Reveal Formulas with Voice Read-Aloud',
+      kw: 'flash test formula revision voice ਫ਼ਲੈਸ਼ ਟੈਸਟ ਫ਼ਾਰਮੂਲਾ ਰਿਵੀਜ਼ਨ',
+      action: function() { if (window.__amareduOpenFlashTest) window.__amareduOpenFlashTest(); }
+    }
+  ];
+
+  // Key PSEB/NCERT Elements (First 30 + common board exam metals/non-metals)
+  var ELEMENTS_MINI = [
+    [1,'H','Hydrogen','ਹਾਈਡ੍ਰੋਜਨ'],[2,'He','Helium','ਹੀਲੀਅਮ'],[3,'Li','Lithium','ਲਿਥੀਅਮ'],[4,'Be','Beryllium','ਬੇਰੀਲੀਅਮ'],
+    [5,'B','Boron','ਬੋਰੋਨ'],[6,'C','Carbon','ਕਾਰਬਨ'],[7,'N','Nitrogen','ਨਾਈਟ੍ਰੋਜਨ'],[8,'O','Oxygen','ਆਕਸੀਜਨ'],
+    [9,'F','Fluorine','ਫਲੋਰੀਨ'],[10,'Ne','Neon','ਨੀਓਨ'],[11,'Na','Sodium','ਸੋਡੀਅਮ'],[12,'Mg','Magnesium','ਮੈਗਨੀਸ਼ੀਅਮ'],
+    [13,'Al','Aluminium','ਅਲੂਮੀਨੀਅਮ'],[14,'Si','Silicon','ਸਿਲੀਕੋਨ'],[15,'P','Phosphorus','ਫਾਸਫੋਰਸ'],[16,'S','Sulphur','ਸਲਫਰ'],
+    [17,'Cl','Chlorine','ਕਲੋਰੀਨ'],[18,'Ar','Argon','ਆਰਗਨ'],[19,'K','Potassium','ਪੋਟਾਸ਼ੀਅਮ'],[20,'Ca','Calcium','ਕੈਲਸ਼ੀਅਮ'],
+    [24,'Cr','Chromium','ਕ੍ਰੋਮੀਅਮ'],[25,'Mn','Manganese','ਮੈਂਗਨੀਜ਼'],[26,'Fe','Iron','ਲੋਹਾ'],[27,'Co','Cobalt','ਕੋਬਾਲਟ'],
+    [28,'Ni','Nickel','ਨਿਕਲ'],[29,'Cu','Copper','ਤਾਂਬਾ'],[30,'Zn','Zinc','ਜ਼ਿੰਕ'],[35,'Br','Bromine','ਬ੍ਰੋਮੀਨ'],
+    [47,'Ag','Silver','ਚਾਂਦੀ'],[50,'Sn','Tin','ਟਿਨ'],[53,'I','Iodine','ਆਇਓਡੀਨ'],[56,'Ba','Barium','ਬੇਰੀਅਮ'],
+    [78,'Pt','Platinum','ਪਲੈਟੀਨਮ'],[79,'Au','Gold','ਸੋਨਾ'],[80,'Hg','Mercury','ਪਾਰਾ'],[82,'Pb','Lead','ਸਿੱਕਾ']
+  ];
+
+  function ensureSearchBox() {
+    var box = document.getElementById('aedGlobalSearchBox');
+    if (box) return box;
+    var hero = document.getElementById('hubHero');
+    if (!hero) return null;
+    box = document.createElement('div');
+    box.id = 'aedGlobalSearchBox';
+    box.className = 'no-print';
+    hero.appendChild(box);
+    return box;
+  }
+
+  function closeGlobalSearchBox(clearInput) {
+    var box = document.getElementById('aedGlobalSearchBox');
+    if (box) box.classList.remove('open');
+    if (clearInput) {
+      var inp = document.getElementById('globalSearch');
+      if (inp) {
+        inp.value = '';
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+  }
+
+  function runGlobalSmartSearch() {
+    var inp = document.getElementById('globalSearch');
+    var box = ensureSearchBox();
+    if (!inp || !box) return;
+    var raw = (inp.value || '').trim();
+    var q = raw.toLowerCase();
+    var l = getLang();
+
+    if (q.length < 2) {
+      box.classList.remove('open');
+      return;
+    }
+
+    var meta = window.__amareduHubMeta || {};
+    var chapters = Array.isArray(meta.chapters) ? meta.chapters : [];
+    var formulas = (typeof meta.getFormulas === 'function') ? meta.getFormulas() : [];
+    var solutions = (typeof meta.getSolutions === 'function') ? meta.getSolutions() : [];
+
+    // 1. Match Labs & Tools
+    var labHits = LAB_CATALOG.filter(function(item) {
+      return (item.pa + ' ' + item.en + ' ' + item.kw).toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 4);
+
+    // 2. Match Periodic Elements (exact symbol or substring name)
+    var elHits = ELEMENTS_MINI.filter(function(el) {
+      var sym = el[1].toLowerCase();
+      var en = el[2].toLowerCase();
+      var pa = el[3].toLowerCase();
+      return sym === q || en.indexOf(q) !== -1 || pa.indexOf(q) !== -1 || String(el[0]) === q;
+    }).slice(0, 4);
+
+    // 3. Match All 62 Chapters across Classes 6-10
+    var chHits = chapters.filter(function(c) {
+      var hay = (c.pa + ' ' + c.en + ' class ' + c.cls + ' ' + c.term).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }).slice(0, 6);
+
+    // 4. Match Formulas across all classes
+    var frmHits = formulas.filter(function(f) {
+      var hay = ((f.formula || f.f1 || '') + ' ' + (f.pa || f.f2 || '') + ' ' + (f.en || f.f3 || '') + ' ' + (f.f4 || '')).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }).slice(0, 4);
+
+    // 5. Match Solutions / Q&A across all classes
+    var qaHits = solutions.filter(function(s) {
+      var hay = ((s.q_pa || s.f1 || '') + ' ' + (s.q_en || s.f2 || '') + ' ' + (s.a_pa || s.f3 || '') + ' ' + (s.a_en || s.f4 || '')).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }).slice(0, 4);
+
+    var total = labHits.length + elHits.length + chHits.length + frmHits.length + qaHits.length;
+    var actions = [];
+
+    function regAct(fn) {
+      actions.push(fn);
+      return actions.length - 1;
+    }
+
+    var sectionsHtml = '';
+
+    if (labHits.length || elHits.length) {
+      var cards = '';
+      labHits.forEach(function(item) {
+        var idx = regAct(function() { closeGlobalSearchBox(false); item.action(); });
+        cards += '<button type="button" class="aed-gs-item" data-gs-act="' + idx + '">'
+          + '<div class="aed-gs-item-top"><span class="aed-gs-pill lab">' + (l === 'pa' ? 'ਲੈਬ / ਟੂਲ' : 'Lab / Tool') + '</span></div>'
+          + '<div class="aed-gs-item-main">' + escHtml(l === 'pa' ? item.pa : item.en) + '</div>'
+          + '<div class="aed-gs-item-sub">' + escHtml(l === 'pa' ? item.subPa : item.subEn) + '</div>'
+          + '</button>';
+      });
+      elHits.forEach(function(el) {
+        var idx = regAct(function() { closeGlobalSearchBox(false); if (window.__amareduOpenPeriodicTable) window.__amareduOpenPeriodicTable(); });
+        cards += '<button type="button" class="aed-gs-item" data-gs-act="' + idx + '">'
+          + '<div class="aed-gs-item-top"><span class="aed-gs-pill el">⚛️ Z=' + el[0] + ' • ' + escHtml(el[1]) + '</span></div>'
+          + '<div class="aed-gs-item-main">' + escHtml(l === 'pa' ? (el[3] + ' (' + el[2] + ')') : (el[2] + ' (' + el[3] + ')')) + '</div>'
+          + '<div class="aed-gs-item-sub">' + (l === 'pa' ? 'ਪੀਰੀਆਡਿਕ ਟੇਬਲ ਅਤੇ ਬੋਹਰ ਮਾਡਲ ਖੋਲ੍ਹੋ →' : 'Open Periodic Table & Bohr Model →') + '</div>'
+          + '</button>';
+      });
+      sectionsHtml += '<div><div class="aed-gs-sec-lbl">' + (l === 'pa' ? '🧪 ਲੈਬਜ਼, ਟੂਲਜ਼ ਅਤੇ ਤੱਤ' : '🧪 Interactive Labs, Tools & Elements') + '</div><div class="aed-gs-grid">' + cards + '</div></div>';
+    }
+
+    if (chHits.length) {
+      var chCards = '';
+      chHits.forEach(function(c) {
+        var idx = regAct(function() {
+          closeGlobalSearchBox(false);
+          if (meta.openChapterById) meta.openChapterById(c.id, 'solutions');
+        });
+        chCards += '<button type="button" class="aed-gs-item" data-gs-act="' + idx + '">'
+          + '<div class="aed-gs-item-top"><span class="aed-gs-pill">' + (l === 'pa' ? ('ਜਮਾਤ ' + c.cls + 'ਵੀਂ') : ('Class ' + c.cls)) + ' • ' + escHtml(c.term || '') + '</span></div>'
+          + '<div class="aed-gs-item-main">' + escHtml(l === 'pa' ? c.pa : c.en) + '</div>'
+          + '<div class="aed-gs-item-sub">' + escHtml(l === 'pa' ? c.en : c.pa) + '</div>'
+          + '</button>';
+      });
+      sectionsHtml += '<div><div class="aed-gs-sec-lbl">' + (l === 'pa' ? '📚 ਅਧਿਆਇ (ਸਾਰੀਆਂ ਜਮਾਤਾਂ 6–10)' : '📚 Chapters (All Classes 6–10)') + '</div><div class="aed-gs-grid">' + chCards + '</div></div>';
+    }
+
+    if (frmHits.length) {
+      var fCards = '';
+      frmHits.forEach(function(f) {
+        var idx = regAct(function() {
+          closeGlobalSearchBox(false);
+          if (f.ch && meta.openChapterById) meta.openChapterById(f.ch, 'formulas');
+          else if (meta.switchGlobalView) meta.switchGlobalView('formulas');
+        });
+        var fHead = f.formula || f.f1 || '';
+        var fSub = l === 'pa' ? (f.pa || f.f2 || f.en || '') : (f.en || f.f3 || f.pa || '');
+        fCards += '<button type="button" class="aed-gs-item" data-gs-act="' + idx + '">'
+          + '<div class="aed-gs-item-top"><span class="aed-gs-pill frm">' + (l === 'pa' ? 'ਫ਼ਾਰਮੂਲਾ • ਜਮਾਤ ' : 'Formula • Class ') + escHtml(f.cls || '') + '</span></div>'
+          + '<div class="aed-gs-item-main">' + escHtml(fHead) + '</div>'
+          + '<div class="aed-gs-item-sub">' + escHtml(fSub) + '</div>'
+          + '</button>';
+      });
+      sectionsHtml += '<div><div class="aed-gs-sec-lbl">' + (l === 'pa' ? '📐 ਫ਼ਾਰਮੂਲੇ ਅਤੇ ਸਮੀਕਰਣਾਂ' : '📐 Formulas & Equations') + '</div><div class="aed-gs-grid">' + fCards + '</div></div>';
+    }
+
+    if (qaHits.length) {
+      var qCards = '';
+      qaHits.forEach(function(s) {
+        var idx = regAct(function() {
+          closeGlobalSearchBox(false);
+          if (s.ch && meta.openChapterById) meta.openChapterById(s.ch, 'solutions');
+        });
+        var qHead = l === 'pa' ? (s.q_pa || s.f1 || s.q_en || '') : (s.q_en || s.f2 || s.q_pa || '');
+        var qSub = l === 'pa' ? (s.a_pa || s.f3 || s.a_en || '') : (s.a_en || s.f4 || s.a_pa || '');
+        qCards += '<button type="button" class="aed-gs-item" data-gs-act="' + idx + '">'
+          + '<div class="aed-gs-item-top"><span class="aed-gs-pill qa">' + (l === 'pa' ? 'ਸਵਾਲ-ਜਵਾਬ • ਜਮਾਤ ' : 'Q&A • Class ') + escHtml(s.cls || '') + '</span></div>'
+          + '<div class="aed-gs-item-main">' + escHtml(qHead) + '</div>'
+          + '<div class="aed-gs-item-sub">' + escHtml(qSub) + '</div>'
+          + '</button>';
+      });
+      sectionsHtml += '<div><div class="aed-gs-sec-lbl">' + (l === 'pa' ? '📝 ਸਵਾਲ-ਜਵਾਬ (Solutions)' : '📝 Solutions & Q&A') + '</div><div class="aed-gs-grid">' + qCards + '</div></div>';
+    }
+
+    if (!total) {
+      sectionsHtml = '<div class="aed-gs-empty">' + (l === 'pa'
+        ? ('"' + escHtml(raw) + '" ਲਈ ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ ਮਿਲਿਆ — ਜਿਵੇਂ "ਓਹਮ", "Fe", "ਲੈਂਜ਼" ਜਾਂ "ਬਿਜਲੀ" ਖੋਜੋ।')
+        : ('No matches for "' + escHtml(raw) + '" — try "Ohm", "Fe", "Lens", or "Electricity".')) + '</div>';
+    }
+
+    box.innerHTML = '<div class="aed-gs-head">'
+      + '<div class="aed-gs-title">' + (l === 'pa' ? ('🔍 ਗਲੋਬਲ ਸਮਾਰਟ ਖੋਜ • ' + total + ' ਨਤੀਜੇ') : ('🔍 Global Smart Search • ' + total + ' results')) + '</div>'
+      + '<button type="button" id="aedGsCloseBtn" class="aed-gs-close">' + (l === 'pa' ? '✕ ਸਾਫ਼ ਕਰੋ' : '✕ Clear') + '</button>'
+      + '</div>'
+      + '<div class="aed-gs-body">' + sectionsHtml + '</div>';
+
+    box.classList.add('open');
+
+    var closeBtn = document.getElementById('aedGsCloseBtn');
+    if (closeBtn) closeBtn.addEventListener('click', function() { closeGlobalSearchBox(true); });
+
+    box.querySelectorAll('[data-gs-act]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var i = Number(btn.getAttribute('data-gs-act'));
+        if (typeof actions[i] === 'function') actions[i]();
+      });
+    });
+  }
+
+  /* ==================== 2. MOBILE NATIVE BOTTOM NAV + LABS SHEET ==================== */
+  var bnav = document.getElementById('aedBottomNav');
+  var sheetBackdrop = document.getElementById('aedLabsSheetBackdrop');
+
+  function setBottomNavActive(tab) {
+    if (!bnav) return;
+    bnav.querySelectorAll('.aed-bnav-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-bnav') === tab);
+    });
+  }
+
+  function syncBottomNavLabels() {
+    var l = getLang();
+    var map = l === 'pa'
+      ? { home: 'ਹੋਮ', quiz: 'ਕੁਇਜ਼', labs: 'ਲੈਬਜ਼', test: 'ਟੈਸਟ', saved: 'ਸੇਵਡ' }
+      : { home: 'Home', quiz: 'Quiz', labs: 'Labs', test: 'Test', saved: 'Saved' };
+    Object.keys(map).forEach(function(k) {
+      var el = document.querySelector('[data-bnav-lbl="' + k + '"]');
+      if (el) el.textContent = map[k];
+    });
+    var inp = document.getElementById('globalSearch');
+    if (inp) {
+      inp.placeholder = l === 'pa'
+        ? 'ਅਧਿਆਇ, ਲੈਬ, ਤੱਤ (Fe/ਲੋਹਾ) ਜਾਂ ਫ਼ਾਰਮੂਲਾ ਖੋਜੋ...'
+        : 'Search chapters, labs, elements (Fe), or formulas...';
+    }
+    var meta = window.__amareduHubMeta;
+    var bmCount = (meta && typeof meta.getBookmarksCount === 'function') ? meta.getBookmarksCount() : 0;
+    var badge = document.getElementById('aedBnavSavedBadge');
+    if (badge) {
+      badge.textContent = String(bmCount);
+      badge.classList.toggle('show', bmCount > 0);
+    }
+  }
+
+  function openLabsSheet() {
+    if (!sheetBackdrop) return;
+    var l = getLang();
+    var titleEl = document.getElementById('aedLabsSheetTitle');
+    var closeEl = document.getElementById('aedLabsSheetClose');
+    var grid = document.getElementById('aedLabsSheetGrid');
+    if (titleEl) titleEl.textContent = l === 'pa' ? '🧪 ਇੰਟਰਐਕਟਿਵ ਲੈਬਜ਼ ਅਤੇ ਟੂਲਜ਼' : '🧪 Interactive Labs & Tools';
+    if (closeEl) closeEl.textContent = l === 'pa' ? '✕ ਬੰਦ' : '✕ Close';
+    var items = [
+      { id: 'vlab', wide: true, tPa: '🧪 ਵਰਚੁਅਲ ਸਾਇੰਸ ਲੈਬ (25 ਪ੍ਰਯੋਗ)', tEn: '🧪 Virtual Science Lab (25 Labs)', sPa: 'ਜਮਾਤ 6–10 • PhET ਸਟਾਈਲ 100% ਆਫ਼ਲਾਈਨ', sEn: 'Classes 6–10 • PhET-style 100% Offline', fn: function(){ if (window.__amareduOpenVirtualLab) window.__amareduOpenVirtualLab(); } },
+      { id: 'ptable', tPa: '⚛️ ਪੀਰੀਆਡਿਕ ਟੇਬਲ', tEn: '⚛️ Periodic Table', sPa: '118 ਤੱਤ + ਬੋਹਰ ਮਾਡਲ', sEn: '118 Elements + Bohr', fn: function(){ if (window.__amareduOpenPeriodicTable) window.__amareduOpenPeriodicTable(); } },
+      { id: 'numlab', tPa: '🧮 ਨਿਊਮੈਰੀਕਲ ਲੈਬ', tEn: '🧮 Numerical Lab', sPa: 'ਜਮਾਤ 9–10 ਸਟੈੱਪ-ਬਾਈ-ਸਟੈੱਪ', sEn: 'Class 9–10 Step-by-Step', fn: function(){ if (window.__amareduOpenNumericalLab) window.__amareduOpenNumericalLab(); } },
+      { id: 'qbattle', tPa: '⚔️ 2-ਟੀਮ ਬੈਟਲ', tEn: '⚔️ 2-Team Battle', sPa: 'ਸਮਾਰਟਬੋਰਡ ਕੁਇਜ਼', sEn: 'Smartboard Quiz', fn: function(){ if (window.__amareduOpenQuizBattle) window.__amareduOpenQuizBattle(); } },
+      { id: 'flash', tPa: '⚡ ਫ਼ਾਰਮੂਲਾ ਟੈਸਟ', tEn: '⚡ Formula Test', sPa: 'ਫਲੈਸ਼-ਕਾਰਡ + ਆਵਾਜ਼', sEn: 'Flashcards + Voice', fn: function(){ if (window.__amareduOpenFlashTest) window.__amareduOpenFlashTest(); } }
+    ];
+    if (grid) {
+      grid.innerHTML = items.map(function(it, idx) {
+        return '<button type="button" class="aed-sheet-card' + (it.wide ? ' wide' : '') + '" data-sheet-idx="' + idx + '">'
+          + '<div class="aed-sheet-card-title">' + escHtml(l === 'pa' ? it.tPa : it.tEn) + '</div>'
+          + '<div class="aed-sheet-card-sub">' + escHtml(l === 'pa' ? it.sPa : it.sEn) + '</div>'
+          + '</button>';
+      }).join('');
+      grid.querySelectorAll('[data-sheet-idx]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          closeLabsSheet();
+          var it = items[Number(btn.getAttribute('data-sheet-idx'))];
+          if (it && it.fn) it.fn();
+        });
+      });
+    }
+    sheetBackdrop.classList.add('open');
+  }
+
+  function closeLabsSheet() {
+    if (sheetBackdrop) sheetBackdrop.classList.remove('open');
+  }
+
+  if (sheetBackdrop) {
+    sheetBackdrop.addEventListener('click', function(e) {
+      if (e.target === sheetBackdrop) closeLabsSheet();
+    });
+  }
+  var sheetCloseBtn = document.getElementById('aedLabsSheetClose');
+  if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeLabsSheet);
+
+  if (bnav) {
+    bnav.querySelectorAll('.aed-bnav-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var tab = btn.getAttribute('data-bnav');
+        var meta = window.__amareduHubMeta || {};
+        closeLabsSheet();
+        if (tab === 'home') {
+          setBottomNavActive('home');
+          if (meta.switchGlobalView) meta.switchGlobalView('chapters');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (tab === 'quiz') {
+          setBottomNavActive('quiz');
+          if (window.__amareduOpenDailyChallenge) window.__amareduOpenDailyChallenge();
+        } else if (tab === 'labs') {
+          setBottomNavActive('labs');
+          openLabsSheet();
+        } else if (tab === 'test') {
+          setBottomNavActive('test');
+          if (window.__amareduOpenTestMaker) window.__amareduOpenTestMaker();
+        } else if (tab === 'saved') {
+          setBottomNavActive('saved');
+          if (meta.switchGlobalView) meta.switchGlobalView('bookmarks');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+  }
+
+  /* ==================== 3. WIRING ==================== */
+  var searchTimer = null;
+  var gsInput = document.getElementById('globalSearch');
+  if (gsInput) {
+    gsInput.addEventListener('input', function() {
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(runGlobalSmartSearch, 90);
+    });
+    gsInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeGlobalSearchBox(true);
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('#langToggleBtn')) {
+      setTimeout(function() {
+        syncBottomNavLabels();
+        if (gsInput && gsInput.value.trim().length >= 2) runGlobalSmartSearch();
+      }, 90);
+    }
+    if (e.target && e.target.closest && e.target.closest('.gnav-btn')) {
+      var gv = e.target.closest('.gnav-btn').getAttribute('data-gview');
+      if (gv === 'chapters') setBottomNavActive('home');
+      else if (gv === 'bookmarks') setBottomNavActive('saved');
+    }
+  }, true);
+
+  if (document.readyState === 'complete') {
+    setTimeout(syncBottomNavLabels, 200);
+  } else {
+    window.addEventListener('load', function() { setTimeout(syncBottomNavLabels, 200); });
+  }
+  setInterval(syncBottomNavLabels, 4000);
+})();
+</script>
+<!-- AMAREDU_NAV_SEARCH_V14_END -->
 
 </body>
 </html>
