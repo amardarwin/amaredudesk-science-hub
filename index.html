@@ -8052,5 +8052,426 @@ function loadCachedCms() {
 </script>
 <!-- AMAREDU_STAR_RADAR_V16_END -->
 
+
+<!-- AMAREDU_INSTALL_OFFLINE_ORDER_V18_START -->
+<style id="amareduInstallOfflineV18Style">
+  /* Hide legacy V2 bottom nav so V14 #aedBottomNav is the single clean mobile bar */
+  #mobileBottomNav { display: none !important; }
+
+  /* === Strict Logical Ordering for Top Hero Action Bar (#aedHeroMeta) === */
+  #aedHeroMeta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  /* Group 1: Core Student Study, Practice & Interactive Labs (FIRST) */
+  #aedDailyChallengeBtn { order: 1 !important; }
+  #aedVirtualLabBtn     { order: 2 !important; }
+  #aedPeriodicBtn       { order: 3 !important; }
+  #aedNumericalBtn      { order: 4 !important; }
+  #aedFlashcardsBtn     { order: 5 !important; }
+  #aedFlashLaunchBtn    { order: 6 !important; }
+  #aedQuizBattleBtn     { order: 7 !important; }
+  #aedTestMakerBtn      { order: 8 !important; }
+
+  /* Group 2: Recognition, Progress & Backup (MIDDLE) */
+  #aedStarLaunchBtn     { order: 10 !important; }
+  #aedProgressReportBtn { order: 11 !important; }
+  #aedBackupLaunchBtn   { order: 12 !important; }
+
+  /* Group 3: Info-Only & System Utility Badges (AT THE VERY END) */
+  #aedStreakPill         { order: 90 !important; }
+  #aedInstallAppBtn      { order: 91 !important; }
+  #aedOfflineStatusBadge { order: 92 !important; }
+
+  /* === Live Offline Status Badge === */
+  .aed-net-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid #86efac;
+    background: #ecfdf5;
+    color: #065f46;
+    white-space: nowrap;
+  }
+  .aed-net-badge.offline {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    color: #92400e;
+  }
+  body.dark-mode .aed-net-badge {
+    background: #064e3b !important;
+    border-color: #10b981 !important;
+    color: #a7f3d0 !important;
+  }
+  body.dark-mode .aed-net-badge.offline {
+    background: #78350f !important;
+    border-color: #f59e0b !important;
+    color: #fef3c7 !important;
+  }
+
+  /* === 1-Tap Install App (0 MB) Smart Banner === */
+  #aedInstallBanner {
+    display: none;
+    border-radius: 15px;
+    border: 1.5px solid #38bdf8;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    color: #0c4a6e;
+    padding: 10px 13px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+  }
+  #aedInstallBanner.show { display: flex; }
+  .aed-ib-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1;
+    min-width: 190px;
+  }
+  .aed-ib-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #0f3d5e;
+    color: #fde68a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .aed-ib-title { font-size: 12.5px; font-weight: 900; color: #0f3d5e; line-height: 1.25; }
+  .aed-ib-sub { font-size: 11px; font-weight: 700; color: #0369a1; line-height: 1.3; margin-top: 1px; }
+  .aed-ib-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .aed-ib-btn {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: none;
+    background: #0f3d5e;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .aed-ib-close {
+    padding: 5px 9px;
+    border-radius: 9px;
+    border: 1px solid #7dd3fc;
+    background: #ffffff;
+    color: #0369a1;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  body.dark-mode #aedInstallBanner {
+    background: linear-gradient(135deg, #0c233c 0%, #0f3050 100%) !important;
+    border-color: #0284c7 !important;
+    color: #e0f2fe !important;
+  }
+  body.dark-mode .aed-ib-title { color: #f8fafc !important; }
+  body.dark-mode .aed-ib-sub { color: #bae6fd !important; }
+  body.dark-mode .aed-ib-btn { background: #0284c7 !important; color: #ffffff !important; }
+  body.dark-mode .aed-ib-close { background: #1e293b !important; border-color: #334155 !important; color: #bae6fd !important; }
+
+  /* === Install Guide Modal (for iOS / Browsers without native prompt) === */
+  #aedInstallGuideModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 130;
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  #aedInstallGuideModal.open { display: flex; }
+  .aed-ig-card {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    padding: 18px;
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .aed-ig-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .aed-ig-title { font-size: 15.5px; font-weight: 900; color: #0f3d5e; }
+  .aed-ig-step {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  body.dark-mode .aed-ig-card { background: #0f172a !important; border-color: #334155 !important; color: #f8fafc !important; }
+  body.dark-mode .aed-ig-title { color: #38bdf8 !important; }
+  body.dark-mode .aed-ig-step { background: #1e293b !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+
+  /* === Live Offline Reassurance Toast === */
+  #aedNetToast {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%) translateY(16px);
+    z-index: 135;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1.5px solid #38bdf8;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.32);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #aedNetToast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+
+<div id="aedInstallGuideModal" class="no-print" role="dialog" aria-modal="true" aria-labelledby="aedIgTitle">
+  <div class="aed-ig-card">
+    <div class="aed-ig-head">
+      <div id="aedIgTitle" class="aed-ig-title">📲 ਫ਼ੋਨ ਵਿੱਚ ਐਪ ਇੰਸਟਾਲ ਕਰੋ (0 MB)</div>
+      <button type="button" id="aedIgCloseBtn" class="aed-ib-close">✕</button>
+    </div>
+    <div id="aedIgSteps" style="display:flex;flex-direction:column;gap:8px;"></div>
+    <button type="button" id="aedIgOkBtn" class="aed-ib-btn" style="width:100%;padding:10px;">👍 ਠੀਕ ਹੈ</button>
+  </div>
+</div>
+<div id="aedNetToast" class="no-print" aria-live="polite"></div>
+
+<script id="amareduInstallOfflineV18Script">
+(function() {
+  if (window.__amareduInstallOfflineV18Init) return;
+  window.__amareduInstallOfflineV18Init = true;
+
+  var v18DeferredPrompt = null;
+  var toastTimer = null;
+
+  function getLang() {
+    try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
+    catch (_) { return 'pa'; }
+  }
+
+  function isStandalonePwa() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+        || window.navigator.standalone === true;
+    } catch (_) { return false; }
+  }
+
+  function isIOS() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+  }
+
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    v18DeferredPrompt = e;
+    renderInstallBanner();
+    syncHeroInstallBtn();
+  });
+
+  window.addEventListener('appinstalled', function() {
+    v18DeferredPrompt = null;
+    try { localStorage.setItem('amaredu_install_dismissed_v1', '1'); } catch (_) {}
+    var b = document.getElementById('aedInstallBanner');
+    if (b) b.classList.remove('show');
+    var ib = document.getElementById('aedInstallAppBtn');
+    if (ib) ib.style.display = 'none';
+    showNetToast(getLang() === 'pa' ? '🎉 AmaЯEduDesk ਐਪ ਫ਼ੋਨ ਵਿੱਚ ਇੰਸਟਾਲ ਹੋ ਗਈ!' : '🎉 AmaЯEduDesk App installed on your phone!');
+  });
+
+  function showNetToast(msg) {
+    var t = document.getElementById('aedNetToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { t.classList.remove('show'); }, 3400);
+  }
+
+  function openInstallGuide() {
+    var m = document.getElementById('aedInstallGuideModal');
+    if (!m) return;
+    var l = getLang();
+    var titleEl = document.getElementById('aedIgTitle');
+    var stepsEl = document.getElementById('aedIgSteps');
+    var okBtn = document.getElementById('aedIgOkBtn');
+    if (titleEl) titleEl.textContent = l === 'pa' ? '📲 ਫ਼ੋਨ ਵਿੱਚ ਐਪ ਇੰਸਟਾਲ ਕਰੋ (0 MB ਡੇਟਾ)' : '📲 Install App on Home Screen (0 MB)';
+    if (okBtn) okBtn.textContent = l === 'pa' ? '👍 ਸਮਝ ਗਿਆ' : '👍 Got It';
+    if (stepsEl) {
+      if (isIOS()) {
+        stepsEl.innerHTML = l === 'pa'
+          ? '<div class="aed-ig-step">1️⃣ Safari ਵਿੱਚ ਹੇਠਾਂ <strong>Share ⬆️</strong> ਬਟਨ ਦਬਾਓ।</div><div class="aed-ig-step">2️⃣ <strong>"Add to Home Screen"</strong> ਚੁਣ ਕੇ <strong>Add</strong> ਦਬਾਓ—ਐਪ ਬਿਨਾਂ ਨੈੱਟ ਵੀ ਚੱਲੇਗੀ!</div>'
+          : '<div class="aed-ig-step">1️⃣ Tap the <strong>Share ⬆️</strong> button at the bottom of Safari.</div><div class="aed-ig-step">2️⃣ Tap <strong>"Add to Home Screen"</strong> → <strong>Add</strong> for instant offline access!</div>';
+      } else {
+        stepsEl.innerHTML = l === 'pa'
+          ? '<div class="aed-ig-step">1️⃣ Chrome / Edge ਵਿੱਚ ਉੱਪਰ ਸੱਜੇ <strong>⋮ (3 ਬਿੰਦੂ)</strong> ਮੀਨੂ ਖੋਲ੍ਹੋ।</div><div class="aed-ig-step">2️⃣ <strong>"Install app"</strong> ਜਾਂ <strong>"Add to Home screen"</strong> ਦਬਾਓ—ਬਿਨਾਂ Play Store 0 MB ਵਿੱਚ ਇੰਸਟਾਲ ਹੋ ਜਾਵੇਗੀ!</div>'
+          : '<div class="aed-ig-step">1️⃣ Open the <strong>⋮ (3-dots)</strong> browser menu at the top right.</div><div class="aed-ig-step">2️⃣ Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong> for instant offline access!</div>';
+      }
+    }
+    m.classList.add('open');
+  }
+
+  function triggerInstallFlow() {
+    if (v18DeferredPrompt) {
+      v18DeferredPrompt.prompt();
+      v18DeferredPrompt.userChoice.finally(function() {
+        v18DeferredPrompt = null;
+      });
+    } else {
+      openInstallGuide();
+    }
+  }
+
+  function syncHeroInstallBtn() {
+    var ib = document.getElementById('aedInstallAppBtn');
+    if (!ib) return;
+    if (isStandalonePwa()) {
+      ib.style.display = 'none';
+      return;
+    }
+    ib.style.display = 'inline-flex';
+    if (!ib.dataset.v18Bound) {
+      ib.dataset.v18Bound = '1';
+      ib.addEventListener('click', function(e) {
+        if (!v18DeferredPrompt) {
+          e.stopImmediatePropagation();
+          openInstallGuide();
+        }
+      }, true);
+    }
+  }
+
+  function renderInstallBanner() {
+    var vc = document.getElementById('view-chapters');
+    if (!vc) return;
+    var el = document.getElementById('aedInstallBanner');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'aedInstallBanner';
+      el.className = 'no-print';
+      var dashRow = document.getElementById('studentDashRow');
+      if (dashRow && dashRow.parentNode === vc) vc.insertBefore(el, dashRow);
+      else vc.appendChild(el);
+    }
+    var dismissed = false;
+    try { dismissed = localStorage.getItem('amaredu_install_dismissed_v1') === '1'; } catch (_) {}
+    if (isStandalonePwa() || dismissed) {
+      el.classList.remove('show');
+      return;
+    }
+    var l = getLang();
+    el.innerHTML = '<div class="aed-ib-left">'
+      + '<div class="aed-ib-ico">📲</div>'
+      + '<div>'
+      + '<div class="aed-ib-title">' + (l === 'pa' ? 'AmaЯEduDesk ਐਪ ਫ਼ੋਨ ਵਿੱਚ ਇੰਸਟਾਲ ਕਰੋ (0 MB ਡੇਟਾ)' : 'Install AmaЯEduDesk App on Your Phone (0 MB)') + '</div>'
+      + '<div class="aed-ib-sub">' + (l === 'pa' ? '1-ਟੈਪ ਵਿੱਚ ਹੋਮ-ਸਕਰੀਨ ’ਤੇ ਸੇਵ ਕਰੋ — ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ 100% ਆਫ਼ਲਾਈਨ ਚੱਲਦੀ ਹੈ' : '1-Tap Home Screen install — works 100% offline with zero lag') + '</div>'
+      + '</div></div>'
+      + '<div class="aed-ib-actions">'
+      + '<button type="button" id="aedIbInstallBtn" class="aed-ib-btn">' + (l === 'pa' ? '📲 ਇੰਸਟਾਲ ਕਰੋ' : '📲 Install Now') + '</button>'
+      + '<button type="button" id="aedIbCloseBtn" class="aed-ib-close" aria-label="Dismiss">✕</button>'
+      + '</div>';
+    el.classList.add('show');
+
+    var goBtn = document.getElementById('aedIbInstallBtn');
+    if (goBtn) goBtn.addEventListener('click', triggerInstallFlow);
+    var clBtn = document.getElementById('aedIbCloseBtn');
+    if (clBtn) {
+      clBtn.addEventListener('click', function() {
+        try { localStorage.setItem('amaredu_install_dismissed_v1', '1'); } catch (_) {}
+        el.classList.remove('show');
+      });
+    }
+  }
+
+  /* === Live Offline Status Badge (at the VERY END of #aedHeroMeta) === */
+  function renderOfflineBadge() {
+    var meta = document.getElementById('aedHeroMeta');
+    if (!meta) return;
+    var badge = document.getElementById('aedOfflineStatusBadge');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.id = 'aedOfflineStatusBadge';
+      badge.className = 'aed-net-badge';
+      meta.appendChild(badge);
+    }
+    var l = getLang();
+    var online = (typeof navigator.onLine === 'boolean') ? navigator.onLine : true;
+    badge.classList.toggle('offline', !online);
+    if (online) {
+      badge.textContent = l === 'pa' ? '🟢 ਆਫ਼ਲਾਈਨ ਰੈਡੀ' : '🟢 Offline Ready';
+    } else {
+      badge.textContent = l === 'pa' ? '📡 ਆਫ਼ਲਾਈਨ ਮੋਡ ਚਾਲੂ ✅' : '📡 Offline Mode Active ✅';
+    }
+  }
+
+  window.addEventListener('online', function() {
+    renderOfflineBadge();
+    showNetToast(getLang() === 'pa' ? '🟢 ਇੰਟਰਨੈੱਟ ਵਾਪਸ ਜੁੜ ਗਿਆ ਹੈ' : '🟢 Back online');
+  });
+  window.addEventListener('offline', function() {
+    renderOfflineBadge();
+    showNetToast(getLang() === 'pa' ? '📡 ਆਫ਼ਲਾਈਨ ਮੋਡ ਚਾਲੂ ✅ — ਸਾਰੇ ਪਾਠ, 1,244 MCQs ਅਤੇ ਲੈਬਾਂ ਚੱਲਣਗੀਆਂ' : '📡 Offline Mode Active ✅ — Cached chapters, 1,244 MCQs & labs still work');
+  });
+
+  var igModal = document.getElementById('aedInstallGuideModal');
+  var igClose = document.getElementById('aedIgCloseBtn');
+  var igOk = document.getElementById('aedIgOkBtn');
+  function closeIg() { if (igModal) igModal.classList.remove('open'); }
+  if (igClose) igClose.addEventListener('click', closeIg);
+  if (igOk) igOk.addEventListener('click', closeIg);
+  if (igModal) igModal.addEventListener('click', function(e) { if (e.target === igModal) closeIg(); });
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('#langToggleBtn')) {
+      setTimeout(function() {
+        renderOfflineBadge();
+        renderInstallBanner();
+        syncHeroInstallBtn();
+      }, 90);
+    }
+  }, true);
+
+  function initV18() {
+    renderOfflineBadge();
+    renderInstallBanner();
+    syncHeroInstallBtn();
+  }
+
+  if (document.readyState === 'complete') {
+    setTimeout(initV18, 280);
+  } else {
+    window.addEventListener('load', function() { setTimeout(initV18, 280); });
+  }
+})();
+</script>
+<!-- AMAREDU_INSTALL_OFFLINE_ORDER_V18_END -->
+
 </body>
 </html>
