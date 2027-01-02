@@ -992,7 +992,7 @@ body.dark-mode .diagram-wrap * {
     },
     {
       id: 'presbyopia', group: 'lens',
-      hx: 874, hy: 252, bx: 756, by: 14, bw: 346, bh: 68, anchorX: 874, anchorY: 82,
+      hx: 874, hy: 204, bx: 756, by: 14, bw: 346, bh: 68, anchorX: 874, anchorY: 82,
       fx: 932, fy: 368,
       pa: {
         name: '3. ਜਰਾ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ (Presbyopia)', enSub: 'Old-Age Loss of Accommodation',
@@ -2295,9 +2295,126 @@ body.dark-mode .diagram-wrap * {
           pg.y += 4;
         });
       }
-      var blob = buildMultiPagePdf(pages, false);
-      triggerDownload(blob, getSafeSlug() + '_Worksheet_A4.pdf');
-      showAedToast(lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ PDF ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ✓' : 'A4 Worksheet PDF ready ✓');
+      function finalizeWorksheetPdf() {
+        var blob = buildMultiPagePdf(pages, false);
+        triggerDownload(blob, getSafeSlug() + '_Worksheet_A4.pdf');
+        showAedToast(lang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ ਵਰਕਸ਼ੀਟ PDF (2 ਪੰਨੇ — ਸੁਧਾਰ ਕਿਰਨ-ਚਿੱਤਰ ਸਮੇਤ) ਤਿਆਰ ✓' : 'A4 Worksheet PDF (2 Pages — With Correction Ray Diagrams) ready ✓');
+      }
+
+      if (typeof window.__aedBuildCorrectionRaySvgs === 'function') {
+        var svgs = window.__aedBuildCorrectionRaySvgs(lang);
+        var imgMyo = new Image(), imgHyp = new Image();
+        var loadedCount = 0;
+        function onBothLoaded() {
+          loadedCount++;
+          if (loadedCount < 2) return;
+          var p2 = newPage(false);
+          var c2 = p2.ctx;
+          var isPa = (lang !== 'en');
+          c2.fillStyle = '#0f172a';
+          c2.font = 'bold 24px "Inter", "Noto Sans Gurmukhi", sans-serif';
+          c2.fillText(isPa ? 'ਬੋਰਡ-ਪ੍ਰੀਖਿਆ ਸੁਧਾਰ ਕਿਰਨ-ਚਿੱਤਰ (ਲੈਂਜ਼ ਸਮੇਤ)' : 'Board-Exam Correction Ray Diagrams (With Lenses)', 44, p2.y + 18);
+          p2.y += 30;
+          c2.fillStyle = '#0284c7';
+          c2.fillRect(44, p2.y, W - 88, 3.5);
+          p2.y += 18;
+
+          function drawCorrectionCard(title, borderCol, hdrBg, hdrCol, rayImg, bullets) {
+            var cardX = 44, cardW = W - 88, cardH = 680;
+            c2.fillStyle = '#f8fafc';
+            c2.fillRect(cardX, p2.y, cardW, cardH);
+            c2.strokeStyle = borderCol;
+            c2.lineWidth = 2;
+            c2.strokeRect(cardX, p2.y, cardW, cardH);
+
+            c2.fillStyle = hdrBg;
+            c2.fillRect(cardX + 1, p2.y + 1, cardW - 2, 46);
+            c2.fillStyle = hdrCol;
+            c2.font = 'bold 20px "Inter", "Noto Sans Gurmukhi", sans-serif';
+            c2.fillText(title, cardX + 18, p2.y + 30);
+
+            // Crisp SVG diagram centered
+            var imgBoxY = p2.y + 56, imgBoxW = cardW - 36, imgBoxH = 420;
+            c2.fillStyle = '#ffffff';
+            c2.fillRect(cardX + 18, imgBoxY, imgBoxW, imgBoxH);
+            c2.strokeStyle = '#cbd5e1';
+            c2.lineWidth = 1.2;
+            c2.strokeRect(cardX + 18, imgBoxY, imgBoxW, imgBoxH);
+            if (rayImg && rayImg.naturalWidth > 0) {
+              var sc2 = Math.min((imgBoxW - 16) / rayImg.naturalWidth, (imgBoxH - 12) / rayImg.naturalHeight);
+              var rw2 = rayImg.naturalWidth * sc2, rh2 = rayImg.naturalHeight * sc2;
+              c2.drawImage(rayImg, cardX + 18 + (imgBoxW - rw2) / 2, imgBoxY + (imgBoxH - rh2) / 2, rw2, rh2);
+            }
+
+            // Exam notes bullets below diagram
+            var by = imgBoxY + imgBoxH + 26;
+            c2.fillStyle = '#1e293b';
+            c2.font = '600 16px "Inter", "Noto Sans Gurmukhi", sans-serif';
+            bullets.forEach(function(bTxt) {
+              var blines = wrapLines(c2, '• ' + bTxt, cardW - 44);
+              blines.forEach(function(bl) {
+                c2.fillText(bl, cardX + 20, by);
+                by += 23;
+              });
+              by += 5;
+            });
+            p2.y += cardH + 20;
+          }
+
+          drawCorrectionCard(
+            isPa ? '1. ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ (Myopia) — ਅਵਤਲ ਲੈਂਜ਼ (Concave Lens) ਦੁਆਰਾ ਸੁਧਾਰ' : '1. Correction of Myopia — Using Concave (Diverging) Lens',
+            '#2563eb', '#dbeafe', '#1e3a8a', imgMyo,
+            isPa ? [
+              'ਦੋਸ਼: ਦੂਰ ਦੀਆਂ ਵਸਤੂਆਂ ਧੁੰਦਲੀਆਂ ਦਿਸਦੀਆਂ ਹਨ ਕਿਉਂਕਿ ਪ੍ਰਤੀਬਿੰਬ ਰੈਟੀਨਾ ਤੋਂ ਅੱਗੇ ਬਣਦਾ ਹੈ।',
+              'ਸੁਧਾਰ: ਢੁਕਵੀਂ ਫੋਕਸ ਦੂਰੀ ਵਾਲਾ ਅਵਤਲ ਲੈਂਜ਼ (Concave Lens, −ve ਸ਼ਕਤੀ) ਸਮਾਨਾਂਤਰ ਕਿਰਨਾਂ ਨੂੰ ਥੋੜ੍ਹਾ ਫੈਲਾ ਦਿੰਦਾ ਹੈ।',
+              'ਨਤੀਜਾ: ਕਿਰਨਾਂ ਦੂਰ-ਬਿੰਦੂ O\' ਤੋਂ ਆਉਂਦੀਆਂ ਪ੍ਰਤੀਤ ਹੁੰਦੀਆਂ ਹਨ ਅਤੇ ਅੱਖ ਦਾ ਲੈਂਜ਼ ਤਿੱਖਾ ਪ੍ਰਤੀਬਿੰਬ ਸਿੱਧਾ ਰੈਟੀਨਾ ਉੱਤੇ ਬਣਾਉਂਦਾ ਹੈ।'
+            ] : [
+              'Defect: Distant objects look blurry because parallel rays focus in front of the retina.',
+              'Correction: A Concave (diverging) lens of suitable negative power slightly diverges parallel incoming rays.',
+              'Result: Rays appear to come from the far point O\', enabling the eye lens to focus sharply ON the retina.'
+            ]
+          );
+
+          drawCorrectionCard(
+            isPa ? '2. ਦੂਰ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ (Hypermetropia) — ਉੱਤਲ ਲੈਂਜ਼ (Convex Lens) ਦੁਆਰਾ ਸੁਧਾਰ' : '2. Correction of Hypermetropia — Using Convex (Converging) Lens',
+            '#16a34a', '#dcfce7', '#14532d', imgHyp,
+            isPa ? [
+              'ਦੋਸ਼: ਨੇੜੇ ਦੀਆਂ ਵਸਤੂਆਂ (25 cm) ਧੁੰਦਲੀਆਂ ਦਿਸਦੀਆਂ ਹਨ ਕਿਉਂਕਿ ਪ੍ਰਤੀਬਿੰਬ ਰੈਟੀਨਾ ਤੋਂ ਪਿੱਛੇ ਬਣਦਾ ਹੈ।',
+              'ਸੁਧਾਰ: ਢੁਕਵੀਂ ਫੋਕਸ ਦੂਰੀ ਵਾਲਾ ਉੱਤਲ ਲੈਂਜ਼ (Convex Lens, +ve ਸ਼ਕਤੀ) ਕਿਰਨਾਂ ਨੂੰ ਪਹਿਲਾਂ ਹੀ ਥੋੜ੍ਹਾ ਇਕੱਠਾ ਕਰ ਦਿੰਦਾ ਹੈ।',
+              'ਨਤੀਜਾ: ਕਿਰਨਾਂ ਦੋਸ਼-ਯੁਕਤ ਨੇੜੇ ਦੇ ਬਿੰਦੂ N\' ਤੋਂ ਆਉਂਦੀਆਂ ਪ੍ਰਤੀਤ ਹੁੰਦੀਆਂ ਹਨ ਅਤੇ ਤਿੱਖਾ ਪ੍ਰਤੀਬਿੰਬ ਸਿੱਧਾ ਰੈਟੀਨਾ ਉੱਤੇ ਬਣਦਾ ਹੈ।'
+            ] : [
+              'Defect: Nearby objects (25 cm) look blurry because diverging rays converge behind the retina.',
+              'Correction: A Convex (converging) lens of suitable positive power adds extra converging power to incoming rays.',
+              'Result: Rays appear to come from the shifted near point N\', focusing sharply ON the retina.'
+            ]
+          );
+
+          // Bottom Formula Strip
+          c2.fillStyle = '#fef3c7';
+          c2.fillRect(44, p2.y, W - 88, 48);
+          c2.strokeStyle = '#f59e0b';
+          c2.lineWidth = 1.6;
+          c2.strokeRect(44, p2.y, W - 88, 48);
+          c2.fillStyle = '#78350f';
+          c2.font = 'bold 17px "Inter", "Noto Sans Gurmukhi", sans-serif';
+          c2.fillText(
+            isPa
+              ? 'ਬੋਰਡ ਫਾਰਮੂਲਾ:  P = 1 / f (m)   |   Myopia = ਅਵਤਲ ਲੈਂਜ਼ (−D)   |   Hypermetropia = ਉੱਤਲ ਲੈਂਜ਼ (+D)'
+              : 'Board Formula:  P = 1 / f (m)   |   Myopia = Concave Lens (−D)   |   Hypermetropia = Convex Lens (+D)',
+            62, p2.y + 30
+          );
+
+          finalizeWorksheetPdf();
+        }
+        imgMyo.onload = onBothLoaded;
+        imgMyo.onerror = onBothLoaded;
+        imgHyp.onload = onBothLoaded;
+        imgHyp.onerror = onBothLoaded;
+        imgMyo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgs.myopiaFixed);
+        imgHyp.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgs.hyperFixed);
+      } else {
+        finalizeWorksheetPdf();
+      }
     });
   }
 
@@ -2639,6 +2756,565 @@ body.dark-mode .diagram-wrap * {
 })();
 </script>
 
+
+<!-- AMAREDU_CORRECTION_RAYS_START -->
+<style id="aedCorrectionRaysCss">
+  .aed-ray-section {
+    background: var(--card, #ffffff);
+    border: 1.5px solid var(--border, #e2e8f0);
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 16px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+  .aed-ray-hdr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--border, #e2e8f0);
+  }
+  .aed-ray-title-wrap h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink, #0f172a);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .aed-ray-title-wrap p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted, #475569);
+    font-weight: 600;
+  }
+  .aed-ray-badge {
+    background: linear-gradient(135deg, #1d4ed8, #0284c7);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.2px;
+  }
+  .aed-ray-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 860px) {
+    .aed-ray-grid { grid-template-columns: 1fr; }
+  }
+  .aed-ray-card {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .aed-ray-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .aed-ray-card-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+  }
+  .aed-ray-card-title.myo { color: #1d4ed8; }
+  .aed-ray-card-title.hyp { color: #15803d; }
+  .aed-ray-toggle {
+    display: inline-flex;
+    background: #e2e8f0;
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .aed-ray-tbtn {
+    border: none;
+    background: transparent;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .aed-ray-tbtn.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  }
+  .aed-ray-tbtn.active.fix-myo { background: #1d4ed8; color: #ffffff; }
+  .aed-ray-tbtn.active.fix-hyp { background: #15803d; color: #ffffff; }
+  .aed-ray-tbtn.active.def-btn { background: #dc2626; color: #ffffff; }
+  .aed-ray-svg-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 4px;
+  }
+  .aed-ray-svg-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .aed-ray-note {
+    background: #eff6ff;
+    border-left: 4px solid #1d4ed8;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #1e293b;
+    font-weight: 600;
+  }
+  .aed-ray-note.hyp {
+    background: #f0fdf4;
+    border-left-color: #15803d;
+  }
+  .aed-ray-formula-bar {
+    margin-top: 14px;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #78350f;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .aed-ray-jump-btn {
+    background: linear-gradient(135deg, #0f766e, #0d9488) !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+  }
+  /* Dark Mode high-contrast overrides */
+  body.dark-mode .aed-ray-section {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+  }
+  body.dark-mode .aed-ray-hdr {
+    border-bottom-color: #334155 !important;
+  }
+  body.dark-mode .aed-ray-title-wrap h2 {
+    color: #f8fafc !important;
+  }
+  body.dark-mode .aed-ray-title-wrap p {
+    color: #cbd5e1 !important;
+  }
+  body.dark-mode .aed-ray-card {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+  }
+  body.dark-mode .aed-ray-card-title.myo { color: #93c5fd !important; }
+  body.dark-mode .aed-ray-card-title.hyp { color: #86efac !important; }
+  body.dark-mode .aed-ray-toggle {
+    background: #1e293b !important;
+    border: 1px solid #475569;
+  }
+  body.dark-mode .aed-ray-tbtn {
+    color: #cbd5e1 !important;
+  }
+  body.dark-mode .aed-ray-tbtn.active.fix-myo { background: #2563eb !important; color: #ffffff !important; }
+  body.dark-mode .aed-ray-tbtn.active.fix-hyp { background: #16a34a !important; color: #ffffff !important; }
+  body.dark-mode .aed-ray-tbtn.active.def-btn { background: #dc2626 !important; color: #ffffff !important; }
+  body.dark-mode .aed-ray-svg-box {
+    background: #ffffff !important;
+    border-color: #475569 !important;
+  }
+  body.dark-mode .aed-ray-note {
+    background: #172554 !important;
+    color: #e2e8f0 !important;
+    border-left-color: #60a5fa !important;
+  }
+  body.dark-mode .aed-ray-note.hyp {
+    background: #052e16 !important;
+    color: #e2e8f0 !important;
+    border-left-color: #4ade80 !important;
+  }
+  body.dark-mode .aed-ray-formula-bar {
+    background: #422006 !important;
+    border-color: #d97706 !important;
+    color: #fef3c7 !important;
+  }
+</style>
+
+<script id="aedCorrectionRaysScript">
+(function() {
+  if (window.__aedCorrectionRaysInit) return;
+  window.__aedCorrectionRaysInit = true;
+
+  var myoState = 'corrected'; // 'corrected' | 'defective'
+  var hypState = 'corrected'; // 'corrected' | 'defective'
+
+  function getLang() {
+    var l = (document.documentElement.lang || '').toLowerCase();
+    return l.indexOf('en') === 0 ? 'en' : 'pa';
+  }
+
+  // Pure standalone SVG generator (explicit inline styles so it renders 100% identically in DOM & PDF Canvas!)
+  function buildMyopiaRaySvg(lang, state) {
+    var isPa = (lang !== 'en');
+    var isFix = (state !== 'defective');
+    var titleTxt = isFix
+      ? (isPa ? 'ਅਵਤਲ ਲੈਂਜ਼ ਨਾਲ ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ ਦਾ ਸੁਧਾਰ' : 'Correction of Myopia (Concave Lens)')
+      : (isPa ? 'ਬਿਨਾਂ ਲੈਂਜ਼: ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ ਵਾਲੀ ਅੱਖ' : 'Without Lens: Myopic Eye');
+    var infTxt = isPa ? 'ਦੂਰ ਵਸਤੂ (∞) ਤੋਂ ਸਮਾਨਾਂਤਰ ਕਿਰਨਾਂ' : 'Parallel rays from distant object (∞)';
+    var lensTxt = isPa ? 'ਅਵਤਲ ਲੈਂਜ਼' : 'Concave Lens';
+    var lensSub = isPa ? '(Diverging)' : '(Diverging)';
+    var farPtTxt = isPa ? "ਦੂਰ-ਬਿੰਦੂ O'" : "Far Point O'";
+    var eyeLensTxt = isPa ? 'ਅੱਖ ਦਾ ਲੈਂਜ਼' : 'Eye Lens';
+    var retTxt = isPa ? 'ਰੈਟੀਨਾ (Retina)' : 'Retina';
+    var focusTxt = isFix
+      ? (isPa ? 'ਰੈਟੀਨਾ ਉੱਤੇ ਤਿੱਖਾ ਪ੍ਰਤੀਬਿੰਬ ✓' : 'Sharp Image ON Retina ✓')
+      : (isPa ? 'ਪ੍ਰਤੀਬਿੰਬ ਰੈਟੀਨਾ ਤੋਂ ਅੱਗੇ ✗' : 'Image IN FRONT of Retina ✗');
+    var badgeBg = isFix ? '#dcfce7' : '#fee2e2';
+    var badgeStroke = isFix ? '#16a34a' : '#dc2626';
+    var badgeCol = isFix ? '#166534' : '#991b1b';
+
+    var raysMarkup = '';
+    if (isFix) {
+      // Exact collinear geometry: Virtual Far Point O'(68,165) -> Concave lens (220,146)/(220,184) -> Eye lens INSIDE (348,130)/(348,200) -> Retina (494,165)
+      raysMarkup =
+        '<line x1="68" y1="165" x2="220" y2="146" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,5" />' +
+        '<line x1="68" y1="165" x2="220" y2="184" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,5" />' +
+        '<circle cx="68" cy="165" r="5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />' +
+        '<text x="72" y="196" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0369a1" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + farPtTxt + '</text>' +
+        // Concave (biconcave) lens at x=220, y=94..236
+        '<path d="M210,94 Q222,165 210,236 L230,236 Q218,165 230,94 Z" fill="#dbeafe" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="2.6" />' +
+        '<text x="220" y="76" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d4ed8" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + lensTxt + '</text>' +
+        '<text x="220" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3b82f6" font-family="Inter, sans-serif">' + lensSub + '</text>' +
+        // Incident parallel rays (upper y=146, lower y=184)
+        '<line x1="24" y1="146" x2="220" y2="146" stroke="#dc2626" stroke-width="2.6" />' +
+        '<polygon points="94,141 106,146 94,151" fill="#dc2626" />' +
+        '<line x1="24" y1="184" x2="220" y2="184" stroke="#dc2626" stroke-width="2.6" />' +
+        '<polygon points="94,179 106,184 94,189" fill="#dc2626" />' +
+        // Diverged rays entering cleanly INSIDE eye lens: (220,146)->(348,130) and (220,184)->(348,200)
+        '<line x1="220" y1="146" x2="348" y2="130" stroke="#1d4ed8" stroke-width="2.6" />' +
+        '<polygon points="280,134 292,137 281,144" fill="#1d4ed8" />' +
+        '<line x1="220" y1="184" x2="348" y2="200" stroke="#1d4ed8" stroke-width="2.6" />' +
+        '<polygon points="281,186 292,193 280,196" fill="#1d4ed8" />' +
+        // Refracted rays inside eye to sharp point ON retina (494,165)
+        '<line x1="348" y1="130" x2="494" y2="165" stroke="#15803d" stroke-width="2.8" />' +
+        '<polygon points="418,142 430,150 416,151" fill="#15803d" />' +
+        '<line x1="348" y1="200" x2="494" y2="165" stroke="#15803d" stroke-width="2.8" />' +
+        '<polygon points="416,179 430,180 418,188" fill="#15803d" />' +
+        '<circle cx="494" cy="165" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2" />';
+    } else {
+      // Defective Myopia: parallel rays enter cleanly INSIDE eye lens (y=136 & y=194) and focus IN FRONT of retina at x=444
+      raysMarkup =
+        '<line x1="36" y1="136" x2="348" y2="136" stroke="#dc2626" stroke-width="2.6" />' +
+        '<polygon points="150,131 162,136 150,141" fill="#dc2626" />' +
+        '<line x1="36" y1="194" x2="348" y2="194" stroke="#dc2626" stroke-width="2.6" />' +
+        '<polygon points="150,189 162,194 150,199" fill="#dc2626" />' +
+        '<line x1="348" y1="136" x2="444" y2="165" stroke="#dc2626" stroke-width="2.8" />' +
+        '<line x1="348" y1="194" x2="444" y2="165" stroke="#dc2626" stroke-width="2.8" />' +
+        '<line x1="444" y1="165" x2="492" y2="180" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,4" />' +
+        '<line x1="444" y1="165" x2="492" y2="150" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,4" />' +
+        '<circle cx="444" cy="165" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2" />';
+    }
+
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 325" width="560" height="325">' +
+        '<rect x="0" y="0" width="560" height="325" rx="10" fill="#ffffff" />' +
+        // Top header bar
+        '<rect x="10" y="8" width="540" height="32" rx="8" fill="' + (isFix ? '#eff6ff' : '#fef2f2') + '" stroke="' + (isFix ? '#bfdbfe' : '#fecaca') + '" stroke-width="1.2" />' +
+        '<text x="280" y="29" text-anchor="middle" font-size="14.5" font-weight="800" fill="' + (isFix ? '#1e3a8a' : '#991b1b') + '" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + titleTxt + '</text>' +
+        // Optical principal axis
+        '<line x1="16" y1="165" x2="538" y2="165" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6,5" />' +
+        // Eyeball outer sclera + cornea bulge
+        '<path d="M352,113 A82,70 0 1,1 352,217 Q324,165 352,113 Z" fill="#f8fafc" stroke="#334155" stroke-width="3" />' +
+        // Retina inner arc (highlighted amber/reddish inner lining on right side)
+        '<path d="M460,104 A78,66 0 0,1 460,226" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round" />' +
+        // Optic nerve stub
+        '<path d="M495,180 L530,192 M492,194 L526,208" stroke="#64748b" stroke-width="3" stroke-linecap="round" />' +
+        // Eye crystalline lens at x=348
+        '<ellipse cx="348" cy="165" rx="13" ry="44" fill="#bae6fd" fill-opacity="0.85" stroke="#0369a1" stroke-width="2.4" />' +
+        // Rays + corrective lens
+        raysMarkup +
+        // Labels
+        '<text x="108" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#475569" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + infTxt + '</text>' +
+        '<text x="350" y="96" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + eyeLensTxt + '</text>' +
+        '<text x="488" y="96" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + retTxt + '</text>' +
+        // Bottom status pill
+        '<rect x="120" y="274" width="320" height="34" rx="17" fill="' + badgeBg + '" stroke="' + badgeStroke + '" stroke-width="1.6" />' +
+        '<text x="280" y="296" text-anchor="middle" font-size="14" font-weight="800" fill="' + badgeCol + '" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + focusTxt + '</text>' +
+      '</svg>'
+    );
+  }
+
+  function buildHypermetropiaRaySvg(lang, state) {
+    var isPa = (lang !== 'en');
+    var isFix = (state !== 'defective');
+    var titleTxt = isFix
+      ? (isPa ? 'ਉੱਤਲ ਲੈਂਜ਼ ਨਾਲ ਦੂਰ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ ਦਾ ਸੁਧਾਰ' : 'Correction of Hypermetropia (Convex Lens)')
+      : (isPa ? 'ਬਿਨਾਂ ਲੈਂਜ਼: ਦੂਰ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ ਵਾਲੀ ਅੱਖ' : 'Without Lens: Hypermetropic Eye');
+    var nearPtTxt = isPa ? 'ਨੇੜੇ ਦਾ ਬਿੰਦੂ N (25 cm)' : 'Near Point N (25 cm)';
+    var shiftedTxt = isPa ? "ਦੋਸ਼-ਯੁਕਤ ਬਿੰਦੂ N'" : "Shifted Point N'";
+    var lensTxt = isPa ? 'ਉੱਤਲ ਲੈਂਜ਼' : 'Convex Lens';
+    var lensSub = isPa ? '(Converging)' : '(Converging)';
+    var eyeLensTxt = isPa ? 'ਅੱਖ ਦਾ ਲੈਂਜ਼' : 'Eye Lens';
+    var retTxt = isPa ? 'ਰੈਟੀਨਾ (Retina)' : 'Retina';
+    var focusTxt = isFix
+      ? (isPa ? 'ਰੈਟੀਨਾ ਉੱਤੇ ਤਿੱਖਾ ਪ੍ਰਤੀਬਿੰਬ ✓' : 'Sharp Image ON Retina ✓')
+      : (isPa ? 'ਪ੍ਰਤੀਬਿੰਬ ਰੈਟੀਨਾ ਤੋਂ ਪਿੱਛੇ ✗' : 'Image BEHIND Retina ✗');
+    var badgeBg = isFix ? '#dcfce7' : '#fee2e2';
+    var badgeStroke = isFix ? '#16a34a' : '#dc2626';
+    var badgeCol = isFix ? '#166534' : '#991b1b';
+
+    var raysMarkup = '';
+    if (isFix) {
+      // Exact collinear geometry: Shifted N'(44,165) -> Convex lens (232,144)/(232,186) -> Eye lens INSIDE (348,131)/(348,199) -> Retina (494,165)
+      raysMarkup =
+        '<line x1="44" y1="165" x2="232" y2="144" stroke="#7c3aed" stroke-width="1.9" stroke-dasharray="5,5" />' +
+        '<line x1="44" y1="165" x2="232" y2="186" stroke="#7c3aed" stroke-width="1.9" stroke-dasharray="5,5" />' +
+        '<circle cx="44" cy="165" r="5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5" />' +
+        '<text x="64" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + shiftedTxt + '</text>' +
+        // Convex (biconvex) lens at x=232, y=94..236
+        '<path d="M232,94 Q252,165 232,236 Q212,165 232,94 Z" fill="#dcfce7" fill-opacity="0.88" stroke="#15803d" stroke-width="2.6" />' +
+        '<text x="232" y="76" text-anchor="middle" font-size="13.5" font-weight="800" fill="#15803d" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + lensTxt + '</text>' +
+        '<text x="232" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16a34a" font-family="Inter, sans-serif">' + lensSub + '</text>' +
+        // Diverging rays from Normal Near Point N(138,165) to convex lens (232,144) and (232,186)
+        '<line x1="138" y1="165" x2="232" y2="144" stroke="#dc2626" stroke-width="2.6" />' +
+        '<polygon points="184,150 196,152 187,160" fill="#dc2626" />' +
+        '<line x1="138" y1="165" x2="232" y2="186" stroke="#dc2626" stroke-width="2.6" />' +
+        '<polygon points="187,170 196,178 184,180" fill="#dc2626" />' +
+        '<circle cx="138" cy="165" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />' +
+        '<text x="142" y="220" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + nearPtTxt + '</text>' +
+        // Partially converged rays entering cleanly INSIDE eye lens: (232,144)->(348,131) and (232,186)->(348,199)
+        '<line x1="232" y1="144" x2="348" y2="131" stroke="#15803d" stroke-width="2.6" />' +
+        '<polygon points="286,133 298,137 287,143" fill="#15803d" />' +
+        '<line x1="232" y1="186" x2="348" y2="199" stroke="#15803d" stroke-width="2.6" />' +
+        '<polygon points="287,187 298,193 286,197" fill="#15803d" />' +
+        // Refracted rays inside eye focusing sharply ON retina (494,165)
+        '<line x1="348" y1="131" x2="494" y2="165" stroke="#15803d" stroke-width="2.8" />' +
+        '<polygon points="418,142 430,150 416,152" fill="#15803d" />' +
+        '<line x1="348" y1="199" x2="494" y2="165" stroke="#15803d" stroke-width="2.8" />' +
+        '<polygon points="416,178 430,180 418,188" fill="#15803d" />' +
+        '<circle cx="494" cy="165" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2" />';
+    } else {
+      // Defective Hypermetropia: diverging rays from N(138,165) enter cleanly INSIDE eye lens (y=134 & y=196) and converge BEHIND retina at x=534
+      raysMarkup =
+        '<line x1="138" y1="165" x2="348" y2="134" stroke="#dc2626" stroke-width="2.6" />' +
+        '<polygon points="236,146 248,149 238,156" fill="#dc2626" />' +
+        '<line x1="138" y1="165" x2="348" y2="196" stroke="#dc2626" stroke-width="2.6" />' +
+        '<polygon points="238,174 248,181 236,184" fill="#dc2626" />' +
+        '<circle cx="138" cy="165" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />' +
+        '<text x="138" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + nearPtTxt + '</text>' +
+        '<line x1="348" y1="134" x2="494" y2="158" stroke="#dc2626" stroke-width="2.6" />' +
+        '<line x1="348" y1="196" x2="494" y2="172" stroke="#dc2626" stroke-width="2.6" />' +
+        '<line x1="494" y1="158" x2="534" y2="165" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,4" />' +
+        '<line x1="494" y1="172" x2="534" y2="165" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,4" />' +
+        '<circle cx="534" cy="165" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2" />';
+    }
+
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 325" width="560" height="325">' +
+        '<rect x="0" y="0" width="560" height="325" rx="10" fill="#ffffff" />' +
+        '<rect x="10" y="8" width="540" height="32" rx="8" fill="' + (isFix ? '#f0fdf4' : '#fef2f2') + '" stroke="' + (isFix ? '#bbf7d0' : '#fecaca') + '" stroke-width="1.2" />' +
+        '<text x="280" y="29" text-anchor="middle" font-size="14.5" font-weight="800" fill="' + (isFix ? '#14532d' : '#991b1b') + '" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + titleTxt + '</text>' +
+        '<line x1="16" y1="165" x2="546" y2="165" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6,5" />' +
+        '<path d="M352,113 A82,70 0 1,1 352,217 Q324,165 352,113 Z" fill="#f8fafc" stroke="#334155" stroke-width="3" />' +
+        '<path d="M460,104 A78,66 0 0,1 460,226" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round" />' +
+        '<path d="M495,180 L525,192 M492,194 L520,208" stroke="#64748b" stroke-width="3" stroke-linecap="round" />' +
+        '<ellipse cx="348" cy="165" rx="13" ry="44" fill="#bae6fd" fill-opacity="0.85" stroke="#0369a1" stroke-width="2.4" />' +
+        raysMarkup +
+        '<text x="350" y="96" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + eyeLensTxt + '</text>' +
+        '<text x="486" y="96" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + retTxt + '</text>' +
+        '<rect x="120" y="274" width="320" height="34" rx="17" fill="' + badgeBg + '" stroke="' + badgeStroke + '" stroke-width="1.6" />' +
+        '<text x="280" y="296" text-anchor="middle" font-size="14" font-weight="800" fill="' + badgeCol + '" font-family="Noto Sans Gurmukhi, Inter, sans-serif">' + focusTxt + '</text>' +
+      '</svg>'
+    );
+  }
+
+  // Expose builders globally so the A4 PDF Worksheet generator can render Page 2 directly!
+  window.__aedBuildCorrectionRaySvgs = function(lang) {
+    return {
+      myopiaFixed: buildMyopiaRaySvg(lang, 'corrected'),
+      hyperFixed: buildHypermetropiaRaySvg(lang, 'corrected')
+    };
+  };
+
+  function updateCorrectionSection() {
+    var lang = getLang();
+    var isPa = (lang !== 'en');
+    var sec = document.getElementById('aedCorrectionRaySection');
+    if (!sec) return;
+
+    var el = function(id) { return document.getElementById(id); };
+    el('aedRaySecTitle').textContent = isPa
+      ? '📐 ਬੋਰਡ-ਪ੍ਰੀਖਿਆ ਸੁਧਾਰ ਕਿਰਨ-ਚਿੱਤਰ (ਲੈਂਜ਼ ਸਮੇਤ)'
+      : '📐 Board-Exam Correction Ray Diagrams (With Lenses)';
+    el('aedRaySecSub').textContent = isPa
+      ? 'PSEB / NCERT ਜਮਾਤ 10 ਬੋਰਡ ਪ੍ਰੀਖਿਆ ਲਈ ਅਵਤਲ ਅਤੇ ਉੱਤਲ ਲੈਂਜ਼ ਲਗਾ ਕੇ ਦ੍ਰਿਸ਼ਟੀ-ਦੋਸ਼ਾਂ ਦਾ ਸੁਧਾਰ'
+      : 'PSEB / NCERT Class 10 Board Exam ray diagrams showing concave & convex corrective lenses in front of the eye';
+    el('aedRaySecBadge').textContent = isPa ? '⭐ 3–5 ਅੰਕ ਬੋਰਡ ਪ੍ਰਸ਼ਨ' : '⭐ 3–5 Marks Board Q';
+
+    el('aedMyoTitle').textContent = isPa
+      ? '1. ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ (Myopia) — ਅਵਤਲ ਲੈਂਜ਼'
+      : '1. Myopia Correction — Concave Lens';
+    el('aedHypTitle').textContent = isPa
+      ? '2. ਦੂਰ-ਦ੍ਰਿਸ਼ਟੀ ਦੋਸ਼ (Hypermetropia) — ਉੱਤਲ ਲੈਂਜ਼'
+      : '2. Hypermetropia Correction — Convex Lens';
+
+    el('btnMyoDef').textContent = isPa ? 'ਬਿਨਾਂ ਲੈਂਜ਼ (ਦੋਸ਼)' : 'Without Lens';
+    el('btnMyoFix').textContent = isPa ? 'ਅਵਤਲ ਲੈਂਜ਼ (ਸੁਧਾਰ)' : 'Concave Lens (Fix)';
+    el('btnHypDef').textContent = isPa ? 'ਬਿਨਾਂ ਲੈਂਜ਼ (ਦੋਸ਼)' : 'Without Lens';
+    el('btnHypFix').textContent = isPa ? 'ਉੱਤਲ ਲੈਂਜ਼ (ਸੁਧਾਰ)' : 'Convex Lens (Fix)';
+
+    el('btnMyoDef').classList.toggle('active', myoState === 'defective');
+    el('btnMyoFix').classList.toggle('active', myoState === 'corrected');
+    el('btnHypDef').classList.toggle('active', hypState === 'defective');
+    el('btnHypFix').classList.toggle('active', hypState === 'corrected');
+
+    el('aedMyoSvgBox').innerHTML = buildMyopiaRaySvg(lang, myoState);
+    el('aedHypSvgBox').innerHTML = buildHypermetropiaRaySvg(lang, hypState);
+
+    el('aedMyoNote').innerHTML = isPa
+      ? (myoState === 'corrected'
+          ? '<strong>ਸੁਧਾਰ ਵਿਧੀ:</strong> ਢੁਕਵੀਂ ਫੋਕਸ ਦੂਰੀ ਵਾਲਾ <strong>ਅਵਤਲ ਲੈਂਜ਼ (Concave Lens, -ve power)</strong> ਦੂਰ ਤੋਂ ਆਉਂਦੀਆਂ ਸਮਾਨਾਂਤਰ ਕਿਰਨਾਂ ਨੂੰ ਥੋੜ੍ਹਾ ਫੈਲਾ (diverge) ਦਿੰਦਾ ਹੈ ਤਾਂ ਜੋ ਉਹ ਦੂਰ-ਬਿੰਦੂ O\' ਤੋਂ ਆਉਂਦੀਆਂ ਪ੍ਰਤੀਤ ਹੋਣ ਅਤੇ ਅੱਖ ਦਾ ਲੈਂਜ਼ ਉਨ੍ਹਾਂ ਨੂੰ ਸਿੱਧਾ <strong>ਰੈਟੀਨਾ ਉੱਤੇ</strong> ਫੋਕਸ ਕਰ ਦੇਵੇ।'
+          : '<strong>ਦੋਸ਼:</strong> ਅੱਖ ਦੇ ਗੋਲੇ ਦੇ ਲੰਬੇ ਹੋਣ ਜਾਂ ਲੈਂਜ਼ ਦੀ ਵਕਰਤਾ ਵਧਣ ਕਾਰਨ ਦੂਰ ਵਸਤੂ ਦਾ ਪ੍ਰਤੀਬਿੰਬ <strong>ਰੈਟੀਨਾ ਤੋਂ ਅੱਗੇ</strong> ਬਣਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਦੂਰ ਦੀਆਂ ਵਸਤੂਆਂ ਧੁੰਦਲੀਆਂ ਦਿਸਦੀਆਂ ਹਨ।')
+      : (myoState === 'corrected'
+          ? '<strong>How It Fixes Vision:</strong> A <strong>Concave (diverging) lens (-ve power)</strong> slightly diverges incoming parallel rays so they appear to come from the eye\'s far point O\', letting the eye lens focus them sharply <strong>ON the retina</strong>.'
+          : '<strong>Defect:</strong> Due to excessive curvature of the eye lens or elongation of the eyeball, parallel rays from a distant object focus <strong>in front of the retina</strong>.');
+
+    el('aedHypNote').innerHTML = isPa
+      ? (hypState === 'corrected'
+          ? '<strong>ਸੁਧਾਰ ਵਿਧੀ:</strong> ਢੁਕਵੀਂ ਫੋਕਸ ਦੂਰੀ ਵਾਲਾ <strong>ਉੱਤਲ ਲੈਂਜ਼ (Convex Lens, +ve power)</strong> ਨੇੜੇ ਦੇ ਬਿੰਦੂ N (25 cm) ਤੋਂ ਆਉਂਦੀਆਂ ਕਿਰਨਾਂ ਨੂੰ ਪਹਿਲਾਂ ਹੀ ਥੋੜ੍ਹਾ ਇਕੱਠਾ (converge) ਕਰ ਦਿੰਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਅੱਖ ਦਾ ਲੈਂਜ਼ ਪ੍ਰਤੀਬਿੰਬ ਸਿੱਧਾ <strong>ਰੈਟੀਨਾ ਉੱਤੇ</strong> ਬਣਾਉਂਦਾ ਹੈ।'
+          : '<strong>ਦੋਸ਼:</strong> ਅੱਖ ਦੇ ਗੋਲੇ ਦੇ ਛੋਟੇ ਹੋਣ ਜਾਂ ਲੈਂਜ਼ ਦੀ ਫੋਕਸ ਦੂਰੀ ਵਧਣ ਕਾਰਨ ਨੇੜੇ ਦੀ ਵਸਤੂ (25 cm) ਦਾ ਪ੍ਰਤੀਬਿੰਬ <strong>ਰੈਟੀਨਾ ਤੋਂ ਪਿੱਛੇ</strong> ਬਣਦਾ ਹੈ।')
+      : (hypState === 'corrected'
+          ? '<strong>How It Fixes Vision:</strong> A <strong>Convex (converging) lens (+ve power)</strong> adds extra converging power to rays from the normal near point N (25 cm) so they appear to come from N\' and focus sharply <strong>ON the retina</strong>.'
+          : '<strong>Defect:</strong> Due to too-short eyeball or too-long focal length of the eye lens, rays from a nearby object (25 cm) converge <strong>behind the retina</strong>.');
+
+    el('aedRayFormulaBar').innerHTML = isPa
+      ? '<span>🧮 <strong>ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ:</strong> P = 1 / f (ਮੀਟਰ ਵਿੱਚ)</span><span>🔵 <strong>Myopia:</strong> ਅਵਤਲ ਲੈਂਜ਼ (f, P = −ve) &nbsp;|&nbsp; 🟢 <strong>Hypermetropia:</strong> ਉੱਤਲ ਲੈਂਜ਼ (f, P = +ve)</span>'
+      : '<span>🧮 <strong>Lens Power:</strong> P = 1 / f (in metres)</span><span>🔵 <strong>Myopia:</strong> Concave Lens (f, P = −ve) &nbsp;|&nbsp; 🟢 <strong>Hypermetropia:</strong> Convex Lens (f, P = +ve)</span>';
+
+    var jBtn = document.getElementById('aedBtnJumpRays');
+    if (jBtn) {
+      jBtn.textContent = isPa ? '📐 ਸੁਧਾਰ ਕਿਰਨ-ਚਿੱਤਰ (ਲੈਂਜ਼)' : '📐 Correction Ray Diagrams';
+    }
+  }
+
+  function mountCorrectionSection() {
+    var main = document.querySelector('main');
+    if (!main || document.getElementById('aedCorrectionRaySection')) return;
+
+    var sec = document.createElement('section');
+    sec.id = 'aedCorrectionRaySection';
+    sec.className = 'aed-ray-section';
+    sec.innerHTML =
+      '<div class="aed-ray-hdr">' +
+        '<div class="aed-ray-title-wrap">' +
+          '<h2 id="aedRaySecTitle"></h2>' +
+          '<p id="aedRaySecSub"></p>' +
+        '</div>' +
+        '<span class="aed-ray-badge" id="aedRaySecBadge"></span>' +
+      '</div>' +
+      '<div class="aed-ray-grid">' +
+        '<div class="aed-ray-card">' +
+          '<div class="aed-ray-card-top">' +
+            '<h3 class="aed-ray-card-title myo" id="aedMyoTitle"></h3>' +
+            '<div class="aed-ray-toggle">' +
+              '<button type="button" class="aed-ray-tbtn def-btn" id="btnMyoDef"></button>' +
+              '<button type="button" class="aed-ray-tbtn fix-myo active" id="btnMyoFix"></button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="aed-ray-svg-box" id="aedMyoSvgBox"></div>' +
+          '<div class="aed-ray-note" id="aedMyoNote"></div>' +
+        '</div>' +
+        '<div class="aed-ray-card">' +
+          '<div class="aed-ray-card-top">' +
+            '<h3 class="aed-ray-card-title hyp" id="aedHypTitle"></h3>' +
+            '<div class="aed-ray-toggle">' +
+              '<button type="button" class="aed-ray-tbtn def-btn" id="btnHypDef"></button>' +
+              '<button type="button" class="aed-ray-tbtn fix-hyp active" id="btnHypFix"></button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="aed-ray-svg-box" id="aedHypSvgBox"></div>' +
+          '<div class="aed-ray-note hyp" id="aedHypNote"></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="aed-ray-formula-bar" id="aedRayFormulaBar"></div>';
+
+    var explorePanel = document.getElementById('explorePanel');
+    if (explorePanel && explorePanel.parentNode) {
+      explorePanel.parentNode.insertBefore(sec, explorePanel.nextSibling);
+    } else {
+      main.appendChild(sec);
+    }
+
+    // Add 1-tap Jump Button next to #btnOpenZoom in toolbar
+    var zoomBtn = document.getElementById('btnOpenZoom');
+    if (zoomBtn && zoomBtn.parentNode && !document.getElementById('aedBtnJumpRays')) {
+      var jBtn = document.createElement('button');
+      jBtn.type = 'button';
+      jBtn.id = 'aedBtnJumpRays';
+      jBtn.className = 'aed-ray-jump-btn';
+      jBtn.addEventListener('click', function() {
+        var target = document.getElementById('aedCorrectionRaySection');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      zoomBtn.parentNode.insertBefore(jBtn, zoomBtn);
+    }
+
+    document.getElementById('btnMyoDef').addEventListener('click', function() { myoState = 'defective'; updateCorrectionSection(); });
+    document.getElementById('btnMyoFix').addEventListener('click', function() { myoState = 'corrected'; updateCorrectionSection(); });
+    document.getElementById('btnHypDef').addEventListener('click', function() { hypState = 'defective'; updateCorrectionSection(); });
+    document.getElementById('btnHypFix').addEventListener('click', function() { hypState = 'corrected'; updateCorrectionSection(); });
+
+    // Hide in Draw/Quiz modes if needed, keep visible in Explore & Exam modes
+    function syncVisibility() {
+      var isDraw = document.getElementById('drawPanel') && !document.getElementById('drawPanel').classList.contains('hidden');
+      var isQuiz = document.getElementById('quizPanel') && !document.getElementById('quizPanel').classList.contains('hidden');
+      sec.style.display = (isDraw || isQuiz) ? 'none' : '';
+    }
+    document.querySelectorAll('.mode-btn').forEach(function(b) {
+      b.addEventListener('click', function() { setTimeout(syncVisibility, 30); });
+    });
+
+    updateCorrectionSection();
+    syncVisibility();
+
+    var obs = new MutationObserver(updateCorrectionSection);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountCorrectionSection);
+  } else {
+    mountCorrectionSection();
+  }
+})();
+</script>
+<!-- AMAREDU_CORRECTION_RAYS_END -->
 
 </body>
 </html>
