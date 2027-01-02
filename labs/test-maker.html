@@ -142,7 +142,7 @@
       margin-top: 12px;
     }
     .abtn {
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 12px;
       border: none;
       font-size: 13.5px;
@@ -152,22 +152,63 @@
     }
     .abtn-gen { background: linear-gradient(135deg, #4f46e5, #0284c7); }
     .abtn-print { background: linear-gradient(135deg, #059669, #047857); }
-    .abtn-copy { background: linear-gradient(135deg, #d97706, #b45309); }
 
-    /* Printable A4 Paper Sheet (ALWAYS crisp white + dark ink!) */
+    /* Printable A4 Paper Sheet (Crisp White + Brand Protection) */
     .paper-sheet {
+      position: relative;
       background: #ffffff;
       color: #0f172a;
       border: 1.5px solid #cbd5e1;
       border-radius: 14px;
       padding: 22px 24px;
       box-shadow: 0 12px 32px rgba(2,6,23,0.12);
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
     }
-    .paper-hdr {
-      text-align: center;
+    .paper-wm {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      font-size: 56px;
+      font-weight: 900;
+      color: rgba(15, 61, 94, 0.055);
+      transform: rotate(-28deg);
+      letter-spacing: 3px;
+      z-index: 0;
+    }
+    .paper-content { position: relative; z-index: 1; }
+    .paper-hdr-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       border-bottom: 2px solid #0f172a;
       padding-bottom: 8px;
       margin-bottom: 10px;
+    }
+    .paper-brand-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #0f3d5e;
+      font-size: 11px;
+      font-weight: 900;
+      color: #0f3d5e;
+      white-space: nowrap;
+    }
+    .paper-set-box {
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 2px solid #0f172a;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      text-align: center;
     }
     .paper-meta {
       display: flex;
@@ -180,6 +221,16 @@
       border-bottom: 1px dashed #64748b;
       margin-bottom: 12px;
     }
+    .sec-bar {
+      background: #f1f5f9;
+      border-left: 4px solid #0f3d5e;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 900;
+      margin: 10px 0 8px;
+      display: flex;
+      justify-content: space-between;
+    }
     .q-cols-2 {
       column-count: 2;
       column-gap: 22px;
@@ -191,7 +242,7 @@
     .q-item {
       break-inside: avoid;
       page-break-inside: avoid;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
       font-size: 12.5px;
       line-height: 1.42;
     }
@@ -228,8 +279,8 @@
       border-top: 1px solid #cbd5e1;
       text-align: center;
       font-size: 10.5px;
-      font-weight: 700;
-      color: #475569;
+      font-weight: 800;
+      color: #334155;
     }
 
     @media print {
@@ -247,7 +298,7 @@
   <header class="hdr no-print">
     <div>
       <div class="hdr-title" id="hdrTitle">🖨️ AmaЯEduDesk 1-ਕਲਿੱਕ ਅਧਿਆਪਕ ਟੈਸਟ-ਪੇਪਰ ਜਨਰੇਟਰ</div>
-      <div class="hdr-sub" id="hdrSub">PSEB + NCERT • 1,244 MCQs • A4 ਪ੍ਰਿੰਟ / PDF + ਵੱਖਰੀ ਉੱਤਰ-ਕੁੰਜੀ (Answer Key)</div>
+      <div class="hdr-sub" id="hdrSub">PSEB + NCERT • MCQs + Subjective Q&A • A4 ਪ੍ਰਿੰਟ / PDF + ਵੱਖਰੀ ਉੱਤਰ-ਕੁੰਜੀ</div>
     </div>
     <div class="hdr-btns">
       <button type="button" class="hbtn print-cta" id="hdrPrintBtn">🖨️ ਪ੍ਰਿੰਟ / PDF</button>
@@ -274,16 +325,20 @@
     var selectedChs = null;
     var paperMedium = uiLang === 'en' ? 'en' : 'pa'; // 'pa' | 'en' | 'both'
     var qCount = 20;
-    var layoutCols = 2; // 2 or 1
+    var subjCount = 0; // 0, 3, 5, 8 (from live CMS cached solutions!)
+    var layoutCols = 2;
     var includeKey = true;
     var setLabel = 'A';
     var customSchool = '';
     var customTitle = '';
     var generatedQs = [];
+    var generatedSubj = [];
 
     function getChNum(id) {
-      var m = String(id || '').match(/^c\d+_ch(\d+)_/);
-      return m ? parseInt(m[1], 10) : 0;
+      var m = String(id || '').match(/ch(\d+)/i);
+      if (m) return parseInt(m[1], 10);
+      var n = parseInt(String(id || ''), 10);
+      return isNaN(n) ? 0 : n;
     }
 
     function getClassChapters(cls) {
@@ -315,6 +370,23 @@
       });
     }
 
+    function getCmsSubjectivePool() {
+      try {
+        var raw = JSON.parse(localStorage.getItem('amaredu_cms_cache_v6') || 'null');
+        if (!raw || !Array.isArray(raw.solutions)) return [];
+        var chs = ensureSelectedChs();
+        var map = {};
+        chs.forEach(function(n) { map[n] = true; });
+        return raw.solutions.filter(function(s) {
+          if (!s || String(s.cls || '') !== String(selectedCls)) return false;
+          if (!s.q_pa && !s.q_en) return false;
+          if (!s.a_pa && !s.a_en) return false; // skip PDF-only rows
+          var chN = getChNum(s.ch);
+          return chN === 0 || !!map[chN];
+        });
+      } catch (_) { return []; }
+    }
+
     function shuffle(arr) {
       var a = arr.slice();
       for (var i = a.length - 1; i > 0; i--) {
@@ -326,8 +398,9 @@
 
     function generatePaper() {
       var pool = getFilteredPool();
-      if (!pool.length) { generatedQs = []; renderPaper(); return; }
-      generatedQs = shuffle(pool).slice(0, Math.min(qCount, pool.length));
+      generatedQs = pool.length ? shuffle(pool).slice(0, Math.min(qCount, pool.length)) : [];
+      var sPool = subjCount > 0 ? getCmsSubjectivePool() : [];
+      generatedSubj = sPool.length ? shuffle(sPool).slice(0, Math.min(subjCount, sPool.length)) : [];
       renderPaper();
     }
 
@@ -336,8 +409,8 @@
         ? '🖨️ AmaЯEduDesk 1-ਕਲਿੱਕ ਅਧਿਆਪਕ ਟੈਸਟ-ਪੇਪਰ ਜਨਰੇਟਰ'
         : '🖨️ AmaЯEduDesk 1-Click Teacher Test Paper Generator';
       document.getElementById('hdrSub').textContent = uiLang === 'pa'
-        ? 'PSEB + NCERT • 1,244 MCQs • A4 ਪ੍ਰਿੰਟ / PDF + ਵੱਖਰੀ ਉੱਤਰ-ਕੁੰਜੀ (Answer Key)'
-        : 'PSEB + NCERT • 1,244 MCQs • Printable A4 Test + Separate Answer Key';
+        ? 'PSEB + NCERT • MCQs + Subjective Q&A • A4 ਪ੍ਰਿੰਟ / PDF + ਵੱਖਰੀ ਉੱਤਰ-ਕੁੰਜੀ'
+        : 'PSEB + NCERT • MCQs + Subjective Q&A • Printable A4 Test + Separate Answer Key';
       document.getElementById('hdrPrintBtn').textContent = uiLang === 'pa' ? '🖨️ ਪ੍ਰਿੰਟ / PDF' : '🖨️ Print / Save PDF';
       document.getElementById('langBtn').textContent = uiLang === 'pa' ? 'English' : 'ਪੰਜਾਬੀ';
       document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
@@ -349,6 +422,7 @@
       var allChs = getClassChapters(selectedCls);
       var picked = ensureSelectedChs();
       var poolCnt = getFilteredPool().length;
+      var subjAvail = getCmsSubjectivePool().length;
       var halfIdx = Math.ceil(allChs.length / 2);
       var bm1 = allChs.slice(0, 3);
       var t1 = allChs.slice(0, halfIdx);
@@ -359,7 +433,7 @@
           '<div style="font-size:15px;font-weight:900;">⚙️ ' + (uiLang === 'pa' ? 'ਟੈਸਟ ਪੇਪਰ ਸੈੱਟਅੱਪ (1-ਕਲਿੱਕ)' : 'Test Paper Setup (1-Click)') + '</div>' +
           '<div style="font-size:12px;font-weight:800;color:#059669;">' +
             (bankStatus === 'ready'
-              ? (uiLang === 'pa' ? ('📚 ਚੁਣੇ ਪਾਠ: ' + picked.length + '/' + allChs.length + ' • ' + poolCnt + ' ਪ੍ਰਸ਼ਨ ਉਪਲਬਧ') : ('📚 Selected: ' + picked.length + '/' + allChs.length + ' Chs • ' + poolCnt + ' MCQs ready'))
+              ? (uiLang === 'pa' ? ('📚 ਚੁਣੇ ਪਾਠ: ' + picked.length + '/' + allChs.length + ' • ' + poolCnt + ' MCQs' + (subjAvail ? (' + ' + subjAvail + ' Q&A') : '')) : ('📚 Selected: ' + picked.length + '/' + allChs.length + ' Chs • ' + poolCnt + ' MCQs' + (subjAvail ? (' + ' + subjAvail + ' Q&A') : '')))
               : (uiLang === 'pa' ? '⏳ 1,244 MCQs ਲੋਡ ਹੋ ਰਹੇ ਹਨ...' : '⏳ Loading 1,244 MCQs...')) +
           '</div>' +
         '</div>' +
@@ -392,19 +466,21 @@
               '<option value="en"' + (paperMedium === 'en' ? ' selected' : '') + '>English</option>' +
               '<option value="both"' + (paperMedium === 'both' ? ' selected' : '') + '>ਦੋ-ਭਾਸ਼ੀ (Punjabi + English)</option>' +
             '</select></div>' +
-          '<div class="fld"><label>' + (uiLang === 'pa' ? 'ਸਵਾਲਾਂ ਦੀ ਗਿਣਤੀ & ਸੈੱਟ' : 'Questions & Set') + '</label>' +
+          '<div class="fld"><label>' + (uiLang === 'pa' ? 'ਭਾਗ-ੳ (MCQs) & ਸੈੱਟ (Set A/B/C)' : 'Part-A (MCQs) & Set A/B/C') + '</label>' +
             '<div style="display:flex;gap:6px;">' +
               '<select id="tmCountSel">' +
                 [10, 15, 20, 25, 30].map(function(n) { return '<option value="' + n + '"' + (n === qCount ? ' selected' : '') + '>' + n + ' MCQs</option>'; }).join('') +
               '</select>' +
-              '<select id="tmSetSel" style="width:82px;">' +
-                ['A','B','C'].map(function(s) { return '<option value="' + s + '"' + (s === setLabel ? ' selected' : '') + '>Set ' + s + '</option>'; }).join('') +
+              '<select id="tmSetSel" style="width:92px;">' +
+                ['A','B','C'].map(function(s) { return '<option value="' + s + '"' + (s === setLabel ? ' selected' : '') + '>' + (uiLang === 'pa' ? ('ਸੈੱਟ ' + s) : ('Set ' + s)) + '</option>'; }).join('') +
               '</select>' +
             '</div></div>' +
-          '<div class="fld"><label>' + (uiLang === 'pa' ? 'ਪ੍ਰਿੰਟ ਲੇਆਉਟ' : 'Print Layout') + '</label>' +
-            '<select id="tmColSel">' +
-              '<option value="2"' + (layoutCols === 2 ? ' selected' : '') + '>' + (uiLang === 'pa' ? '2-ਕਾਲਮ (ਕਾਗ਼ਜ਼ ਬਚਾਓ A4)' : '2-Column (Paper Saver A4)') + '</option>' +
-              '<option value="1"' + (layoutCols === 1 ? ' selected' : '') + '>' + (uiLang === 'pa' ? '1-ਕਾਲਮ (ਵੱਡਾ ਫੌਂਟ)' : '1-Column (Large Font)') + '</option>' +
+          '<div class="fld"><label>' + (uiLang === 'pa' ? 'ਭਾਗ-ਅ (ਛੋਟੇ/ਵੱਡੇ ਪ੍ਰਸ਼ਨ — CMS Q&A)' : 'Part-B (Short/Long Q&A — CMS)') + '</label>' +
+            '<select id="tmSubjSel">' +
+              '<option value="0"' + (subjCount === 0 ? ' selected' : '') + '>' + (uiLang === 'pa' ? '0 (ਸਿਰਫ਼ MCQs)' : '0 (MCQs Only)') + '</option>' +
+              '<option value="3"' + (subjCount === 3 ? ' selected' : '') + '>' + (uiLang === 'pa' ? '+ 3 ਪ੍ਰਸ਼ਨ (2 ਅੰਕ ਹਰੇਕ)' : '+ 3 Qs (2 Marks each)') + '</option>' +
+              '<option value="5"' + (subjCount === 5 ? ' selected' : '') + '>' + (uiLang === 'pa' ? '+ 5 ਪ੍ਰਸ਼ਨ (2 ਅੰਕ ਹਰੇਕ)' : '+ 5 Qs (2 Marks each)') + '</option>' +
+              '<option value="8"' + (subjCount === 8 ? ' selected' : '') + '>' + (uiLang === 'pa' ? '+ 8 ਪ੍ਰਸ਼ਨ (2 ਅੰਕ ਹਰੇਕ)' : '+ 8 Qs (2 Marks each)') + '</option>' +
             '</select></div>' +
         '</div>' +
         '<div class="grid-3">' +
@@ -412,16 +488,21 @@
             '<input type="text" id="tmTitleInp" placeholder="' + (uiLang === 'pa' ? 'ਜਿਵੇਂ: ਬਾਈ-ਮੰਥਲੀ ਸਾਇੰਸ ਟੈਸਟ' : 'e.g. Bi-Monthly Science Test') + '" value="' + customTitle.replace(/"/g, '&quot;') + '" /></div>' +
           '<div class="fld"><label>' + (uiLang === 'pa' ? 'ਸਕੂਲ ਦਾ ਨਾਮ (ਵਿਕਲਪਿਕ)' : 'School Name (Optional)') + '</label>' +
             '<input type="text" id="tmSchoolInp" placeholder="' + (uiLang === 'pa' ? 'ਖ਼ਾਲੀ ਛੱਡ ਸਕਦੇ ਹੋ' : 'Leave blank if not needed') + '" value="' + customSchool.replace(/"/g, '&quot;') + '" /></div>' +
-          '<div class="fld"><label>' + (uiLang === 'pa' ? 'ਉੱਤਰ-ਕੁੰਜੀ (Answer Key)' : 'Answer Key') + '</label>' +
-            '<select id="tmKeySel">' +
-              '<option value="1"' + (includeKey ? ' selected' : '') + '>' + (uiLang === 'pa' ? '✅ ਵੱਖਰੇ ਪੰਨੇ ’ਤੇ ਸ਼ਾਮਲ ਕਰੋ' : '✅ Include on Separate Page') + '</option>' +
-              '<option value="0"' + (!includeKey ? ' selected' : '') + '>' + (uiLang === 'pa' ? '❌ ਨਾ ਸ਼ਾਮਲ ਕਰੋ' : '❌ Exclude Answer Key') + '</option>' +
-            '</select></div>' +
+          '<div class="fld"><label>' + (uiLang === 'pa' ? 'ਲੇਆਉਟ & ਉੱਤਰ-ਕੁੰਜੀ' : 'Layout & Answer Key') + '</label>' +
+            '<div style="display:flex;gap:6px;">' +
+              '<select id="tmColSel">' +
+                '<option value="2"' + (layoutCols === 2 ? ' selected' : '') + '>' + (uiLang === 'pa' ? '2-ਕਾਲਮ A4' : '2-Col A4') + '</option>' +
+                '<option value="1"' + (layoutCols === 1 ? ' selected' : '') + '>' + (uiLang === 'pa' ? '1-ਕਾਲਮ' : '1-Col') + '</option>' +
+              '</select>' +
+              '<select id="tmKeySel">' +
+                '<option value="1"' + (includeKey ? ' selected' : '') + '>' + (uiLang === 'pa' ? '✅ Key' : '✅ Key') + '</option>' +
+                '<option value="0"' + (!includeKey ? ' selected' : '') + '>' + (uiLang === 'pa' ? '❌ No Key' : '❌ No Key') + '</option>' +
+              '</select>' +
+            '</div></div>' +
         '</div>' +
         '<div class="action-bar">' +
-          '<button type="button" id="tmGenBtn" class="abtn abtn-gen">🎲 ' + (uiLang === 'pa' ? 'ਨਵਾਂ ਪੇਪਰ ਸੈੱਟ ਬਣਾਓ' : 'Generate Fresh Paper') + '</button>' +
+          '<button type="button" id="tmGenBtn" class="abtn abtn-gen">🎲 ' + (uiLang === 'pa' ? 'ਨਵਾਂ ਪੇਪਰ ਸੈੱਟ ਬਣਾਓ' : 'Generate Fresh Set') + '</button>' +
           '<button type="button" id="tmPrintBtn" class="abtn abtn-print">🖨️ ' + (uiLang === 'pa' ? 'A4 ਪ੍ਰਿੰਟ / PDF ਸੇਵ ਕਰੋ' : 'Print A4 / Save PDF') + '</button>' +
-          '<button type="button" id="tmCopyBtn" class="abtn abtn-copy">📋 ' + (uiLang === 'pa' ? 'ਵਟਸਐਪ ਟੈਕਸਟ ਕਾਪੀ' : 'Copy Text for WhatsApp') + '</button>' +
         '</div>';
 
       document.querySelectorAll('#tmClsRow .pill').forEach(function(b) {
@@ -456,14 +537,14 @@
       });
       document.getElementById('tmMedSel').addEventListener('change', function(e) { paperMedium = e.target.value; renderPaper(); });
       document.getElementById('tmCountSel').addEventListener('change', function(e) { qCount = parseInt(e.target.value, 10); generatePaper(); });
-      document.getElementById('tmSetSel').addEventListener('change', function(e) { setLabel = e.target.value; renderPaper(); });
+      document.getElementById('tmSubjSel').addEventListener('change', function(e) { subjCount = parseInt(e.target.value, 10); generatePaper(); });
+      document.getElementById('tmSetSel').addEventListener('change', function(e) { setLabel = e.target.value; generatePaper(); });
       document.getElementById('tmColSel').addEventListener('change', function(e) { layoutCols = parseInt(e.target.value, 10); renderPaper(); });
       document.getElementById('tmKeySel').addEventListener('change', function(e) { includeKey = e.target.value === '1'; renderPaper(); });
       document.getElementById('tmTitleInp').addEventListener('input', function(e) { customTitle = e.target.value; renderPaper(); });
       document.getElementById('tmSchoolInp').addEventListener('input', function(e) { customSchool = e.target.value; renderPaper(); });
       document.getElementById('tmGenBtn').addEventListener('click', generatePaper);
       document.getElementById('tmPrintBtn').addEventListener('click', function() { window.print(); });
-      document.getElementById('tmCopyBtn').addEventListener('click', copyAsText);
     }
 
     function renderPaper() {
@@ -475,12 +556,13 @@
         return;
       }
       var isPa = paperMedium !== 'en';
-      var titleTxt = customTitle.trim() || (isPa ? ('ਸਾਇੰਸ ਕਲਾਸ ਟੈਸਟ — ਜਮਾਤ ' + selectedCls + 'ਵੀਂ (ਸੈੱਟ ' + setLabel + ')') : ('Science Class Test — Class ' + selectedCls + ' (Set ' + setLabel + ')'));
+      var titleTxt = customTitle.trim() || (isPa ? ('ਸਾਇੰਸ ਕਲਾਸ ਟੈਸਟ — ਜਮਾਤ ' + selectedCls + 'ਵੀਂ') : ('Science Class Test — Class ' + selectedCls));
       var chs = ensureSelectedChs();
       var chSummary = chs.length === getClassChapters(selectedCls).length
         ? (isPa ? 'ਸਾਰਾ ਸਿਲੇਬਸ' : 'Full Syllabus')
         : (isPa ? ('ਪਾਠ: ' + chs.join(', ')) : ('Chapters: ' + chs.join(', ')));
       var letters = ['A', 'B', 'C', 'D'];
+      var totalMarks = generatedQs.length + (generatedSubj.length * 2);
 
       var qHtml = generatedQs.map(function(q, i) {
         var stem = '';
@@ -501,60 +583,71 @@
         '</div>';
       }).join('');
 
+      var subjHtml = '';
+      if (subjCount > 0 && generatedSubj.length) {
+        subjHtml =
+          '<div class="sec-bar"><span>' + (isPa ? 'ਭਾਗ-ਅ: ਛੋਟੇ ਉੱਤਰਾਂ ਵਾਲੇ ਪ੍ਰਸ਼ਨ (Part-B: Short Answer)' : 'Part-B: Short Answer Questions') + '</span><span>' + generatedSubj.length + ' × 2 = ' + (generatedSubj.length * 2) + '</span></div>' +
+          generatedSubj.map(function(s, i) {
+            var qTxt = paperMedium === 'en' ? (s.q_en || s.q_pa) : (paperMedium === 'pa' ? (s.q_pa || s.q_en) : ((s.q_pa || '') + ' / ' + (s.q_en || '')));
+            return '<div class="q-item" style="margin-bottom:8px;"><div class="q-stem">' + (generatedQs.length + i + 1) + '. ' + qTxt + ' <span style="float:right;font-weight:900;">[2]</span></div></div>';
+          }).join('');
+      } else if (subjCount > 0 && !generatedSubj.length) {
+        subjHtml = '<div class="no-print" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800;">ℹ️ ' +
+          (uiLang === 'pa' ? 'ਚੁਣੇ ਪਾਠਾਂ ਲਈ CMS ਵਿੱਚ ਟੈਕਸਟ Q&A ਉਪਲਬਧ ਨਹੀਂ ਹਨ — ਸਿਰਫ਼ MCQs ਸ਼ਾਮਲ ਕੀਤੇ ਗਏ ਹਨ।' : 'No text Q&A found in CMS cache for selected chapters — MCQs included.') +
+        '</div>';
+      }
+
       var keyHtml = '';
       if (includeKey) {
+        var subjKeyHtml = '';
+        if (generatedSubj.length) {
+          subjKeyHtml = '<div style="margin-top:12px;font-size:12px;">' +
+            '<div style="font-weight:900;margin-bottom:6px;">' + (isPa ? 'ਭਾਗ-ਅ (ਮੁੱਖ ਉੱਤਰ):' : 'Part-B (Model Answers):') + '</div>' +
+            generatedSubj.map(function(s, i) {
+              var aTxt = paperMedium === 'en' ? (s.a_en || s.a_pa) : (s.a_pa || s.a_en);
+              return '<div style="margin-bottom:6px;"><b>Q' + (generatedQs.length + i + 1) + ':</b> ' + aTxt + '</div>';
+            }).join('') +
+          '</div>';
+        }
         keyHtml =
           '<div class="ans-key-box">' +
-            '<div style="text-align:center;font-size:15px;font-weight:900;margin-bottom:4px;">🔑 ' + (isPa ? ('ਉੱਤਰ-ਕੁੰਜੀ (Answer Key) — ' + titleTxt) : ('Answer Key — ' + titleTxt)) + '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+              '<div style="font-size:14.5px;font-weight:900;">🔑 ' + (isPa ? ('ਉੱਤਰ-ਕੁੰਜੀ (Answer Key) — ' + titleTxt) : ('Answer Key — ' + titleTxt)) + '</div>' +
+              '<div class="paper-set-box">' + (isPa ? ('ਸੈੱਟ ' + setLabel) : ('SET ' + setLabel)) + '</div>' +
+            '</div>' +
             '<div class="ans-grid">' +
               generatedQs.map(function(q, i) {
                 return '<div class="ans-cell">Q' + (i + 1) + ': (' + (letters[q.a] || 'A') + ')</div>';
               }).join('') +
             '</div>' +
+            subjKeyHtml +
+            '<div class="paper-ftr">AmaЯEduDesk Science Hub • PSEB + NCERT</div>' +
           '</div>';
       }
 
       box.innerHTML =
-        '<div class="paper-hdr">' +
-          (customSchool.trim() ? ('<div style="font-size:14px;font-weight:900;margin-bottom:2px;">' + customSchool.trim() + '</div>') : '') +
-          '<div style="font-size:16.5px;font-weight:900;">' + titleTxt + '</div>' +
-          '<div style="font-size:11.5px;font-weight:700;color:#334155;">' + chSummary + ' • ' + (isPa ? ('ਕੁੱਲ ਅੰਕ: ' + generatedQs.length) : ('Max Marks: ' + generatedQs.length)) + ' • ' + (isPa ? 'ਸਮਾਂ: ' + Math.max(15, generatedQs.length) + ' ਮਿੰਟ' : 'Time: ' + Math.max(15, generatedQs.length) + ' Mins') + '</div>' +
-        '</div>' +
-        '<div class="paper-meta">' +
-          '<span>' + (isPa ? 'ਨਾਮ: _______________________' : 'Name: _______________________') + '</span>' +
-          '<span>' + (isPa ? 'ਰੋਲ ਨੰ.: ________' : 'Roll No.: ________') + '</span>' +
-          '<span>' + (isPa ? 'ਮਿਤੀ: ___/___/202_' : 'Date: ___/___/202_') + '</span>' +
-        '</div>' +
-        '<div class="' + (layoutCols === 2 ? 'q-cols-2' : '') + '">' + qHtml + '</div>' +
-        '<div class="paper-ftr">AmaЯEduDesk Science Hub • PSEB + NCERT • ਸਿੱਖਿਆ • ਪ੍ਰੇਰਣਾ • ਕਾਮਯਾਬੀ</div>' +
-        keyHtml;
-    }
-
-    function copyAsText() {
-      if (!generatedQs.length) return;
-      var letters = ['A','B','C','D'];
-      var isPa = paperMedium !== 'en';
-      var lines = ['📝 ' + (customTitle.trim() || (isPa ? ('ਸਾਇੰਸ ਟੈਸਟ — ਜਮਾਤ ' + selectedCls + 'ਵੀਂ (Set ' + setLabel + ')') : ('Science Test — Class ' + selectedCls + ' (Set ' + setLabel + ')')))];
-      lines.push('');
-      generatedQs.forEach(function(q, i) {
-        var qTxt = paperMedium === 'en' ? (q.qe || q.q) : q.q;
-        var opts = paperMedium === 'en' ? ((q.oe && q.oe.length) ? q.oe : q.o) : q.o;
-        lines.push((i + 1) + '. ' + qTxt);
-        lines.push('   ' + opts.map(function(o, oi) { return '(' + letters[oi] + ') ' + o; }).join('  '));
-      });
-      lines.push('');
-      lines.push('— AmaЯEduDesk Science Hub');
-      var txt = lines.join('\n');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var b = document.getElementById('tmCopyBtn');
-          if (b) {
-            var old = b.textContent;
-            b.textContent = uiLang === 'pa' ? '✅ ਕਾਪੀ ਹੋ ਗਿਆ!' : '✅ Copied!';
-            setTimeout(function() { b.textContent = old; }, 1600);
-          }
-        }).catch(function() {});
-      }
+        '<div class="paper-wm">AmaЯEduDesk</div>' +
+        '<div class="paper-content">' +
+          '<div class="paper-hdr-grid">' +
+            '<div class="paper-brand-pill">AmaЯEduDesk</div>' +
+            '<div style="text-align:center;flex:1;">' +
+              (customSchool.trim() ? ('<div style="font-size:14px;font-weight:900;margin-bottom:2px;">' + customSchool.trim() + '</div>') : '') +
+              '<div style="font-size:16px;font-weight:900;">' + titleTxt + '</div>' +
+              '<div style="font-size:11.5px;font-weight:700;color:#334155;">' + chSummary + ' • ' + (isPa ? ('ਕੁੱਲ ਅੰਕ: ' + totalMarks) : ('Max Marks: ' + totalMarks)) + ' • ' + (isPa ? ('ਸਮਾਂ: ' + Math.max(15, totalMarks) + ' ਮਿੰਟ') : ('Time: ' + Math.max(15, totalMarks) + ' Mins')) + '</div>' +
+            '</div>' +
+            '<div class="paper-set-box">' + (isPa ? ('ਸੈੱਟ ' + setLabel) : ('SET ' + setLabel)) + '</div>' +
+          '</div>' +
+          '<div class="paper-meta">' +
+            '<span>' + (isPa ? 'ਨਾਮ: _______________________' : 'Name: _______________________') + '</span>' +
+            '<span>' + (isPa ? 'ਰੋਲ ਨੰ.: ________' : 'Roll No.: ________') + '</span>' +
+            '<span>' + (isPa ? 'ਮਿਤੀ: ___/___/202_' : 'Date: ___/___/202_') + '</span>' +
+          '</div>' +
+          (generatedSubj.length ? ('<div class="sec-bar"><span>' + (isPa ? 'ਭਾਗ-ੳ: ਬਹੁ-ਵਿਕਲਪੀ ਪ੍ਰਸ਼ਨ (Part-A: MCQs)' : 'Part-A: Multiple Choice Questions') + '</span><span>' + generatedQs.length + ' × 1 = ' + generatedQs.length + '</span></div>') : '') +
+          '<div class="' + (layoutCols === 2 ? 'q-cols-2' : '') + '">' + qHtml + '</div>' +
+          subjHtml +
+          '<div class="paper-ftr">AmaЯEduDesk Science Hub • PSEB + NCERT • ਸਿੱਖਿਆ • ਪ੍ਰੇਰਣਾ • ਕਾਮਯਾਬੀ</div>' +
+          keyHtml +
+        '</div>';
     }
 
     document.getElementById('hdrPrintBtn').addEventListener('click', function() { window.print(); });
