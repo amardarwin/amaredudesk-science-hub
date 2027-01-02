@@ -1005,7 +1005,7 @@
       }));
       base.diagrams = liveDiagrams.length ? liveDiagrams : (base.diagrams || []);
 
-      const livePapers = mapRow(raw.papers, r => r.url ? r : ({
+      const allPaperRows = mapRow(raw.papers, r => r.url ? r : ({
         cls: String(r.cls || '10'),
         ch: String(r.ch || ''),
         title_pa: String(r.f1 || ''),
@@ -1013,7 +1013,27 @@
         url: String(r.f3 || ''),
         year: String(r.f4 || 'PSEB')
       }));
+      const paperNotices = allPaperRows
+        .filter(r => String(r.ch || '').trim().toUpperCase() === 'NOTICE')
+        .map(r => ({
+          cls: String(r.cls || 'ALL').trim().toUpperCase(),
+          pa: String(r.title_pa || '').trim(),
+          en: String(r.title_en || r.title_pa || '').trim(),
+          url: /^https?:\/\//i.test(String(r.url || '').trim()) ? String(r.url).trim() : '',
+          tag: String(r.year || '📢 NOTICE').trim()
+        }))
+        .filter(n => n.pa || n.en);
+      const livePapers = allPaperRows.filter(r => String(r.ch || '').trim().toUpperCase() !== 'NOTICE');
       if (livePapers.length) base.papers = [...livePapers, ...(base.papers || [])];
+
+      const dedicatedNotices = mapRow(raw.notices, r => ({
+        cls: String(r.cls || 'ALL').trim().toUpperCase(),
+        pa: String(r.pa || r.f1 || '').trim(),
+        en: String(r.en || r.f2 || r.pa || r.f1 || '').trim(),
+        url: /^https?:\/\//i.test(String(r.url || r.f3 || '').trim()) ? String(r.url || r.f3).trim() : '',
+        tag: String(r.tag || r.f4 || '📢 NOTICE').trim()
+      })).filter(n => n.pa || n.en);
+      base.notices = [...dedicatedNotices, ...paperNotices];
 
       return base;
     }
@@ -1039,6 +1059,7 @@ function loadCachedCms() {
           cmsData = normalizeCmsData(data.cms);
           localStorage.setItem('amaredu_cms_cache_v6', JSON.stringify(cmsData));
           renderCurrentView();
+          try { window.dispatchEvent(new CustomEvent('amaredu:cms-updated')); } catch (_) {}
         }
       } catch (e) {}
     }
@@ -2016,6 +2037,7 @@ function loadCachedCms() {
         chapters: CHAPTERS,
         getFormulas: () => (cmsData && cmsData.formulas) ? cmsData.formulas : [],
         getSolutions: () => (cmsData && cmsData.solutions) ? cmsData.solutions : [],
+        getNotices: () => (cmsData && Array.isArray(cmsData.notices)) ? cmsData.notices : [],
         getBookmarksCount: () => (bookmarks || []).length,
         switchGlobalView: (v) => switchGlobalView(v),
         openChapterById: (chId, modId) => {
@@ -6492,6 +6514,683 @@ function loadCachedCms() {
 })();
 </script>
 <!-- AMAREDU_NAV_SEARCH_V14_END -->
+
+
+<!-- AMAREDU_NOTICE_BACKUP_V15_START -->
+<style id="amareduNoticeBackupV15Style">
+  /* === Live Google Sheet Notice Bar === */
+  #aedLiveNoticeBar {
+    display: none;
+    border-radius: 16px;
+    border: 1.5px solid #f59e0b;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    color: #78350f;
+    padding: 10px 13px;
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.12);
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  #aedLiveNoticeBar.show { display: flex; }
+  .aed-nt-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1;
+    min-width: 200px;
+  }
+  .aed-nt-badge {
+    shrink: 0;
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #d97706;
+    color: #ffffff;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  .aed-nt-text {
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: #451a03;
+  }
+  .aed-nt-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .aed-nt-btn {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 9px;
+    border: 1px solid rgba(180, 83, 9, 0.35);
+    background: #ffffff;
+    color: #92400e;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .aed-nt-btn.primary {
+    background: #b45309;
+    border-color: #b45309;
+    color: #ffffff;
+  }
+  body.dark-mode #aedLiveNoticeBar {
+    background: linear-gradient(135deg, #271b08 0%, #3b2609 100%) !important;
+    border-color: #f59e0b !important;
+    color: #fef3c7 !important;
+  }
+  body.dark-mode .aed-nt-text { color: #fef3c7 !important; }
+  body.dark-mode .aed-nt-btn {
+    background: #1e293b !important;
+    border-color: #78350f !important;
+    color: #fde68a !important;
+  }
+  body.dark-mode .aed-nt-btn.primary {
+    background: #d97706 !important;
+    border-color: #d97706 !important;
+    color: #ffffff !important;
+  }
+
+  /* === Hero Backup Pill Button === */
+  .aed-backup-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #0f3d5e;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+  }
+  .aed-backup-launch-btn:hover { background: #f0f9ff; border-color: #0284c7; transform: translateY(-1px); }
+  body.dark-mode .aed-backup-launch-btn {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+  }
+  body.dark-mode .aed-backup-launch-btn:hover {
+    background: #0f3d5e !important;
+    border-color: #38bdf8 !important;
+  }
+
+  /* === Progress Backup & Restore Modal === */
+  #aedBackupModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  #aedBackupModal.open { display: flex; }
+  .aed-bk-card {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.32);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .aed-bk-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .aed-bk-title { font-size: 16px; font-weight: 900; color: #0f3d5e; }
+  .aed-bk-close {
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #334155;
+    border-radius: 10px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .aed-bk-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  @media (max-width: 480px) {
+    .aed-bk-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  .aed-bk-stat {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .aed-bk-stat-val { font-size: 16px; font-weight: 900; color: #0f3d5e; line-height: 1.2; }
+  .aed-bk-stat-lbl { font-size: 10.5px; font-weight: 700; color: #64748b; margin-top: 2px; }
+  .aed-bk-sec {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .aed-bk-sec-title { font-size: 13px; font-weight: 800; color: #0f3d5e; }
+  .aed-bk-sec-sub { font-size: 11.5px; font-weight: 600; color: #475569; line-height: 1.4; }
+  .aed-bk-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .aed-bk-btn {
+    flex: 1;
+    min-width: 150px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    text-align: center;
+  }
+  .aed-bk-btn.primary {
+    background: #0f3d5e;
+    border-color: #0f3d5e;
+    color: #ffffff;
+  }
+  .aed-bk-btn.green {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+  }
+  .aed-bk-textarea {
+    width: 100%;
+    min-height: 64px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #ffffff;
+    color: #0f172a;
+    resize: vertical;
+  }
+  .aed-bk-msg {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 11px;
+    border-radius: 10px;
+    display: none;
+  }
+  .aed-bk-msg.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .aed-bk-msg.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+  /* Dark Mode for Backup Modal */
+  body.dark-mode .aed-bk-card {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+  }
+  body.dark-mode .aed-bk-title,
+  body.dark-mode .aed-bk-sec-title { color: #38bdf8 !important; }
+  body.dark-mode .aed-bk-close {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+  }
+  body.dark-mode .aed-bk-stat,
+  body.dark-mode .aed-bk-sec {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+  }
+  body.dark-mode .aed-bk-stat-val { color: #f8fafc !important; }
+  body.dark-mode .aed-bk-stat-lbl,
+  body.dark-mode .aed-bk-sec-sub { color: #cbd5e1 !important; }
+  body.dark-mode .aed-bk-btn {
+    background: #0f172a !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+  }
+  body.dark-mode .aed-bk-btn.primary {
+    background: #0284c7 !important;
+    border-color: #0284c7 !important;
+    color: #ffffff !important;
+  }
+  body.dark-mode .aed-bk-btn.green {
+    background: #059669 !important;
+    border-color: #059669 !important;
+    color: #ffffff !important;
+  }
+  body.dark-mode .aed-bk-textarea {
+    background: #0f172a !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+  }
+</style>
+
+<div id="aedBackupModal" class="no-print" role="dialog" aria-modal="true" aria-labelledby="aedBkTitle">
+  <div class="aed-bk-card">
+    <div class="aed-bk-head">
+      <div id="aedBkTitle" class="aed-bk-title">☁️ 1-ਕਲਿੱਕ ਪ੍ਰੋਗਰੈਸ ਬੈਕਅੱਪ ਅਤੇ ਰੀਸਟੋਰ</div>
+      <button type="button" id="aedBkCloseBtn" class="aed-bk-close">✕ ਬੰਦ ਕਰੋ</button>
+    </div>
+    <div class="aed-bk-stats" id="aedBkStats"></div>
+    <div id="aedBkMsg" class="aed-bk-msg"></div>
+
+    <div class="aed-bk-sec">
+      <div id="aedBkExpTitle" class="aed-bk-sec-title">📥 ਬੈਕਅੱਪ ਸੇਵ ਕਰੋ (ਬਿਨਾਂ ਲੌਗਇਨ)</div>
+      <div id="aedBkExpSub" class="aed-bk-sec-sub">ਆਪਣੇ ਪੂਰੇ ਕੀਤੇ ਅਧਿਆਇ, ਸਟ੍ਰੀਕ, ਬੁੱਕਮਾਰਕਸ, ਗਲਤੀਆਂ ਦੀ ਕਾਪੀ ਅਤੇ ਪ੍ਰੀਖਿਆ ਕਾਊਂਟਡਾਊਨ ਨੂੰ ਫਾਈਲ ਜਾਂ ਕੋਡ ਵਿੱਚ ਸੇਵ ਕਰੋ।</div>
+      <div class="aed-bk-btn-row">
+        <button type="button" id="aedBkDownloadBtn" class="aed-bk-btn primary">⬇️ ਬੈਕਅੱਪ ਫਾਈਲ ਡਾਊਨਲੋਡ (.json)</button>
+        <button type="button" id="aedBkCopyBtn" class="aed-bk-btn">📋 ਸਿੰਕ ਕੋਡ ਕਾਪੀ ਕਰੋ</button>
+      </div>
+    </div>
+
+    <div class="aed-bk-sec">
+      <div id="aedBkImpTitle" class="aed-bk-sec-title">📤 ਪੁਰਾਣੀ ਪ੍ਰੋਗਰੈਸ ਵਾਪਸ ਲਿਆਓ (Restore)</div>
+      <div id="aedBkImpSub" class="aed-bk-sec-sub">ਨਵੇਂ ਫ਼ੋਨ ਵਿੱਚ ਬੈਕਅੱਪ ਫਾਈਲ ਚੁਣੋ ਜਾਂ ਆਪਣਾ ਸਿੰਕ ਕੋਡ (AED1-...) ਹੇਠਾਂ ਪੇਸਟ ਕਰੋ।</div>
+      <input type="file" id="aedBkFileInput" accept=".json,application/json" style="display:none;" />
+      <div class="aed-bk-btn-row">
+        <button type="button" id="aedBkPickFileBtn" class="aed-bk-btn">📂 ਬੈਕਅੱਪ ਫਾਈਲ ਚੁਣੋ (.json)</button>
+      </div>
+      <textarea id="aedBkCodeInput" class="aed-bk-textarea" placeholder="AED1-... ਸਿੰਕ ਕੋਡ ਇੱਥੇ ਪੇਸਟ ਕਰੋ..."></textarea>
+      <div class="aed-bk-btn-row">
+        <button type="button" id="aedBkRestoreCodeBtn" class="aed-bk-btn green">✅ ਕੋਡ ਤੋਂ ਰੀਸਟੋਰ ਕਰੋ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="amareduNoticeBackupV15Script">
+(function() {
+  if (window.__amareduNoticeBackupV15Init) return;
+  window.__amareduNoticeBackupV15Init = true;
+
+  var BACKUP_KEYS = [
+    'amaredu_done_ch_v1',
+    'amaredu_bookmarks_v1',
+    'amaredu_streak_v1',
+    'amaredu_challenge_stats_v1',
+    'amaredu_challenge_seen_v1',
+    'amaredu_mistakes_v1',
+    'amaredu_daily_goal_v1',
+    'amaredu_exam_countdown_v1',
+    'amaredu_qotd_seen_v1',
+    'amaredu_hub_cls_v1',
+    'amaredu_lang_v1',
+    'amaredu_theme_v1'
+  ];
+
+  function getLang() {
+    try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
+    catch (_) { return 'pa'; }
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ==================== 1. GOOGLE SHEET LIVE NOTICE BAR ==================== */
+  var noticeIdx = 0;
+
+  function ensureNoticeBar() {
+    var bar = document.getElementById('aedLiveNoticeBar');
+    if (bar) return bar;
+    var vc = document.getElementById('view-chapters');
+    if (!vc) return null;
+    bar = document.createElement('div');
+    bar.id = 'aedLiveNoticeBar';
+    bar.className = 'no-print';
+    vc.insertBefore(bar, vc.firstChild);
+    return bar;
+  }
+
+  function getDismissedSet() {
+    try { return JSON.parse(sessionStorage.getItem('amaredu_notice_dismissed_v1') || '[]'); }
+    catch (_) { return []; }
+  }
+
+  function dismissNoticeKey(k) {
+    try {
+      var arr = getDismissedSet();
+      if (arr.indexOf(k) === -1) arr.push(k);
+      sessionStorage.setItem('amaredu_notice_dismissed_v1', JSON.stringify(arr));
+    } catch (_) {}
+  }
+
+  function renderLiveNoticeBar() {
+    var bar = ensureNoticeBar();
+    if (!bar) return;
+    var meta = window.__amareduHubMeta || {};
+    var all = (typeof meta.getNotices === 'function') ? meta.getNotices() : [];
+    var curCls = '10';
+    try { curCls = String(localStorage.getItem('amaredu_hub_cls_v1') || '10'); } catch (_) {}
+    var dismissed = getDismissedSet();
+
+    var active = all.filter(function(n) {
+      var c = String(n.cls || 'ALL').trim().toUpperCase();
+      var clsOk = (c === 'ALL' || c === '' || c === curCls);
+      var key = (n.tag || '') + '|' + (n.pa || n.en || '');
+      return clsOk && dismissed.indexOf(key) === -1;
+    });
+
+    if (!active.length) {
+      bar.classList.remove('show');
+      return;
+    }
+
+    if (noticeIdx >= active.length) noticeIdx = 0;
+    var n = active[noticeIdx];
+    var l = getLang();
+    var text = l === 'pa' ? (n.pa || n.en) : (n.en || n.pa);
+    var key = (n.tag || '') + '|' + (n.pa || n.en || '');
+
+    var linkHtml = n.url
+      ? '<a class="aed-nt-btn primary" href="' + escHtml(n.url) + '" target="_blank" rel="noopener">' + (l === 'pa' ? 'ਖੋਲ੍ਹੋ ↗' : 'Open ↗') + '</a>'
+      : '';
+    var nextHtml = active.length > 1
+      ? '<button type="button" id="aedNtNextBtn" class="aed-nt-btn">' + (noticeIdx + 1) + '/' + active.length + ' →</button>'
+      : '';
+
+    bar.innerHTML = '<div class="aed-nt-left">'
+      + '<span class="aed-nt-badge">' + escHtml(n.tag || '📢 NOTICE') + '</span>'
+      + '<div class="aed-nt-text">' + escHtml(text) + '</div>'
+      + '</div>'
+      + '<div class="aed-nt-actions">'
+      + linkHtml
+      + nextHtml
+      + '<button type="button" id="aedNtCloseBtn" class="aed-nt-btn" aria-label="Dismiss">✕</button>'
+      + '</div>';
+    bar.classList.add('show');
+
+    var nextBtn = document.getElementById('aedNtNextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function() {
+        noticeIdx = (noticeIdx + 1) % active.length;
+        renderLiveNoticeBar();
+      });
+    }
+    var closeBtn = document.getElementById('aedNtCloseBtn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function() {
+        dismissNoticeKey(key);
+        renderLiveNoticeBar();
+      });
+    }
+  }
+
+  /* ==================== 2. 1-CLICK PROGRESS BACKUP & RESTORE ==================== */
+  var bkModal = document.getElementById('aedBackupModal');
+
+  function safeJson(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; }
+    catch (_) { return fallback; }
+  }
+
+  function showBkMsg(text, isErr) {
+    var el = document.getElementById('aedBkMsg');
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'aed-bk-msg ' + (isErr ? 'err' : 'ok');
+  }
+
+  function buildBackupPayload() {
+    var data = {};
+    BACKUP_KEYS.forEach(function(k) {
+      try {
+        var v = localStorage.getItem(k);
+        if (v !== null) data[k] = v;
+      } catch (_) {}
+    });
+    return {
+      app: 'AmaREduDesk_Science_Hub',
+      ver: 1,
+      exportedAt: new Date().toISOString(),
+      data: data
+    };
+  }
+
+  function encodeSyncCode(payload) {
+    var jsonStr = JSON.stringify(payload);
+    var bytes = new TextEncoder().encode(jsonStr);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return 'AED1-' + btoa(bin);
+  }
+
+  function decodeSyncCode(raw) {
+    var str = String(raw || '').trim();
+    if (str.indexOf('AED1-') === 0) {
+      var b64 = str.slice(5).replace(/\s+/g, '');
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+    return JSON.parse(str);
+  }
+
+  function applyBackupPayload(payload) {
+    var l = getLang();
+    if (!payload || payload.app !== 'AmaREduDesk_Science_Hub' || !payload.data || typeof payload.data !== 'object') {
+      showBkMsg(l === 'pa' ? '❌ ਗਲਤ ਬੈਕਅੱਪ ਫਾਈਲ ਜਾਂ ਕੋਡ ਹੈ।' : '❌ Invalid AmaЯEduDesk backup file or sync code.', true);
+      return;
+    }
+    var restored = 0;
+    BACKUP_KEYS.forEach(function(k) {
+      if (Object.prototype.hasOwnProperty.call(payload.data, k) && typeof payload.data[k] === 'string') {
+        try {
+          localStorage.setItem(k, payload.data[k]);
+          restored++;
+        } catch (_) {}
+      }
+    });
+    if (!restored) {
+      showBkMsg(l === 'pa' ? '⚠️ ਇਸ ਬੈਕਅੱਪ ਵਿੱਚ ਕੋਈ ਡੇਟਾ ਨਹੀਂ ਮਿਲਿਆ।' : '⚠️ No progress data found in this backup.', true);
+      return;
+    }
+    showBkMsg(l === 'pa'
+      ? ('✅ ' + restored + ' ਪ੍ਰੋਗਰੈਸ ਸੈਕਸ਼ਨ ਸਫ਼ਲਤਾਪੂਰਵਕ ਰੀਸਟੋਰ ਹੋ ਗਏ! ਐਪ ਰੀਫ੍ਰੈਸ਼ ਹੋ ਰਹੀ ਹੈ…')
+      : ('✅ Restored ' + restored + ' progress sections! Reloading app…'), false);
+    setTimeout(function() { window.location.reload(); }, 1100);
+  }
+
+  function renderBackupModal() {
+    var l = getLang();
+    var doneArr = safeJson('amaredu_done_ch_v1', []);
+    var bmArr = safeJson('amaredu_bookmarks_v1', []);
+    var stObj = safeJson('amaredu_streak_v1', { count: 0 });
+    var mbArr = safeJson('amaredu_mistakes_v1', []);
+
+    var tEl = document.getElementById('aedBkTitle');
+    var cEl = document.getElementById('aedBkCloseBtn');
+    if (tEl) tEl.textContent = l === 'pa' ? '☁️ 1-ਕਲਿੱਕ ਪ੍ਰੋਗਰੈਸ ਬੈਕਅੱਪ ਅਤੇ ਰੀਸਟੋਰ' : '☁️ 1-Click Progress Backup & Restore';
+    if (cEl) cEl.textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
+    var eT = document.getElementById('aedBkExpTitle');
+    var eS = document.getElementById('aedBkExpSub');
+    var dB = document.getElementById('aedBkDownloadBtn');
+    var cpB = document.getElementById('aedBkCopyBtn');
+    var iT = document.getElementById('aedBkImpTitle');
+    var iS = document.getElementById('aedBkImpSub');
+    var pB = document.getElementById('aedBkPickFileBtn');
+    var rB = document.getElementById('aedBkRestoreCodeBtn');
+    var ta = document.getElementById('aedBkCodeInput');
+
+    if (eT) eT.textContent = l === 'pa' ? '📥 ਬੈਕਅੱਪ ਸੇਵ ਕਰੋ (ਬਿਨਾਂ ਲੌਗਇਨ)' : '📥 Save Backup (Zero Login)';
+    if (eS) eS.textContent = l === 'pa'
+      ? 'ਆਪਣੇ ਪੂਰੇ ਕੀਤੇ ਅਧਿਆਇ, ਸਟ੍ਰੀਕ, ਬੁੱਕਮਾਰਕਸ, ਗਲਤੀਆਂ ਦੀ ਕਾਪੀ ਅਤੇ ਪ੍ਰੀਖਿਆ ਕਾਊਂਟਡਾਊਨ ਨੂੰ ਫਾਈਲ ਜਾਂ ਕੋਡ ਵਿੱਚ ਸੇਵ ਕਰੋ।'
+      : 'Save your completed chapters, study streak, bookmarks, mistake notebook, and exam countdown as a file or sync code.';
+    if (dB) dB.textContent = l === 'pa' ? '⬇️ ਬੈਕਅੱਪ ਫਾਈਲ ਡਾਊਨਲੋਡ (.json)' : '⬇️ Download Backup File (.json)';
+    if (cpB) cpB.textContent = l === 'pa' ? '📋 ਸਿੰਕ ਕੋਡ ਕਾਪੀ ਕਰੋ' : '📋 Copy Sync Code';
+    if (iT) iT.textContent = l === 'pa' ? '📤 ਪੁਰਾਣੀ ਪ੍ਰੋਗਰੈਸ ਵਾਪਸ ਲਿਆਓ (Restore)' : '📤 Restore Saved Progress';
+    if (iS) iS.textContent = l === 'pa'
+      ? 'ਨਵੇਂ ਫ਼ੋਨ ਵਿੱਚ ਬੈਕਅੱਪ ਫਾਈਲ ਚੁਣੋ ਜਾਂ ਆਪਣਾ ਸਿੰਕ ਕੋਡ (AED1-...) ਹੇਠਾਂ ਪੇਸਟ ਕਰੋ।'
+      : 'Pick your saved .json backup file or paste your AED1-... sync code below.';
+    if (pB) pB.textContent = l === 'pa' ? '📂 ਬੈਕਅੱਪ ਫਾਈਲ ਚੁਣੋ (.json)' : '📂 Choose Backup File (.json)';
+    if (rB) rB.textContent = l === 'pa' ? '✅ ਕੋਡ ਤੋਂ ਰੀਸਟੋਰ ਕਰੋ' : '✅ Restore from Sync Code';
+    if (ta) ta.placeholder = l === 'pa' ? 'AED1-... ਸਿੰਕ ਕੋਡ ਇੱਥੇ ਪੇਸਟ ਕਰੋ...' : 'Paste AED1-... sync code here...';
+
+    var statsEl = document.getElementById('aedBkStats');
+    if (statsEl) {
+      var stats = [
+        { v: Array.isArray(doneArr) ? doneArr.length : 0, pa: 'ਪੂਰੇ ਪਾਠ', en: 'Chapters' },
+        { v: (stObj && stObj.count) ? stObj.count : 0, pa: 'ਦਿਨ ਸਟ੍ਰੀਕ', en: 'Day Streak' },
+        { v: Array.isArray(bmArr) ? bmArr.length : 0, pa: 'ਬੁੱਕਮਾਰਕ', en: 'Bookmarks' },
+        { v: Array.isArray(mbArr) ? mbArr.length : 0, pa: 'ਗਲਤੀਆਂ ਕਾਪੀ', en: 'Mistakes' }
+      ];
+      statsEl.innerHTML = stats.map(function(s) {
+        return '<div class="aed-bk-stat"><div class="aed-bk-stat-val">' + s.v + '</div><div class="aed-bk-stat-lbl">' + (l === 'pa' ? s.pa : s.en) + '</div></div>';
+      }).join('');
+    }
+    var msgEl = document.getElementById('aedBkMsg');
+    if (msgEl) { msgEl.className = 'aed-bk-msg'; msgEl.textContent = ''; }
+  }
+
+  function openBackupModal() {
+    if (!bkModal) return;
+    renderBackupModal();
+    bkModal.classList.add('open');
+  }
+  function closeBackupModal() {
+    if (bkModal) bkModal.classList.remove('open');
+  }
+  window.__amareduOpenBackupModal = openBackupModal;
+
+  function injectBackupButton() {
+    var meta = document.getElementById('aedHeroMeta') || document.querySelector('#hubHero > div:first-child');
+    if (meta && !document.getElementById('aedBackupLaunchBtn')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'aedBackupLaunchBtn';
+      btn.className = 'aed-backup-launch-btn';
+      btn.addEventListener('click', openBackupModal);
+      meta.appendChild(btn);
+    }
+    var b = document.getElementById('aedBackupLaunchBtn');
+    if (b) b.textContent = getLang() === 'pa' ? '☁️ ਬੈਕਅੱਪ' : '☁️ Backup';
+  }
+
+  /* Wire Backup Modal buttons */
+  var bkClose = document.getElementById('aedBkCloseBtn');
+  if (bkClose) bkClose.addEventListener('click', closeBackupModal);
+  if (bkModal) bkModal.addEventListener('click', function(e) { if (e.target === bkModal) closeBackupModal(); });
+
+  var dlBtn = document.getElementById('aedBkDownloadBtn');
+  if (dlBtn) {
+    dlBtn.addEventListener('click', function() {
+      var l = getLang();
+      var payload = buildBackupPayload();
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var dt = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = 'AmaREduDesk_Backup_' + dt + '.json';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function() { URL.revokeObjectURL(url); a.remove(); }, 400);
+      showBkMsg(l === 'pa' ? '✅ ਬੈਕਅੱਪ ਫਾਈਲ ਡਾਊਨਲੋਡ ਹੋ ਗਈ! ਇਸਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖੋ।' : '✅ Backup file downloaded! Keep it safe.', false);
+    });
+  }
+
+  var cpBtn = document.getElementById('aedBkCopyBtn');
+  if (cpBtn) {
+    cpBtn.addEventListener('click', function() {
+      var l = getLang();
+      try {
+        var code = encodeSyncCode(buildBackupPayload());
+        var ta = document.getElementById('aedBkCodeInput');
+        if (ta) ta.value = code;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function() {
+            showBkMsg(l === 'pa' ? '✅ ਸਿੰਕ ਕੋਡ ਕਾਪੀ ਹੋ ਗਿਆ! ਇਸਨੂੰ WhatsApp ਜਾਂ Notes ਵਿੱਚ ਸੇਵ ਕਰ ਲਓ।' : '✅ Sync code copied! Save it in WhatsApp or Notes.', false);
+          }).catch(function() {
+            showBkMsg(l === 'pa' ? '✅ ਸਿੰਕ ਕੋਡ ਹੇਠਾਂ ਬਾਕਸ ਵਿੱਚ ਬਣ ਗਿਆ ਹੈ — ਇਸਨੂੰ ਕਾਪੀ ਕਰ ਲਓ।' : '✅ Sync code generated in the box below — copy it.', false);
+          });
+        } else {
+          showBkMsg(l === 'pa' ? '✅ ਸਿੰਕ ਕੋਡ ਹੇਠਾਂ ਬਾਕਸ ਵਿੱਚ ਬਣ ਗਿਆ ਹੈ — ਇਸਨੂੰ ਕਾਪੀ ਕਰ ਲਓ।' : '✅ Sync code generated in the box below — copy it.', false);
+        }
+      } catch (e) {
+        showBkMsg(l === 'pa' ? '❌ ਸਿੰਕ ਕੋਡ ਬਣਾਉਣ ਵਿੱਚ ਸਮੱਸਿਆ ਆਈ।' : '❌ Could not generate sync code.', true);
+      }
+    });
+  }
+
+  var pickBtn = document.getElementById('aedBkPickFileBtn');
+  var fileInp = document.getElementById('aedBkFileInput');
+  if (pickBtn && fileInp) {
+    pickBtn.addEventListener('click', function() { fileInp.value = ''; fileInp.click(); });
+    fileInp.addEventListener('change', function() {
+      var f = fileInp.files && fileInp.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function() {
+        try {
+          applyBackupPayload(JSON.parse(String(reader.result || '')));
+        } catch (e) {
+          showBkMsg(getLang() === 'pa' ? '❌ ਫਾਈਲ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।' : '❌ Could not read backup file.', true);
+        }
+      };
+      reader.readAsText(f);
+    });
+  }
+
+  var restBtn = document.getElementById('aedBkRestoreCodeBtn');
+  if (restBtn) {
+    restBtn.addEventListener('click', function() {
+      var ta = document.getElementById('aedBkCodeInput');
+      var raw = ta ? ta.value.trim() : '';
+      if (!raw) {
+        showBkMsg(getLang() === 'pa' ? '⚠️ ਪਹਿਲਾਂ ਸਿੰਕ ਕੋਡ ਪੇਸਟ ਕਰੋ।' : '⚠️ Please paste a sync code first.', true);
+        return;
+      }
+      try {
+        applyBackupPayload(decodeSyncCode(raw));
+      } catch (e) {
+        showBkMsg(getLang() === 'pa' ? '❌ ਸਿੰਕ ਕੋਡ ਗਲਤ ਜਾਂ ਅਧੂਰਾ ਹੈ।' : '❌ Sync code is invalid or incomplete.', true);
+      }
+    });
+  }
+
+  /* ==================== 3. WIRING ==================== */
+  window.addEventListener('amaredu:cms-updated', renderLiveNoticeBar);
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && (e.target.closest('#langToggleBtn') || e.target.closest('.cls-pill'))) {
+      setTimeout(function() {
+        injectBackupButton();
+        renderLiveNoticeBar();
+      }, 90);
+    }
+  }, true);
+
+  if (document.readyState === 'complete') {
+    setTimeout(function() { injectBackupButton(); renderLiveNoticeBar(); }, 220);
+  } else {
+    window.addEventListener('load', function() {
+      setTimeout(function() { injectBackupButton(); renderLiveNoticeBar(); }, 220);
+    });
+  }
+})();
+</script>
+<!-- AMAREDU_NOTICE_BACKUP_V15_END -->
 
 </body>
 </html>
