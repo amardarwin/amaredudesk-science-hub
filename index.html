@@ -4041,6 +4041,25 @@ function loadCachedCms() {
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(13, 148, 136, 0.5);
   }
+  .aed-tm-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #be185d, #7c3aed);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(190, 24, 93, 0.36);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .aed-tm-launch-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(190, 24, 93, 0.5);
+  }
   #aedLabModal {
     position: fixed;
     inset: 0;
@@ -4216,6 +4235,30 @@ function loadCachedCms() {
   }
   window.__amareduOpenNumericalLab = openNumericalLab;
 
+  function openTestMaker() {
+    if (!modal || !frame) return;
+    var l = getLang();
+    var theme = isDarkMode() ? 'dark' : 'light';
+    var cls = '10';
+    try {
+      var sv = localStorage.getItem('amaredu_hub_cls_v1');
+      if (sv && ['6','7','8','9','10'].indexOf(sv) !== -1) cls = sv;
+    } catch (_) {}
+    var url = './labs/test-maker.html?lang=' + l + '&theme=' + theme + '&cls=' + cls;
+    document.getElementById('aedLabModalTitle').textContent = l === 'pa'
+      ? '🖨️ AmaЯEduDesk 1-ਕਲਿੱਕ ਅਧਿਆਪਕ ਟੈਸਟ-ਪੇਪਰ ਜਨਰੇਟਰ (A4 PDF)'
+      : '🖨️ AmaЯEduDesk 1-Click Teacher Test Paper Generator (A4 PDF)';
+    document.getElementById('aedLabNewTab').textContent = l === 'pa' ? '↗ ਪੂਰੀ ਸਕ੍ਰੀਨ' : '↗ Full Screen';
+    document.getElementById('aedLabNewTab').href = url;
+    document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
+    if (frame.getAttribute('data-loaded-url') !== url) {
+      frame.src = url;
+      frame.setAttribute('data-loaded-url', url);
+    }
+    modal.classList.add('open');
+  }
+  window.__amareduOpenTestMaker = openTestMaker;
+
   function closeVirtualLab() {
     if (modal) modal.classList.remove('open');
   }
@@ -4262,6 +4305,16 @@ function loadCachedCms() {
       if (ptBtn && ptBtn.nextSibling) meta.insertBefore(nBtn, ptBtn.nextSibling);
       else meta.appendChild(nBtn);
     }
+    if (meta && !document.getElementById('aedTestMakerBtn')) {
+      var tBtn = document.createElement('button');
+      tBtn.type = 'button';
+      tBtn.id = 'aedTestMakerBtn';
+      tBtn.className = 'aed-tm-launch-btn';
+      tBtn.addEventListener('click', openTestMaker);
+      var numBtn = document.getElementById('aedNumericalBtn');
+      if (numBtn && numBtn.nextSibling) meta.insertBefore(tBtn, numBtn.nextSibling);
+      else meta.appendChild(tBtn);
+    }
     syncLabBtnLabel();
   }
 
@@ -4275,6 +4328,8 @@ function loadCachedCms() {
     if (pBtn) pBtn.textContent = l === 'pa' ? '⚛️ ਪੀਰੀਆਡਿਕ ਟੇਬਲ' : '⚛️ Periodic Table';
     var nBtn = document.getElementById('aedNumericalBtn');
     if (nBtn) nBtn.textContent = l === 'pa' ? '🧮 ਨਿਊਮੈਰੀਕਲ ਲੈਬ' : '🧮 Numerical Lab';
+    var tBtn = document.getElementById('aedTestMakerBtn');
+    if (tBtn) tBtn.textContent = l === 'pa' ? '🖨️ ਟੈਸਟ-ਪੇਪਰ ਮੇਕਰ' : '🖨️ Test Maker';
   }
 
   if (modal) {
