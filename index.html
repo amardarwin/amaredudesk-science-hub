@@ -1729,17 +1729,141 @@ function loadCachedCms() {
       if (barEl) barEl.style.width = pct + '%';
     }
 
-    function renderQotd() {
-      const pool = QOTD_BANK.filter(x => x.cls === selectedClass);
-      const activePool = pool.length ? pool : QOTD_BANK;
-      const item = activePool[qotdIdx % activePool.length];
+    // ===== SMART DAY-WISE NON-REPEATING SYLLABUS-AWARE QOTD (1,244 MCQs) =====
+    let _qotdFullBank = null;
+    let _qotdBankLoading = false;
+    const QOTD_SEEN_KEY = 'amaredu_qotd_seen_v1';
+    const QOTD_DAY_KEY = 'amaredu_qotd_day_v1';
+
+    function getQotdTodayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function getAllowedTermsByDate() {
+      const tf = document.getElementById('termFilter');
+      if (tf && tf.value && tf.value !== 'ALL') return [tf.value];
+      const m = new Date().getMonth() + 1; // 1..12
+      if (m >= 4 && m <= 6) return ['Apr–May'];
+      if (m >= 7 && m <= 9) return ['Apr–May', 'Jul–Aug'];
+      if (m >= 10 && m <= 11) return ['Apr–May', 'Jul–Aug', 'Oct–Nov'];
+      return ['Apr–May', 'Jul–Aug', 'Oct–Nov', 'Dec–Jan'];
+    }
+
+    function getSyllabusChapterIds(cls) {
+      const allowed = getAllowedTermsByDate();
+      const chs = CHAPTERS.filter(c => String(c.cls) === String(cls) && allowed.includes(c.term));
+      return chs.length ? chs.map(c => c.id) : CHAPTERS.filter(c => String(c.cls) === String(cls)).map(c => c.id);
+    }
+
+    function loadQotdSeenMap() {
+      try { return JSON.parse(localStorage.getItem(QOTD_SEEN_KEY) || '{}') || {}; } catch (_) { return {}; }
+    }
+    function markQotdSeen(cls, qid) {
+      if (!qid) return;
+      try {
+        const m = loadQotdSeenMap();
+        const arr = Array.isArray(m[cls]) ? m[cls] : [];
+        if (!arr.includes(qid)) { arr.push(qid); m[cls] = arr; localStorage.setItem(QOTD_SEEN_KEY, JSON.stringify(m)); }
+      } catch (_) {}
+    }
+
+    function getQotdPoolForClass(cls) {
+      const allowedChIds = new Set(getSyllabusChapterIds(cls));
+      if (_qotdFullBank && Array.isArray(_qotdFullBank[cls]) && _qotdFullBank[cls].length) {
+        const mapped = _qotdFullBank[cls].map(q => {
+          const mm = String(q.id || '').match(/^(c\d+_ch\d+)_/);
+          const chId = mm ? mm[1] : '';
+          return {
+            id: q.id,
+            cls: String(cls),
+            ch: chId,
+            q_pa: q.q,
+            q_en: q.qe || q.q,
+            opts_pa: q.o || [],
+            opts_en: (q.oe && q.oe.length) ? q.oe : (q.o || []),
+            ans: typeof q.a === 'number' ? q.a : 0,
+            exp_pa: 'ਸਹੀ ਉੱਤਰ: ' + ((q.o && q.o[q.a]) || ''),
+            exp_en: 'Correct Answer: ' + (((q.oe && q.oe[q.a]) || (q.o && q.o[q.a])) || '')
+          };
+        });
+        const sylFiltered = mapped.filter(x => !x.ch || allowedChIds.has(x.ch));
+        return sylFiltered.length ? sylFiltered : mapped;
+      }
+      const fbPool = QOTD_BANK.filter(x => x.cls === cls);
+      const sylFb = fbPool.filter(x => !x.ch || allowedChIds.has(x.ch));
+      return sylFb.length ? sylFb : (fbPool.length ? fbPool : QOTD_BANK);
+    }
+
+    function pickSmartQotd(cls, forceNext) {
+      const pool = getQotdPoolForClass(cls);
+      const today = getQotdTodayKey();
+      const dayKey = today + '_' + cls + '_' + getAllowedTermsByDate().join(',');
+      let dayCache = {};
+      try { dayCache = JSON.parse(localStorage.getItem(QOTD_DAY_KEY) || '{}') || {}; } catch (_) {}
+
+      if (!forceNext && dayCache[dayKey]) {
+        const found = pool.find(x => (x.id || x.q_pa) === dayCache[dayKey]);
+        if (found) return found;
+      }
+
+      const seenMap = loadQotdSeenMap();
+      let seenArr = Array.isArray(seenMap[cls]) ? seenMap[cls] : [];
+      const seenSet = new Set(seenArr);
+      let unseen = pool.filter(x => !seenSet.has(x.id || x.q_pa));
+      if (!unseen.length) {
+        // Completed entire syllabus cycle — reset cleanly without immediate repeat
+        seenMap[cls] = [];
+        try { localStorage.setItem(QOTD_SEEN_KEY, JSON.stringify(seenMap)); } catch (_) {}
+        unseen = pool;
+      }
+
+      let chosen;
+      if (forceNext) {
+        chosen = unseen[Math.floor(Math.random() * unseen.length)];
+      } else {
+        // Deterministic day-wise rotation across unseen syllabus questions
+        const now = new Date();
+        const dayNum = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+        chosen = unseen[(dayNum + Number(cls || 10) * 7) % unseen.length];
+      }
+
+      const chosenId = chosen.id || chosen.q_pa;
+      dayCache[dayKey] = chosenId;
+      // Keep cache compact (max 15 recent keys)
+      const keys = Object.keys(dayCache);
+      if (keys.length > 15) delete dayCache[keys[0]];
+      try { localStorage.setItem(QOTD_DAY_KEY, JSON.stringify(dayCache)); } catch (_) {}
+      return chosen;
+    }
+
+    function ensureQotdBankLoaded() {
+      if (_qotdFullBank || _qotdBankLoading) return;
+      _qotdBankLoading = true;
+      fetch('./daily-bank.json')
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          _qotdBankLoading = false;
+          if (d && d['10']) {
+            _qotdFullBank = d;
+            renderQotd(false);
+          }
+        })
+        .catch(() => { _qotdBankLoading = false; });
+    }
+
+    function renderQotd(forceNext) {
+      ensureQotdBankLoaded();
+      const item = pickSmartQotd(selectedClass, Boolean(forceNext));
       const badge = document.getElementById('qotdBadge');
       const nextBtn = document.getElementById('qotdNextBtn');
       const qEl = document.getElementById('qotdQuestion');
       const optsWrap = document.getElementById('qotdOptions');
       const fb = document.getElementById('qotdFeedback');
-      if (!qEl || !optsWrap) return;
-      badge.textContent = lang === 'pa' ? `💡 ਅੱਜ ਦਾ ਸਵਾਲ (Class ${item.cls})` : `💡 Question of the Day (Class ${item.cls})`;
+      if (!qEl || !optsWrap || !item) return;
+      const chObj = CHAPTERS.find(c => c.id === item.ch);
+      const chTag = chObj ? (lang === 'pa' ? ` • ਪਾਠ ${chObj.num}` : ` • Ch ${chObj.num}`) : '';
+      badge.textContent = lang === 'pa' ? `💡 ਅੱਜ ਦਾ ਸਵਾਲ (ਜਮਾਤ ${item.cls}ਵੀਂ${chTag})` : `💡 Question of the Day (Class ${item.cls}${chTag})`;
       nextBtn.textContent = lang === 'pa' ? 'ਅਗਲਾ ਸਵਾਲ ↻' : 'Next ↻';
       qEl.textContent = lang === 'pa' ? item.q_pa : item.q_en;
       fb.classList.add('hidden');
@@ -1751,6 +1875,7 @@ function loadCachedCms() {
         </button>`).join('');
       optsWrap.querySelectorAll('[data-qotd-opt]').forEach(b => {
         b.addEventListener('click', () => {
+          markQotdSeen(selectedClass, item.id || item.q_pa);
           const picked = Number(b.getAttribute('data-qotd-opt'));
           const ok = picked === item.ans;
           optsWrap.querySelectorAll('[data-qotd-opt]').forEach((x, idx) => {
@@ -1761,7 +1886,6 @@ function loadCachedCms() {
           fb.className = ok
             ? 'text-xs font-semibold rounded-xl px-3 py-2.5 bg-emerald-50 text-emerald-800 border border-emerald-200 space-y-2'
             : 'text-xs font-semibold rounded-xl px-3 py-2.5 bg-rose-50 text-rose-800 border border-rose-200 space-y-2';
-          const chObj = CHAPTERS.find(c => c.id === item.ch);
           const chLabel = chObj ? (lang === 'pa' ? `📖 ਅਧਿਆਇ ${chObj.num} ਪੜ੍ਹੋ` : `📖 Open Chapter ${chObj.num}`) : '';
           const statusLine = ok
             ? (lang === 'pa' ? '✅ ਸ਼ਾਬਾਸ਼! ਸਹੀ ਜਵਾਬ।' : '✅ Correct Answer!')
@@ -1787,8 +1911,8 @@ function loadCachedCms() {
           const nextInline = document.getElementById('qotdNextInlineBtn');
           if (nextInline) {
             nextInline.addEventListener('click', () => {
-              qotdIdx = (qotdIdx + 1) % QOTD_BANK.length;
-              renderQotd();
+              markQotdSeen(selectedClass, item.id || item.q_pa);
+              renderQotd(true);
             });
           }
         });
@@ -1958,7 +2082,7 @@ function loadCachedCms() {
         document.getElementById('statDoneCh').textContent = `${doneChapters.size}/${CHAPTERS.length}`;
       });
       document.getElementById('printChBtn').addEventListener('click', () => window.print());
-      document.getElementById('qotdNextBtn').addEventListener('click', () => { qotdIdx = (qotdIdx + 1) % QOTD_BANK.length; renderQotd(); });
+      document.getElementById('qotdNextBtn').addEventListener('click', () => { renderQotd(true); });
       document.getElementById('zoomCloseBtn').addEventListener('click', () => document.getElementById('zoomModal').classList.add('hidden'));
 
       if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
