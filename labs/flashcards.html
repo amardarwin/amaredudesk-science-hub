@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AmaЯEduDesk — 1-Tap Swipe Flashcards (PSEB / NCERT)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --navy: #0f3d5e;
+    --accent: #0284c7;
+    --gold: #d97706;
+    --green: #059669;
+    --rose: #e11d48;
+  }
+  body.dark {
+    --bg: #0b1220;
+    --card: #131f33;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #2c3e59;
+    --navy: #0c4a6e;
+    --accent: #38bdf8;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --rose: #fb7185;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Gurmukhi', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* Header */
+  .topbar {
+    background: #0f3d5e;
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand-pill {
+    background: #fef3c7;
+    color: #78350f;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+  .brand-t { font-size: 14.5px; font-weight: 800; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .top-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .top-btn:hover { background: rgba(255,255,255,0.24); }
+
+  /* Main wrapper */
+  .wrap {
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 12px 14px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  /* Category chips */
+  .cat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cat-btn {
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .cat-btn.active {
+    background: #0f3d5e;
+    border-color: #0f3d5e;
+    color: #fff;
+  }
+  body.dark .cat-btn.active {
+    background: #0284c7;
+    border-color: #0284c7;
+  }
+
+  /* Progress strip */
+  .prog-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .prog-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .prog-bar {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #059669, #10b981);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mini-btn {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .mini-btn.active {
+    background: #fef3c7;
+    border-color: #d97706;
+    color: #78350f;
+  }
+  body.dark .mini-btn.active {
+    background: #78350f;
+    border-color: #f59e0b;
+    color: #fef3c7;
+  }
+
+  /* 3D Flashcard Stage */
+  .stage {
+    perspective: 1100px;
+    width: 100%;
+    min-height: 290px;
+    position: relative;
+    user-select: none;
+    touch-action: pan-y;
+  }
+  .fc-card {
+    width: 100%;
+    min-height: 290px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    border-color: #059669;
+    background: linear-gradient(160deg, var(--card) 0%, rgba(16,185,129,0.08) 100%);
+  }
+  .fc-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .fc-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  body.dark .fc-pill { background: #0c4a6e; color: #bae6fd; }
+  .fc-pill.back { background: #dcfce7; color: #166534; }
+  body.dark .fc-pill.back { background: #064e3b; color: #a7f3d0; }
+
+  .fc-voice {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .fc-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    padding: 6px 4px;
+  }
+  .fc-q {
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .fc-q-sub {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .fc-ans {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--green);
+  }
+  .fc-tip {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 12px;
+    max-width: 540px;
+    line-height: 1.45;
+  }
+  .fc-hint {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* Action Buttons (Swipe / Recall) */
+  .act-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .act-btn {
+    padding: 13px 12px;
+    border-radius: 15px;
+    border: none;
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transition: transform 0.12s;
+  }
+  .act-btn:active { transform: scale(0.96); }
+  .act-again { background: linear-gradient(135deg, #e11d48, #be123c); }
+  .act-know { background: linear-gradient(135deg, #059669, #047857); }
+
+  .swipe-note {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* Done Screen */
+  .done-box {
+    background: var(--card);
+    border: 2px solid #10b981;
+    border-radius: 20px;
+    padding: 28px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .done-title { font-size: 20px; font-weight: 900; color: var(--green); }
+  .done-sub { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .done-btn {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: none;
+    background: #0f3d5e;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-pill">AmaЯEduDesk</span>
+      <span class="brand-t" id="hdrTitle">🃏 1-ਟੈਪ ਫਲੈਸ਼ਕਾਰਡ ਰਿਵੀਜ਼ਨ</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="top-btn" id="btnLang">EN / ਪੰ</button>
+      <button type="button" class="top-btn" id="btnTheme">🌙</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="cat-bar" id="catBar"></div>
+
+    <div class="prog-card">
+      <div class="prog-top">
+        <span id="progLabel">ਮੁਹਾਰਤ: 0 / 76</span>
+        <span id="cardCounter">ਕਾਰਡ 1 / 76</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      <div class="ctrl-row">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="mini-btn active" id="btnModeDue">🔁 ਅਜੇ ਬਾਕੀ</button>
+          <button type="button" class="mini-btn" id="btnModeAll">📚 ਸਾਰੇ ਕਾਰਡ</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" id="btnShuffle">🔀 ਸ਼ਫ਼ਲ</button>
+          <button type="button" class="mini-btn" id="btnReset">↺ ਰੀਸੈੱਟ</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="stageWrap"></div>
+
+    <div class="act-row" id="actRow">
+      <button type="button" class="act-btn act-again" id="btnAgain">🔁 ਦੁਬਾਰਾ ਪੜ੍ਹੋ</button>
+      <button type="button" class="act-btn act-know" id="btnKnow">✅ ਮੈਨੂੰ ਆਉਂਦਾ ਹੈ</button>
+    </div>
+    <div class="swipe-note" id="swipeNote">💡 ਕਾਰਡ ਪਲਟਣ ਲਈ ਟੈਪ ਕਰੋ • ਸੱਜੇ ਸਵਾਈਪ = ਆਉਂਦਾ ਹੈ ✅ | ਖੱਬੇ ਸਵਾਈਪ = ਦੁਬਾਰਾ 🔁</div>
+  </main>
+
+<script>
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var lang = (params.get('lang') || localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa';
+  var isDark = params.get('theme') === 'dark' || localStorage.getItem('amaredu_theme_v1') === 'true';
+
+  var STORAGE_KEY = 'amaredu_flashcards_v1';
+  var activeCat = 'all';
+  var dueOnly = true;
+  var flipped = false;
+  var queue = [];
+  var qIndex = 0;
+
+  var DECK = [
+    /* === 1. SI UNITS & INSTRUMENTS (20) === */
+    { id:'si1', cat:'si', qPa:'ਬਲ (Force) ਦੀ SI ਇਕਾਈ ਕੀ ਹੈ?', qEn:'SI Unit of Force?', aPa:'ਨਿਊਟਨ (N)', aEn:'Newton (N)', tipPa:'F = m × a • 1 N = 1 kg·m/s² (ਜਮਾਤ 9)', tipEn:'F = m × a • 1 N = 1 kg·m/s² (Class 9)' },
+    { id:'si2', cat:'si', qPa:'ਕਾਰਜ ਅਤੇ ਊਰਜਾ (Work & Energy) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Work & Energy?', aPa:'ਜੂਲ (J)', aEn:'Joule (J)', tipPa:'W = F × s • 1 J = 1 N·m', tipEn:'W = F × s • 1 J = 1 N·m' },
+    { id:'si3', cat:'si', qPa:'ਸ਼ਕਤੀ (Power) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Power?', aPa:'ਵਾਟ (W)', aEn:'Watt (W)', tipPa:'P = W / t = V × I • 1 kW = 1000 W', tipEn:'P = W / t = V × I • 1 kW = 1000 W' },
+    { id:'si4', cat:'si', qPa:'ਬਿਜਲੀ ਧਾਰਾ (Electric Current) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Electric Current?', aPa:'ਐਂਪੀਅਰ (A)', aEn:'Ampere (A)', tipPa:'I = Q / t • ਐਮੀਟਰ ਨਾਲ ਮਾਪੀ ਜਾਂਦੀ ਹੈ (ਲੜੀਵਾਰ)', tipEn:'I = Q / t • Measured by Ammeter (in series)' },
+    { id:'si5', cat:'si', qPa:'ਪੁਟੈਂਸ਼ਲ ਅੰਤਰ (Potential Difference) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Potential Difference?', aPa:'ਵੋਲਟ (V)', aEn:'Volt (V)', tipPa:'V = W / Q • ਵੋਲਟਮੀਟਰ ਨਾਲ ਮਾਪਿਆ ਜਾਂਦਾ ਹੈ (ਸਮਾਂਤਰ)', tipEn:'V = W / Q • Measured by Voltmeter (in parallel)' },
+    { id:'si6', cat:'si', qPa:'ਪ੍ਰਤੀਰੋਧ (Resistance) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Resistance?', aPa:'ਓਹਮ (Ω)', aEn:'Ohm (Ω)', tipPa:'R = V / I (ਓਹਮ ਦਾ ਨਿਯਮ)', tipEn:'R = V / I (Ohm\'s Law)' },
+    { id:'si7', cat:'si', qPa:'ਪ੍ਰਤੀਰੋਧਕਤਾ (Resistivity, ρ) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Resistivity (ρ)?', aPa:'ਓਹਮ-ਮੀਟਰ (Ω·m)', aEn:'Ohm-metre (Ω·m)', tipPa:'R = ρ (l / A) • ਇਹ ਪਦਾਰਥ ਦੀ ਪ੍ਰਕਿਰਤੀ ’ਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ', tipEn:'R = ρ (l / A) • Depends on nature of material' },
+    { id:'si8', cat:'si', qPa:'ਬਿਜਲੀ ਚਾਰਜ (Electric Charge) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Electric Charge?', aPa:'ਕੂਲੰਬ (C)', aEn:'Coulomb (C)', tipPa:'1 ਇਲੈਕਟ੍ਰਾਨ ਦਾ ਚਾਰਜ = 1.6 × 10⁻¹⁹ C', tipEn:'Charge of 1 electron = 1.6 × 10⁻¹⁹ C' },
+    { id:'si9', cat:'si', qPa:'ਬਿਜਲੀ ਊਰਜਾ ਦੀ ਵਪਾਰਕ ਇਕਾਈ (Commercial Unit)?', qEn:'Commercial Unit of Electrical Energy?', aPa:'ਕਿਲੋਵਾਟ-ਘੰਟਾ (kWh / 1 Unit)', aEn:'Kilowatt-hour (kWh / 1 Unit)', tipPa:'1 kWh = 3.6 × 10⁶ ਜੂਲ (J)', tipEn:'1 kWh = 3.6 × 10⁶ Joules (J)' },
+    { id:'si10', cat:'si', qPa:'ਲੈਂਜ਼ ਦੀ ਸ਼ਕਤੀ (Power of a Lens) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Power of a Lens?', aPa:'ਡਾਇਓਪਟਰ (D)', aEn:'Dioptre (D)', tipPa:'P = 1 / f (ਮੀਟਰਾਂ ਵਿੱਚ) • ਉੱਤਲ (+D), ਅਵਤਲ (-D)', tipEn:'P = 1 / f (in metres) • Convex (+D), Concave (-D)' },
+    { id:'si11', cat:'si', qPa:'ਆਵ੍ਰਿਤੀ (Frequency) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Frequency?', aPa:'ਹਰਟਜ਼ (Hz)', aEn:'Hertz (Hz)', tipPa:'ਮਨੁੱਖੀ ਕੰਨ ਦੀ ਸੁਣਨ ਸੀਮਾ: 20 Hz ਤੋਂ 20,000 Hz', tipEn:'Audible range for humans: 20 Hz to 20,000 Hz' },
+    { id:'si12', cat:'si', qPa:'ਦਬਾਅ (Pressure) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Pressure?', aPa:'ਪਾਸਕਲ (Pa)', aEn:'Pascal (Pa)', tipPa:'P = Force / Area • 1 Pa = 1 N/m²', tipEn:'P = Force / Area • 1 Pa = 1 N/m²' },
+    { id:'si13', cat:'si', qPa:'ਪ੍ਰਵੇਗ (Acceleration) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Acceleration?', aPa:'m/s² (ਮੀਟਰ/ਸੈਕਿੰਡ²)', aEn:'m/s²', tipPa:'a = (v - u) / t • ਗੁਰੂਤਾ ਪ੍ਰਵੇਗ g = 9.8 m/s²', tipEn:'a = (v - u) / t • Gravity g = 9.8 m/s²' },
+    { id:'si14', cat:'si', qPa:'ਸੰਵੇਗ (Momentum, p) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Momentum (p)?', aPa:'kg·m/s', aEn:'kg·m/s', tipPa:'p = m × v (ਪੁੰਜ × ਵੇਗ)', tipEn:'p = m × v (mass × velocity)' },
+    { id:'si15', cat:'si', qPa:'ਤਾਪਮਾਨ (Temperature) ਦੀ SI ਇਕਾਈ?', qEn:'SI Unit of Temperature?', aPa:'ਕੈਲਵਿਨ (K)', aEn:'Kelvin (K)', tipPa:'0°C = 273.15 K • 100°C = 373.15 K', tipEn:'0°C = 273.15 K • 100°C = 373.15 K' },
+    { id:'si16', cat:'si', qPa:'ਧੁਨੀ ਦੀ ਪ੍ਰਬਲਤਾ (Loudness) ਕਿਸ ਇਕਾਈ ਵਿੱਚ ਮਾਪੀ ਜਾਂਦੀ ਹੈ?', qEn:'Unit of Loudness of Sound?', aPa:'ਡੈਸੀਬਲ (dB)', aEn:'Decibel (dB)', tipPa:'80 dB ਤੋਂ ਵੱਧ ਸ਼ੋਰ ਕੰਨਾਂ ਲਈ ਹਾਨੀਕਾਰਕ ਹੁੰਦਾ ਹੈ', tipEn:'Above 80 dB becomes physically painful noise' },
+    { id:'si17', cat:'si', qPa:'ਸਰਕਟ ਵਿੱਚ ਬਿਜਲੀ ਧਾਰਾ ਦੀ ਮੌਜੂਦਗੀ ਕੌਣ ਪਤਾ ਕਰਦਾ ਹੈ?', qEn:'Instrument that detects electric current?', aPa:'ਗੈਲਵੈਨੋਮੀਟਰ (Galvanometer)', aEn:'Galvanometer', tipPa:'ਇਹ ਧਾਰਾ ਦੀ ਦਿਸ਼ਾ ਵੀ ਦੱਸਦਾ ਹੈ (Ch 12)', tipEn:'Also indicates direction of current (Ch 12)' },
+    { id:'si18', cat:'si', qPa:'ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ (Blood Pressure) ਕਿਸ ਯੰਤਰ ਨਾਲ ਮਾਪਿਆ ਜਾਂਦਾ ਹੈ?', qEn:'Instrument used to measure Blood Pressure?', aPa:'ਸਫਿਗਮੋਮੈਨੋਮੀਟਰ (Sphygmomanometer)', aEn:'Sphygmomanometer', tipPa:'ਆਮ ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ = 120 / 80 mmHg', tipEn:'Normal Blood Pressure = 120 / 80 mmHg' },
+    { id:'si19', cat:'si', qPa:'ਬਾਲਣ ਦਾ ਕੈਲੋਰੀ ਮੁੱਲ (Calorific Value) ਕਿਸ ਇਕਾਈ ਵਿੱਚ ਮਾਪਦੇ ਹਨ?', qEn:'Unit of Calorific Value of Fuel?', aPa:'kJ/kg (ਕਿਲੋਜੂਲ ਪ੍ਰਤੀ ਕਿਲੋਗ੍ਰਾਮ)', aEn:'kJ/kg', tipPa:'ਹਾਈਡ੍ਰੋਜਨ ਦਾ ਕੈਲੋਰੀ ਮੁੱਲ ਸਭ ਤੋਂ ਵੱਧ (150,000 kJ/kg) ਹੈ', tipEn:'Hydrogen has the highest calorific value (150,000 kJ/kg)' },
+    { id:'si20', cat:'si', qPa:'ਅਪਵਰਤਨ ਅੰਕ (Refractive Index) ਦੀ ਇਕਾਈ ਕੀ ਹੈ?', qEn:'Unit of Refractive Index?', aPa:'ਕੋਈ ਇਕਾਈ ਨਹੀਂ (Unitless)', aEn:'No Unit (Unitless)', tipPa:'ਕਿਉਂਕਿ ਇਹ ਦੋ ਚਾਲਾਂ (c / v) ਦਾ ਅਨੁਪਾਤ ਹੈ', tipEn:'It is a ratio of two similar speeds (c / v)' },
+
+    /* === 2. CHEMICAL FORMULAS & COMMON NAMES (22) === */
+    { id:'ch1', cat:'chem', qPa:'ਅਣਬੁਝਿਆ ਚੂਨਾ (Quick Lime) ਦਾ ਰਸਾਇਣਕ ਸੂਤਰ?', qEn:'Chemical Formula of Quick Lime?', aPa:'CaO (ਕੈਲਸ਼ੀਅਮ ਆਕਸਾਈਡ)', aEn:'CaO (Calcium Oxide)', tipPa:'CaO + H₂O → Ca(OH)₂ + ਤਾਪ (ਸੰਯੋਜਨ ਕਿਰਿਆ)', tipEn:'CaO + H₂O → Ca(OH)₂ + Heat (Combination)' },
+    { id:'ch2', cat:'chem', qPa:'ਬੁਝਿਆ ਚੂਨਾ (Slaked Lime) ਦਾ ਸੂਤਰ?', qEn:'Formula of Slaked Lime?', aPa:'Ca(OH)₂', aEn:'Ca(OH)₂ (Calcium Hydroxide)', tipPa:'ਕੰਧਾਂ ’ਤੇ ਸਫ਼ੈਦੀ (Whitewashing) ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ', tipEn:'Used for whitewashing walls' },
+    { id:'ch3', cat:'chem', qPa:'ਚੂਨੇ ਦਾ ਪੱਥਰ / ਸੰਗਮਰਮਰ (Limestone / Marble)?', qEn:'Formula of Limestone / Marble?', aPa:'CaCO₃ (ਕੈਲਸ਼ੀਅਮ ਕਾਰਬੋਨੇਟ)', aEn:'CaCO₃ (Calcium Carbonate)', tipPa:'ਸਫ਼ੈਦੀ ਦੇ 2–3 ਦਿਨ ਬਾਅਦ CO₂ ਨਾਲ ਮਿਲ ਕੇ ਚਮਕਦਾਰ ਪਰਤ ਬਣਦੀ ਹੈ', tipEn:'Gives shiny finish to walls 2–3 days after whitewashing' },
+    { id:'ch4', cat:'chem', qPa:'ਬੇਕਿੰਗ ਸੋਡਾ / ਮਿੱਠਾ ਸੋਡਾ (Baking Soda)?', qEn:'Formula of Baking Soda?', aPa:'NaHCO₃', aEn:'NaHCO₃ (Sodium Hydrogencarbonate)', tipPa:'ਕੇਕ ਨਰਮ ਕਰਨ, ਐਂਟਾਸਿਡ ਤੇ ਅੱਗ ਬੁਝਾਊ ਯੰਤਰ ਵਿੱਚ ਵਰਤੋਂ', tipEn:'Used in cakes, antacids & fire extinguishers' },
+    { id:'ch5', cat:'chem', qPa:'ਧੋਣ ਵਾਲਾ ਸੋਡਾ (Washing Soda)?', qEn:'Formula of Washing Soda?', aPa:'Na₂CO₃·10H₂O', aEn:'Na₂CO₃·10H₂O', tipPa:'ਪਾਣੀ ਦੀ ਸਥਾਈ ਕਠੋਰਤਾ (Permanent hardness) ਦੂਰ ਕਰਦਾ ਹੈ', tipEn:'Removes permanent hardness of water' },
+    { id:'ch6', cat:'chem', qPa:'ਰੰਗ ਕਾਟ (Bleaching Powder) ਦਾ ਸੂਤਰ?', qEn:'Formula of Bleaching Powder?', aPa:'CaOCl₂', aEn:'CaOCl₂ (Calcium Oxychloride)', tipPa:'Ca(OH)₂ + Cl₂ → CaOCl₂ + H₂O • ਪਾਣੀ ਰੋਗਾਣੂ-ਮੁਕਤ ਕਰਨ ਲਈ', tipEn:'Disinfecting drinking water & bleaching cotton' },
+    { id:'ch7', cat:'chem', qPa:'ਪਲਾਸਟਰ ਆਫ਼ ਪੈਰਿਸ (POP) ਦਾ ਸੂਤਰ?', qEn:'Formula of Plaster of Paris (POP)?', aPa:'CaSO₄·½H₂O', aEn:'CaSO₄·½H₂O', tipPa:'ਜਿਪਸਮ ਨੂੰ 373 K ’ਤੇ ਗਰਮ ਕਰਨ ਨਾਲ ਬਣਦਾ ਹੈ; ਟੁੱਟੀਆਂ ਹੱਡੀਆਂ ਜੋੜਨ ਲਈ', tipEn:'Made by heating Gypsum at 373 K; used for fractured bones' },
+    { id:'ch8', cat:'chem', qPa:'ਜਿਪਸਮ (Gypsum) ਦਾ ਸੂਤਰ?', qEn:'Formula of Gypsum?', aPa:'CaSO₄·2H₂O', aEn:'CaSO₄·2H₂O', tipPa:'POP + 1½H₂O → Gypsum (ਸਖ਼ਤ ਠੋਸ)', tipEn:'POP + 1½H₂O → Hard solid Gypsum' },
+    { id:'ch9', cat:'chem', qPa:'ਕਾਸਟਿਕ ਸੋਡਾ (Caustic Soda) ਦਾ ਸੂਤਰ?', qEn:'Formula of Caustic Soda?', aPa:'NaOH (ਸੋਡੀਅਮ ਹਾਈਡ੍ਰੋਆਕਸਾਈਡ)', aEn:'NaOH (Sodium Hydroxide)', tipPa:'ਕਲੋਰ-ਖਾਰ ਪ੍ਰਕਿਰਿਆ (Chlor-alkali process) ਨਾਲ ਬਣਦਾ ਹੈ', tipEn:'Produced by Chlor-alkali process' },
+    { id:'ch10', cat:'chem', qPa:'ਸਿਰਕੇ ਵਿੱਚ ਮੌਜੂਦ ਤੇਜ਼ਾਬ (Acetic / Ethanoic Acid)?', qEn:'Formula of Ethanoic (Acetic) Acid?', aPa:'CH₃COOH', aEn:'CH₃COOH', tipPa:'5–8% ਜਲੀ ਘੋਲ ਨੂੰ ਸਿਰਕਾ (Vinegar) ਕਹਿੰਦੇ ਹਨ', tipEn:'5–8% aqueous solution is Vinegar' },
+    { id:'ch11', cat:'chem', qPa:'ਈਥੇਨੋਲ / ਅਲਕੋਹਲ (Ethanol) ਦਾ ਸੂਤਰ?', qEn:'Formula of Ethanol?', aPa:'C₂H₅OH (ਜਾਂ CH₃CH₂OH)', aEn:'C₂H₅OH (or CH₃CH₂OH)', tipPa:'ਕਿਰਿਆਤਮਕ ਸਮੂਹ: –OH (ਅਲਕੋਹਲ)', tipEn:'Functional group: –OH (Alcohol)' },
+    { id:'ch12', cat:'chem', qPa:'ਮੀਥੇਨ (Methane / ਮਾਰਸ਼ ਗੈਸ) ਦਾ ਸੂਤਰ?', qEn:'Formula of Methane (Marsh Gas)?', aPa:'CH₄', aEn:'CH₄', tipPa:'CNG ਅਤੇ ਬਾਇਓਗੈਸ ਦਾ ਮੁੱਖ ਘਟਕ', tipEn:'Main component of CNG & Biogas' },
+    { id:'ch13', cat:'chem', qPa:'ਗਲੂਕੋਜ਼ (Glucose) ਦਾ ਰਸਾਇਣਕ ਸੂਤਰ?', qEn:'Chemical Formula of Glucose?', aPa:'C₆H₁₂O₆', aEn:'C₆H₁₂O₆', tipPa:'ਪ੍ਰਕਾਸ਼-ਸੰਸ਼ਲੇਸ਼ਣ ਦਾ ਉਤਪਾਦ ਅਤੇ ਸਾਹ ਕਿਰਿਆ ਦਾ ਬਾਲਣ', tipEn:'Product of photosynthesis & fuel for respiration' },
+    { id:'ch14', cat:'chem', qPa:'ਨੀਲਾ ਥੋਥਾ (Blue Vitriol / Copper Sulphate)?', qEn:'Formula of Blue Vitriol?', aPa:'CuSO₄·5H₂O', aEn:'CuSO₄·5H₂O', tipPa:'ਗਰਮ ਕਰਨ ’ਤੇ 5H₂O ਉੱਡ ਜਾਂਦੇ ਹਨ ਤੇ ਰੰਗ ਸਫ਼ੈਦ ਹੋ ਜਾਂਦਾ ਹੈ', tipEn:'Turns white on heating when water of crystallisation is lost' },
+    { id:'ch15', cat:'chem', qPa:'ਲੋਹੇ ਦੇ ਜੰਗ (Rust) ਦਾ ਸੂਤਰ?', qEn:'Formula of Rust?', aPa:'Fe₂O₃·xH₂O', aEn:'Fe₂O₃·xH₂O', tipPa:'ਗੈਲਵੈਨੀਕਰਨ (ਜ਼ਿੰਕ ਪਰਤ) ਜੰਗ ਤੋਂ ਬਚਾਉਂਦਾ ਹੈ', tipEn:'Galvanisation (Zinc coating) prevents rusting' },
+    { id:'ch16', cat:'chem', qPa:'ਐਕੁਆ ਰੀਜੀਆ (Aqua Regia / ਸ਼ਾਹੀ ਪਾਣੀ) ਕੀ ਹੈ?', qEn:'Composition of Aqua Regia?', aPa:'3 HCl : 1 HNO₃ (ਗਾੜ੍ਹਾ)', aEn:'3 Conc. HCl : 1 Conc. HNO₃', tipPa:'ਸੋਨੇ (Au) ਅਤੇ ਪਲੈਟੀਨਮ (Pt) ਨੂੰ ਵੀ ਘੋਲ ਸਕਦਾ ਹੈ', tipEn:'Can dissolve Gold (Au) and Platinum (Pt)' },
+    { id:'ch17', cat:'chem', qPa:'ਓਜ਼ੋਨ (Ozone) ਦਾ ਸੂਤਰ?', qEn:'Formula of Ozone?', aPa:'O₃', aEn:'O₃', tipPa:'ਸੂਰਜ ਦੀਆਂ ਹਾਨੀਕਾਰਕ UV ਕਿਰਨਾਂ ਤੋਂ ਧਰਤੀ ਨੂੰ ਬਚਾਉਂਦੀ ਹੈ', tipEn:'Shields Earth from harmful UV radiation' },
+    { id:'ch18', cat:'chem', qPa:'ਖੁਸ਼ਕ ਬਰਫ਼ (Dry Ice) ਕੀ ਹੁੰਦੀ ਹੈ?', qEn:'What is Dry Ice?', aPa:'ਠੋਸ CO₂ (Solid Carbon Dioxide)', aEn:'Solid CO₂', tipPa:'ਬਿਨਾਂ ਤਰਲ ਬਣੇ ਸਿੱਧਾ ਗੈਸ ਵਿੱਚ ਬਦਲਦੀ ਹੈ (ਜੌਹਰ ਉਡਾਉਣਾ)', tipEn:'Sublimes directly from solid to gas' },
+    { id:'ch19', cat:'chem', qPa:'ਐਲਕੇਨ, ਐਲਕੀਨ ਅਤੇ ਐਲਕਾਈਨ ਦੇ ਸਧਾਰਨ ਸੂਤਰ?', qEn:'General Formulas: Alkane, Alkene, Alkyne?', aPa:'CₙH₂ₙ₊₂ | CₙH₂ₙ | CₙH₂ₙ₋₂', aEn:'CₙH₂ₙ₊₂ | CₙH₂ₙ | CₙH₂ₙ₋₂', tipPa:'ਇਕਹਿਰਾ (ਸੰਤ੍ਰਿਪਤ), ਦੂਹਰਾ ਅਤੇ ਤੀਹਰਾ ਬੰਧਨ (Ch 4)', tipEn:'Single (saturated), double & triple bonds (Ch 4)' },
+    { id:'ch20', cat:'chem', qPa:'ਸਲਫ਼ਿਊਰਿਕ ਐਸਿਡ (ਰਸਾਇਣਾਂ ਦਾ ਰਾਜਾ) ਦਾ ਸੂਤਰ?', qEn:'Formula of Sulphuric Acid?', aPa:'H₂SO₄', aEn:'H₂SO₄', tipPa:'ਕਾਰ ਦੀਆਂ ਬੈਟਰੀਆਂ ਅਤੇ ਉਦਯੋਗਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ', tipEn:'Used in car batteries & industries' },
+    { id:'ch21', cat:'chem', qPa:'ਮਨੁੱਖੀ ਮਿਹਦੇ (Stomach) ਵਿੱਚ ਕਿਹੜਾ ਤੇਜ਼ਾਬ ਹੁੰਦਾ ਹੈ?', qEn:'Which acid is present in human stomach?', aPa:'HCl (ਹਾਈਡ੍ਰੋਕਲੋਰਿਕ ਐਸਿਡ)', aEn:'HCl (Hydrochloric Acid)', tipPa:'ਭੋਜਨ ਪਚਾਉਣ ਤੇ ਕੀਟਾਣੂ ਮਾਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ', tipEn:'Activates pepsin & kills bacteria in food' },
+    { id:'ch22', cat:'chem', qPa:'ਅਮੋਨੀਆ (Ammonia) ਦਾ ਰਸਾਇਣਕ ਸੂਤਰ?', qEn:'Chemical Formula of Ammonia?', aPa:'NH₃', aEn:'NH₃', tipPa:'ਨਾਈਟ੍ਰੋਜਨ ਖਾਦਾਂ (Urea) ਬਣਾਉਣ ਵਿੱਚ ਵਰਤੋਂ', tipEn:'Used to manufacture nitrogen fertilisers' },
+
+    /* === 3. PHYSICS FORMULAS & CONSTANTS (18) === */
+    { id:'ph1', cat:'phys', qPa:'ਓਹਮ ਦਾ ਨਿਯਮ (Ohm\'s Law) ਸੂਤਰ?', qEn:'Ohm\'s Law Formula?', aPa:'V = I × R', aEn:'V = I × R', tipPa:'ਸਥਿਰ ਤਾਪਮਾਨ ’ਤੇ V ∝ I', tipEn:'At constant temperature, V ∝ I' },
+    { id:'ph2', cat:'phys', qPa:'ਪ੍ਰਤੀਰੋਧਕਾਂ ਦਾ ਲੜੀਵਾਰ ਜੋੜ (Series)?', qEn:'Resistors in Series Formula?', aPa:'Rs = R₁ + R₂ + R₃', aEn:'Rs = R₁ + R₂ + R₃', tipPa:'ਸਾਰਿਆਂ ਵਿੱਚੋਂ ਇੱਕੋ ਬਿਜਲੀ ਧਾਰਾ (I) ਵਹਿੰਦੀ ਹੈ', tipEn:'Same current (I) flows through each resistor' },
+    { id:'ph3', cat:'phys', qPa:'ਪ੍ਰਤੀਰੋਧਕਾਂ ਦਾ ਸਮਾਂਤਰ ਜੋੜ (Parallel)?', qEn:'Resistors in Parallel Formula?', aPa:'1/Rp = 1/R₁ + 1/R₂ + 1/R₃', aEn:'1/Rp = 1/R₁ + 1/R₂ + 1/R₃', tipPa:'ਘਰੇਲੂ ਵਾਇਰਿੰਗ ਸਮਾਂਤਰ ਜੋੜ ਵਿੱਚ ਹੁੰਦੀ ਹੈ', tipEn:'Domestic circuits are wired in parallel' },
+    { id:'ph4', cat:'phys', qPa:'ਜੂਲ ਦਾ ਤਾਪਨ ਨਿਯਮ (Joule\'s Law of Heating)?', qEn:'Joule\'s Law of Heating Formula?', aPa:'H = I²Rt = VIt', aEn:'H = I²Rt = VIt', tipPa:'ਬਿਜਲੀ ਪ੍ਰੈੱਸ, ਹੀਟਰ, ਟੋਸਟਰ ਅਤੇ ਫ਼ਿਊਜ਼ ਇਸ ’ਤੇ ਕੰਮ ਕਰਦੇ ਹਨ', tipEn:'Basis of electric iron, heater & fuse' },
+    { id:'ph5', cat:'phys', qPa:'ਬਿਜਲੀ ਸ਼ਕਤੀ (Electric Power) ਦੇ 3 ਸੂਤਰ?', qEn:'3 Formulas for Electric Power?', aPa:'P = VI = I²R = V²/R', aEn:'P = VI = I²R = V²/R', tipPa:'SI ਇਕਾਈ: ਵਾਟ (W)', tipEn:'SI Unit: Watt (W)' },
+    { id:'ph6', cat:'phys', qPa:'ਦਰਪਣ ਸੂਤਰ (Mirror Formula)?', qEn:'Mirror Formula?', aPa:'1/v + 1/u = 1/f', aEn:'1/v + 1/u = 1/f', tipPa:'u ਹਮੇਸ਼ਾ -ve • ਅਵਤਲ ਦਰਪਣ f (-ve), ਉੱਤਲ f (+ve)', tipEn:'u always -ve • Concave f (-ve), Convex f (+ve)' },
+    { id:'ph7', cat:'phys', qPa:'ਲੈਂਜ਼ ਸੂਤਰ (Lens Formula)?', qEn:'Lens Formula?', aPa:'1/v - 1/u = 1/f', aEn:'1/v - 1/u = 1/f', tipPa:'ਲੈਂਜ਼ ਵਿੱਚ ਵਿਚਕਾਰ ਮਾਈਨਸ (-) ਨਿਸ਼ਾਨ ਹੁੰਦਾ ਹੈ', tipEn:'Note the minus (-) sign between 1/v and 1/u' },
+    { id:'ph8', cat:'phys', qPa:'ਦਰਪਣ ਬਨਾਮ ਲੈਂਜ਼ ਵੱਡਦਰਸ਼ਨ (Magnification)?', qEn:'Mirror vs Lens Magnification?', aPa:'ਦਰਪਣ: m = -v/u | ਲੈਂਜ਼: m = +v/u', aEn:'Mirror: m = -v/u | Lens: m = +v/u', tipPa:'m (-ve) = ਅਸਲੀ ਤੇ ਉਲਟਾ • m (+ve) = ਅਭਾਸੀ ਤੇ ਸਿੱਧਾ', tipEn:'-ve = Real & Inverted • +ve = Virtual & Erect' },
+    { id:'ph9', cat:'phys', qPa:'ਵਕਰਤਾ ਅਰਧ-ਵਿਆਸ (R) ਅਤੇ ਫ਼ੋਕਸ ਦੂਰੀ (f) ਦਾ ਸਬੰਧ?', qEn:'Relation between R and f?', aPa:'R = 2f  (ਜਾਂ f = R / 2)', aEn:'R = 2f  (or f = R / 2)', tipPa:'ਜੇ R = 20 cm ਹੋਵੇ, ਤਾਂ f = 10 cm', tipEn:'If R = 20 cm, then f = 10 cm' },
+    { id:'ph10', cat:'phys', qPa:'ਖਲਾਅ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ ਦੀ ਚਾਲ (Speed of Light, c)?', qEn:'Speed of Light in Vacuum (c)?', aPa:'3 × 10⁸ m/s', aEn:'3 × 10⁸ m/s', tipPa:'ਨਿਰਪੇਖ ਅਪਵਰਤਨ ਅੰਕ n = c / v (ਹੀਰੇ ਦਾ n = 2.42)', tipEn:'Refractive Index n = c / v (Diamond n = 2.42)' },
+    { id:'ph11', cat:'phys', qPa:'ਸਨੈੱਲ ਦਾ ਅਪਵਰਤਨ ਨਿਯਮ (Snell\'s Law)?', qEn:'Snell\'s Law of Refraction?', aPa:'sin i / sin r = ਸਥਿਰ (n)', aEn:'sin i / sin r = constant (n)', tipPa:'ਆਪਤਨ ਕੋਣ ਦੀ ਸਾਈਨ / ਅਪਵਰਤਨ ਕੋਣ ਦੀ ਸਾਈਨ', tipEn:'Ratio of sine of incidence to sine of refraction' },
+    { id:'ph12', cat:'phys', qPa:'ਗਤੀ ਦਾ ਪਹਿਲਾ ਸਮੀਕਰਨ (1st Equation of Motion)?', qEn:'1st Equation of Motion?', aPa:'v = u + at', aEn:'v = u + at', tipPa:'ਵੇਗ-ਸਮਾਂ ਸਬੰਧ (Velocity-Time relation)', tipEn:'Velocity-Time relation (Class 9)' },
+    { id:'ph13', cat:'phys', qPa:'ਗਤੀ ਦਾ ਦੂਜਾ ਸਮੀਕਰਨ (2nd Equation of Motion)?', qEn:'2nd Equation of Motion?', aPa:'s = ut + ½at²', aEn:'s = ut + ½at²', tipPa:'ਸਥਿਤੀ-ਸਮਾਂ ਸਬੰਧ (Position-Time relation)', tipEn:'Position-Time relation (Class 9)' },
+    { id:'ph14', cat:'phys', qPa:'ਗਤੀ ਦਾ ਤੀਜਾ ਸਮੀਕਰਨ (3rd Equation of Motion)?', qEn:'3rd Equation of Motion?', aPa:'v² - u² = 2as', aEn:'v² - u² = 2as', tipPa:'ਸਥਿਤੀ-ਵੇਗ ਸਬੰਧ (Position-Velocity relation)', tipEn:'Position-Velocity relation (Class 9)' },
+    { id:'ph15', cat:'phys', qPa:'ਗਤਿਜ ਊਰਜਾ (Kinetic Energy) ਦਾ ਸੂਤਰ?', qEn:'Formula for Kinetic Energy?', aPa:'KE = ½mv²', aEn:'KE = ½mv²', tipPa:'ਵੇਗ ਦੁੱਗਣਾ ਕਰਨ ’ਤੇ ਗਤਿਜ ਊਰਜਾ 4 ਗੁਣਾ ਹੋ ਜਾਂਦੀ ਹੈ', tipEn:'Doubling velocity makes KE 4 times' },
+    { id:'ph16', cat:'phys', qPa:'ਸਥਿਤਿਜ ਊਰਜਾ (Potential Energy) ਦਾ ਸੂਤਰ?', qEn:'Formula for Potential Energy?', aPa:'PE = mgh', aEn:'PE = mgh', tipPa:'m = ਪੁੰਜ, g = 9.8 m/s², h = ਉਚਾਈ', tipEn:'m = mass, g = 9.8 m/s², h = height' },
+    { id:'ph17', cat:'phys', qPa:'ਗੁਰੂਤਾ ਆਕਰਸ਼ਣ ਦਾ ਸਰਵ-ਵਿਆਪੀ ਨਿਯਮ?', qEn:'Universal Law of Gravitation?', aPa:'F = G(m₁m₂) / r²', aEn:'F = G(m₁m₂) / r²', tipPa:'G = 6.673 × 10⁻¹¹ N·m²/kg²', tipEn:'G = 6.673 × 10⁻¹¹ N·m²/kg²' },
+    { id:'ph18', cat:'phys', qPa:'ਧੁਨੀ ਦੀ ਚਾਲ, ਤਰੰਗ ਲੰਬਾਈ ਅਤੇ ਆਵ੍ਰਿਤੀ ਦਾ ਸਬੰਧ?', qEn:'Wave Speed, Wavelength & Frequency Relation?', aPa:'v = λ × ν', aEn:'v = λ × ν', tipPa:'ਚਾਲ = ਤਰੰਗ ਲੰਬਾਈ × ਆਵ੍ਰਿਤੀ', tipEn:'Speed = Wavelength × Frequency' },
+
+    /* === 4. BIOLOGY & GENERAL SCIENCE 1-LINERS (16) === */
+    { id:'bio1', cat:'bio', qPa:'ਸੈੱਲ ਦਾ ਬਿਜਲੀ ਘਰ (Powerhouse of the Cell)?', qEn:'Powerhouse of the Cell?', aPa:'ਮਾਈਟੋਕਾਂਡਰੀਆ (Mitochondria)', aEn:'Mitochondria', tipPa:'ਇੱਥੇ ATP ਦੇ ਰੂਪ ਵਿੱਚ ਊਰਜਾ ਪੈਦਾ ਹੁੰਦੀ ਹੈ', tipEn:'Produces energy in the form of ATP' },
+    { id:'bio2', cat:'bio', qPa:'ਸੈੱਲ ਦੀਆਂ ਆਤਮ-ਘਾਤੀ ਥੈਲੀਆਂ (Suicidal Bags)?', qEn:'Suicidal Bags of the Cell?', aPa:'ਲਾਈਸੋਸੋਮ (Lysosomes)', aEn:'Lysosomes', tipPa:'ਇਨ੍ਹਾਂ ਵਿੱਚ ਸ਼ਕਤੀਸ਼ਾਲੀ ਪਾਚਕ ਐਂਜ਼ਾਈਮ ਹੁੰਦੇ ਹਨ', tipEn:'Contain powerful digestive enzymes' },
+    { id:'bio3', cat:'bio', qPa:'ਪੌਦਿਆਂ ਵਿੱਚ ਪਾਣੀ ਤੇ ਭੋਜਨ ਕੌਣ ਲਿਜਾਂਦਾ ਹੈ?', qEn:'Transport of Water vs Food in Plants?', aPa:'ਪਾਣੀ: ਜ਼ਾਈਲਮ | ਭੋਜਨ: ਫਲੋਇਮ', aEn:'Water: Xylem | Food: Phloem', tipPa:'Xylem (ਉੱਪਰ ਵੱਲ) • Phloem (ਦੋਵੇਂ ਦਿਸ਼ਾਵਾਂ)', tipEn:'Xylem (upward) • Phloem (both directions)' },
+    { id:'bio4', cat:'bio', qPa:'ਗੁਰਦੇ (Kidney) ਦੀ ਕਾਰਜਸ਼ੀਲ ਇਕਾਈ?', qEn:'Functional Unit of Kidney?', aPa:'ਨੈਫਰਾਨ (Nephron)', aEn:'Nephron', tipPa:'ਹਰ ਗੁਰਦੇ ਵਿੱਚ ਲੱਖਾਂ ਨੈਫਰਾਨ ਲਹੂ ਫਿਲਟਰ ਕਰਦੇ ਹਨ', tipEn:'Filters blood to form urine' },
+    { id:'bio5', cat:'bio', qPa:'ਨਾੜੀ ਪ੍ਰਣਾਲੀ (Nervous System) ਦੀ ਇਕਾਈ?', qEn:'Functional Unit of Nervous System?', aPa:'ਨਿਊਰਾਨ (Neuron)', aEn:'Neuron', tipPa:'ਦੋ ਨਿਊਰਾਨਾਂ ਵਿਚਕਾਰਲੀ ਖ਼ਾਲੀ ਥਾਂ ਨੂੰ ਸਾਈਨੈਪਸ (Synapse) ਕਹਿੰਦੇ ਹਨ', tipEn:'Gap between two neurons is Synapse' },
+    { id:'bio6', cat:'bio', qPa:'ਇਨਸੁਲਿਨ (Insulin) ਹਾਰਮੋਨ ਕੌਣ ਪੈਦਾ ਕਰਦਾ ਹੈ?', qEn:'Which gland secretes Insulin?', aPa:'ਪੈਂਕ੍ਰੀਆਸ / ਲੁੱਬਾ (Pancreas)', aEn:'Pancreas', tipPa:'ਇਸਦੀ ਘਾਟ ਨਾਲ ਸ਼ੂਗਰ (Diabetes) ਰੋਗ ਹੁੰਦਾ ਹੈ', tipEn:'Deficiency causes Diabetes' },
+    { id:'bio7', cat:'bio', qPa:'ਸਰੀਰ ਦੀ ਮਾਸਟਰ ਗ੍ਰੰਥੀ (Master Gland)?', qEn:'Master Gland of the Human Body?', aPa:'ਪਿਟਿਊਟਰੀ ਗ੍ਰੰਥੀ (Pituitary Gland)', aEn:'Pituitary Gland', tipPa:'ਵਾਧਾ ਹਾਰਮੋਨ (Growth Hormone) ਪੈਦਾ ਕਰਦੀ ਹੈ', tipEn:'Secretes Growth Hormone & controls other glands' },
+    { id:'bio8', cat:'bio', qPa:'ਤੰਦਰੁਸਤ ਮਨੁੱਖੀ ਅੱਖ ਦੀ ਦ੍ਰਿਸ਼ਟੀ ਸੀਮਾ?', qEn:'Range of Vision of Normal Human Eye?', aPa:'25 cm ਤੋਂ ਅਨੰਤ (∞)', aEn:'25 cm to Infinity (∞)', tipPa:'ਨੇੜੇ ਦਾ ਬਿੰਦੂ 25 cm • ਦੂਰ ਦਾ ਬਿੰਦੂ ∞', tipEn:'Near point 25 cm • Far point Infinity' },
+    { id:'bio9', cat:'bio', qPa:'ਨਿਕਟ-ਦ੍ਰਿਸ਼ਟੀ (Myopia) ਅਤੇ ਦੂਰ-ਦ੍ਰਿਸ਼ਟੀ (Hypermetropia) ਦਾ ਇਲਾਜ?', qEn:'Correction for Myopia vs Hypermetropia?', aPa:'Myopia: ਅਵਤਲ ਲੈਂਜ਼ | Hypermetropia: ਉੱਤਲ ਲੈਂਜ਼', aEn:'Myopia: Concave Lens | Hypermetropia: Convex Lens', tipPa:'ਪ੍ਰੈਸਬਾਇਓਪੀਆ ਲਈ ਬਾਈ-ਫੋਕਲ ਲੈਂਜ਼ ਵਰਤਦੇ ਹਨ', tipEn:'Presbyopia is corrected with Bifocal lens' },
+    { id:'bio10', cat:'bio', qPa:'ਦੰਦ ਖ਼ਰਾਬ ਹੋਣੇ ਕਿਸ pH ’ਤੇ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ?', qEn:'Tooth decay begins below which pH?', aPa:'pH 5.5 ਤੋਂ ਘੱਟ', aEn:'Below pH 5.5', tipPa:'ਟੂਥਪੇਸਟ ਖਾਰੀ (Basic) ਹੁੰਦੀ ਹੈ ਜੋ ਤੇਜ਼ਾਬ ਨੂੰ ਉਦਾਸੀਨ ਕਰਦੀ ਹੈ', tipEn:'Basic toothpaste neutralises excess mouth acid' },
+    { id:'bio11', cat:'bio', qPa:'ਭੋਜਨ ਲੜੀ ਵਿੱਚ 10% ਨਿਯਮ (10% Law) ਕੀ ਹੈ?', qEn:'What is the 10% Energy Law?', aPa:'ਅਗਲੇ ਪੋਸ਼ਣ ਪੱਧਰ ’ਤੇ ਸਿਰਫ਼ 10% ਊਰਜਾ ਜਾਂਦੀ ਹੈ', aEn:'Only 10% energy transfers to next trophic level', tipPa:'ਬਾਕੀ 90% ਤਾਪ ਤੇ ਜੈਵਿਕ ਕਿਰਿਆਵਾਂ ਵਿੱਚ ਖ਼ਰਚ ਹੁੰਦੀ ਹੈ', tipEn:'Remaining 90% is lost as heat & life processes' },
+    { id:'bio12', cat:'bio', qPa:'ਲਿਟਮਸ ਪੇਪਰ ’ਤੇ ਤੇਜ਼ਾਬ ਅਤੇ ਖਾਰ ਦਾ ਅਸਰ?', qEn:'Effect of Acid & Base on Litmus?', aPa:'ਤੇਜ਼ਾਬ: ਨੀਲਾ → ਲਾਲ | ਖਾਰ: ਲਾਲ → ਨੀਲਾ', aEn:'Acid: Blue → Red | Base: Red → Blue', tipPa:'ਯਾਦ ਰੱਖੋ: ABR (Acid Blue to Red)', tipEn:'Remember: ABR (Acid Blue to Red)' },
+    { id:'bio13', cat:'bio', qPa:'ਕਮਰੇ ਦੇ ਤਾਪਮਾਨ ’ਤੇ ਤਰਲ ਧਾਤ ਅਤੇ ਤਰਲ ਅਧਾਤ?', qEn:'Liquid Metal & Liquid Non-Metal at Room Temp?', aPa:'ਧਾਤ: ਪਾਰਾ (Hg) | ਅਧਾਤ: ਬ੍ਰੋਮੀਨ (Br)', aEn:'Metal: Mercury (Hg) | Non-Metal: Bromine (Br)', tipPa:'ਗੈਲੀਅਮ ਤੇ ਸੀਜ਼ੀਅਮ ਹਥੇਲੀ ’ਤੇ ਪਿਘਲ ਜਾਂਦੇ ਹਨ', tipEn:'Gallium & Caesium melt on your palm' },
+    { id:'bio14', cat:'bio', qPa:'ਸਭ ਤੋਂ ਸਖ਼ਤ ਕੁਦਰਤੀ ਪਦਾਰਥ ਕਿਹੜਾ ਹੈ?', qEn:'Hardest Natural Substance Known?', aPa:'ਹੀਰਾ (Diamond — ਕਾਰਬਨ ਦਾ ਅਪਰੂਪ)', aEn:'Diamond (Allotrope of Carbon)', tipPa:'ਗ੍ਰੇਫਾਈਟ ਇਕਲੌਤੀ ਅਧਾਤ ਹੈ ਜੋ ਬਿਜਲੀ ਦੀ ਸੁਚਾਲਕ ਹੈ', tipEn:'Graphite is a non-metal that conducts electricity' },
+    { id:'bio15', cat:'bio', qPa:'ਮਨੁੱਖੀ ਸੈੱਲ ਵਿੱਚ ਕ੍ਰੋਮੋਸੋਮ (Chromosomes) ਕਿੰਨੇ ਹੁੰਦੇ ਹਨ?', qEn:'Total Chromosomes in Human Cell?', aPa:'46 (23 ਜੋੜੇ)', aEn:'46 (23 Pairs)', tipPa:'ਲਿੰਗ ਕ੍ਰੋਮੋਸੋਮ: ਇਸਤਰੀ XX, ਪੁਰਸ਼ XY', tipEn:'Sex chromosomes: Female XX, Male XY' },
+    { id:'bio16', cat:'bio', qPa:'ਜੈਵਿਕ-ਵਿਘਟਨਸ਼ੀਲ (Biodegradable) ਦੀ ਉਦਾਹਰਨ?', qEn:'Example of Biodegradable Waste?', aPa:'ਸਬਜ਼ੀਆਂ ਦੇ ਛਿਲਕੇ, ਕਾਗ਼ਜ਼, ਲੱਕੜ', aEn:'Vegetable peels, Paper, Wood', tipPa:'ਪਲਾਸਟਿਕ, ਕੱਚ ਅਤੇ DDT ਅਜੈਵਿਕ-ਵਿਘਟਨਸ਼ੀਲ ਹਨ', tipEn:'Plastic, glass & DDT are non-biodegradable' }
+  ];
+
+  function loadMastered() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (_) { return new Set(); }
+  }
+  function saveMastered(set) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set))); } catch (_) {}
+  }
+
+  var mastered = loadMastered();
+
+  function applyTheme() {
+    document.body.classList.toggle('dark', isDark);
+    document.getElementById('btnTheme').textContent = isDark ? '☀️' : '🌙';
+  }
+
+  function buildQueue(shouldShuffle) {
+    var filtered = DECK.filter(function(c) {
+      var catOk = activeCat === 'all' || c.cat === activeCat;
+      var dueOk = !dueOnly || !mastered.has(c.id);
+      return catOk && dueOk;
+    });
+    if (shouldShuffle) {
+      for (var i = filtered.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = filtered[i]; filtered[i] = filtered[j]; filtered[j] = tmp;
+      }
+    }
+    queue = filtered;
+    qIndex = 0;
+    flipped = false;
+  }
+
+  function speakText(txt) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = lang === 'pa' ? 'pa-IN' : 'en-IN';
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function renderCats() {
+    var cats = [
+      { id:'all', pa:'📚 ਸਾਰੇ (76)', en:'📚 All (76)' },
+      { id:'si', pa:'📏 SI ਇਕਾਈਆਂ (20)', en:'📏 SI Units (20)' },
+      { id:'chem', pa:'⚗️ ਰਸਾਇਣਕ ਸੂਤਰ (22)', en:'⚗️ Chem Formulas (22)' },
+      { id:'phys', pa:'📐 ਫਿਜ਼ਿਕਸ (18)', en:'📐 Physics (18)' },
+      { id:'bio', pa:'🧬 ਬਾਇਓ / 1-ਲਾਈਨਰ (16)', en:'🧬 Bio / 1-Liners (16)' }
+    ];
+    var bar = document.getElementById('catBar');
+    bar.innerHTML = cats.map(function(c) {
+      return '<button type="button" class="cat-btn' + (activeCat === c.id ? ' active' : '') + '" data-cat="' + c.id + '">' + (lang === 'pa' ? c.pa : c.en) + '</button>';
+    }).join('');
+    bar.querySelectorAll('[data-cat]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        activeCat = b.getAttribute('data-cat');
+        buildQueue(false);
+        renderAll();
+      });
+    });
+  }
+
+  function renderAll() {
+    document.getElementById('hdrTitle').textContent = lang === 'pa' ? '🃏 1-ਟੈਪ ਫਲੈਸ਼ਕਾਰਡ ਰਿਵੀਜ਼ਨ' : '🃏 1-Tap Swipe Flashcards';
+    document.getElementById('btnModeDue').textContent = lang === 'pa' ? '🔁 ਅਜੇ ਬਾਕੀ' : '🔁 Due Only';
+    document.getElementById('btnModeAll').textContent = lang === 'pa' ? '📚 ਸਾਰੇ ਕਾਰਡ' : '📚 All Cards';
+    document.getElementById('btnModeDue').classList.toggle('active', dueOnly);
+    document.getElementById('btnModeAll').classList.toggle('active', !dueOnly);
+    document.getElementById('btnShuffle').textContent = lang === 'pa' ? '🔀 ਸ਼ਫ਼ਲ' : '🔀 Shuffle';
+    document.getElementById('btnReset').textContent = lang === 'pa' ? '↺ ਰੀਸੈੱਟ' : '↺ Reset';
+    document.getElementById('btnAgain').textContent = lang === 'pa' ? '🔁 ਦੁਬਾਰਾ ਪੜ੍ਹੋ' : '🔁 Review Again';
+    document.getElementById('btnKnow').textContent = lang === 'pa' ? '✅ ਮੈਨੂੰ ਆਉਂਦਾ ਹੈ' : '✅ I Know This';
+    document.getElementById('swipeNote').textContent = lang === 'pa'
+      ? '💡 ਕਾਰਡ ਪਲਟਣ ਲਈ ਟੈਪ ਕਰੋ • ਸੱਜੇ ਸਵਾਈਪ = ਆਉਂਦਾ ਹੈ ✅ | ਖੱਬੇ ਸਵਾਈਪ = ਦੁਬਾਰਾ 🔁'
+      : '💡 Tap card to flip • Swipe Right = Mastered ✅ | Swipe Left = Review Again 🔁';
+
+    renderCats();
+
+    var catPool = DECK.filter(function(c) { return activeCat === 'all' || c.cat === activeCat; });
+    var catDone = catPool.filter(function(c) { return mastered.has(c.id); }).length;
+    var pct = Math.round((catDone / (catPool.length || 1)) * 100);
+    document.getElementById('progLabel').textContent = (lang === 'pa' ? 'ਮੁਹਾਰਤ: ' : 'Mastered: ') + catDone + ' / ' + catPool.length + ' (' + pct + '%)';
+    document.getElementById('progFill').style.width = pct + '%';
+
+    var wrap = document.getElementById('stageWrap');
+    var actRow = document.getElementById('actRow');
+
+    if (!queue.length || qIndex >= queue.length) {
+      document.getElementById('cardCounter').textContent = lang === 'pa' ? '🎉 ਪੂਰਾ ਹੋ ਗਿਆ!' : '🎉 Completed!';
+      actRow.style.display = 'none';
+      wrap.innerHTML = '<div class="done-box">'
+        + '<div style="font-size:44px;">🏆</div>'
+        + '<div class="done-title">' + (lang === 'pa' ? 'ਸ਼ਾਬਾਸ਼! ਇਸ ਸੈੱਟ ਦੇ ਸਾਰੇ ਕਾਰਡ ਪੂਰੇ ਹੋ ਗਏ!' : 'Awesome! You mastered all cards in this set!') + '</div>'
+        + '<div class="done-sub">' + (lang === 'pa' ? 'ਤੁਸੀਂ ਸਾਰੇ ਕਾਰਡ ਦੁਬਾਰਾ ਅਭਿਆਸ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ ਅਗਲੀ ਸ਼੍ਰੇਣੀ ਚੁਣ ਸਕਦੇ ਹੋ।' : 'Switch to All Cards to practice again or pick another category.') + '</div>'
+        + '<button type="button" id="btnReplayAll" class="done-btn">' + (lang === 'pa' ? '🔄 ਸਾਰੇ ਕਾਰਡ ਦੁਬਾਰਾ ਚਲਾਓ' : '🔄 Practice All Again') + '</button>'
+        + '</div>';
+      document.getElementById('btnReplayAll').addEventListener('click', function() {
+        dueOnly = false;
+        buildQueue(true);
+        renderAll();
+      });
+      return;
+    }
+
+    actRow.style.display = 'grid';
+    var card = queue[qIndex];
+    document.getElementById('cardCounter').textContent = (lang === 'pa' ? 'ਕਾਰਡ ' : 'Card ') + (qIndex + 1) + ' / ' + queue.length;
+
+    var catLabelMap = {
+      si: lang === 'pa' ? '📏 SI ਇਕਾਈ' : '📏 SI Unit',
+      chem: lang === 'pa' ? '⚗️ ਰਸਾਇਣਕ ਸੂਤਰ' : '⚗️ Chemical Formula',
+      phys: lang === 'pa' ? '📐 ਫਿਜ਼ਿਕਸ ਫ਼ਾਰਮੂਲਾ' : '📐 Physics Formula',
+      bio: lang === 'pa' ? '🧬 ਬਾਇਓ / 1-ਲਾਈਨਰ' : '🧬 Bio / 1-Liner'
+    };
+
+    var qMain = lang === 'pa' ? card.qPa : card.qEn;
+    var qSub = lang === 'pa' ? card.qEn : card.qPa;
+    var aMain = lang === 'pa' ? card.aPa : card.aEn;
+    var tip = lang === 'pa' ? card.tipPa : card.tipEn;
+
+    wrap.innerHTML = '<div class="stage" id="fcStage">'
+      + '<div class="fc-card' + (flipped ? ' flipped' : '') + '" id="fcCard">'
+      +   '<div class="fc-face fc-front">'
+      +     '<div class="fc-meta">'
+      +       '<span class="fc-pill">' + catLabelMap[card.cat] + '</span>'
+      +       '<button type="button" class="fc-voice" id="btnSpeakQ">🔊 ' + (lang === 'pa' ? 'ਸੁਣੋ' : 'Listen') + '</button>'
+      +     '</div>'
+      +     '<div class="fc-center">'
+      +       '<div class="fc-q">' + qMain + '</div>'
+      +       '<div class="fc-q-sub">' + qSub + '</div>'
+      +     '</div>'
+      +     '<div class="fc-hint">' + (lang === 'pa' ? '👆 ਜਵਾਬ ਦੇਖਣ ਲਈ ਕਾਰਡ ’ਤੇ ਟੈਪ ਕਰੋ' : '👆 Tap card to reveal answer') + '</div>'
+      +   '</div>'
+      +   '<div class="fc-face fc-back">'
+      +     '<div class="fc-meta">'
+      +       '<span class="fc-pill back">✅ ' + (lang === 'pa' ? 'ਸਹੀ ਉੱਤਰ' : 'Answer') + '</span>'
+      +       '<button type="button" class="fc-voice" id="btnSpeakA">🔊 ' + (lang === 'pa' ? 'ਸੁਣੋ' : 'Listen') + '</button>'
+      +     '</div>'
+      +     '<div class="fc-center">'
+      +       '<div class="fc-ans">' + aMain + '</div>'
+      +       '<div class="fc-tip">💡 ' + tip + '</div>'
+      +     '</div>'
+      +     '<div class="fc-hint">' + (lang === 'pa' ? '👇 ਹੇਠਾਂ ਦੱਸੋ: ਕੀ ਤੁਹਾਨੂੰ ਇਹ ਯਾਦ ਸੀ?' : '👇 Did you remember this?') + '</div>'
+      +   '</div>'
+      + '</div>'
+      + '</div>';
+
+    var cardEl = document.getElementById('fcCard');
+    cardEl.addEventListener('click', function(e) {
+      if (e.target && e.target.closest && e.target.closest('.fc-voice')) return;
+      flipped = !flipped;
+      cardEl.classList.toggle('flipped', flipped);
+    });
+    document.getElementById('btnSpeakQ').addEventListener('click', function(e) { e.stopPropagation(); speakText(qMain); });
+    document.getElementById('btnSpeakA').addEventListener('click', function(e) { e.stopPropagation(); speakText(aMain + '. ' + tip); });
+
+    // Touch Swipe Support
+    var startX = 0, startY = 0;
+    cardEl.addEventListener('touchstart', function(e) {
+      if (!e.touches || !e.touches[0]) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    cardEl.addEventListener('touchend', function(e) {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = Math.abs(e.changedTouches[0].clientY - startY);
+      if (Math.abs(dx) > 65 && dy < 70) {
+        if (dx > 0) markKnow();
+        else markAgain();
+      }
+    }, { passive: true });
+  }
+
+  function markKnow() {
+    if (!queue[qIndex]) return;
+    mastered.add(queue[qIndex].id);
+    saveMastered(mastered);
+    qIndex++;
+    flipped = false;
+    renderAll();
+  }
+
+  function markAgain() {
+    if (!queue[qIndex]) return;
+    var cur = queue[qIndex];
+    mastered.delete(cur.id);
+    saveMastered(mastered);
+    queue.push(cur);
+    qIndex++;
+    flipped = false;
+    renderAll();
+  }
+
+  document.getElementById('btnKnow').addEventListener('click', markKnow);
+  document.getElementById('btnAgain').addEventListener('click', markAgain);
+  document.getElementById('btnLang').addEventListener('click', function() {
+    lang = lang === 'pa' ? 'en' : 'pa';
+    renderAll();
+  });
+  document.getElementById('btnTheme').addEventListener('click', function() {
+    isDark = !isDark;
+    applyTheme();
+  });
+  document.getElementById('btnModeDue').addEventListener('click', function() {
+    dueOnly = true;
+    buildQueue(false);
+    renderAll();
+  });
+  document.getElementById('btnModeAll').addEventListener('click', function() {
+    dueOnly = false;
+    buildQueue(false);
+    renderAll();
+  });
+  document.getElementById('btnShuffle').addEventListener('click', function() {
+    buildQueue(true);
+    renderAll();
+  });
+  document.getElementById('btnReset').addEventListener('click', function() {
+    var msg = lang === 'pa' ? 'ਕੀ ਸਾਰੀ ਫਲੈਸ਼ਕਾਰਡ ਪ੍ਰੋਗਰੈਸ ਰੀਸੈੱਟ ਕਰਨੀ ਹੈ?' : 'Reset all flashcard mastery progress?';
+    if (!window.confirm(msg)) return;
+    mastered = new Set();
+    saveMastered(mastered);
+    dueOnly = true;
+    buildQueue(false);
+    renderAll();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      var el = document.getElementById('fcCard');
+      if (el) { flipped = !flipped; el.classList.toggle('flipped', flipped); }
+    } else if (e.key === 'ArrowRight') {
+      markKnow();
+    } else if (e.key === 'ArrowLeft') {
+      markAgain();
+    }
+  });
+
+  applyTheme();
+  buildQueue(false);
+  renderAll();
+})();
+</script>
+</body>
+</html>
