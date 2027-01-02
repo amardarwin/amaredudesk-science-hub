@@ -4478,6 +4478,22 @@ function loadCachedCms() {
   }
   window.__amareduOpenTestMaker = openTestMaker;
 
+  function openFlashcardsLab() {
+    if (!modal || !frame) return;
+    var l = getLang();
+    var theme = isDarkMode() ? 'dark' : 'light';
+    var url = './labs/flashcards.html?lang=' + l + '&theme=' + theme;
+    document.getElementById('aedLabModalTitle').textContent = l === 'pa'
+      ? '🃏 AmaЯEduDesk 1-ਟੈਪ ਸਵਾਈਪ ਫਲੈਸ਼ਕਾਰਡ (76 SI ਇਕਾਈਆਂ ਤੇ ਸੂਤਰ)'
+      : '🃏 AmaЯEduDesk 1-Tap Swipe Flashcards (76 SI Units & Formulas)';
+    document.getElementById('aedLabNewTab').textContent = l === 'pa' ? '↗ ਪੂਰੀ ਸਕ੍ਰੀਨ' : '↗ Full Screen';
+    document.getElementById('aedLabNewTab').href = url;
+    document.getElementById('aedLabCloseBtn').textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
+    loadLabUrl(url, l);
+    modal.classList.add('open');
+  }
+  window.__amareduOpenFlashcards = openFlashcardsLab;
+
   window.__amareduOpenVirtualLab = openVirtualLab;
 
   function closeVirtualLab() {
@@ -4536,6 +4552,16 @@ function loadCachedCms() {
       if (numBtn && numBtn.nextSibling) meta.insertBefore(tBtn, numBtn.nextSibling);
       else meta.appendChild(tBtn);
     }
+    if (meta && !document.getElementById('aedFlashcardsBtn')) {
+      var fcBtn = document.createElement('button');
+      fcBtn.type = 'button';
+      fcBtn.id = 'aedFlashcardsBtn';
+      fcBtn.className = 'aed-num-launch-btn';
+      fcBtn.addEventListener('click', openFlashcardsLab);
+      var tmBtn = document.getElementById('aedTestMakerBtn');
+      if (tmBtn && tmBtn.nextSibling) meta.insertBefore(fcBtn, tmBtn.nextSibling);
+      else meta.appendChild(fcBtn);
+    }
     syncLabBtnLabel();
   }
 
@@ -4549,6 +4575,8 @@ function loadCachedCms() {
     if (pBtn) pBtn.textContent = l === 'pa' ? '⚛️ ਪੀਰੀਆਡਿਕ ਟੇਬਲ' : '⚛️ Periodic Table';
     var nBtn = document.getElementById('aedNumericalBtn');
     if (nBtn) nBtn.textContent = l === 'pa' ? '🧮 ਨਿਊਮੈਰੀਕਲ ਲੈਬ' : '🧮 Numerical Lab';
+    var fcBtn = document.getElementById('aedFlashcardsBtn');
+    if (fcBtn) fcBtn.textContent = l === 'pa' ? '🃏 ਫਲੈਸ਼-ਕਾਰਡ' : '🃏 Flashcards';
     var tBtn = document.getElementById('aedTestMakerBtn');
     if (tBtn) tBtn.textContent = l === 'pa' ? '🖨️ MCQ ਟੈਸਟ ਮੇਕਰ' : '🖨️ MCQ Test Maker';
   }
@@ -6165,6 +6193,15 @@ function loadCachedCms() {
       action: function() { if (window.__amareduOpenDailyChallenge) window.__amareduOpenDailyChallenge(); }
     },
     {
+      id: 'swipefc',
+      pa: '🃏 1-ਟੈਪ ਸਵਾਈਪ ਫਲੈਸ਼ਕਾਰਡ (76 SI ਇਕਾਈਆਂ ਤੇ ਸੂਤਰ)',
+      en: '🃏 1-Tap Swipe Flashcards (76 SI Units & Formulas)',
+      subPa: 'SI ਇਕਾਈਆਂ, ਰਸਾਇਣਕ ਸੂਤਰ (POP, NaHCO₃), ਫਿਜ਼ਿਕਸ ਤੇ ਬਾਇਓ 1-ਲਾਈਨਰ',
+      subEn: 'SI Units, Chemical Formulas (POP, NaHCO₃), Physics & Bio 1-Liners',
+      kw: 'flashcard swipe si unit newton joule watt ohm ampere volt dioptre chemical formula baking soda washing soda pop plaster of paris bleaching powder quick lime slaked lime ਫਲੈਸ਼ਕਾਰਡ ਇਕਾਈ ਸੂਤਰ ਬੇਕਿੰਗ ਸੋਡਾ ਚੂਨਾ ਪਲਾਸਟਰ',
+      action: function() { if (window.__amareduOpenFlashcards) window.__amareduOpenFlashcards(); }
+    },
+    {
       id: 'flash',
       pa: '⚡ ਫ਼ਾਰਮੂਲਾ ਫ਼ਲੈਸ਼-ਟੈਸਟ (Voice Read-Aloud)',
       en: '⚡ Formula Flash-Test (Voice Read-Aloud)',
@@ -6418,6 +6455,7 @@ function loadCachedCms() {
       { id: 'ptable', tPa: '⚛️ ਪੀਰੀਆਡਿਕ ਟੇਬਲ', tEn: '⚛️ Periodic Table', sPa: '118 ਤੱਤ + ਬੋਹਰ ਮਾਡਲ', sEn: '118 Elements + Bohr', fn: function(){ if (window.__amareduOpenPeriodicTable) window.__amareduOpenPeriodicTable(); } },
       { id: 'numlab', tPa: '🧮 ਨਿਊਮੈਰੀਕਲ ਲੈਬ', tEn: '🧮 Numerical Lab', sPa: 'ਜਮਾਤ 9–10 ਸਟੈੱਪ-ਬਾਈ-ਸਟੈੱਪ', sEn: 'Class 9–10 Step-by-Step', fn: function(){ if (window.__amareduOpenNumericalLab) window.__amareduOpenNumericalLab(); } },
       { id: 'qbattle', tPa: '⚔️ 2-ਟੀਮ ਬੈਟਲ', tEn: '⚔️ 2-Team Battle', sPa: 'ਸਮਾਰਟਬੋਰਡ ਕੁਇਜ਼', sEn: 'Smartboard Quiz', fn: function(){ if (window.__amareduOpenQuizBattle) window.__amareduOpenQuizBattle(); } },
+      { id: 'swipefc', tPa: '🃏 ਸਵਾਈਪ ਫਲੈਸ਼ਕਾਰਡ', tEn: '🃏 Swipe Flashcards', sPa: '76 SI ਇਕਾਈਆਂ ਤੇ ਸੂਤਰ', sEn: '76 SI Units & Formulas', fn: function(){ if (window.__amareduOpenFlashcards) window.__amareduOpenFlashcards(); } },
       { id: 'flash', tPa: '⚡ ਫ਼ਾਰਮੂਲਾ ਟੈਸਟ', tEn: '⚡ Formula Test', sPa: 'ਫਲੈਸ਼-ਕਾਰਡ + ਆਵਾਜ਼', sEn: 'Flashcards + Voice', fn: function(){ if (window.__amareduOpenFlashTest) window.__amareduOpenFlashTest(); } }
     ];
     if (grid) {
@@ -6834,6 +6872,7 @@ function loadCachedCms() {
     'amaredu_daily_goal_v1',
     'amaredu_exam_countdown_v1',
     'amaredu_qotd_seen_v1',
+    'amaredu_flashcards_v1',
     'amaredu_hub_cls_v1',
     'amaredu_lang_v1',
     'amaredu_theme_v1'
