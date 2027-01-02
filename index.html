@@ -4776,13 +4776,13 @@ function loadCachedCms() {
 <!-- AMAREDU_GOAL_COUNTDOWN_V11_START -->
 <style id="amareduGoalV11Style">
   #aedGoalBar {
-    margin-top: 10px;
+    margin: 0 16px 14px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
   @media (max-width: 640px) {
-    #aedGoalBar { grid-template-columns: 1fr; }
+    #aedGoalBar { grid-template-columns: 1fr; margin: 0 12px 12px; }
   }
   .aed-gc-card {
     display: flex;
@@ -4790,19 +4790,22 @@ function loadCachedCms() {
     justify-content: space-between;
     gap: 10px;
     padding: 9px 12px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.13);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    border-radius: 15px;
+    background: linear-gradient(125deg, #0b2c48 0%, #0f4c75 100%);
+    border: 1px solid rgba(56, 189, 248, 0.32);
     color: #ffffff;
     cursor: pointer;
-    transition: transform 0.15s ease, background 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
     text-align: left;
+    box-shadow: 0 6px 16px rgba(15, 61, 94, 0.18);
+  }
+  body.dark-mode .aed-gc-card {
+    background: linear-gradient(125deg, #0f172a 0%, #1e293b 100%);
+    border-color: rgba(56, 189, 248, 0.38);
   }
   .aed-gc-card:hover {
     transform: translateY(-1px);
-    background: rgba(255, 255, 255, 0.19);
+    box-shadow: 0 8px 20px rgba(15, 61, 94, 0.28);
   }
   .aed-gc-ring-wrap {
     position: relative;
@@ -5153,6 +5156,315 @@ function loadCachedCms() {
 })();
 </script>
 <!-- AMAREDU_GOAL_COUNTDOWN_V11_END -->
+
+
+<!-- AMAREDU_SCIENTIST_BANNER_V12_START -->
+<style id="amareduSciV12Style">
+  #aedScientistBanner {
+    border-radius: 18px;
+    background: linear-gradient(125deg, #07172e 0%, #0f3d5e 52%, #1e3a8a 100%);
+    border: 1.5px solid rgba(251, 191, 36, 0.55);
+    color: #ffffff;
+    padding: 12px 14px;
+    box-shadow: 0 10px 26px -10px rgba(15, 61, 94, 0.36);
+    font-family: 'Noto Sans Gurmukhi', 'Inter', system-ui, sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  body.dark-mode #aedScientistBanner {
+    background: linear-gradient(125deg, #09152b 0%, #0f2942 55%, #172554 100%);
+    border-color: rgba(251, 191, 36, 0.62);
+  }
+  .aed-sci-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .aed-sci-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #0f172a;
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+    font-weight: 900;
+  }
+  .aed-sci-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.22);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    color: #fde68a;
+    font-size: 10.5px;
+    font-weight: 900;
+  }
+  .aed-sci-quote {
+    margin: 5px 0 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #f8fafc;
+  }
+  .aed-sci-link {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #7dd3fc;
+    background: rgba(14, 165, 233, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .aed-sci-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .aed-sci-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.14s ease;
+  }
+  .aed-sci-btn:hover { background: rgba(255, 255, 255, 0.24); }
+  .aed-sci-compact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    #aedScientistBanner { padding: 10px 12px; }
+    .aed-sci-avatar { width: 42px; height: 42px; border-radius: 12px; }
+    .aed-sci-quote { font-size: 13px; }
+  }
+</style>
+
+<script id="amareduSciV12Script">
+(function() {
+  if (window.__amareduSciV12Init) return;
+  window.__amareduSciV12Init = true;
+
+  var COLLAPSE_KEY = 'amaredu_sci_banner_min_v1';
+
+  // 24 Iconic Indian & World Scientists with PSEB/NCERT Connections
+  var SCIENTISTS = [
+    { icon:'🧬', init:'HK', pa:'ਡਾ. ਹਰਗੋਬਿੰਦ ਖੁਰਾਨਾ', en:'Dr. Har Gobind Khorana', tagPa:'ਪੰਜਾਬ ਦੇ ਨੋਬਲ ਜੇਤੂ (1968)', tagEn:'Punjab-born Nobel Laureate (1968)',
+      qPa:'“ਸਖ਼ਤ ਮਿਹਨਤ ਅਤੇ ਵਿਗਿਆਨਕ ਜਿਗਿਆਸਾ ਨਾਲ ਅਸੀਂ ਜੀਵਨ ਦੇ ਸਭ ਤੋਂ ਗੂੜ੍ਹੇ ਭੇਦ ਸੁਲਝਾ ਸਕਦੇ ਹਾਂ।”',
+      qEn:'“With persistent curiosity and hard work, we can unlock the deepest codes of life.”',
+      sylPa:'ਜਮਾਤ 10ਵੀਂ (ਪਾਠ 8): ਜੈਨੇਟਿਕ ਕੋਡ ਅਤੇ ਅਨੁਵੰਸ਼ਿਕਤਾ', sylEn:'Class 10 (Ch 8): Genetic Code & Heredity' },
+    { icon:'🚀', init:'AK', pa:'ਡਾ. ਏ.ਪੀ.ਜੇ. ਅਬਦੁਲ ਕਲਾਮ', en:'Dr. A.P.J. Abdul Kalam', tagPa:'ਭਾਰਤ ਦੇ ਮਿਜ਼ਾਈਲ ਮੈਨ', tagEn:'Missile Man of India',
+      qPa:'“ਸੁਪਨੇ ਉਹ ਨਹੀਂ ਜੋ ਤੁਸੀਂ ਨੀਂਦ ਵਿੱਚ ਦੇਖਦੇ ਹੋ, ਸੁਪਨੇ ਉਹ ਹਨ ਜੋ ਤੁਹਾਨੂੰ ਸੌਣ ਨਹੀਂ ਦਿੰਦੇ।”',
+      qEn:'“Dream is not that which you see while sleeping; it is something that does not let you sleep.”',
+      sylPa:'ਜਮਾਤ 9ਵੀਂ (ਪਾਠ 8): ਨਿਊਟਨ ਦਾ ਤੀਜਾ ਨਿਯਮ ਤੇ ਰਾਕੇਟ ਗਤੀ', sylEn:'Class 9 (Ch 8): Newton’s 3rd Law & Rocket Motion' },
+    { icon:'🌈', init:'CR', pa:'ਸਰ ਸੀ.ਵੀ. ਰਮਨ', en:'Sir C.V. Raman', tagPa:'ਨੋਬਲ ਪੁਰਸਕਾਰ (1930) • ਰਾਸ਼ਟਰੀ ਵਿਗਿਆਨ ਦਿਵਸ', tagEn:'Nobel Prize (1930) • National Science Day',
+      qPa:'“ਸਹੀ ਸਵਾਲ ਪੁੱਛੋ, ਤਾਂ ਕੁਦਰਤ ਖ਼ੁਦ ਆਪਣੇ ਭੇਦ ਤੁਹਾਡੇ ਸਾਹਮਣੇ ਖੋਲ੍ਹ ਦੇਵੇਗੀ।”',
+      qEn:'“Ask the right questions, and nature will open the doors to her secrets.”',
+      sylPa:'ਜਮਾਤ 10ਵੀਂ (ਪਾਠ 10): ਪ੍ਰਕਾਸ਼ ਦਾ ਖਿੰਡਾਅ (ਰਮਨ ਪ੍ਰਭਾਵ)', sylEn:'Class 10 (Ch 10): Scattering of Light (Raman Effect)' },
+    { icon:'⚛️', init:'MC', pa:'ਮੈਰੀ ਕਿਊਰੀ', en:'Marie Curie', tagPa:'2 ਵਾਰ ਨੋਬਲ ਜੇਤੂ (ਫਿਜ਼ਿਕਸ + ਕੈਮਿਸਟਰੀ)', tagEn:'2× Nobel Laureate (Physics & Chemistry)',
+      qPa:'“ਜ਼ਿੰਦਗੀ ਵਿੱਚ ਕਿਸੇ ਚੀਜ਼ ਤੋਂ ਡਰਨ ਦੀ ਲੋੜ ਨਹੀਂ, ਸਿਰਫ਼ ਉਸ ਨੂੰ ਸਮਝਣ ਦੀ ਲੋੜ ਹੈ।”',
+      qEn:'“Nothing in life is to be feared, it is only to be understood.”',
+      sylPa:'ਪੀਰੀਆਡਿਕ ਟੇਬਲ: ਰੇਡੀਅਮ (Ra) ਤੇ ਪੋਲੋਨੀਅਮ (Po) ਦੀ ਖੋਜ', sylEn:'Periodic Table: Discovery of Radium (Ra) & Polonium (Po)' },
+    { icon:'🍎', init:'IN', pa:'ਸਰ ਆਈਜ਼ੈਕ ਨਿਊਟਨ', en:'Sir Isaac Newton', tagPa:'ਗਤੀ ਤੇ ਗੁਰੂਤਾ-ਆਕਰਸ਼ਣ ਦੇ ਨਿਯਮ', tagEn:'Laws of Motion & Gravitation',
+      qPa:'“ਜੋ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਉਹ ਇੱਕ ਬੂੰਦ ਹੈ, ਜੋ ਅਸੀਂ ਨਹੀਂ ਜਾਣਦੇ ਉਹ ਇੱਕ ਸਮੁੰਦਰ ਹੈ।”',
+      qEn:'“What we know is a drop, what we don’t know is an ocean.”',
+      sylPa:'ਜਮਾਤ 9ਵੀਂ (ਪਾਠ 8–9): ਗਤੀ ਦੇ ਨਿਯਮ ਤੇ ਗੁਰੂਤਾ-ਆਕਰਸ਼ਣ', sylEn:'Class 9 (Ch 8–9): Laws of Motion & Gravitation' },
+    { icon:'💡', init:'AE', pa:'ਐਲਬਰਟ ਆਈਨਸਟਾਈਨ', en:'Albert Einstein', tagPa:'ਆਧੁਨਿਕ ਭੌਤਿਕ ਵਿਗਿਆਨ ਦੇ ਪਿਤਾਮਾ', tagEn:'Father of Modern Physics',
+      qPa:'“ਸਭ ਤੋਂ ਮਹੱਤਵਪੂਰਨ ਗੱਲ ਇਹ ਹੈ ਕਿ ਸਵਾਲ ਪੁੱਛਣਾ ਕਦੇ ਨਾ ਛੱਡੋ।”',
+      qEn:'“The important thing is not to stop questioning. Curiosity has its own reason for existing.”',
+      sylPa:'ਜਮਾਤ 10ਵੀਂ (ਪਾਠ 9): ਪ੍ਰਕਾਸ਼ ਤੇ ਊਰਜਾ (E = mc²)', sylEn:'Class 10 (Ch 9): Light & Energy (E = mc²)' },
+    { icon:'🛸', init:'KC', pa:'ਕਲਪਨਾ ਚਾਵਲਾ', en:'Kalpana Chawla', tagPa:'ਪਹਿਲੀ ਭਾਰਤੀ ਮੂਲ ਦੀ ਮਹਿਲਾ ਪੁਲਾੜ ਯਾਤਰੀ', tagEn:'First Indian-Origin Woman in Space',
+      qPa:'“ਸੁਪਨਿਆਂ ਤੋਂ ਸਫ਼ਲਤਾ ਤੱਕ ਦਾ ਰਾਹ ਮੌਜੂਦ ਹੈ — ਬਸ ਉਸ ਨੂੰ ਲੱਭਣ ਦੀ ਹਿੰਮਤ ਰੱਖੋ।”',
+      qEn:'“The path from dreams to success does exist. May you have the vision to find it.”',
+      sylPa:'ਜਮਾਤ 8ਵੀਂ–9ਵੀਂ: ਪੁਲਾੜ, ਗੁਰੂਤਾ ਅਤੇ ਉਪਗ੍ਰਹਿ', sylEn:'Class 8–9: Space, Gravity & Satellites' },
+    { icon:'🌱', init:'GM', pa:'ਗ੍ਰੈਗਰ ਮੈਂਡਲ', en:'Gregor Mendel', tagPa:'ਅਨੁਵੰਸ਼ਿਕਤਾ ਦੇ ਪਿਤਾਮਾ', tagEn:'Father of Genetics',
+      qPa:'“ਮੇਰਾ ਸਮਾਂ ਜ਼ਰੂਰ ਆਵੇਗਾ — ਸੱਚੀ ਖੋਜ ਕਦੇ ਵਿਅਰਥ ਨਹੀਂ ਜਾਂਦੀ।”',
+      qEn:'“My time will come — patient observation reveals nature’s hidden laws.”',
+      sylPa:'ਜਮਾਤ 10ਵੀਂ (ਪਾਠ 8): ਮਟਰ ਦੇ ਪੌਦੇ ’ਤੇ ਪ੍ਰਯੋਗ ਤੇ ਅਨੁਵੰਸ਼ਿਕਤਾ', sylEn:'Class 10 (Ch 8): Pea Plant Experiments & Heredity' },
+    { icon:'📊', init:'DM', pa:'ਦਿਮਿਤਰੀ ਮੈਂਡਲੀਵ', en:'Dmitri Mendeleev', tagPa:'ਪੀਰੀਆਡਿਕ ਟੇਬਲ ਦੇ ਨਿਰਮਾਤਾ', tagEn:'Creator of the Periodic Table',
+      qPa:'“ਕੰਮ ਕਰੋ, ਸੱਚ ਦੀ ਖੋਜ ਕਰੋ — ਵਿਗਿਆਨ ਵਿੱਚ ਕੋਈ ਸੀਮਾ ਨਹੀਂ ਹੁੰਦੀ।”',
+      qEn:'“Work, look for peace and calm in work: you will find it nowhere else.”',
+      sylPa:'ਪੀਰੀਆਡਿਕ ਟੇਬਲ: 118 ਤੱਤਾਂ ਦੀ ਸਾਰਣੀ ਤੇ ਗੁਣ', sylEn:'Periodic Table: Classification of Elements' },
+    { icon:'🧲', init:'MF', pa:'ਮਾਈਕਲ ਫੈਰਾਡੇ', en:'Michael Faraday', tagPa:'ਬਿਜਲਈ-ਚੁੰਬਕੀ ਪ੍ਰੇਰਣ ਦੇ ਖੋਜੀ', tagEn:'Father of Electromagnetism',
+      qPa:'“ਕੋਈ ਵੀ ਚੀਜ਼ ਇੰਨੀ ਅਦਭੁੱਤ ਨਹੀਂ ਕਿ ਸੱਚ ਨਾ ਹੋ ਸਕੇ, ਜੇ ਉਹ ਕੁਦਰਤ ਦੇ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਹੋਵੇ।”',
+      qEn:'“Nothing is too wonderful to be true, if it be consistent with the laws of nature.”',
+      sylPa:'ਜਮਾਤ 10ਵੀਂ (ਪਾਠ 12): ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਚੁੰਬਕੀ ਪ੍ਰਭਾਵ', sylEn:'Class 10 (Ch 12): Magnetic Effects of Electric Current' },
+    { icon:'🌿', init:'JB', pa:'ਡਾ. ਜਗਦੀਸ਼ ਚੰਦਰ ਬੋਸ', en:'Sir Jagadish Chandra Bose', tagPa:'ਪੌਦਿਆਂ ਵਿੱਚ ਜੀਵਨ ਤੇ ਰੇਡੀਓ ਤਰੰਗਾਂ ਦੇ ਖੋਜੀ', tagEn:'Pioneer of Plant Physiology & Radio',
+      qPa:'“ਸੱਚੀ ਸਫ਼ਲਤਾ ਅਸਫ਼ਲਤਾਵਾਂ ਵਿੱਚੋਂ ਸਿੱਖ ਕੇ ਅੱਗੇ ਵਧਣ ਨਾਲ ਹੀ ਮਿਲਦੀ ਹੈ।”',
+      qEn:'“The true laboratory is the mind, where behind illusions we uncover the laws of truth.”',
+      sylPa:'ਜਮਾਤ 7ਵੀਂ–10ਵੀਂ: ਪੌਦਿਆਂ ਵਿੱਚ ਜੀਵਨ ਤੇ ਸੰਵੇਦਨਸ਼ੀਲਤਾ', sylEn:'Class 7–10: Living Responses in Plants' },
+    { icon:'🛰️', init:'VS', pa:'ਡਾ. ਵਿਕਰਮ ਸਾਰਾਭਾਈ', en:'Dr. Vikram Sarabhai', tagPa:'ISRO ਅਤੇ ਭਾਰਤੀ ਪੁਲਾੜ ਪ੍ਰੋਗਰਾਮ ਦੇ ਪਿਤਾਮਾ', tagEn:'Father of Indian Space Program (ISRO)',
+      qPa:'“ਵਿਗਿਆਨ ਦੀ ਅਸਲ ਤਾਕਤ ਆਮ ਲੋਕਾਂ ਅਤੇ ਸਮਾਜ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਹੱਲ ਕਰਨ ਵਿੱਚ ਹੈ।”',
+      qEn:'“We must be second to none in the application of advanced technologies to real problems of society.”',
+      sylPa:'ਭਾਰਤ ਦੀ ਵਿਗਿਆਨਕ ਤਰੱਕੀ: ISRO ਤੇ ਚੰਦਰਯਾਨ', sylEn:'Indian Space Science: ISRO & Satellites' },
+    { icon:'⚡', init:'HB', pa:'ਡਾ. ਹੋਮੀ ਜਹਾਂਗੀਰ ਭਾਭਾ', en:'Dr. Homi J. Bhabha', tagPa:'ਭਾਰਤੀ ਪਰਮਾਣੂ ਊਰਜਾ ਦੇ ਪਿਤਾਮਾ', tagEn:'Father of Indian Nuclear Programme',
+      qPa:'“ਮੈਨੂੰ ਸਫ਼ਲਤਾ ਤੋਂ ਵੱਧ ਕੰਮ ਦੀ ਗੁਣਵੱਤਾ ਅਤੇ ਨਵੀਂ ਖੋਜ ਦੀ ਖੁਸ਼ੀ ਹੁੰਦੀ ਹੈ।”',
+      qEn:'“My success will not depend on what A or B thinks of me; my success will be what I make of my work.”',
+      sylPa:'ਜਮਾਤ 9ਵੀਂ (ਪਾਠ 4): ਪਰਮਾਣੂ ਦੀ ਬਣਤਰ ਤੇ ਊਰਜਾ', sylEn:'Class 9 (Ch 4): Structure of Atom & Nuclear Energy' },
+    { icon:'🔭', init:'GG', pa:'ਗੈਲੀਲੀਓ ਗੈਲੀਲੀ', en:'Galileo Galilei', tagPa:'ਆਧੁਨਿਕ ਖਗੋਲ ਵਿਗਿਆਨ ਦੇ ਪਿਤਾਮਾ', tagEn:'Father of Observational Astronomy',
+      qPa:'“ਸਾਰੇ ਸੱਚ ਸਮਝੇ ਜਾਣ ਤੋਂ ਬਾਅਦ ਆਸਾਨ ਲੱਗਦੇ ਹਨ — ਅਸਲ ਕਲਾ ਉਹਨਾਂ ਨੂੰ ਲੱਭਣਾ ਹੈ।”',
+      qEn:'“All truths are easy to understand once they are discovered; the point is to discover them.”',
+      sylPa:'ਜਮਾਤ 9ਵੀਂ (ਪਾਠ 8): ਜੜ੍ਹਤਾ (Inertia) ਤੇ ਦੂਰਬੀਨ', sylEn:'Class 9 (Ch 8): Concept of Inertia & Telescope' },
+    { icon:'🦠', init:'LP', pa:'ਲੂਈ ਪਾਸਚਰ', en:'Louis Pasteur', tagPa:'ਸੂਖ਼ਮ-ਜੀਵ ਵਿਗਿਆਨ ਤੇ ਟੀਕਾਕਰਨ', tagEn:'Father of Microbiology & Vaccination',
+      qPa:'“ਕਿਸਮਤ ਵੀ ਤਿਆਰ ਦਿਮਾਗ਼ ਦਾ ਹੀ ਸਾਥ ਦਿੰਦੀ ਹੈ।”',
+      qEn:'“Chance favors only the prepared mind.”',
+      sylPa:'ਜਮਾਤ 8ਵੀਂ (ਪਾਠ 2): ਸੂਖ਼ਮ-ਜੀਵ, ਪਾਸਚਰਾਈਜ਼ੇਸ਼ਨ ਤੇ ਟੀਕੇ', sylEn:'Class 8 (Ch 2): Microorganisms, Pasteurization & Vaccines' },
+    { icon:'🔋', init:'NT', pa:'ਨਿਕੋਲਾ ਟੈਸਲਾ', en:'Nikola Tesla', tagPa:'AC ਬਿਜਲੀ ਧਾਰਾ ਦੇ ਖੋਜੀ', tagEn:'Pioneer of Alternating Current (AC)',
+      qPa:'“ਵਰਤਮਾਨ ਉਹਨਾਂ ਦਾ ਹੈ, ਪਰ ਭਵਿੱਖ — ਜਿਸ ਲਈ ਮੈਂ ਮਿਹਨਤ ਕੀਤੀ — ਮੇਰਾ ਹੈ।”',
+      qEn:'“The present is theirs; the future, for which I really worked, is mine.”',
+      sylPa:'ਜਮਾਤ 10ਵੀਂ (ਪਾਠ 11–12): ਬਿਜਲੀ ਅਤੇ AC/DC ਸਰਕਟ', sylEn:'Class 10 (Ch 11–12): Electricity & AC Circuits' }
+  ];
+
+  function getLang() {
+    try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
+    catch (_) { return 'pa'; }
+  }
+
+  function getTodayIdx() {
+    var now = new Date();
+    var start = new Date(now.getFullYear(), 0, 0);
+    var dayOfYear = Math.floor((now - start) / 86400000);
+    return dayOfYear % SCIENTISTS.length;
+  }
+
+  var curIdx = getTodayIdx();
+  var isMin = false;
+  try { isMin = localStorage.getItem(COLLAPSE_KEY) === '1'; } catch (_) {}
+
+  function speakQuote(s, l) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      var txt = l === 'pa'
+        ? ('ਅੱਜ ਦੇ ਵਿਗਿਆਨੀ: ' + s.pa + '। ' + s.qPa + '। ' + s.sylPa)
+        : ('Scientist of the day: ' + s.en + '. ' + s.qEn + '. ' + s.sylEn);
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = l === 'pa' ? 'pa-IN' : 'en-IN';
+      u.rate = 0.93;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function shareQuote(s, l) {
+    var msg = l === 'pa'
+      ? ('🌟 ਅੱਜ ਦਾ ਵਿਗਿਆਨੀ — ' + s.pa + ' (' + s.tagPa + ')\n' + s.qPa + '\n📖 ' + s.sylPa + '\n\n— AmaЯEduDesk Science Hub (PSEB + NCERT)')
+      : ('🌟 Scientist of the Day — ' + s.en + ' (' + s.tagEn + ')\n' + s.qEn + '\n📖 ' + s.sylEn + '\n\n— AmaЯEduDesk Science Hub (PSEB + NCERT)');
+    if (navigator.share) {
+      navigator.share({ title: 'AmaЯEduDesk Science Hub', text: msg }).catch(function() {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(function() {
+        var b = document.getElementById('aedSciShareBtn');
+        if (b) {
+          var prev = b.textContent;
+          b.textContent = l === 'pa' ? '✅ ਕਾਪੀ ਹੋ ਗਿਆ!' : '✅ Copied!';
+          setTimeout(function() { b.textContent = prev; }, 1600);
+        }
+      }).catch(function() {});
+    }
+  }
+
+  function renderBanner() {
+    var viewCh = document.getElementById('view-chapters');
+    if (!viewCh) return;
+    var box = document.getElementById('aedScientistBanner');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'aedScientistBanner';
+      box.className = 'no-print';
+      viewCh.insertBefore(box, viewCh.firstChild);
+    }
+    var l = getLang();
+    var s = SCIENTISTS[curIdx % SCIENTISTS.length];
+
+    if (isMin) {
+      box.innerHTML =
+        '<div class="aed-sci-compact" id="aedSciExpand">' +
+          '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
+            '<span style="font-size:18px;">' + s.icon + '</span>' +
+            '<span class="aed-sci-pill">🌟 ' + (l === 'pa' ? 'ਅੱਜ ਦਾ ਵਿਗਿਆਨੀ' : 'Scientist of the Day') + '</span>' +
+            '<span style="font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (l === 'pa' ? s.pa : s.en) + '</span>' +
+          '</div>' +
+          '<button type="button" class="aed-sci-btn" style="flex-shrink:0;">▼ ' + (l === 'pa' ? 'ਖੋਲ੍ਹੋ' : 'Show') + '</button>' +
+        '</div>';
+      document.getElementById('aedSciExpand').addEventListener('click', function() {
+        isMin = false;
+        try { localStorage.setItem(COLLAPSE_KEY, '0'); } catch (_) {}
+        renderBanner();
+      });
+      return;
+    }
+
+    box.innerHTML =
+      '<div class="aed-sci-top">' +
+        '<div class="aed-sci-avatar">' +
+          '<span style="font-size:19px;line-height:1;">' + s.icon + '</span>' +
+          '<span style="font-size:9px;margin-top:2px;letter-spacing:0.5px;">' + s.init + '</span>' +
+        '</div>' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
+              '<span class="aed-sci-pill">🌟 ' + (l === 'pa' ? 'ਅੱਜ ਦਾ ਵਿਗਿਆਨੀ' : 'Scientist of the Day') + '</span>' +
+              '<span style="font-size:14.5px;font-weight:900;color:#ffffff;">' + (l === 'pa' ? s.pa : s.en) + '</span>' +
+              '<span style="font-size:11px;color:#fde68a;font-weight:700;">• ' + (l === 'pa' ? s.tagPa : s.tagEn) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="aed-sci-quote">' + (l === 'pa' ? s.qPa : s.qEn) + '</div>' +
+          '<span class="aed-sci-link">📖 ' + (l === 'pa' ? s.sylPa : s.sylEn) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="aed-sci-actions">' +
+        '<button type="button" id="aedSciSpeakBtn" class="aed-sci-btn">🔊 ' + (l === 'pa' ? 'ਸੁਣੋ' : 'Listen') + '</button>' +
+        '<button type="button" id="aedSciShareBtn" class="aed-sci-btn">📤 ' + (l === 'pa' ? 'ਸ਼ੇਅਰ' : 'Share') + '</button>' +
+        '<button type="button" id="aedSciNextBtn" class="aed-sci-btn">↻ ' + (l === 'pa' ? 'ਅਗਲਾ ਵਿਗਿਆਨੀ' : 'Next Scientist') + '</button>' +
+        '<button type="button" id="aedSciMinBtn" class="aed-sci-btn" style="margin-left:auto;">▲ ' + (l === 'pa' ? 'ਛੋਟਾ ਕਰੋ' : 'Compact') + '</button>' +
+      '</div>';
+
+    document.getElementById('aedSciSpeakBtn').addEventListener('click', function() { speakQuote(s, l); });
+    document.getElementById('aedSciShareBtn').addEventListener('click', function() { shareQuote(s, l); });
+    document.getElementById('aedSciNextBtn').addEventListener('click', function() {
+      curIdx = (curIdx + 1) % SCIENTISTS.length;
+      renderBanner();
+    });
+    document.getElementById('aedSciMinBtn').addEventListener('click', function() {
+      isMin = true;
+      try { localStorage.setItem(COLLAPSE_KEY, '1'); } catch (_) {}
+      renderBanner();
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('#langToggleBtn')) {
+      setTimeout(renderBanner, 80);
+    }
+  }, true);
+
+  if (document.readyState === 'complete') {
+    setTimeout(renderBanner, 260);
+  } else {
+    window.addEventListener('load', function() { setTimeout(renderBanner, 260); });
+  }
+})();
+</script>
+<!-- AMAREDU_SCIENTIST_BANNER_V12_END -->
 
 </body>
 </html>
