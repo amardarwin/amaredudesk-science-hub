@@ -7018,7 +7018,7 @@ function loadCachedCms() {
     var doneArr = safeJson('amaredu_done_ch_v1', []);
     var bmArr = safeJson('amaredu_bookmarks_v1', []);
     var stObj = safeJson('amaredu_streak_v1', { count: 0 });
-    var mbArr = safeJson('amaredu_mistakes_v1', []);
+    var mbMap = safeJson('amaredu_mistakes_v1', {}); var mbCount = Object.keys(mbMap).reduce(function(s,k){ return s + (Array.isArray(mbMap[k]) ? mbMap[k].length : 0); }, 0);
 
     var tEl = document.getElementById('aedBkTitle');
     var cEl = document.getElementById('aedBkCloseBtn');
@@ -7054,7 +7054,7 @@ function loadCachedCms() {
         { v: Array.isArray(doneArr) ? doneArr.length : 0, pa: 'ਪੂਰੇ ਪਾਠ', en: 'Chapters' },
         { v: (stObj && stObj.count) ? stObj.count : 0, pa: 'ਦਿਨ ਸਟ੍ਰੀਕ', en: 'Day Streak' },
         { v: Array.isArray(bmArr) ? bmArr.length : 0, pa: 'ਬੁੱਕਮਾਰਕ', en: 'Bookmarks' },
-        { v: Array.isArray(mbArr) ? mbArr.length : 0, pa: 'ਗਲਤੀਆਂ ਕਾਪੀ', en: 'Mistakes' }
+        { v: mbCount, pa: 'ਗਲਤੀਆਂ ਕਾਪੀ', en: 'Mistakes' }
       ];
       statsEl.innerHTML = stats.map(function(s) {
         return '<div class="aed-bk-stat"><div class="aed-bk-stat-val">' + s.v + '</div><div class="aed-bk-stat-lbl">' + (l === 'pa' ? s.pa : s.en) + '</div></div>';
@@ -7191,6 +7191,827 @@ function loadCachedCms() {
 })();
 </script>
 <!-- AMAREDU_NOTICE_BACKUP_V15_END -->
+
+
+<!-- AMAREDU_STAR_RADAR_V16_START -->
+<style id="amareduStarRadarV16Style">
+  /* === Hero Launch Buttons === */
+  .aed-star-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    border: 1px solid #d97706;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #78350f;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.15s;
+  }
+  .aed-star-launch-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(217,119,6,0.22); }
+  body.dark-mode .aed-star-launch-btn {
+    background: linear-gradient(135deg, #78350f 0%, #92400e 100%) !important;
+    border-color: #f59e0b !important;
+    color: #fef3c7 !important;
+  }
+
+  /* === Compact Weak Chapter Radar Nudge on Dashboard === */
+  #aedRadarNudge {
+    display: none;
+    border-radius: 15px;
+    border: 1.5px solid #fda4af;
+    background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+    color: #881337;
+    padding: 10px 13px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  #aedRadarNudge.show { display: flex; }
+  .aed-rn-text { font-size: 12.5px; font-weight: 800; line-height: 1.4; flex: 1; min-width: 190px; }
+  .aed-rn-btn {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 10px;
+    background: #be123c;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  body.dark-mode #aedRadarNudge {
+    background: linear-gradient(135deg, #2d0b16 0%, #3f0f1f 100%) !important;
+    border-color: #e11d48 !important;
+    color: #ffe4e6 !important;
+  }
+
+  /* === V16 Modal Shell === */
+  #aedStarModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 125;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  #aedStarModal.open { display: flex; }
+  .aed-st-card {
+    width: 100%;
+    max-width: 680px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 24px 52px rgba(15, 23, 42, 0.36);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .aed-st-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .aed-st-title { font-size: 16px; font-weight: 900; color: #0f3d5e; }
+  .aed-st-close {
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #334155;
+    border-radius: 10px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .aed-st-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 13px;
+  }
+  .aed-st-tab {
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    border: none;
+    background: transparent;
+    color: #475569;
+    cursor: pointer;
+  }
+  .aed-st-tab.active {
+    background: #0f3d5e;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 61, 94, 0.25);
+  }
+  .aed-st-cls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .aed-st-cls-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+  }
+  .aed-st-cls-pill.active {
+    background: #0f3d5e;
+    border-color: #0f3d5e;
+    color: #ffffff;
+  }
+  .aed-st-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .aed-st-meter-bar {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  .aed-st-meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #059669, #10b981);
+    transition: width 0.3s ease;
+  }
+  .aed-rd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    flex-wrap: wrap;
+  }
+  .aed-rd-row.weak { border-left: 4px solid #e11d48; }
+  .aed-rd-row.pend { border-left: 4px solid #d97706; }
+  .aed-rd-row.good { border-left: 4px solid #059669; }
+  .aed-rd-name { font-size: 12.5px; font-weight: 800; color: #0f172a; }
+  .aed-rd-meta { font-size: 11px; font-weight: 700; color: #64748b; }
+  .aed-rd-act {
+    padding: 5px 10px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    border: none;
+    background: #0f3d5e;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .aed-rd-act.rose { background: #e11d48; }
+
+  /* Certificate Tier Cards & Form */
+  .aed-tier-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  @media (max-width: 520px) { .aed-tier-grid { grid-template-columns: 1fr; } }
+  .aed-tier-btn {
+    text-align: left;
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .aed-tier-btn.active {
+    border-color: #d97706;
+    background: #fffbeb;
+    box-shadow: 0 2px 8px rgba(217,119,6,0.18);
+  }
+  .aed-tier-t { font-size: 12.5px; font-weight: 800; color: #0f172a; }
+  .aed-tier-s { font-size: 10.5px; font-weight: 700; color: #64748b; }
+  .aed-cert-input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 1.5px solid #94a3b8;
+    font-size: 13.5px;
+    font-weight: 700;
+    background: #ffffff;
+    color: #0f172a;
+  }
+  .aed-cert-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .aed-cert-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 12.5px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+  }
+  .aed-cert-btn.gold { background: linear-gradient(135deg, #d97706, #f59e0b); color: #ffffff; }
+  .aed-cert-btn.navy { background: #0f3d5e; color: #ffffff; }
+  .aed-cert-btn.green { background: #059669; color: #ffffff; }
+  .aed-cert-preview {
+    width: 100%;
+    border-radius: 12px;
+    border: 2px solid #f59e0b;
+    display: block;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+  }
+
+  /* Dark Mode */
+  body.dark-mode .aed-st-card { background: #0f172a !important; border-color: #334155 !important; color: #f8fafc !important; }
+  body.dark-mode .aed-st-title { color: #fde68a !important; }
+  body.dark-mode .aed-st-close { background: #1e293b !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+  body.dark-mode .aed-st-tabs { background: #1e293b !important; }
+  body.dark-mode .aed-st-tab { color: #cbd5e1 !important; }
+  body.dark-mode .aed-st-tab.active { background: #0284c7 !important; color: #ffffff !important; }
+  body.dark-mode .aed-st-cls-pill { background: #1e293b !important; border-color: #475569 !important; color: #e2e8f0 !important; }
+  body.dark-mode .aed-st-cls-pill.active { background: #0284c7 !important; border-color: #0284c7 !important; color: #ffffff !important; }
+  body.dark-mode .aed-st-box { background: #1e293b !important; border-color: #334155 !important; }
+  body.dark-mode .aed-st-meter-bar { background: #334155 !important; }
+  body.dark-mode .aed-rd-row,
+  body.dark-mode .aed-tier-btn { background: #0f172a !important; border-color: #334155 !important; }
+  body.dark-mode .aed-tier-btn.active { background: #271b08 !important; border-color: #f59e0b !important; }
+  body.dark-mode .aed-rd-name,
+  body.dark-mode .aed-tier-t { color: #f8fafc !important; }
+  body.dark-mode .aed-rd-meta,
+  body.dark-mode .aed-tier-s { color: #94a3b8 !important; }
+  body.dark-mode .aed-cert-input { background: #0f172a !important; border-color: #475569 !important; color: #f8fafc !important; }
+</style>
+
+<div id="aedStarModal" class="no-print" role="dialog" aria-modal="true" aria-labelledby="aedStarModalTitle">
+  <div class="aed-st-card">
+    <div class="aed-st-head">
+      <div id="aedStarModalTitle" class="aed-st-title">🏆 ਸਾਇੰਸ ਸਟਾਰ ਅਤੇ ਕਮਜ਼ੋਰ ਅਧਿਆਇ ਰਡਾਰ</div>
+      <button type="button" id="aedStarCloseBtn" class="aed-st-close">✕ ਬੰਦ ਕਰੋ</button>
+    </div>
+    <div class="aed-st-tabs">
+      <button type="button" class="aed-st-tab active" data-st-tab="radar" id="aedTabRadar">📊 ਕਮਜ਼ੋਰ ਅਧਿਆਇ ਰਡਾਰ</button>
+      <button type="button" class="aed-st-tab" data-st-tab="cert" id="aedTabCert">🏆 Science Star ਸਰਟੀਫਿਕੇਟ</button>
+    </div>
+    <div class="aed-st-cls-row" id="aedStarClsRow"></div>
+    <div id="aedStarBody"></div>
+  </div>
+</div>
+
+<script id="amareduStarRadarV16Script">
+(function() {
+  if (window.__amareduStarRadarV16Init) return;
+  window.__amareduStarRadarV16Init = true;
+
+  var activeTab = 'radar';
+  var activeCls = '10';
+  var activeTier = 'explorer';
+  var lastCertDataUrl = '';
+
+  function getLang() {
+    try { return (localStorage.getItem('amaredu_lang_v1') || 'pa') === 'en' ? 'en' : 'pa'; }
+    catch (_) { return 'pa'; }
+  }
+  function safeJson(key, fb) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null') || fb; }
+    catch (_) { return fb; }
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function getCurCls() {
+    try {
+      var c = String(localStorage.getItem('amaredu_hub_cls_v1') || '10');
+      return ['6','7','8','9','10'].indexOf(c) !== -1 ? c : '10';
+    } catch (_) { return '10'; }
+  }
+  function getTaughtTerms() {
+    var m = new Date().getMonth(); // 0=Jan..11=Dec
+    if (m >= 3 && m <= 5) return ['Apr–May'];
+    if (m >= 6 && m <= 8) return ['Apr–May', 'Jul–Aug'];
+    if (m >= 9 && m <= 10) return ['Apr–May', 'Jul–Aug', 'Oct–Nov'];
+    return ['Apr–May', 'Jul–Aug', 'Oct–Nov', 'Dec–Jan'];
+  }
+
+  function analyzeClass(cls) {
+    var meta = window.__amareduHubMeta || {};
+    var allCh = (Array.isArray(meta.chapters) ? meta.chapters : []).filter(function(c) { return String(c.cls) === String(cls); });
+    var doneSet = new Set(safeJson('amaredu_done_ch_v1', []));
+    var mMap = safeJson('amaredu_mistakes_v1', {});
+    var mArr = Array.isArray(mMap[cls]) ? mMap[cls] : [];
+    var chMistakes = {};
+    mArr.forEach(function(item) {
+      if (!item || !item.id) return;
+      var mt = String(item.id).match(/^(c\d+_ch\d+)/);
+      if (mt) chMistakes[mt[1]] = (chMistakes[mt[1]] || 0) + 1;
+    });
+
+    var taught = getTaughtTerms();
+    var weak = [];
+    var pending = [];
+    var strong = [];
+
+    allCh.forEach(function(ch) {
+      var mc = chMistakes[ch.id] || 0;
+      var isDone = doneSet.has(ch.id);
+      if (mc > 0) {
+        weak.push({ ch: ch, mistakes: mc, isDone: isDone });
+      } else if (isDone) {
+        strong.push({ ch: ch, mistakes: 0, isDone: true });
+      } else if (taught.indexOf(ch.term) !== -1) {
+        pending.push({ ch: ch, mistakes: 0, isDone: false });
+      }
+    });
+
+    weak.sort(function(a, b) { return b.mistakes - a.mistakes; });
+
+    var totalCh = allCh.length || 1;
+    var doneCount = allCh.filter(function(c) { return doneSet.has(c.id); }).length;
+    var rawScore = Math.round((doneCount / totalCh) * 100) - Math.min(30, mArr.length * 3);
+    var readiness = Math.max(0, Math.min(100, rawScore));
+
+    return {
+      cls: cls,
+      totalCh: totalCh,
+      doneCount: doneCount,
+      mistakeCount: mArr.length,
+      weak: weak,
+      pending: pending,
+      strong: strong,
+      readiness: readiness
+    };
+  }
+
+  /* ==================== 1. COMPACT DASHBOARD NUDGE ==================== */
+  function renderRadarNudge() {
+    var vc = document.getElementById('view-chapters');
+    if (!vc) return;
+    var el = document.getElementById('aedRadarNudge');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'aedRadarNudge';
+      el.className = 'no-print';
+      var dashRow = document.getElementById('studentDashRow');
+      if (dashRow && dashRow.parentNode === vc) vc.insertBefore(el, dashRow);
+      else vc.insertBefore(el, vc.firstChild);
+    }
+    var cls = getCurCls();
+    var info = analyzeClass(cls);
+    if (!info.weak.length) {
+      el.classList.remove('show');
+      return;
+    }
+    var l = getLang();
+    var topList = info.weak.slice(0, 2).map(function(w) {
+      return l === 'pa' ? ('ਪਾਠ ' + w.ch.num + ' (' + w.mistakes + ' ਗ਼ਲਤੀਆਂ)') : ('Ch ' + w.ch.num + ' (' + w.mistakes + ' mistakes)');
+    }).join(l === 'pa' ? ' ਅਤੇ ' : ' & ');
+
+    el.innerHTML = '<div class="aed-rn-text">'
+      + (l === 'pa'
+        ? ('📊 <strong>ਕਮਜ਼ੋਰ ਅਧਿਆਇ ਰਡਾਰ (ਜਮਾਤ ' + cls + 'ਵੀਂ):</strong> ' + topList + ' ਦੀ ਰਿਵੀਜ਼ਨ ਕਰੋ।')
+        : ('📊 <strong>Weak Chapter Radar (Class ' + cls + '):</strong> Revise ' + topList + ' first.'))
+      + '</div>'
+      + '<button type="button" id="aedRnOpenBtn" class="aed-rn-btn">' + (l === 'pa' ? 'ਰਡਾਰ ਦੇਖੋ →' : 'Open Radar →') + '</button>';
+    el.classList.add('show');
+
+    var btn = document.getElementById('aedRnOpenBtn');
+    if (btn) btn.addEventListener('click', function() { openStarModal('radar'); });
+  }
+
+  /* ==================== 2. HD CERTIFICATE CANVAS GENERATOR ==================== */
+  function drawCertificateCanvas(opts) {
+    var canvas = document.createElement('canvas');
+    canvas.width = 1400;
+    canvas.height = 990;
+    var ctx = canvas.getContext('2d');
+    var l = opts.lang;
+
+    // Warm ivory parchment background
+    var bgGrad = ctx.createLinearGradient(0, 0, 1400, 990);
+    bgGrad.addColorStop(0, '#fffdf5');
+    bgGrad.addColorStop(0.5, '#ffffff');
+    bgGrad.addColorStop(1, '#fef9e7');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 1400, 990);
+
+    // Subtle diagonal AmaЯEduDesk watermark
+    ctx.save();
+    ctx.translate(700, 495);
+    ctx.rotate(-Math.PI / 8);
+    ctx.fillStyle = 'rgba(15, 61, 94, 0.038)';
+    ctx.font = '900 54px sans-serif';
+    ctx.textAlign = 'center';
+    for (var wy = -460; wy <= 460; wy += 190) {
+      for (var wx = -640; wx <= 640; wx += 440) {
+        ctx.fillText('AmaЯEduDesk', wx, wy);
+      }
+    }
+    ctx.restore();
+
+    // Outer Royal Navy Frame + Inner Gold Frame
+    ctx.strokeStyle = '#0f3d5e';
+    ctx.lineWidth = 18;
+    ctx.strokeRect(32, 32, 1336, 926);
+
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 5;
+    ctx.strokeRect(56, 56, 1288, 878);
+
+    ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(68, 68, 1264, 854);
+
+    // Corner gold accents
+    var corners = [[56,56,1,1],[1344,56,-1,1],[56,934,1,-1],[1344,934,-1,-1]];
+    ctx.fillStyle = '#d97706';
+    corners.forEach(function(c) {
+      ctx.fillRect(c[0] + (c[2] < 0 ? -36 : 0), c[1] + (c[3] < 0 ? -12 : 0), 36, 12);
+      ctx.fillRect(c[0] + (c[2] < 0 ? -12 : 0), c[1] + (c[3] < 0 ? -36 : 0), 12, 36);
+    });
+
+    // Top Navy Ribbon
+    ctx.fillStyle = '#0f3d5e';
+    ctx.beginPath();
+    ctx.roundRect(410, 96, 580, 58, 29);
+    ctx.fill();
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fde68a';
+    ctx.font = '800 24px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('★  AmaЯEduDesk SCIENCE HUB  ★', 700, 134);
+
+    // Subtitle
+    ctx.fillStyle = '#475569';
+    ctx.font = '700 20px sans-serif';
+    ctx.fillText('PSEB • NCERT • BILINGUAL SCIENCE LEARNING SUITE', 700, 188);
+
+    // Main Certificate Title
+    ctx.fillStyle = '#0f3d5e';
+    ctx.font = '900 54px sans-serif';
+    ctx.fillText(l === 'pa' ? 'ਸਾਇੰਸ ਸਟਾਰ ਸਰਟੀਫਿਕੇਟ' : 'SCIENCE STAR CERTIFICATE', 700, 266);
+
+    // Tier Pill
+    ctx.fillStyle = '#fef3c7';
+    ctx.beginPath();
+    ctx.roundRect(430, 294, 540, 48, 24);
+    ctx.fill();
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = '#92400e';
+    ctx.font = '800 24px sans-serif';
+    ctx.fillText(opts.tierLabel, 700, 326);
+
+    // Presented to
+    ctx.fillStyle = '#475569';
+    ctx.font = '700 24px sans-serif';
+    ctx.fillText(l === 'pa' ? 'ਇਹ ਮਾਣ-ਪੱਤਰ ਸ਼ਾਨਦਾਰ ਵਿਗਿਆਨ ਪ੍ਰਦਰਸ਼ਨ ਲਈ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ' : 'PROUDLY PRESENTED FOR EXCELLENCE IN SCIENCE TO', 700, 396);
+
+    // Student Name
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '900 62px serif';
+    ctx.fillText(opts.studentName || (l === 'pa' ? 'ਸਾਇੰਸ ਸਟਾਰ ਵਿਦਿਆਰਥੀ' : 'Science Star Student'), 700, 476);
+
+    // Gold underline
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(350, 498);
+    ctx.lineTo(1050, 498);
+    ctx.stroke();
+
+    // Class & Description
+    ctx.fillStyle = '#334155';
+    ctx.font = '700 25px sans-serif';
+    var clsLine = l === 'pa'
+      ? ('ਜਮਾਤ ' + opts.cls + 'ਵੀਂ (PSEB / NCERT ਸਾਇੰਸ) — ' + opts.tierDesc)
+      : ('Class ' + opts.cls + ' (PSEB / NCERT Science) — ' + opts.tierDesc);
+    ctx.fillText(clsLine, 700, 550);
+
+    // 4 Live Stat Cards
+    var stats = [
+      { v: opts.doneCount + '/' + opts.totalCh, lbl: l === 'pa' ? 'ਪੂਰੇ ਅਧਿਆਇ' : 'Chapters Done' },
+      { v: opts.bestScore + '%', lbl: l === 'pa' ? 'ਕੁਇਜ਼ ਬੈਸਟ' : 'Best Quiz' },
+      { v: opts.streak + (l === 'pa' ? ' ਦਿਨ' : ' Days'), lbl: l === 'pa' ? 'ਸਟ੍ਰੀਕ' : 'Study Streak' },
+      { v: opts.xp + ' XP', lbl: l === 'pa' ? 'ਕੁੱਲ XP' : 'Total XP' }
+    ];
+    var sx = 180;
+    stats.forEach(function(st) {
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.roundRect(sx, 600, 236, 108, 16);
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#0f3d5e';
+      ctx.font = '900 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(st.v, sx + 118, 650);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 18px sans-serif';
+      ctx.fillText(st.lbl, sx + 118, 686);
+      sx += 268;
+    });
+
+    // Bottom Left: Date
+    var dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '800 22px sans-serif';
+    ctx.fillText((l === 'pa' ? 'ਮਿਤੀ: ' : 'Date: ') + dateStr, 120, 845);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '700 17px sans-serif';
+    ctx.fillText('AmaЯEduDesk Science Hub • 100% Offline PWA', 120, 876);
+
+    // Bottom Right: Golden Seal
+    ctx.save();
+    ctx.translate(1190, 825);
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath();
+    ctx.arc(0, 0, 68, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.strokeStyle = '#fef3c7';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, 56, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.font = '900 17px sans-serif';
+    ctx.fillText('AmaЯEduDesk', 0, -6);
+    ctx.font = '800 14px sans-serif';
+    ctx.fillText('★ SCIENCE ★', 0, 14);
+    ctx.fillText('STAR', 0, 32);
+    ctx.restore();
+
+    return canvas.toDataURL('image/png');
+  }
+
+  /* ==================== 3. RENDER MODAL CONTENT ==================== */
+  function renderStarModal() {
+    var l = getLang();
+    var titleEl = document.getElementById('aedStarModalTitle');
+    var closeEl = document.getElementById('aedStarCloseBtn');
+    var tabR = document.getElementById('aedTabRadar');
+    var tabC = document.getElementById('aedTabCert');
+    if (titleEl) titleEl.textContent = l === 'pa' ? '🏆 ਸਾਇੰਸ ਸਟਾਰ ਅਤੇ ਕਮਜ਼ੋਰ ਅਧਿਆਇ ਰਡਾਰ' : '🏆 Science Star & Weak Chapter Radar';
+    if (closeEl) closeEl.textContent = l === 'pa' ? '✕ ਬੰਦ ਕਰੋ' : '✕ Close';
+    if (tabR) { tabR.textContent = l === 'pa' ? '📊 ਕਮਜ਼ੋਰ ਅਧਿਆਇ ਰਡਾਰ' : '📊 Weak Chapter Radar'; tabR.classList.toggle('active', activeTab === 'radar'); }
+    if (tabC) { tabC.textContent = l === 'pa' ? '🏆 Science Star ਸਰਟੀਫਿਕੇਟ' : '🏆 Science Star Certificate'; tabC.classList.toggle('active', activeTab === 'cert'); }
+
+    var clsRow = document.getElementById('aedStarClsRow');
+    if (clsRow) {
+      clsRow.innerHTML = ['6','7','8','9','10'].map(function(c) {
+        return '<button type="button" class="aed-st-cls-pill' + (activeCls === c ? ' active' : '') + '" data-st-cls="' + c + '">'
+          + (l === 'pa' ? ('ਜਮਾਤ ' + c + 'ਵੀਂ') : ('Class ' + c)) + '</button>';
+      }).join('');
+      clsRow.querySelectorAll('[data-st-cls]').forEach(function(b) {
+        b.addEventListener('click', function() {
+          activeCls = b.getAttribute('data-st-cls');
+          lastCertDataUrl = '';
+          renderStarModal();
+        });
+      });
+    }
+
+    var body = document.getElementById('aedStarBody');
+    if (!body) return;
+    var info = analyzeClass(activeCls);
+    var meta = window.__amareduHubMeta || {};
+
+    if (activeTab === 'radar') {
+      var weakHtml = info.weak.length
+        ? info.weak.map(function(w) {
+            return '<div class="aed-rd-row weak">'
+              + '<div><div class="aed-rd-name">' + escHtml(l === 'pa' ? w.ch.pa : w.ch.en) + '</div>'
+              + '<div class="aed-rd-meta">' + (l === 'pa' ? ('❌ ' + w.mistakes + ' ਗ਼ਲਤੀਆਂ ਦਰਜ • ਟਰਮ: ' + w.ch.term) : ('❌ ' + w.mistakes + ' mistakes logged • Term: ' + w.ch.term)) + '</div></div>'
+              + '<div style="display:flex;gap:6px;">'
+              + '<button type="button" class="aed-rd-act" data-rd-ch="' + escHtml(w.ch.id) + '">' + (l === 'pa' ? '📖 ਪੜ੍ਹੋ' : '📖 Study') + '</button>'
+              + '<button type="button" class="aed-rd-act rose" data-rd-mb="1">' + (l === 'pa' ? '❌ ਗ਼ਲਤੀਆਂ' : '❌ Mistakes') + '</button>'
+              + '</div></div>';
+          }).join('')
+        : '<div class="aed-rd-meta" style="padding:6px 2px;">' + (l === 'pa' ? '🎉 ਵਧੀਆ! ਇਸ ਜਮਾਤ ਵਿੱਚ ਕੋਈ ਕਮਜ਼ੋਰ ਅਧਿਆਇ ਦਰਜ ਨਹੀਂ ਹੈ। 5-ਮਿੰਟ ਡੇਲੀ ਚੈਲੇਂਜ ਖੇਡੋ ਤਾਂ ਰਡਾਰ ਆਪਣੇ ਆਪ ਕਮਜ਼ੋਰ ਪਾਠ ਫੜ ਲਵੇਗਾ।' : '🎉 Great! No weak chapters logged for this class yet. Play 5-Min Daily Challenge to auto-detect weak chapters.') + '</div>';
+
+      var pendHtml = info.pending.length
+        ? info.pending.slice(0, 5).map(function(p) {
+            return '<div class="aed-rd-row pend">'
+              + '<div><div class="aed-rd-name">' + escHtml(l === 'pa' ? p.ch.pa : p.ch.en) + '</div>'
+              + '<div class="aed-rd-meta">' + (l === 'pa' ? ('⏳ ਪੜ੍ਹਾਇਆ ਗਿਆ ਟਰਮ: ' + p.ch.term + ' (ਅਜੇ ਬਾਕੀ)') : ('⏳ Taught Term: ' + p.ch.term + ' (Pending)')) + '</div></div>'
+              + '<button type="button" class="aed-rd-act" data-rd-ch="' + escHtml(p.ch.id) + '">' + (l === 'pa' ? 'ਸ਼ੁਰੂ ਕਰੋ →' : 'Start →') + '</button>'
+              + '</div>';
+          }).join('')
+        : '<div class="aed-rd-meta" style="padding:4px 2px;">' + (l === 'pa' ? '✅ ਮੌਜੂਦਾ ਟਰਮ ਦੇ ਸਾਰੇ ਅਧਿਆਇ ਪੂਰੇ ਹੋ ਚੁੱਕੇ ਹਨ!' : '✅ All taught-term chapters are completed!') + '</div>';
+
+      body.innerHTML = '<div class="aed-st-box">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;">'
+        + '<strong style="font-size:13px;">' + (l === 'pa' ? ('📈 ਜਮਾਤ ' + activeCls + 'ਵੀਂ ਤਿਆਰੀ ਸਕੋਰ') : ('📈 Class ' + activeCls + ' Readiness Score')) + '</strong>'
+        + '<strong style="font-size:16px;color:#059669;">' + info.readiness + '%</strong>'
+        + '</div>'
+        + '<div class="aed-st-meter-bar"><div class="aed-st-meter-fill" style="width:' + info.readiness + '%"></div></div>'
+        + '<div class="aed-rd-meta">' + (l === 'pa'
+          ? ('ਪੂਰੇ ਪਾਠ: ' + info.doneCount + '/' + info.totalCh + ' • ਗ਼ਲਤੀਆਂ ਦੀ ਕਾਪੀ: ' + info.mistakeCount + ' • ਮਜ਼ਬੂਤ ਪਾਠ: ' + info.strong.length)
+          : ('Done: ' + info.doneCount + '/' + info.totalCh + ' • Mistakes: ' + info.mistakeCount + ' • Strong Chapters: ' + info.strong.length)) + '</div>'
+        + '</div>'
+        + '<div class="aed-st-box" style="margin-top:10px;">'
+        + '<strong style="font-size:13px;">' + (l === 'pa' ? '🔴 ਤੁਰੰਤ ਰਿਵੀਜ਼ਨ ਵਾਲੇ ਕਮਜ਼ੋਰ ਅਧਿਆਇ' : '🔴 Priority Weak Chapters (From Quiz Mistakes)') + '</strong>'
+        + weakHtml
+        + '</div>'
+        + '<div class="aed-st-box" style="margin-top:10px;">'
+        + '<strong style="font-size:13px;">' + (l === 'pa' ? '🟡 ਮੌਜੂਦਾ ਸਿਲੇਬਸ ਦੇ ਬਾਕੀ ਅਧਿਆਇ' : '🟡 Pending Chapters in Current Syllabus') + '</strong>'
+        + pendHtml
+        + '</div>';
+
+      body.querySelectorAll('[data-rd-ch]').forEach(function(b) {
+        b.addEventListener('click', function() {
+          closeStarModal();
+          if (meta.openChapterById) meta.openChapterById(b.getAttribute('data-rd-ch'), 'solutions');
+        });
+      });
+      body.querySelectorAll('[data-rd-mb]').forEach(function(b) {
+        b.addEventListener('click', function() {
+          closeStarModal();
+          if (window.__amareduOpenMistakes) window.__amareduOpenMistakes(activeCls);
+        });
+      });
+      return;
+    }
+
+    // CERTIFICATE TAB
+    var stObj = safeJson('amaredu_streak_v1', { count: 0 });
+    var chStats = safeJson('amaredu_challenge_stats_v1', { best: 0, xp: 0, played: 0 });
+    var streak = (stObj && stObj.count) ? stObj.count : 0;
+    var bestPct = (chStats && chStats.best) ? Math.min(100, chStats.best <= 10 ? chStats.best * 10 : chStats.best) : 0;
+    var xp = (chStats && chStats.xp) ? chStats.xp : 0;
+    var savedName = '';
+    try { savedName = localStorage.getItem('amaredu_student_name_v1') || ''; } catch (_) {}
+
+    var tiers = [
+      { id: 'explorer', tPa: '⭐ ਸਾਇੰਸ ਖੋਜੀ (Explorer)', tEn: '⭐ Science Explorer', dPa: 'ਸਰਗਰਮ ਸਾਇੰਸ ਸਿੱਖਿਆਰਥੀ', dEn: 'Active Science Learner', ok: true, prog: l === 'pa' ? '✅ ਅਨਲੌਕਡ' : '✅ Unlocked' },
+      { id: 'streak', tPa: '🔥 7-ਦਿਨ ਸਟ੍ਰੀਕ ਚੈਂਪੀਅਨ', tEn: '🔥 7-Day Streak Champion', dPa: 'ਲਗਾਤਾਰ 7 ਦਿਨ ਅਧਿਐਨ', dEn: '7-Day Consistent Study Streak', ok: streak >= 7, prog: streak + '/7 ' + (l === 'pa' ? 'ਦਿਨ' : 'days') },
+      { id: 'quiz', tPa: '🎯 5-ਮਿੰਟ ਕੁਇਜ਼ ਮਾਸਟਰ', tEn: '🎯 5-Min Quiz Master', dPa: 'ਡੇਲੀ ਚੈਲੇਂਜ ਵਿੱਚ 80%+ ਸਕੋਰ', dEn: '80%+ Score in Daily Challenge', ok: bestPct >= 80, prog: bestPct + '% / 80%' },
+      { id: 'syllabus', tPa: '🏆 ਸਿਲੇਬਸ ਚੈਂਪੀਅਨ', tEn: '🏆 Syllabus Champion', dPa: 'ਜਮਾਤ ਦੇ 75%+ ਅਧਿਆਇ ਪੂਰੇ', dEn: '75%+ Class Syllabus Mastered', ok: (info.doneCount / info.totalCh) >= 0.75, prog: info.doneCount + '/' + info.totalCh }
+    ];
+
+    var curTier = tiers.find(function(t) { return t.id === activeTier; }) || tiers[0];
+
+    body.innerHTML = '<div class="aed-st-box">'
+      + '<strong style="font-size:13px;">' + (l === 'pa' ? '1. ਸਰਟੀਫਿਕੇਟ ਬੈਜ ਚੁਣੋ' : '1. Choose Certificate Award') + '</strong>'
+      + '<div class="aed-tier-grid">' + tiers.map(function(t) {
+          return '<button type="button" class="aed-tier-btn' + (activeTier === t.id ? ' active' : '') + '" data-st-tier="' + t.id + '">'
+            + '<div class="aed-tier-t">' + (l === 'pa' ? t.tPa : t.tEn) + '</div>'
+            + '<div class="aed-tier-s">' + (t.ok ? '✅ ' : '🔒 ') + t.prog + '</div>'
+            + '</button>';
+        }).join('') + '</div>'
+      + '<strong style="font-size:13px;margin-top:4px;">' + (l === 'pa' ? '2. ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ ਲਿਖੋ' : '2. Enter Student Name') + '</strong>'
+      + '<input type="text" id="aedCertNameInp" class="aed-cert-input" maxlength="36" value="' + escHtml(savedName) + '" placeholder="' + (l === 'pa' ? 'ਜਿਵੇਂ: ਹਰਪ੍ਰੀਤ ਸਿੰਘ / ਗੁਰਪ੍ਰੀਤ ਕੌਰ' : 'e.g. Harpreet Singh / Gurpreet Kaur') + '" />'
+      + '<div class="aed-cert-btn-row">'
+      + '<button type="button" id="aedCertGenBtn" class="aed-cert-btn gold">🏆 ' + (l === 'pa' ? 'ਸਰਟੀਫਿਕੇਟ ਬਣਾਓ (HD PNG)' : 'Generate Certificate (HD PNG)') + '</button>'
+      + '<button type="button" id="aedCertDlBtn" class="aed-cert-btn navy" style="display:' + (lastCertDataUrl ? 'inline-block' : 'none') + ';">⬇️ ' + (l === 'pa' ? 'PNG ਡਾਊਨਲੋਡ' : 'Download PNG') + '</button>'
+      + '</div>'
+      + '<div id="aedCertPrevWrap" style="display:' + (lastCertDataUrl ? 'block' : 'none') + ';margin-top:6px;">'
+      + '<img id="aedCertPrevImg" class="aed-cert-preview" src="' + lastCertDataUrl + '" alt="AmaЯEduDesk Science Star Certificate" />'
+      + '<div class="aed-rd-meta" style="text-align:center;margin-top:5px;">' + (l === 'pa' ? '📱 ਮੋਬਾਈਲ ’ਤੇ ਸੇਵ ਕਰਨ ਲਈ ਡਾਊਨਲੋਡ ਬਟਨ ਦਬਾਓ ਜਾਂ ਤਸਵੀਰ ’ਤੇ Long-Press ਕਰੋ।' : '📱 Tap Download or long-press the image on mobile to save.') + '</div>'
+      + '</div>'
+      + '</div>';
+
+    body.querySelectorAll('[data-st-tier]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        activeTier = b.getAttribute('data-st-tier');
+        lastCertDataUrl = '';
+        renderStarModal();
+      });
+    });
+
+    var genBtn = document.getElementById('aedCertGenBtn');
+    var dlBtn = document.getElementById('aedCertDlBtn');
+    var nameInp = document.getElementById('aedCertNameInp');
+
+    function doGenerate() {
+      var nm = (nameInp ? nameInp.value.trim() : '');
+      try { if (nm) localStorage.setItem('amaredu_student_name_v1', nm); } catch (_) {}
+      lastCertDataUrl = drawCertificateCanvas({
+        lang: l,
+        studentName: nm,
+        cls: activeCls,
+        tierLabel: l === 'pa' ? curTier.tPa : curTier.tEn,
+        tierDesc: l === 'pa' ? curTier.dPa : curTier.dEn,
+        doneCount: info.doneCount,
+        totalCh: info.totalCh,
+        bestScore: bestPct,
+        streak: streak,
+        xp: xp
+      });
+      var img = document.getElementById('aedCertPrevImg');
+      var wrap = document.getElementById('aedCertPrevWrap');
+      if (img) img.src = lastCertDataUrl;
+      if (wrap) wrap.style.display = 'block';
+      if (dlBtn) dlBtn.style.display = 'inline-block';
+    }
+
+    if (genBtn) genBtn.addEventListener('click', doGenerate);
+    if (dlBtn) {
+      dlBtn.addEventListener('click', function() {
+        if (!lastCertDataUrl) doGenerate();
+        var a = document.createElement('a');
+        a.href = lastCertDataUrl;
+        a.download = 'AmaREduDesk_Science_Star_Class' + activeCls + '.png';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function() { a.remove(); }, 300);
+      });
+    }
+  }
+
+  var modal = document.getElementById('aedStarModal');
+  function openStarModal(tab) {
+    if (!modal) return;
+    activeCls = getCurCls();
+    if (tab === 'radar' || tab === 'cert') activeTab = tab;
+    lastCertDataUrl = '';
+    renderStarModal();
+    modal.classList.add('open');
+  }
+  function closeStarModal() {
+    if (modal) modal.classList.remove('open');
+  }
+  window.__amareduOpenStarRadar = openStarModal;
+
+  var closeBtn = document.getElementById('aedStarCloseBtn');
+  if (closeBtn) closeBtn.addEventListener('click', closeStarModal);
+  if (modal) modal.addEventListener('click', function(e) { if (e.target === modal) closeStarModal(); });
+  document.querySelectorAll('[data-st-tab]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      activeTab = b.getAttribute('data-st-tab');
+      renderStarModal();
+    });
+  });
+
+  function injectStarButton() {
+    var meta = document.getElementById('aedHeroMeta') || document.querySelector('#hubHero > div:first-child');
+    if (meta && !document.getElementById('aedStarLaunchBtn')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'aedStarLaunchBtn';
+      btn.className = 'aed-star-launch-btn';
+      btn.addEventListener('click', function() { openStarModal('cert'); });
+      var bkBtn = document.getElementById('aedBackupLaunchBtn');
+      if (bkBtn) meta.insertBefore(btn, bkBtn);
+      else meta.appendChild(btn);
+    }
+    var b = document.getElementById('aedStarLaunchBtn');
+    if (b) b.textContent = getLang() === 'pa' ? '🏆 ਸਰਟੀਫਿਕੇਟ / ਰਡਾਰ' : '🏆 Certificate & Radar';
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && (e.target.closest('#langToggleBtn') || e.target.closest('.cls-pill'))) {
+      setTimeout(function() {
+        injectStarButton();
+        renderRadarNudge();
+      }, 90);
+    }
+  }, true);
+
+  if (document.readyState === 'complete') {
+    setTimeout(function() { injectStarButton(); renderRadarNudge(); }, 250);
+  } else {
+    window.addEventListener('load', function() {
+      setTimeout(function() { injectStarButton(); renderRadarNudge(); }, 250);
+    });
+  }
+})();
+</script>
+<!-- AMAREDU_STAR_RADAR_V16_END -->
 
 </body>
 </html>
